@@ -1,0 +1,88 @@
+{
+  "checked": "2026-11-28T09:38:06+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 865.17s audio 865.22s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "865.17s vs plan 865.22s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 865.17s audio 865.22s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "865.17s vs plan 865.22s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 863.7s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "9 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.7 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_frames_checked": {
+    "contact_sheet": "work/frames/final-check/final-contact-sheet.png (8 tiles: p003 p017 p025 p027 p032 p033 p049 p055)",
+    "chapter6_dense": "470-594 s every 2 s (62 frames) plus 560.5-564.5 s at 4 fps",
+    "p049_dense": "717.6-735 s every 1 s",
+    "black_frame_scan": "blackdetect over whole episode.mp4: no black segments"
+  },
+  "claude_notes": [
+    "All 8 contact-sheet tiles show the right scene at the right words: p003 scissors at the rope, p017 car gliding + stickman on phone + '1 rope' tick, p025 doorstop analogy, p027 lights out + cut 'power' cable, p032 spring buffer + 'a bit too fast', p033 calendar '28 July 1945', p049 'US, per year' card, p055 signature layer shot with governor + 'safety wedges'.",
+    "Chapter 6 (7:51-9:53) owner rule met: no plane, no impact, no fire, no falling body anywhere in 62 sampled frames. Empire State Building is a plain outline with grey fog bands and a small grey circle mark near floor 79; the fall is shown only as an empty shaft with a downward arrow and 'about 75 floors'; Betty Lou Oliver is a calm black-ink portrait with cap, then an orange glow and 'survived'.",
+    "Judgement call for owner: at about 9:47-9:53 (p040, 'lie flat' advice) a black-ink stickman lies flat on a car floor with a 'very unlikely' tag. It is calm, matches the VISUAL note, and is not a falling body, but it is the closest thing in chapter 6 to a person in a fall scenario.",
+    "Minor, not blocking: in shaft scenes the burned-in subtitles sit over the bottom edge of the drawing (pit floor line in p017/p027/p032/p035/p038, lower governor pulley and buffers in p055). Text stays readable on the light background. Lesson for visual-artist: keep shaft drawings above the subtitle safe zone (bottom ~20%).",
+    "Minor, not blocking: short empty stretches where a beat waits for its line: about 2 s of empty background at 9:22-9:24 ('That story feeds two famous myths.') and an empty 'US, per year' card for about 6 s at 12:05-12:11 before the icons and bar appear at 'thirty people a year'. Bar and label land on the right words.",
+    "No black frames, no cut-off subtitle text, no frozen-looking glitches seen. Extra 'a true story' title card at 7:54-8:00 is not in the VISUAL note but fits the tone.",
+    "Claude cannot hear audio: voice, mix and loudness feel (-14.7 LUFS measured) must be checked by the owner in the final_watch gate."
+  ]
+}
