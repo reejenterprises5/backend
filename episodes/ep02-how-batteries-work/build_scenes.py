@@ -1186,29 +1186,30 @@ e += [P(loop, width=5, color="accent", dash=16, at=t_every, until=t_charged, dur
 els, _ = travel([dot(470, 330, 13)], loop, t_every, speed=900, until=t_charged)
 e += els
 # Same lithium in both states (QA): N_LI stickmen sit relaxed in cobalt oxide, then the same N_LI are crammed into graphite.
-N_LI, LEE_I = 12, 1                       # 4 per floor; Lee = 2nd on the top floor in both states
+N_LI = 12                                 # 4 per floor in both car parks
+LEE_DEAD, LEE_FULL = 5, 1                # Lee: middle floor when dead, top floor when charged (room for its tag)
 relaxed = []
 for fy in fr:
     for x in (1265, 1385, 1515, 1635):
         relaxed.append((x, fy - 6))
 for i, (x, y) in enumerate(relaxed):
-    if i == LEE_I + 4:
+    if i == LEE_DEAD:
         e += [G(lee(x, y, 100, "sit", label=False), at=round(t_dead + i * 0.12, 2), until=t_charged, dur=0.3)]
     else:
         e += [SM(x, y, 100, "sit", mood="none", at=round(t_dead + i * 0.12, 2), until=t_charged, dur=0.3)]
 e += [G(batt(960, 470, 170, 76, level=0.0, text="0%", size=48), at=t_dead, until=t_charged)]
 cram = []
 for fy in fl:
-    for x in (285, 405, 520, 650):
+    for x in (288, 409, 530, 651):
         cram.append((x, fy - 4))
 assert len(cram) == len(relaxed) == N_LI
 for i, (x, y) in enumerate(cram):
-    if i == LEE_I:
+    if i == LEE_FULL:
         e += [G(lee(x, y, 138, mood="worried", label=False), at=round(t_charged + i * 0.05, 2), dur=0.2)]
     else:
         e += [SM(x, y, 138, mood="none", at=round(t_charged + i * 0.05, 2), dur=0.2)]
 # Lee's "Li" tag above the graphite roof, once the "graphite" heading has gone (keeps <= 3 labels on screen)
-e += [T("Li", cram[LEE_I][0], 300, 36, color="accent", at=t_pos + 0.3)]
+e += [T("Li", cram[LEE_FULL][0], 300, 36, color="accent", at=t_pos + 0.3)]
 e += [G(batt(960, 470, 170, 76, level=1.0, text="100%", size=48), at=t_charged)]
 e += [T("Charged = a position", 960, 160, 80, color="accent", at=t_pos)]
 tank = [B([870, 620, 1030, 720], width=6), B([1030, 650, 1045, 690], width=4, fill="ink"), P(zig(885, 670, 1015, 670, n=4, amp=18), width=4)]
