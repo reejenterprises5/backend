@@ -3,6 +3,9 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## Hook rule (owner, 2026-11-28)
+- Every video opens: "You've used X your whole life, but have you ever wondered...? Most people think..., but the reality is completely different." See `channel/hook-examples.md`. Applies from Episode 2 on; Episode 1 unchanged.
+
 ## Voice decision (2026-11-28)
 - Owner listened to the cloned voice and prefers the original Episode 1 AI voice:
   **Kokoro `af_heart`, speed 0.85**. Use it for all episodes unless the owner says otherwise.

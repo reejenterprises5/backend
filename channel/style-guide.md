@@ -4,6 +4,7 @@ Living document - `pipeline-optimizer` updates it when lessons or analytics
 show something better.
 
 ## Story
+- **Open with the owner's 3-beat hook** (see `hook-examples.md`): "You've used X your whole life, but have you ever wondered...? Most people think..., but the reality is completely different."
 - Hook question in the first 10 seconds.
 - "Follow one thing" through the whole story (an electron, a coin, a raindrop).
 - Twist around 60-70% in.

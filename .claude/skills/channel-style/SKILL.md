@@ -9,6 +9,8 @@ Full guide: `channel/style-guide.md` (keep it updated as the channel evolves).
 
 **Format:** narrated explainer, ~10 min, one big question per episode.
 
+**Opening (owner's rule):** every video opens with the 3-beat hook in `channel/hook-examples.md`: familiar thing ("You've used X your whole life") -> "but have you ever wondered...?" -> "Most people think..., but the reality is completely different."
+
 **Story structure (from Episode 1):**
 1. **Hook question** in the first 10 seconds - a "wait, why?" question.
 2. **Follow one thing** through the story (an electron, a coin, a drop of water) -

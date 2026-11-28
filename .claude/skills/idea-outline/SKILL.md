@@ -18,7 +18,8 @@ Inputs: topic, target minutes, owner notes. Read first: `channel/lessons.md`,
 3. ...
 
 ## Hook (first 10 s)
-<the question, as it will be spoken>
+<spoken words, in the owner's 3-beat pattern from channel/hook-examples.md:
+ familiar -> "have you ever wondered...?" -> "Most people think..., but the reality is completely different.">
 
 ## The one thing we follow
 <object/character> - how it moves through the story
@@ -42,6 +43,7 @@ Inputs: topic, target minutes, owner notes. Read first: `channel/lessons.md`,
 ```
 
 ## Quality bar
+- Hook MUST follow `channel/hook-examples.md` (owner's rule) and name a real, common myth the episode disproves.
 - Hook is a genuine question a curious 14-year-old would ask.
 - Titles <= 60 characters, curiosity without clickbait lies; score with vidIQ
   `vidiq_score_title` if available.

@@ -3,12 +3,12 @@
   "topic": "how batteries work",
   "target_minutes": 15.0,
   "created": "2026-11-28T04:13:32+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "running",
-    "voiceover": "pending",
+    "script": "done",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -21,7 +21,10 @@
       "at": "2026-11-28T04:44:24+00:00",
       "note": "Approved with hook change: moves -> spins; title 1 recommended"
     },
-    "script": null,
+    "script": {
+      "at": "2026-11-28T05:21:56+00:00",
+      "note": "Approved as is (optional changes 1 and 2 not applied)"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -69,7 +72,19 @@
     {
       "t": "2026-11-28T04:52:35+00:00",
       "msg": "fact-check done: 65 claims, 4 fixed, 2 for owner"
+    },
+    {
+      "t": "2026-11-28T05:21:56+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-11-28T05:21:56+00:00",
+      "msg": "step script -> done"
+    },
+    {
+      "t": "2026-11-28T05:22:07+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-11-28T04:52:35+00:00"
+  "updated": "2026-11-28T05:22:07+00:00"
 }

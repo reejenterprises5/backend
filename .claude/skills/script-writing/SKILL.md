@@ -33,6 +33,8 @@ Pause: 1.2        <- optional, seconds of silence after this paragraph
 - Questions end with "?" so the pipeline adds a longer pause.
 
 ## Structure
+The first paragraph MUST use the owner's hook pattern in `channel/hook-examples.md`
+(familiar -> "have you ever wondered...?" -> "Most people think..., but the reality is completely different.").
 Hook question -> follow one thing -> twist -> payoff that answers the hook
 (see `channel-style`). End with one line of payoff + a soft call to action
 (max one sentence).
