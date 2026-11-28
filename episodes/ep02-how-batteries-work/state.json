@@ -175,7 +175,11 @@
     {
       "t": "2026-11-28T13:38:10+00:00",
       "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-11-28T13:44:26+00:00",
+      "msg": "render_scenes: 1 scenes rendered"
     }
   ],
-  "updated": "2026-11-28T13:38:10+00:00"
+  "updated": "2026-11-28T13:44:26+00:00"
 }
