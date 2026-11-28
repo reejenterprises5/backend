@@ -143,7 +143,11 @@
     {
       "t": "2026-11-28T11:46:35+00:00",
       "msg": "generate_voice: 49 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-11-28T11:49:08+00:00",
+      "msg": "check_voice: 1 lines need regenerating"
     }
   ],
-  "updated": "2026-11-28T11:46:35+00:00"
+  "updated": "2026-11-28T11:49:08+00:00"
 }
