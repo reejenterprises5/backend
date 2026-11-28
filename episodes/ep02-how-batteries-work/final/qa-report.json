@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-28T13:38:41+00:00",
+  "checked": "2026-11-28T13:48:01+00:00",
   "pass": true,
   "checks": [
     {
@@ -68,16 +68,6 @@
       "detail": "-14.7 LUFS"
     }
   ],
-  "frames_reviewed_by_claude": true,
-  "owner_watched": false,
-  "claude_notes": [
-    "Visual review of 8 contact-sheet tiles (p003, p017, p020, p025, p026, p027, p032, p033) plus 11 extra spot-check frames at later beats: every picture matches its VISUAL note and the words on screen. Burned-in subtitle at each sample time = the line being spoken in that paragraph (frames are taken at 60% of the speech, so the subtitle is often the second half of SAYS; that is expected).",
-    "Subtitles: dark text on the plain cream area below the drawing, at most 2 lines (longest line 51 chars), easy to read; in no sampled frame do they cover any drawing.",
-    "Glitches: none. blackdetect (>=0.3 s) and freezedetect (>=25 s) over the whole of episode.mp4 found nothing; no cut-off text in sampled frames.",
-    "Captions: 197 cues, no overlaps, no cue shorter than 0.8 s, last cue ends at 887.3 s (video is 888.67 s).",
-    "Recommended fix (owner's call, not blocking): p033 'dead battery isn't empty'. In the dead state (about 585 s) the cobalt-oxide car park holds 9 lithium stickmen; in the charged state (about 590-596 s) the graphite car park holds 21. The narration says 'same lithium... nothing ran out', so a careful viewer could spot the mismatch at the key twist. Fix: visual-artist (step 5) re-renders p033 with the same count in both states; then video-assembler (step 6) reassembles and step 7 runs again.",
-    "Minor, no action needed: p017 has no drawn 'cliff edge' (the open switch and empty gap carry the idea); in p033 the charged-state car parks have no labels and the orange Li has no 'Li' tag; p026 shows Li twice (a large one asking, a small one sliding between the sheets).",
-    "Chapters: rounded to the nearest second, so 'Atoms that want to trade' (58.75 s -> 0:59) and 'Why it dies in a drawer' (635.82 s -> 10:36) start about 0.2 s after the speech does. Barely noticeable; for pipeline-optimizer: round chapter times down.",
-    "Claude cannot hear audio. Loudness (-14.7 LUFS) and length checks pass, but voice quality, pronunciation and sync can only be confirmed by the owner's final_watch."
-  ]
+  "frames_reviewed_by_claude": false,
+  "owner_watched": false
 }
