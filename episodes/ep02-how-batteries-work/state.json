@@ -13,7 +13,7 @@
     "visuals": "done",
     "assembly": "done",
     "final_check": "done",
-    "delivered": "pending",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -29,7 +29,10 @@
       "at": "2026-11-28T05:47:46+00:00",
       "note": "Owner: voice is good. Opening changed to hook formula; p001 re-recorded and passed QA"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-11-28T09:14:58+00:00",
+      "note": "Owner: Perfect"
+    }
   },
   "log": [
     {
@@ -183,7 +186,15 @@
     {
       "t": "2026-11-28T06:47:29+00:00",
       "msg": "final QA passed after subtitle-overlap fix; awaiting owner's final watch"
+    },
+    {
+      "t": "2026-11-28T09:14:58+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-11-28T09:14:58+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-11-28T06:47:29+00:00"
+  "updated": "2026-11-28T09:14:58+00:00"
 }
