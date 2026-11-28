@@ -3,12 +3,12 @@
   "topic": "why elevators can't just plummet",
   "target_minutes": 15.0,
   "created": "2026-11-28T06:18:17+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
-    "setup": "pending",
+    "setup": "done",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -76,7 +76,15 @@
     {
       "t": "2026-11-28T08:20:38+00:00",
       "msg": "owner approved script"
+    },
+    {
+      "t": "2026-11-28T08:21:18+00:00",
+      "msg": "step setup -> done"
+    },
+    {
+      "t": "2026-11-28T08:21:37+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-11-28T08:20:38+00:00"
+  "updated": "2026-11-28T08:21:37+00:00"
 }
