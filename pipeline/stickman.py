@@ -508,10 +508,21 @@ def flatten_for_check(el: dict) -> list[dict]:
                 else: cc.pop(key, None)
             if el.get("allow_overlap"):
                 cc["allow_overlap"] = True
+            win = _clip_window(el)
+            if win:  # children are only drawn inside the clip window (edge checks use it)
+                cc["_clip"] = win
             for f in flatten_for_check(cc):
                 f.setdefault("_pos", []).append((id(el), (dx, dy)))  # start/end copies of one slide
                 out.append(f)
     return out
+
+
+def _clip_window(el: dict):
+    """The screen window a group's children are drawn in: its own clip, inside any outer group's clip."""
+    wins = [w for w in (el.get("clip"), el.get("_clip")) if w]
+    if not wins:
+        return None
+    return [max(w[0] for w in wins), max(w[1] for w in wins), min(w[2] for w in wins), min(w[3] for w in wins)]
 
 
 def same_slide_other_end(a: dict, b: dict) -> bool:

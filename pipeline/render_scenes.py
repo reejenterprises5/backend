@@ -16,6 +16,12 @@ scenes.json (written by the visual-artist agent):
 or a percentage of the spoken line ("40%"), or "word:N" (approx time of word N).
 `until` (same formats) makes an element disappear. `dur` = draw-in time (0.5s).
 
+Layout check: ISSUES (block the render) = overlaps, frame edges, the subtitle
+area (below y 860), elements appearing after the scene ends. WARNINGS (do not
+block; fix or justify) = empty screen at the start (> 1.0 s) or more than 5 s
+with nothing new. The first --check run is also kept in
+work/frames/layout-issues-first.json (evidence for fixing false alarms).
+
     python3 pipeline/render_scenes.py EP --check     # overlap check + sample frames only
     python3 pipeline/render_scenes.py EP             # render all missing scenes
     python3 pipeline/render_scenes.py EP --only p003 --force
@@ -29,10 +35,16 @@ import sys
 
 from PIL import Image
 
-from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
+from common import VIDEO, episode_dir, load_json, load_script, log_event, now, save_json
 from stickman import DRAW, H, W, Canvas, animated, flatten_for_check, same_slide_other_end, text_bbox
 
 FPS = VIDEO["fps"]
+EDGE = 40
+# Two-line burned-in subtitles (FontSize 13, MarginV 22) reach up to ~y 875; Episode 3 shaft
+# floors at y 900 were hidden behind them. Keep drawings at or above y 860.
+SAFE_BOTTOM = H - 220
+FIRST_BEAT_MAX = 1.0   # s - something must be on screen by then
+BEAT_GAP_MAX = 5.0     # s - longest stretch with nothing new appearing / moving
 
 
 def resolve_time(v, seg, words: int) -> float:
@@ -74,6 +86,27 @@ def element_bbox(el):
     return None
 
 
+def line_bbox(el):
+    """Bounding box of a line-like element (path / arrow); only used for the subtitle-area check."""
+    if el["type"] == "path" and el.get("points"):
+        pts = el["points"]
+    elif el["type"] == "arrow" and "from" in el and "to" in el:
+        pts = [el["from"], el["to"]]
+    else:
+        return None
+    xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def clipped(bb, el):
+    """Limit a bbox to the clip window of the group it is in (None if nothing is drawn)."""
+    c = el.get("_clip")
+    if bb is None or not c:
+        return bb
+    bb = (max(bb[0], c[0]), max(bb[1], c[1]), min(bb[2], c[2]), min(bb[3], c[3]))
+    return bb if bb[0] <= bb[2] and bb[1] <= bb[3] else None
+
+
 def overlap(a, b, pad=12):
     return not (a[2] + pad <= b[0] or b[2] + pad <= a[0] or a[3] + pad <= b[1] or b[3] + pad <= a[1])
 
@@ -85,12 +118,20 @@ def check_scene(pid, els, seg, words):
     for el in els:
         bb = element_bbox(el)
         if bb is None:
+            lb = clipped(line_bbox(el), el)  # lines: only the subtitle area matters (they may run off the sides)
+            if lb and lb[3] > SAFE_BOTTOM:
+                issues.append(f"{pid}: {el['type']} reaches into the subtitle area (below y {SAFE_BOTTOM}) "
+                              f"{tuple(round(v) for v in lb)}")
             continue
         a0 = resolve_time(el.get("at"), seg, words)
         a1 = resolve_time(el["until"], seg, words) if "until" in el else seg["duration"]
         timed.append((el, bb, a0, a1))
-        if bb[0] < 40 or bb[1] < 40 or bb[2] > W - 40 or bb[3] > H - 140:
-            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} touches the frame edge / subtitle area {tuple(round(v) for v in bb)}")
+        cb = clipped(bb, el)
+        if cb and (cb[0] < EDGE or cb[1] < EDGE or cb[2] > W - EDGE):
+            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} touches the frame edge {tuple(round(v) for v in cb)}")
+        elif cb and cb[3] > SAFE_BOTTOM:
+            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} reaches into the subtitle area "
+                          f"(below y {SAFE_BOTTOM}) {tuple(round(v) for v in cb)}")
         if a0 >= seg["duration"]:
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} appears after the scene ends")
     for (e1, b1, s1, t1), (e2, b2, s2, t2) in itertools.combinations(timed, 2):
@@ -107,6 +148,47 @@ def check_scene(pid, els, seg, words):
             issues.append(f"{pid}: overlap {e1['type']} {e1.get('text', e1.get('label', ''))!r} x "
                           f"{e2['type']} {e2.get('text', e2.get('label', ''))!r}")
     return issues
+
+
+def minor(el) -> bool:
+    """A small grey note is not a new visual beat (Episode 3 p049: a card with only "older estimate" for ~6 s)."""
+    if el["type"] not in ("text", "label"):
+        return False
+    return el.get("color") == "muted" and el.get("size", 64 if el["type"] == "text" else 44) < 40
+
+
+def pacing_warnings(pid, els, seg, words):
+    """Empty-screen check: something on screen within FIRST_BEAT_MAX s, and no stretch longer than
+    BEAT_GAP_MAX s with nothing new appearing or moving (draw-ins and group slides count as activity)."""
+    end = seg["duration"]
+    spans = []
+    for el in els:
+        a0 = resolve_time(el.get("at"), seg, words)
+        if a0 < end:
+            spans.append((a0, a0 + el.get("dur", 0.5), minor(el)))
+    if not spans:
+        return [f"{pid}: empty screen - no element appears in this scene"]
+    spans.sort()
+    out = []
+    if spans[0][0] > FIRST_BEAT_MAX:
+        out.append(f"{pid}: empty screen for the first {spans[0][0]:.1f} s - put a first element at `at` <= 0.5")
+    beats = [(s, e) for s, e, m in spans if not m] or [spans[0][:2]]
+    busy = beats[0][1]
+    for s, e in beats[1:] + [(end, end)]:
+        if s - busy > BEAT_GAP_MAX:
+            where = "the scene ends" if s >= end else f"{s:.1f} s"
+            out.append(f"{pid}: nothing new on screen from {busy:.1f} s until {where} ({s - busy:.1f} s) - add a beat")
+        busy = max(busy, e)
+    return out
+
+
+def issue_kind(msg: str) -> str:
+    for key, kind in (("overlap", "overlap"), ("frame edge", "frame edge"), ("subtitle area", "subtitle area"),
+                      ("after the scene ends", "after scene end"), ("no scene", "missing scene"),
+                      ("empty screen", "empty start"), ("nothing new", "beat gap")):
+        if key in msg:
+            return kind
+    return "other"
 
 
 def inside(a, b):
@@ -176,12 +258,13 @@ def main():
         sys.exit("scenes.json missing")
     words = {p["id"]: len(p["tts_text"].split()) for p in script["paragraphs"]}
 
-    issues = []
+    issues, warnings = [], []
     for seg in timing["segments"]:
         if seg["id"] not in scenes:
             issues.append(f"{seg['id']}: no scene in scenes.json")
             continue
         issues += check_scene(seg["id"], scenes[seg["id"]]["elements"], seg, words[seg["id"]])
+        warnings += pacing_warnings(seg["id"], scenes[seg["id"]]["elements"], seg, words[seg["id"]])
 
     if a.check:
         frames = ep / "work" / "frames"
@@ -204,10 +287,20 @@ def main():
                 for i, th in enumerate(thumbs[page * cols:(page + 6) * cols]):
                     sheet.paste(th, ((i % cols) * 480, (i // cols) * 270))
                 sheet.save(frames / f"contact-sheet-{page // 6 + 1}.png")
-        save_json(ep / "work" / "frames" / "layout-issues.json", issues)
+        save_json(frames / "layout-issues.json", issues)
+        save_json(frames / "layout-warnings.json", warnings)
+        counts = {}
+        for m in issues + warnings:
+            counts[issue_kind(m)] = counts.get(issue_kind(m), 0) + 1
+        first = frames / "layout-issues-first.json"
+        if not first.exists():  # keep the first run's list: the evidence for fixing false-alarm types
+            save_json(first, {"checked": now(), "counts": counts, "issues": issues, "warnings": warnings})
         for i in issues:
             print("ISSUE", i)
-        print(f"{len(issues)} layout issues; sample frames in {frames}")
+        for w in warnings:
+            print("WARN", w)
+        print("by type:", ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) or "none")
+        print(f"{len(issues)} layout issues, {len(warnings)} pacing warnings; sample frames in {frames}")
         sys.exit(1 if issues else 0)
 
     if issues:
