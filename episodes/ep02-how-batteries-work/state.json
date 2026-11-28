@@ -3,13 +3,13 @@
   "topic": "how batteries work",
   "target_minutes": 15.0,
   "created": "2026-11-28T04:13:32+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -88,7 +88,19 @@
     {
       "t": "2026-11-28T05:22:11+00:00",
       "msg": "prep_script: 49 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-28T05:24:56+00:00",
+      "msg": "generate_voice: 49 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-11-28T05:25:17+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-11-28T05:25:17+00:00",
+      "msg": "step voice_check -> running"
     }
   ],
-  "updated": "2026-11-28T05:22:11+00:00"
+  "updated": "2026-11-28T05:25:17+00:00"
 }
