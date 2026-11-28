@@ -30,7 +30,7 @@ import sys
 from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
-from stickman import CONTINUOUS, DRAW, H, W, Canvas, text_bbox
+from stickman import DRAW, H, W, Canvas, animated, flatten_for_check, same_slide_other_end, text_bbox
 
 FPS = VIDEO["fps"]
 
@@ -57,14 +57,20 @@ def element_bbox(el):
         return text_bbox(el["text"], el["x"], el["y"], el.get("size", 64 if t == "text" else 44))
     if t == "box":
         return tuple(el["xy"])
+    if t == "doors":
+        return None  # drawn inside a door frame; the frame box is checked
     if t == "stickman":
         h = el.get("h", 320)
         return (el["x"] - h * 0.3, el["y"] - h, el["x"] + h * 0.3, el["y"])
     if t == "spark":
         r = el.get("r", 40)
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
-    if t == "circle":
-        return (el["x"] - el["r"], el["y"] - el["r"], el["x"] + el["r"], el["y"] + el["r"])
+    if t in ("circle", "wheel", "cross"):
+        r = el.get("r", 80)
+        return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
+    if t == "gauge":
+        r = el.get("r", 70)
+        return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"])
     return None
 
 
@@ -75,6 +81,7 @@ def overlap(a, b, pad=12):
 def check_scene(pid, els, seg, words):
     issues = []
     timed = []
+    els = [f for el in els for f in flatten_for_check(el)]
     for el in els:
         bb = element_bbox(el)
         if bb is None:
@@ -87,7 +94,7 @@ def check_scene(pid, els, seg, words):
         if a0 >= seg["duration"]:
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} appears after the scene ends")
     for (e1, b1, s1, t1), (e2, b2, s2, t2) in itertools.combinations(timed, 2):
-        if s1 >= t2 or s2 >= t1:
+        if s1 >= t2 or s2 >= t1 or same_slide_other_end(e1, e2):
             continue  # never on screen together
         texty = {"text", "label", "box"}
         if (e1["type"] in texty or e2["type"] in texty) and overlap(b1, b2):
@@ -116,7 +123,7 @@ def frame_state(els, t, seg, words):
         if "until" in el and t >= resolve_time(el["until"], seg, words):
             continue
         p = min(1.0, (t - a0) / el.get("dur", 0.5))
-        if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk":
+        if p < 1 or animated(el):
             anim = True
         state.append((el, p))
     return state, anim

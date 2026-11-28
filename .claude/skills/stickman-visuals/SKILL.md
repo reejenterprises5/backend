@@ -40,6 +40,15 @@ said.
 | circle | x, y, r, label |
 | path | points [[x,y],...] drawn progressively (wires, paths, graphs) |
 | image | path, x, y, w (use sparingly; must match the style) |
+| cross | x, y, r, color (accent), width - hand-drawn X for "crossed out" (may overlap what it crosses) |
+| scissors | x, y (pivot), size, angle (blade direction, 0 = right), open, snip (animate), arm (sleeve length; 0 = no hand) |
+| wheel | x, y, r, spin (turns/s), spokes, groove - pulleys, governors, drums |
+| gauge | x, y, r, start, value (needle sweeps over `dur`), mark (orange trip mark) |
+| doors | xy, mode close/open (animated over `dur`) or closed/opened - sliding elevator doors |
+| group | children, move [dx,dy], dur, move_at, motion out/linear/in, instant, clip [x0,y0,x1,y1] - things that slide together (a car + its ropes) |
+
+Extra keys: `box`/`path` take `fill` and `dash`; `stickman` takes `angle` (90 = lying);
+any element takes `allow_overlap: true` for deliberate overlaps (hat on a head, X over a stamp).
 
 **Style rules:** off-white background, black ink, orange ONLY for the spark /
 the one key idea; <= 3 labels on screen; big empty space; one new visual beat
