@@ -1,0 +1,977 @@
+1
+00:00:00,500 --> 00:00:05,919
+You've charged a battery almost every day
+of your life, but have you ever wondered
+
+2
+00:00:05,919 --> 00:00:11,338
+what's actually inside it? Most people
+think a battery is a little tank full of
+
+3
+00:00:11,338 --> 00:00:13,866
+electricity, but the reality
+is completely different.
+
+4
+00:00:13,866 --> 00:00:16,034
+Nothing inside it spins. Nothing burns.
+
+5
+00:00:16,034 --> 00:00:22,175
+So where does its power come from, and
+why does it drain away, even in a drawer?
+
+6
+00:00:22,975 --> 00:00:26,787
+Last time, your power came
+from a plant miles away.
+
+7
+00:00:26,787 --> 00:00:29,836
+Today, the power plant
+fits in your pocket.
+
+8
+00:00:29,836 --> 00:00:35,554
+To understand it, we're going to follow one
+single atom of lithium inside your phone
+
+9
+00:00:35,554 --> 00:00:37,460
+battery. Let's call it Lee.
+
+10
+00:00:37,810 --> 00:00:42,972
+Right now, Lee is parked between thin
+sheets of carbon, holding its one outer
+
+11
+00:00:42,972 --> 00:00:45,553
+electron loosely, and
+it is not comfortable.
+
+12
+00:00:45,553 --> 00:00:51,452
+By the end, you'll know why your phone
+runs at three point seven volts, why a
+
+13
+00:00:51,452 --> 00:00:57,351
+double-A is stuck at one point five, and
+why every battery slowly dies in a drawer.
+
+14
+00:00:58,751 --> 00:01:05,553
+Every atom is a tiny core wrapped in
+electrons, and the ones on the outside are the
+
+15
+00:01:05,553 --> 00:01:10,754
+deal-makers. Some atoms hold their outer
+electrons loosely, like loose change in a
+
+16
+00:01:10,754 --> 00:01:14,355
+pocket. Others grab electrons
+hard and won't let go.
+
+17
+00:01:14,355 --> 00:01:19,956
+Put a loose holder next to a hard
+grabber, and an electron jumps across.
+
+18
+00:01:20,307 --> 00:01:23,910
+Chemists have names for
+both halves of that trade.
+
+19
+00:01:23,910 --> 00:01:26,712
+Giving an electron away
+is called oxidation.
+
+20
+00:01:26,712 --> 00:01:29,113
+Taking one in is called reduction.
+
+21
+00:01:29,113 --> 00:01:34,317
+One can't happen without the other, so
+together they're called a redox reaction.
+
+22
+00:01:34,317 --> 00:01:41,122
+A huge part of chemistry, from rust to fire
+to the way you breathe, is atoms trading
+
+23
+00:01:41,122 --> 00:01:42,323
+electrons like this.
+
+24
+00:01:42,673 --> 00:01:47,523
+When an electron moves from a loose grip
+to a tight one, energy is released.
+
+25
+00:01:47,523 --> 00:01:51,079
+It's like a ball rolling
+off a shelf onto the floor.
+
+26
+00:01:51,079 --> 00:01:56,252
+The bigger the difference in grip, the higher
+the shelf, and the more energy you get
+
+27
+00:01:56,252 --> 00:01:57,222
+from the fall.
+
+28
+00:01:57,572 --> 00:02:02,620
+People stumbled onto this long before
+anyone knew what an electron was.
+
+29
+00:02:02,620 --> 00:02:08,510
+In the seventeen eighties, Luigi Galvani
+saw dead frog legs twitch when touched with
+
+30
+00:02:08,510 --> 00:02:13,137
+two different metals. Around eighteen
+hundred, Alessandro Volta stacked discs of
+
+31
+00:02:13,137 --> 00:02:19,027
+zinc and copper with salty cardboard between
+them, and got the first steady electric
+
+32
+00:02:19,027 --> 00:02:21,551
+current. That was the first battery.
+
+33
+00:02:21,901 --> 00:02:27,072
+But here's the problem. If you simply press
+a loose holder against a hard grabber,
+
+34
+00:02:27,072 --> 00:02:29,830
+the trade happens instantly,
+right where they touch.
+
+35
+00:02:29,830 --> 00:02:34,656
+All that energy comes out as a
+little burst of heat, and it's gone.
+
+36
+00:02:34,656 --> 00:02:37,069
+You can't charge a phone with that.
+
+37
+00:02:37,419 --> 00:02:43,200
+And of all the metals, by the chemists'
+standard measure, lithium is the most eager
+
+38
+00:02:43,200 --> 00:02:48,596
+electron giver there is. That's why Lee is
+so uncomfortable where it's parked, and
+
+39
+00:02:48,596 --> 00:02:54,378
+why lithium makes such a powerful battery,
+if only we can control where its electron
+
+40
+00:02:54,378 --> 00:02:54,763
+goes.
+
+41
+00:02:56,163 --> 00:03:00,319
+So here is the whole genius
+of a battery, in one idea.
+
+42
+00:03:00,319 --> 00:03:02,743
+Keep the giver and the grabber apart.
+
+43
+00:03:02,743 --> 00:03:08,630
+Put the giver on one side, the grabber on
+the other, and fill the space between them
+
+44
+00:03:08,630 --> 00:03:11,054
+with a special material
+called the electrolyte.
+
+45
+00:03:11,403 --> 00:03:17,553
+The electrolyte is picky. It lets ions
+through, and an ion is just an atom that's
+
+46
+00:03:17,553 --> 00:03:22,935
+missing an electron, or has an extra
+one, so it carries an electric charge.
+
+47
+00:03:22,935 --> 00:03:24,857
+But it blocks electrons completely.
+
+48
+00:03:24,857 --> 00:03:31,392
+Think of it as a bouncer at a door: ions
+get waved in, electrons get turned away.
+
+49
+00:03:31,743 --> 00:03:35,572
+Now watch what happens to
+Lee when you open an app.
+
+50
+00:03:35,572 --> 00:03:37,660
+Its loose electron is pulled off.
+
+51
+00:03:37,660 --> 00:03:41,141
+Lee is now a lithium
+ion, with a plus charge.
+
+52
+00:03:41,141 --> 00:03:44,970
+And the two halves of one atom
+have to travel separately.
+
+53
+00:03:45,319 --> 00:03:48,965
+Lee, the ion, takes the short cut,
+straight through the electrolyte.
+
+54
+00:03:48,965 --> 00:03:53,937
+The electron isn't allowed through, so it
+takes the long road: out of the battery,
+
+55
+00:03:53,937 --> 00:03:59,240
+through the wire, through the chips in
+your phone, and back in at the other side.
+
+56
+00:03:59,240 --> 00:04:01,892
+On that long road, it does the work.
+
+57
+00:04:01,892 --> 00:04:03,218
+It lights your screen.
+
+58
+00:04:03,568 --> 00:04:06,139
+That's why the electrolyte
+must block electrons.
+
+59
+00:04:06,139 --> 00:04:11,648
+If electrons could cross inside, they'd take
+the short cut too, and the energy would
+
+60
+00:04:11,648 --> 00:04:16,423
+turn into heat inside the battery, just
+like pressing the two sides together.
+
+61
+00:04:16,423 --> 00:04:22,299
+Forcing them the long way is what puts
+your phone in the middle of the trip.
+
+62
+00:04:22,649 --> 00:04:26,201
+But why do the ions have to move as well?
+
+63
+00:04:26,201 --> 00:04:31,175
+Because charge can't pile up. If electrons
+arrived at the far side and nothing
+
+64
+00:04:31,175 --> 00:04:36,148
+balanced them, that side would turn negative
+within a split second and push every
+
+65
+00:04:36,148 --> 00:04:38,990
+new electron back. The
+flow would stop dead.
+
+66
+00:04:39,340 --> 00:04:44,763
+The ions crossing inside keep everything
+balanced, so the electrons can keep on
+
+67
+00:04:44,763 --> 00:04:50,602
+coming. On the far side, Lee and its
+electron meet again, inside the positive
+
+68
+00:04:50,602 --> 00:04:54,357
+material, and settle into a
+much more comfortable spot.
+
+69
+00:04:54,357 --> 00:04:58,945
+That drop in discomfort is the
+energy that ran your phone.
+
+70
+00:04:59,295 --> 00:05:05,216
+And when the circuit is open, when nothing
+is connected, the electron has no road at
+
+71
+00:05:05,216 --> 00:05:07,807
+all. So the whole reaction simply waits.
+
+72
+00:05:09,207 --> 00:05:14,759
+So what is a volt, really? Voltage is the
+energy each electron gets for making the
+
+73
+00:05:14,759 --> 00:05:19,270
+trip. Think of it as the height
+of the shelf it falls from.
+
+74
+00:05:19,270 --> 00:05:22,046
+One point five volts is a small drop.
+
+75
+00:05:22,046 --> 00:05:26,210
+Three point seven volts is a
+drop more than twice as high.
+
+76
+00:05:26,560 --> 00:05:29,756
+And the height isn't something
+engineers simply choose.
+
+77
+00:05:29,756 --> 00:05:34,951
+It's set by the two materials. Chemists call
+it the electrochemical potential, which
+
+78
+00:05:34,951 --> 00:05:40,944
+is just a number for how badly a material
+wants to give or grab electrons.
+
+79
+00:05:40,944 --> 00:05:45,739
+The voltage of a battery is
+the gap between its two sides.
+
+80
+00:05:46,089 --> 00:05:51,603
+In a regular double-A, the giver is zinc
+and the grabber is manganese dioxide.
+
+81
+00:05:51,603 --> 00:05:55,147
+That pair gives you about
+one point five volts.
+
+82
+00:05:55,147 --> 00:06:01,055
+So why can't someone just pick stronger
+materials and make a three point seven volt
+
+83
+00:06:01,055 --> 00:06:01,449
+double-A?
+
+84
+00:06:02,249 --> 00:06:07,372
+The answer is water. The electrolyte in a
+double-A is water-based, and electricity
+
+85
+00:06:07,372 --> 00:06:10,524
+can tear water apart into
+hydrogen and oxygen.
+
+86
+00:06:10,524 --> 00:06:15,252
+In theory, that starts at a
+little over one point two volts.
+
+87
+00:06:15,252 --> 00:06:21,557
+With clever chemistry, you can stretch it
+to about two volts, like each cell in a
+
+88
+00:06:21,557 --> 00:06:22,345
+car battery.
+
+89
+00:06:22,695 --> 00:06:27,364
+Push much past that, and the battery
+starts splitting its own water.
+
+90
+00:06:27,364 --> 00:06:32,423
+And lithium can't even touch water, it
+reacts with it, fizzing off flammable
+
+91
+00:06:32,423 --> 00:06:38,259
+hydrogen. So a lithium battery needs an
+electrolyte with no water at all, an organic
+
+92
+00:06:38,259 --> 00:06:40,594
+liquid, a bit like a solvent.
+
+93
+00:06:40,943 --> 00:06:47,437
+Pair lithium in graphite with cobalt oxide
+on the other side, and the drop becomes
+
+94
+00:06:47,437 --> 00:06:52,631
+about three point seven volts. That
+cobalt oxide side was John Goodenough's
+
+95
+00:06:52,631 --> 00:06:57,826
+breakthrough around nineteen eighty, and
+it roughly doubled the voltage of earlier
+
+96
+00:06:57,826 --> 00:06:58,692
+lithium designs.
+
+97
+00:06:59,043 --> 00:07:03,645
+The first lithium-ion batteries went
+on sale in nineteen ninety-one.
+
+98
+00:07:03,645 --> 00:07:09,167
+And in twenty nineteen, Goodenough, Stanley
+Whittingham and Akira Yoshino shared the
+
+99
+00:07:09,167 --> 00:07:11,928
+Nobel Prize in Chemistry for them.
+
+100
+00:07:12,278 --> 00:07:18,085
+By the way, if you've ever wondered about
+the square nine volt battery, there's no
+
+101
+00:07:18,085 --> 00:07:23,891
+magic chemistry inside. It's six small one
+point five volt cells, stacked in a row.
+
+102
+00:07:23,891 --> 00:07:25,827
+And remember that water-free electrolyte.
+
+103
+00:07:25,827 --> 00:07:29,698
+It gives lithium its
+height, but it has a catch.
+
+104
+00:07:29,698 --> 00:07:30,859
+It can burn.
+
+105
+00:07:32,259 --> 00:07:34,583
+So where exactly does Lee park?
+
+106
+00:07:34,583 --> 00:07:38,457
+Not in a tank, and not
+floating in a liquid.
+
+107
+00:07:38,457 --> 00:07:42,331
+It slides in between the
+layers of a solid material.
+
+108
+00:07:42,331 --> 00:07:46,979
+Chemists call this intercalation, which
+just means slotting in between the layers.
+
+109
+00:07:47,329 --> 00:07:52,959
+Graphite, the same stuff as pencil lead,
+is stacked sheets of carbon, like a
+
+110
+00:07:52,959 --> 00:07:58,186
+multi-storey car park. Lithium ions drive
+in between the floors, and when it's
+
+111
+00:07:58,186 --> 00:08:02,207
+completely full, there's one
+lithium for every six carbon atoms.
+
+112
+00:08:02,207 --> 00:08:08,641
+The cobalt oxide on the other side is a
+second car park, also built in layers.
+
+113
+00:08:08,991 --> 00:08:14,395
+When you use your phone, Lee drives downhill
+from the graphite to the cobalt oxide.
+
+114
+00:08:14,395 --> 00:08:19,438
+When you charge it, the charger tows Lee
+back uphill, pulling the electron back
+
+115
+00:08:19,438 --> 00:08:23,041
+through the wire and the ion
+back through the electrolyte.
+
+116
+00:08:23,041 --> 00:08:28,084
+Same atom, back and forth, hundreds
+of times over the life of your phone.
+
+117
+00:08:28,435 --> 00:08:33,586
+But the trip isn't free. The ions have
+to squeeze through the electrolyte and
+
+118
+00:08:33,586 --> 00:08:36,529
+through the narrow
+doorways of each car park.
+
+119
+00:08:36,529 --> 00:08:38,736
+That crowding is called
+internal resistance.
+
+120
+00:08:38,736 --> 00:08:44,991
+Picture rush hour at a narrow exit, where
+every car has to wait its turn, and the
+
+121
+00:08:44,991 --> 00:08:47,934
+harder you push, the worse the jam gets.
+
+122
+00:08:48,283 --> 00:08:50,968
+Internal resistance explains
+three things you've seen.
+
+123
+00:08:50,968 --> 00:08:57,489
+Your phone gets warm when you push it hard,
+because some energy is lost to the crowd
+
+124
+00:08:57,489 --> 00:09:03,626
+as heat. The voltage sags under heavy
+use, like during a game or a video call.
+
+125
+00:09:03,626 --> 00:09:07,078
+And in the cold, the ions slow right down.
+
+126
+00:09:07,428 --> 00:09:12,322
+That's why a phone can shut off at
+twenty percent on a freezing day.
+
+127
+00:09:12,322 --> 00:09:17,216
+The charge hasn't disappeared. The voltage
+just sags so low under load that the
+
+128
+00:09:17,216 --> 00:09:22,809
+phone gives up. Warm it in your pocket,
+and much of that missing charge comes back.
+
+129
+00:09:24,209 --> 00:09:27,329
+Now here's the part almost
+everyone gets wrong.
+
+130
+00:09:27,329 --> 00:09:33,570
+Take a fully charged battery and a completely
+dead one, and put them on a scale.
+
+131
+00:09:33,570 --> 00:09:38,250
+They weigh the same. Same atoms, same
+lithium, same number of electrons.
+
+132
+00:09:38,250 --> 00:09:39,420
+Nothing ran out.
+
+133
+00:09:39,770 --> 00:09:44,962
+Every electron that left one end
+came back in at the other end.
+
+134
+00:09:44,962 --> 00:09:48,157
+A dead battery isn't empty,
+it's just rearranged.
+
+135
+00:09:48,157 --> 00:09:53,748
+Charged isn't a substance, it's a position:
+atoms parked where they don't want to
+
+136
+00:09:53,748 --> 00:09:56,943
+be. A battery never stored
+electricity at all.
+
+137
+00:09:57,293 --> 00:10:01,101
+That's the real answer to
+where the power comes from.
+
+138
+00:10:01,101 --> 00:10:06,814
+The energy lives in the arrangement, in
+how strongly the atoms bond on each side.
+
+139
+00:10:06,814 --> 00:10:12,145
+A charged battery is a reaction that's
+waiting, held back only because the electrons
+
+140
+00:10:12,145 --> 00:10:15,192
+have no road until you give them one.
+
+141
+00:10:15,542 --> 00:10:18,504
+And if you want to be really precise?
+
+142
+00:10:18,504 --> 00:10:23,686
+Einstein's E equals m c squared
+says energy has a tiny bit of mass.
+
+143
+00:10:23,686 --> 00:10:28,129
+So a charged phone battery is
+heavier, by about half a nanogram.
+
+144
+00:10:28,129 --> 00:10:34,052
+That's less than a billionth of a paperclip,
+far too little for any scale to ever
+
+145
+00:10:34,052 --> 00:10:34,422
+notice.
+
+146
+00:10:35,822 --> 00:10:40,642
+So if nothing runs out, why
+does a battery die in a drawer?
+
+147
+00:10:40,642 --> 00:10:43,237
+Because the door is never perfectly shut.
+
+148
+00:10:43,237 --> 00:10:48,056
+The electrolyte is a very good
+bouncer, but it isn't a perfect one.
+
+149
+00:10:48,056 --> 00:10:52,505
+Even switched off and unplugged, a
+battery is never completely still inside.
+
+150
+00:10:52,855 --> 00:10:58,256
+Tiny side reactions and impurities let
+a trickle of charge sneak across on the
+
+151
+00:10:58,256 --> 00:11:00,957
+inside, with no phone in the way.
+
+152
+00:11:00,957 --> 00:11:05,587
+That's called self-discharge. A double-A
+loses only a few percent a year.
+
+153
+00:11:05,587 --> 00:11:11,760
+A lithium-ion battery loses a few percent
+a month, and part of that is its own
+
+154
+00:11:11,760 --> 00:11:15,618
+safety chip, quietly sipping
+power to watch over the cells.
+
+155
+00:11:15,967 --> 00:11:19,977
+But there's a slower, sadder
+story, and it's about Lee.
+
+156
+00:11:19,977 --> 00:11:25,590
+On the very first charge, back at the factory,
+the electrolyte touching the graphite
+
+157
+00:11:25,590 --> 00:11:29,600
+breaks down a little and
+forms a thin protective skin.
+
+158
+00:11:29,600 --> 00:11:33,610
+It's called the S E I, the
+solid electrolyte interphase.
+
+159
+00:11:33,960 --> 00:11:36,467
+That skin is actually a good thing.
+
+160
+00:11:36,467 --> 00:11:39,691
+It shields the graphite and
+slows down further damage.
+
+161
+00:11:39,691 --> 00:11:45,064
+But building it costs lithium. Some of the
+battery's own lithium is locked into the
+
+162
+00:11:45,064 --> 00:11:49,363
+skin forever, before you ever
+take the phone out of the box.
+
+163
+00:11:49,713 --> 00:11:51,892
+And the skin never stops growing.
+
+164
+00:11:51,892 --> 00:11:57,338
+Slowly, every day, it thickens, and it
+grows fastest when the battery is hot and
+
+165
+00:11:57,338 --> 00:12:03,148
+full. Then one day, on a hot afternoon,
+at one hundred percent on a sunny car
+
+166
+00:12:03,148 --> 00:12:05,326
+dashboard, Lee gets caught in it.
+
+167
+00:12:05,326 --> 00:12:07,142
+And it never moves again.
+
+168
+00:12:07,492 --> 00:12:10,223
+That's what battery health
+eighty-five percent really means.
+
+169
+00:12:10,223 --> 00:12:12,953
+Your battery isn't tired,
+it has lost travellers.
+
+170
+00:12:12,953 --> 00:12:19,439
+So if you want yours to last, keep it out
+of the heat, and don't leave it parked at
+
+171
+00:12:19,439 --> 00:12:22,852
+one hundred percent for
+days if you can avoid it.
+
+172
+00:12:24,252 --> 00:12:29,118
+Lee was lucky. Some of its neighbours
+meet a far more dangerous fate.
+
+173
+00:12:29,118 --> 00:12:35,108
+If you charge too fast, or charge when
+it's very cold, the ions arrive at the
+
+174
+00:12:35,108 --> 00:12:37,728
+graphite faster than they can slot in.
+
+175
+00:12:37,728 --> 00:12:43,343
+So they pile up on the surface as bare
+lithium metal, growing into tiny spikes
+
+176
+00:12:43,343 --> 00:12:44,092
+called dendrites.
+
+177
+00:12:44,442 --> 00:12:49,855
+Between the two sides sits a separator, a
+thin plastic film soaked in electrolyte.
+
+178
+00:12:49,855 --> 00:12:52,174
+It's thinner than a human hair.
+
+179
+00:12:52,174 --> 00:12:58,360
+If a dendrite grows long enough, it can poke
+right through and connect the two sides
+
+180
+00:12:58,360 --> 00:13:03,386
+directly. Now the electrons have their
+short cut, and that's a short circuit.
+
+181
+00:13:03,736 --> 00:13:10,101
+The short makes heat. The heat breaks down
+the protective S E I skin, which releases
+
+182
+00:13:10,101 --> 00:13:13,283
+more heat. Then the flammable
+electrolyte joins in.
+
+183
+00:13:13,283 --> 00:13:17,659
+Each step heats the next, like
+a row of burning dominoes.
+
+184
+00:13:17,659 --> 00:13:23,626
+This chain reaction is called thermal
+runaway, and it's very hard to stop once it
+
+185
+00:13:23,626 --> 00:13:24,024
+starts.
+
+186
+00:13:24,374 --> 00:13:27,523
+Dendrites are only one way it can start.
+
+187
+00:13:27,523 --> 00:13:33,427
+A crushed or punctured cell, overcharging,
+or a tiny factory defect can do it too.
+
+188
+00:13:33,427 --> 00:13:36,970
+So please, don't try any of this at home.
+
+189
+00:13:36,970 --> 00:13:43,268
+Never puncture, crush or heat a battery,
+and take a swollen or damaged one to a
+
+190
+00:13:43,268 --> 00:13:44,449
+proper recycling point.
+
+191
+00:13:44,799 --> 00:13:47,988
+This is the price of
+three point seven volts.
+
+192
+00:13:47,988 --> 00:13:52,948
+The water-free electrolyte that gives
+lithium its height is the same one that can
+
+193
+00:13:52,948 --> 00:13:58,262
+burn. That's why chargers slow down when
+your battery is cold or nearly full, and
+
+194
+00:13:58,262 --> 00:14:02,868
+why the battery in your phone has
+a little chip watching over it.
+
+195
+00:14:04,268 --> 00:14:06,932
+So let's follow Lee one last time.
+
+196
+00:14:06,932 --> 00:14:10,356
+It started parked in the graphite,
+loaded and uncomfortable.
+
+197
+00:14:10,356 --> 00:14:16,064
+It split in two, the ion through the short
+cut, the electron through your phone.
+
+198
+00:14:16,064 --> 00:14:22,152
+And it reunited on the other side, again
+and again, until one hot day the skin
+
+199
+00:14:22,152 --> 00:14:22,913
+caught it.
+
+200
+00:14:23,263 --> 00:14:28,794
+So where does a battery's power come
+from, and why does it drain in a drawer?
+
+201
+00:14:28,794 --> 00:14:30,523
+A battery doesn't hold electricity.
+
+202
+00:14:30,523 --> 00:14:36,054
+It holds a reaction that's dying to
+happen, and your wire is the only door out.
+
+203
+00:14:36,054 --> 00:14:40,202
+No door is perfect, so even
+in a drawer, it slowly leaks.
+
+204
+00:14:40,552 --> 00:14:45,576
+If Lee's trip changed how you see the
+battery in your pocket, subscribe, and follow
+
+205
+00:14:45,576 --> 00:14:47,251
+the next spark with me.

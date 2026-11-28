@@ -3,7 +3,7 @@
   "topic": "how batteries work",
   "target_minutes": 15.0,
   "created": "2026-11-28T04:13:32+00:00",
-  "step": "assembly",
+  "step": "final_check",
   "steps": {
     "setup": "done",
     "idea": "done",
@@ -11,8 +11,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "running",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -155,7 +155,35 @@
     {
       "t": "2026-11-28T06:35:00+00:00",
       "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-11-28T06:37:59+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-11-28T06:38:16+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-11-28T06:38:16+00:00",
+      "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-11-28T06:44:00+00:00",
+      "msg": "render_scenes: 7 scenes rendered"
+    },
+    {
+      "t": "2026-11-28T06:46:48+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-11-28T06:47:29+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-11-28T06:47:29+00:00",
+      "msg": "final QA passed after subtitle-overlap fix; awaiting owner's final watch"
     }
   ],
-  "updated": "2026-11-28T06:35:00+00:00"
+  "updated": "2026-11-28T06:47:29+00:00"
 }

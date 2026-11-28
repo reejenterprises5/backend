@@ -33,6 +33,9 @@ from common import VIDEO, episode_dir, load_json, load_script, log_event, save_j
 from stickman import CONTINUOUS, DRAW, H, W, Canvas, text_bbox
 
 FPS = VIDEO["fps"]
+# Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
+# Keep drawings out of this box (with margin); outside it, drawings may go to y 1040.
+SUB_BOX = (420, 880, 1500, 1010)
 
 
 def resolve_time(v, seg, words: int) -> float:
@@ -82,8 +85,10 @@ def check_scene(pid, els, seg, words):
         a0 = resolve_time(el.get("at"), seg, words)
         a1 = resolve_time(el["until"], seg, words) if "until" in el else seg["duration"]
         timed.append((el, bb, a0, a1))
-        if bb[0] < 40 or bb[1] < 40 or bb[2] > W - 40 or bb[3] > H - 140:
-            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} touches the frame edge / subtitle area {tuple(round(v) for v in bb)}")
+        if bb[0] < 40 or bb[1] < 40 or bb[2] > W - 40 or bb[3] > H - 40:
+            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} touches the frame edge {tuple(round(v) for v in bb)}")
+        elif overlap(bb, SUB_BOX, pad=0):
+            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} reaches into the subtitle area {tuple(round(v) for v in bb)}")
         if a0 >= seg["duration"]:
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} appears after the scene ends")
     for (e1, b1, s1, t1), (e2, b2, s2, t2) in itertools.combinations(timed, 2):
