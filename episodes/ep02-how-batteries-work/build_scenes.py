@@ -352,8 +352,8 @@ def scale(cx, base, tilt=0.0, arm=300):
     pans = []
     for ex, ey in ((lx, ly), (rx, ry)):
         pyy = ey + 170
-        els += [P([(ex, ey), (ex - 100, pyy)], width=4), P([(ex, ey), (ex + 100, pyy)], width=4),
-                P([(ex - 120, pyy), (ex - 90, pyy + 26), (ex + 90, pyy + 26), (ex + 120, pyy)], width=8)]
+        els += [P([(ex, ey), (ex - 125, pyy)], width=4), P([(ex, ey), (ex + 125, pyy)], width=4),
+                P([(ex - 135, pyy), (ex - 105, pyy + 26), (ex + 105, pyy + 26), (ex + 135, pyy)], width=8)]
         pans.append((ex, pyy))
     return els, pans[0], pans[1]
 
@@ -441,6 +441,7 @@ def bouncer(x=960, y=760, h=250, pose="stand", mood="none", rope=True, **kw):
 e = scene("p001")
 t_most, t_real = A("most people think"), A("but the reality")
 t_spin, t_burn, t_where = A("nothing inside it spins"), A("nothing burns"), A("so where does")
+t_where = round(t_where + 1.3, 2)   # let the crossed-out flame stay readable before the drawer comes in
 ph, scr = phone(880, 400, 1040, 700)
 e += [SM(520, 800, 360, "point_right", at=0, until=t_most)]
 e += [G(ph, at=0.2, until=t_most)]
@@ -650,12 +651,14 @@ for i, x in enumerate(xs):
 e += [AR((220, 330), (1720, 330), width=6, at=0.2, until=t_why, dur=1.0), T("more eager to give", 960, 270, 52, at=0.6, until=t_why)]
 e += [G(lee(1520, 800, 300, "offer", electron=True), at=t_lith, until=t_why)]
 e += [G(sheets(300, 1450, (240, 590, 820), width=8), at=t_why, dur=0.6)]
-for k in range(int((END() - t_why - 0.5) / 0.5)):
+n_f = int((END() - t_why - 0.5) / 0.5)
+for k in range(n_f):
     t0 = round(t_why + 0.3 + k * 0.5, 2)
     dx = -8 if k % 2 else 8
     e += [G(lee(880 + dx, 584, 270, "offer" if k % 2 else "stand", mood="worried", label="side", electron=True), at=t0,
-            until=round(t0 + 0.5, 2), instant=True, dur=0.01)]
-e += [G(batt(1680, 450, 230, 100, level=0.9, fillc="accent") + [P([(1640, 360), (1680, 330), (1720, 360)], width=5, color="accent")],
+            until=round(t0 + 0.5, 2) if k < n_f - 1 else None, instant=True, dur=0.01)]
+bolt = [(1700, 412), (1660, 455), (1690, 455), (1665, 492), (1712, 444), (1682, 444), (1700, 412)]
+e += [G(batt(1680, 450, 230, 100, level=0.9, fillc="accent") + [P(bolt, width=2, color="bg", fill="bg")],
         at=t_pow)]
 e += [P([(1010, 440), (1100, 400), (1180, 420), (1240, 460)], width=5, color="accent", dash=14, at=t_ifonly, dur=0.8)]
 e += [qmark(1320, 430, 150, at=t_ifonly + 0.6)]
@@ -702,7 +705,7 @@ t_ions, t_missing, t_charge = A("it lets ions"), A("missing an electron"), A("so
 t_blocks, t_bouncer, t_waved, t_turned = A("but it blocks"), A("think of it as"), A("ions get waved"), A("electrons get turned")
 e += [G(cell(), at=0, dur=0.6)]
 e += [SM(720, LEE_Y, 130, "stand", mood="none", at=t_ions, until=t_charge),
-      T("ion", 720, 560, 44, at=t_ions + 0.3, until=t_waved)]
+      T("ion", 720, 588, 40, at=t_ions + 0.3, until=t_waved)]
 e += [mover([dot(770, 640, 10, color="ink")], t_missing, 80, -40, 1.0, until=t_charge)]
 e += [G(ion(720, h=130), at=t_charge, until=t_waved, instant=True, dur=0.01),
       C(737, LEE_Y - 81, 16, width=5, color="accent", at=t_charge, until=t_charge + 1.5, allow_overlap=True)]
@@ -734,7 +737,7 @@ finger = [P([(1100, 340), (1500, 340)], width=8), P([(1100, 400), (1500, 400)], 
 e += [slide_in(finger, at=0.2, dx=420, secs=max(0.6, t_app - 0.2), until=t_pulled, clip=[1050, 300, 1880, 440])]
 e += [B([1020, 340, 1080, 400], width=4, fill=LIT, at=t_app + 0.3, until=t_pulled, allow_overlap=True)]
 e += [B(scr, width=4, fill=LIT, at=t_app + 0.6, until=t_pulled, dur=0.6)]
-e += [G(sheets(260, 760, (440, 790), width=6, color="muted"), at=t_pulled, dur=0.5)]
+e += [G(sheets(260, 760, (360, 790), width=6, color="muted"), at=t_pulled, dur=0.5)]
 e += [G(lee(560, 785, 300, "offer"), at=t_pulled, until=t_ion)]
 hp = hand(560, 785, 300, "offer")
 e += [dot(hp[0] + 4, hp[1] - 18, 15, at=t_pulled, until=t_pulled + 0.8)]
@@ -838,10 +841,11 @@ e += [G(base, at=0, dur=0.6), screen_fill(SCR, at=0.2, until=t_open + 0.6)]
 e += [P([(640, 175), (730, 175)], width=7, at=0.2, until=t_open)]
 e += [P([(640, 175), (715, 105)], width=7, at=t_open, dur=0.3)]
 e += [G(lee(470, LEE_Y, LEE_H, "offer", electron=True), at=0.4, until=t_road)]
-for k in range(int((END() - t_road) / 0.4)):
+n_f = int((END() - t_road) / 0.4)
+for k in range(n_f):
     t0 = round(t_road + k * 0.4, 2)
     e += [G(lee(470 + (4 if k % 2 else -4), LEE_Y - (6 if k % 2 else 0), LEE_H, "offer", electron=True, mood="none"),
-            at=t0, until=round(t0 + 0.4, 2), instant=True, dur=0.01)]
+            at=t0, until=round(t0 + 0.4, 2) if k < n_f - 1 else None, instant=True, dur=0.01)]
 e += [P([(735, 120), (760, 90)], width=4, color="accent", at=t_road), P([(745, 150), (780, 140)], width=4, color="accent", at=t_road)]
 e += [G(clock(360, 250, 48), at=t_waits)]
 
@@ -1076,7 +1080,8 @@ n_loop = int((END() - t_same) / 0.9)
 for k in range(n_loop):
     t0 = round(t_same + k * 0.9, 2)
     if k % 2 == 0:
-        e += [mover(car_at(X0, road_y(X0), SL), t0, X1 - X0, road_y(X1) - road_y(X0), 0.9, until=round(t0 + 0.9, 2), motion="linear")]
+        e += [mover(car_at(X0, road_y(X0), SL), t0, X1 - X0, road_y(X1) - road_y(X0), 0.9, until=round(t0 + 0.9, 2) if k < n_loop - 1 else None,
+                    motion="linear")]
     else:
         e += [mover(car_at(X1, road_y(X1), SL), t0, X0 - X1, road_y(X0) - road_y(X1), 0.9, until=round(t0 + 0.9, 2) if k < n_loop - 1 else None,
                     motion="linear")]
@@ -1097,7 +1102,7 @@ for i, x in enumerate(front + mid):
     e += [SM(x, 796, 130, mood="none", at=round(0.3 + i * 0.25, 2), until=t_push, dur=0.3)]
 e += [G(lee(820, 796, 130, label="top"), at=1.2, until=t_push)]
 e += [G([P([(1200, 640), (1240, 640)], width=10, color="accent"), P([(1200, 640), (1200, 800)], width=4, color="accent")], at=t_door)]
-e += [T("internal resistance", 1150, 545, 56, at=t_called)]
+e += [T("internal resistance", 900, 560, 56, at=t_called), P([(1110, 580), (1190, 630)], width=4, color="muted", at=t_called + 0.3)]
 back = [300, 380, 460, 520]
 for i, x in enumerate(back):
     e += [SM(x, 796, 130, mood="none", at=round(t_rush + i * 0.3, 2), until=t_push, dur=0.3)]
@@ -1149,9 +1154,12 @@ ph2, scr2 = phone(1300, 200, 1560, 700)
 e += [G(ph2 + [screen_fill(scr2)] + batt(1430, 450, 150, 70, level=0.7) + [tick(1380, 580, 1.2)], at=t_back)]
 
 # ---------------- Chapter 6: Twist - a dead battery isn't empty
-def on_pan(pan, level, text=None, w=180, h=80):
+def on_pan(pan, level, text=None, w=150, h=70):
     px, py = pan
-    return batt(px - 7, py - h / 2 - 4, w, h, level=level, text=text, size=44)
+    els = batt(px - 7, py - h / 2 + 8, w, h, level=level)
+    if text:
+        els.append(T(text, px, py + 78, 48))
+    return els
 
 
 e = scene("p032")
@@ -1215,8 +1223,9 @@ gate = [P([(860, 300), (860, 170)], width=8), P([(900, 300), (900, 170)], width=
         P([(860, 240), (900, 240)], width=6), P([(880, 170), (880, 300)], width=4)]
 e += [G(gate, at=t_waiting)]
 e += [P([(905, 300), (1100, 330), (1350, 600), (1480, 700)], width=5, color="muted", dash=16, at=t_road, dur=1.0)]
+hpl = hand(1460, 800, 380, "point_left", "l")
 plug = [B([1080, 210, 1170, 270], width=6), P([(1080, 225), (1040, 225)], width=6), P([(1080, 255), (1040, 255)], width=6),
-        P([(1170, 240), (1300, 240), (1380, 300)], width=6)]
+        P([(1170, 240), (1250, 260), (hpl[0] + 10, hpl[1] - 6)], width=6)]
 e += [G([SM(1460, 800, 380, "point_left")] + plug, at=t_give - 0.6, dur=0.6)]
 e += [mover([SM(1460, 800, 380, "point_left")] + plug, t_give + 0.2, -60, 0, 1.5)]
 e[-2]["until"] = t_give + 0.2
@@ -1363,7 +1372,7 @@ t_slow, t_thick, t_hot, t_one, t_dash, t_caught, t_never = (A("slowly every day"
                                                             A("sunny car dashboard"), A("lee gets caught"), A("and it never"))
 
 
-def brick_row(r, x0=200, x1=800, h=60, base=800, fill="bg", cover=None):
+def brick_row(r, x0=200, x1=800, h=60, base=800, fill="bg", cover=None, skip=None):
     y1 = base - r * h
     y0 = y1 - h
     off = 0 if r % 2 == 0 else 60
@@ -1371,7 +1380,7 @@ def brick_row(r, x0=200, x1=800, h=60, base=800, fill="bg", cover=None):
     x = x0 - off
     while x < x1:
         a, b = max(x, x0), min(x + 120, x1)
-        if b - a > 10 and (cover is None or (b > cover[0] and a < cover[1])):
+        if b - a > 10 and (cover is None or (b > cover[0] and a < cover[1])) and (skip is None or b <= skip[0] or a >= skip[1]):
             els.append(B([a, y0, b, y1], width=5, fill=fill, allow_overlap=True))
         x += 120
     return els
@@ -1383,7 +1392,7 @@ for r, tt in enumerate(rows_t):
 e += [G(batt(1000, 330, 150, 64, level=1.0, text="100%", size=40) + heat(1000, 260, n=3, gap=40, hgt=60, color="accent", width=4),
         at=t_hot + 0.4, until=t_one)]
 dash = [P([(1050, 700), (1250, 610), (1800, 610)], width=8), P([(1100, 610), (1300, 180)], width=6), P([(1300, 180), (1800, 180)], width=6)]
-e += [G(dash, at=t_one, dur=0.6)]
+e += [G(dash, at=t_one, dur=0.6), WH(1180, 500, 70, spokes=3, width=8, at=t_one + 0.4)]
 sun = [C(1640, 330, 55, width=7)] + [P([(1640 + 75 * math.cos(a * math.pi / 4), 330 + 75 * math.sin(a * math.pi / 4)),
                                          (1640 + 105 * math.cos(a * math.pi / 4), 330 + 105 * math.sin(a * math.pi / 4))], width=7, color="accent")
                                       for a in range(8)]
@@ -1393,11 +1402,11 @@ e += [G(ph + [T("100%", 1440, 520, 30)], at=t_dash - 1.0)]
 e += [G(lee(500, 795, 300, "wave"), at=t_caught, until=t_never + 0.6)]
 for r in range(4):
     e += [G(brick_row(r, cover=(380, 620)), at=round(t_caught + 0.6 + r * 0.2, 2), dur=0.3)]
-e += [G(brick_row(4, cover=(200, 440)) + brick_row(4, cover=(560, 800)), at=t_never, dur=0.6)]
+e += [G(brick_row(4, skip=(400, 640)), at=t_never, dur=0.6)]
 e += [G(lee(500, 795, 300, "wave", mood="worried"), at=t_never + 0.6, instant=True, dur=0.01)]
 for r in range(4):
     e += [G(brick_row(r, cover=(380, 620)), at=t_never + 0.6, instant=True, dur=0.01)]
-e += [G(brick_row(4, cover=(200, 440)) + brick_row(4, cover=(560, 800)), at=t_never + 0.6, instant=True, dur=0.01)]
+e += [G(brick_row(4, skip=(400, 640)), at=t_never + 0.6, instant=True, dur=0.01)]
 
 e = scene("p041")
 t_tired, t_lost, t_heat, t_100 = A("your battery isn't"), A("it has lost"), A("keep it out"), A("don't leave it")
@@ -1479,9 +1488,9 @@ e += [G(spike(600, 720, 500, 80), at=t_poke, instant=True, dur=0.01), G(burst(96
 for k in range(6):
     els, _ = travel([dot(620, 500, 11, color="ink")], [(620, 500), (1310, 500)], round(t_now + k * 0.35, 2), speed=700, hold=False)
     e += els
-e += [T("short circuit", 960, 660, 64, color="accent", at=t_short)]
-e += [P([(600, 260), (960, 120), (1320, 260)], width=4, color="muted", dash=14, at=t_short + 0.4, dur=0.8),
-      X(960, 120, 40, width=8, at=t_short + 1.0, dur=0.4)]
+e += [T("short circuit", 1140, 380, 56, color="accent", at=t_short)]
+e += [P([(600, 190), (960, 80), (1320, 190)], width=4, color="muted", dash=14, at=t_short + 0.4, dur=0.8),
+      X(960, 80, 30, width=8, at=t_short + 1.0, dur=0.4)]
 
 e = scene("p044")
 t_heat, t_more, t_elec, t_each, t_dom, t_chain, t_thermal = (A("the heat breaks"), A("which releases more"), A("then the flammable"),
