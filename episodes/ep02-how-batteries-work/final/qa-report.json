@@ -68,6 +68,16 @@
       "detail": "-14.7 LUFS"
     }
   ],
-  "frames_reviewed_by_claude": false,
-  "owner_watched": false
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Re-review after the p033 re-render and re-assembly (episode.mp4 13:47, episode-no-subs.mp4 13:45, both newer than the p033 render at 13:44). Read the new contact sheet: all 8 tiles (p003, p017, p020, p025, p026, p027, p032, p033) match their VISUAL note and the words being spoken, and look the same as in the previous review apart from p033.",
+    "p033 fixed. Frames taken every 0.5 s from 579.5 to 597.0 s, plus full-res crops. Dead state (draw-in still running at 585.5 s with 8 visible; settled from about 586.0 s to 587.5 s): 12 lithium stickmen (11 black, 1 orange) sitting relaxed in the 'cobalt oxide' car park, 4 per floor on 3 floors, graphite empty, 0% battery. Charged state (588.0 to 597.0 s): 12 stickmen (11 black, 1 orange) standing in the graphite car park, 4x3, cobalt oxide empty, 100% battery, 'Li' tag on the orange one from 590.0 s, 'Charged = a position' fades in at about 589.5 s. The same 12 in both states, so the picture now matches 'same lithium... nothing ran out'. Same result in episode-no-subs.mp4 (587.5 s and 592.0 s).",
+    "Re-assembly did not shift anything. Scene cuts land on the right words: 579.3 s is the p032 scale with 'Nothing ran out.', 580.3 s is p033, 597.0 s is the end of p033, 598.0 s is the p034 cliff with 'That's the real answer...'. Spot frames at 60% of the speech in p001, p010, p031, p034, p036, p040, p045 and p049 all match their VISUAL note and show the matching subtitle.",
+    "Subtitles: dark text on the plain cream area below the drawing, at most 2 lines, easy to read, and they cover no drawing in any sampled frame.",
+    "Glitches: none. blackdetect (>=0.3 s) and freezedetect (>=25 s) over the whole new episode.mp4 found nothing; no cut-off text in the sampled frames.",
+    "Minor, no action needed: in the p033 charged state the 'graphite' and 'cobalt oxide' labels show only from 588.0 to about 589.5 s, then fade out as the title comes in. The orange Li is on floor 2 in the dead car park and floor 1 in the charged one. A caption cue breaks mid-sentence: '...atoms parked where they don't want to' (588.16-593.75 s) / 'be. A battery never stored electricity at all.' (593.75-596.94 s). If it is ever polished, that belongs to the caption split in step 6 (video-assembler, or a pipeline-optimizer rule).",
+    "Carried over from the previous review, no action needed: p017 has no drawn cliff edge, p026 shows Li twice, and chapter times are rounded to the nearest second, so 0:59 and 10:36 start about 0.2 s after the speech (for pipeline-optimizer: round chapter times down).",
+    "Claude cannot hear audio. Loudness (-14.7 LUFS) and length checks pass, but voice quality, pronunciation and sync can only be confirmed by the owner's final_watch."
+  ]
 }
