@@ -3,11 +3,11 @@
   "topic": "how batteries work",
   "target_minutes": 15.0,
   "created": "2026-11-28T04:13:32+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "done",
-    "idea": "running",
-    "script": "pending",
+    "idea": "done",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-11-28T04:44:24+00:00",
+      "note": "Approved with hook change: moves -> spins; title 1 recommended"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -34,7 +37,19 @@
     {
       "t": "2026-11-28T04:16:45+00:00",
       "msg": "outline drafted by idea-strategist; awaiting owner approval"
+    },
+    {
+      "t": "2026-11-28T04:44:24+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-11-28T04:44:24+00:00",
+      "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-11-28T04:44:24+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-11-28T04:16:45+00:00"
+  "updated": "2026-11-28T04:44:24+00:00"
 }

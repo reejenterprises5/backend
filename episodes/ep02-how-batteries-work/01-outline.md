@@ -28,7 +28,7 @@ phone battery catch fire?
 unscored. Score them at packaging if the tool becomes available.)
 
 ## Hook (first 10 s)
-"Nothing inside a battery moves. Nothing burns. So where does its power come
+"Nothing inside a battery spins. Nothing burns. So where does its power come
 from - and why does it drain away, even in a drawer?"
 
 (23 words, about 9 s. One "wait, why?" with two halves. The payoff answers both
