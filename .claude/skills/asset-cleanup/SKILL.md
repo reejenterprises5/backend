@@ -12,7 +12,7 @@ chapters.txt, script.md, qa-report.json, metadata.md, short.mp4 ...) and
 **Deleted:** `work/` (voice clips, previews, scene renders, frames, narration,
 picture track), `01-outline.md`, `02-script.md`, `02-factcheck.md`,
 `script.json`, `scenes.json`, and anything else in the episode folder.
-**Never touched:** `channel/` (voice sample, lessons, analytics), `pipeline/`,
+**Never touched:** `channel/` (voice settings, lessons, analytics), `pipeline/`,
 `.claude/`, other episodes.
 
 ## Order (things that need work/ must finish first)

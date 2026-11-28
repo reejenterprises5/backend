@@ -12,6 +12,7 @@ import re
 import sys
 import wave
 
+from prep_script import tts_text
 from common import episode_dir, load_script, log_event, save_json, voice_path
 
 
@@ -24,6 +25,15 @@ def norm(s: str) -> list[str]:
 def wav_seconds(path) -> float:
     with wave.open(str(path)) as w:
         return w.getnframes() / w.getframerate()
+
+
+def load_16k(path):
+    """Decode with ffmpeg (avoids PyAV version clashes inside faster-whisper)."""
+    import subprocess
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
 
 
 def main():
@@ -49,9 +59,9 @@ def main():
         path = voice_path(ep, p["id"])
         if not path.exists():
             results[p["id"]] = {"ok": False, "reason": "missing"}; bad.append(p["id"]); continue
-        segs, _ = model.transcribe(str(path), language="en", beam_size=5)
+        segs, _ = model.transcribe(load_16k(path), language="en", beam_size=5)
         heard = " ".join(s.text for s in segs).strip()
-        want, got = norm(p["tts_text"]), norm(heard)
+        want, got = norm(p["tts_text"]), norm(tts_text(heard))  # Whisper writes digits
         ratio = difflib.SequenceMatcher(None, want, got).ratio()
         err = 1 - ratio
         dur = wav_seconds(path)

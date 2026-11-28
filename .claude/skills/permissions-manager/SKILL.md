@@ -40,9 +40,10 @@ which has its own safety checks.
 5. Log it in `channel/improvement-log.md`.
 
 ## Network / credentials
-- Package registries are reachable by default. Hugging Face (`huggingface.co`,
-  `cdn-lfs.huggingface.co`, `cas-bridge.xethub.hf.co`) is needed for Chatterbox
-  and Whisper model downloads; PyTorch wheels need `download.pytorch.org`.
+- Package registries are reachable by default. Kokoro model files come from
+  GitHub releases (`github.com`, `release-assets.githubusercontent.com`); Whisper
+  models from Hugging Face (`huggingface.co`, `cas-bridge.xethub.hf.co`).
+  Only the optional Chatterbox engine needs `download.pytorch.org`.
 - If a host is blocked, read the environment docs (`read_documentation`
   topic `environment.network`) and propose the exact host - never "unrestricted".
 - API keys go through the credential tool, never into files or chat.

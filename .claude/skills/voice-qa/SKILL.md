@@ -13,11 +13,12 @@ Output: `work/voice/qa.json` (expected vs heard, error, pace) and a
 `REGENERATE: p004 p017` line.
 
 ## Loop (max 3 rounds per line)
-1. Regenerate the bad ids with a new seed (voiceover-chatterbox skill).
+1. Retake the bad ids (`voiceover` skill: speed nudge or text fix - Kokoro is deterministic, so an identical retake changes nothing).
 2. Re-check only those: `pipeline/heavy.sh python3 pipeline/check_voice.py EP --only p004 p017`
 3. Still failing after 3 tries -> reword/merge the line in the script.
 
 ## What fails a line
+- Numbers: Whisper writes digits; the checker converts them to words before comparing.
 - Normal lines: word error > 8% (names/terms Whisper mishears can be accepted
   manually - note it in qa.json with `"accepted": "reason"`).
 - Short lines (<= 4 words, e.g. "They spin."): ANY difference - the usual problem.

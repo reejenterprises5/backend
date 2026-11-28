@@ -1,6 +1,6 @@
 ---
 name: environment-setup
-description: Installs and verifies everything the episode pipeline needs (ffmpeg, Python deps, Chatterbox TTS, faster-whisper, model caches, fonts, git/LFS push access, voice sample) and how to save it as the cloud environment's setup script. Use in a fresh environment, when a tool is missing, or for the guide's one-time setup.
+description: Installs and verifies everything the episode pipeline needs (ffmpeg, Python deps, Kokoro TTS and its model files, faster-whisper, fonts, git/LFS push access) and how to save it as the cloud environment's setup script. Use in a fresh environment, when a tool is missing, or for the guide's one-time setup.
 ---
 
 # Environment setup
@@ -14,9 +14,9 @@ pipeline/heavy.sh bash pipeline/setup_env.sh
 ```bash
 ffmpeg -hide_banner -filters | grep -q " subtitles " && echo PASS libass
 python3 -c "import numpy, PIL; print('PASS core')"
-python3 -c "from chatterbox.tts import ChatterboxTTS; print('PASS chatterbox')"
+python3 -c "from kokoro_onnx import Kokoro; print('PASS kokoro')"
+ls -la ~/.cache/kokoro/                 # kokoro-v1.0.onnx (~325 MB) + voices-v1.0.bin (~28 MB)
 python3 -c "from faster_whisper import WhisperModel; print('PASS whisper')"
-ls channel/voice/                       # a 20-30 s lively voice sample must be here
 git push --dry-run origin HEAD          # GitHub access
 git lfs version
 ```
@@ -25,12 +25,8 @@ git lfs version
 1. **GitHub access** - the Claude GitHub App must be installed on
    `reejenterprises5/backend` (github.com/apps/claude). If push fails, tell the
    manager; until fixed, the owner must download deliverables immediately.
-2. **Lively voice sample** - the owner records 20-30 s, unscripted, telling
-   something they're excited about, slightly more animated than feels natural.
-   Save as `channel/voice/sample.wav` (wav, mono, 24 kHz+). A sample read from a
-   script gives a flat clone (Episode 1 lesson). Check: 15-40 s long, no music,
-   no long silences:
-   `ffprobe -v error -show_entries format=duration -of csv=p=0 channel/voice/sample.wav`
+2. **Voice** - no recording needed. The channel uses Kokoro "af_heart" at speed
+   0.85 (owner's choice over the cloned voice). Settings: `channel/voice/config.json`.
 3. **Save environment setup** - the manager saves `pipeline/setup_env.sh`
    contents as the setup script of the "backend (voice cloning)" cloud
    environment (environment tools; the owner approves the prompt), so future

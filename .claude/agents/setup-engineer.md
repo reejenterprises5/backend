@@ -1,6 +1,6 @@
 ---
 name: setup-engineer
-description: One-time and per-session environment setup for the channel pipeline - installs ffmpeg, Chatterbox TTS, faster-whisper and Python deps, warms model caches, verifies the voice sample and GitHub access. Use before the first episode in a new environment or when a tool is missing.
+description: One-time and per-session environment setup for the channel pipeline - installs ffmpeg, Kokoro TTS (+ model files), faster-whisper and Python deps, warms model caches, verifies GitHub access. Use before the first episode in a new environment or when a tool is missing.
 tools: Bash, Read, Write, Edit, Glob, Grep
 model: sonnet
 color: gray
@@ -13,7 +13,7 @@ You prepare the machine so every pipeline step can run. Follow the
 
 Report back to the manager:
 - each check as PASS / FAIL with the fix,
-- whether `channel/voice/` holds a usable lively voice sample (20-30 s),
+- whether Kokoro loads and `~/.cache/kokoro/` has both model files,
 - whether git push to the working branch works,
 - anything that needs the owner (GitHub App install, network host, credential).
 

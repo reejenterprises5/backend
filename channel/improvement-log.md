@@ -6,3 +6,5 @@ date | change | why / evidence | files | how tested | rollback
 | Date | Change | Why | Files | Tested | Rollback |
 |------|--------|-----|-------|--------|----------|
 | 2026-11-28 | Initial agent system | Production guide | all | synthetic episode end to end | - |
+| 2026-11-28 | Default voice -> Kokoro af_heart 0.85 (Chatterbox optional) | Owner prefers Episode 1 AI voice over cloned voice | generate_voice.py, common.py, setup_env.sh, channel/voice/config.json, voiceover skill + agents | 3-line episode generated, voice QA passed, full pipeline passed | set engine to chatterbox in config.json |
+| 2026-11-28 | Voice QA: ffmpeg decoding + digits-to-words on transcript | PyAV version clash; false failures on numbers | check_voice.py | re-ran QA on Kokoro lines: all pass | revert commit |

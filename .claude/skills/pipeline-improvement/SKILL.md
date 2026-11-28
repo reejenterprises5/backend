@@ -29,7 +29,7 @@ description: Safely turn lessons, analytics and retrospective proposals into tes
 
 ## Off-limits without the owner's OK (write a proposal for the manager instead)
 `.claude/settings.json` permissions; the approval gates; `cleanup.py` safety
-rules; voice settings (exaggeration 0.8); the `yt-channel-manager` and
+rules; voice settings (Kokoro af_heart, speed 0.85); the `yt-channel-manager` and
 `asset-cleaner` agents; anything that publishes or spends money.
 
 ## Measure

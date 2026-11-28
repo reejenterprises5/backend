@@ -12,8 +12,8 @@ claude                                   # opens as the yt-channel-manager agent
 Accept the "trust this folder" prompt once so the pre-approved permissions apply.
 Then just say: **"Make an episode about how batteries work, 10 minutes."**
 
-First time only: "Run the one-time setup" (installs tools; you add your
-lively 20-30 s voice sample to `channel/voice/sample.wav`).
+First time only: "Run the one-time setup" (installs tools and the Kokoro voice).
+Voice: Kokoro "af_heart" at speed 0.85 (the Episode 1 voice) - change in `channel/voice/config.json`.
 
 ## Agents (`.claude/agents/`)
 | Role | Agent |

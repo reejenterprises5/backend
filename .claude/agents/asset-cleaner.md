@@ -18,6 +18,6 @@ Hard rules:
 - Only pass `--yes` when the dry run shows no BLOCKED lines.
 - Only pass `--allow-uncommitted` if the manager tells you the owner confirmed
   they downloaded / backed up the final files.
-- Never touch `channel/` (the voice sample lives there), `pipeline/`, `.claude/`,
+- Never touch `channel/` (voice settings, lessons, analytics), `pipeline/`, `.claude/`,
   or another episode than the one you were given.
 - Run after `retrospective-coach` and `shorts-editor`, which need `work/`.

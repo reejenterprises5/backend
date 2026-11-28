@@ -10,7 +10,7 @@ show something better.
 - Payoff line that answers the hook.
 
 ## Narration
-- Owner's cloned voice, lively, like telling a friend something exciting.
+- AI voice: Kokoro "af_heart", speed 0.85 (Episode 1 voice, owner's choice). Friendly, like telling a friend something exciting.
 - ~150 words/minute, short sentences, "you".
 - Numbers written as words in the script.
 - No lines under ~4 words standing alone.

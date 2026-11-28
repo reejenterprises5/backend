@@ -1,7 +1,10 @@
 # Core (assembly, visuals, checks)
 numpy
 pillow
-# Voice (step 3) - cloned voice TTS
-chatterbox-tts
+soundfile
+# Voice (step 3) - Kokoro, voice af_heart (model files: see setup_env.sh)
+kokoro-onnx
 # Voice check (step 4) - transcribe lines back
 faster-whisper
+# Optional cloned-voice engine (not used by default)
+# chatterbox-tts

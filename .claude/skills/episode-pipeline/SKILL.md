@@ -22,7 +22,7 @@ If `setup` isn't done in this environment, run `setup-engineer` first.
 |---|------|----------|--------|-----------|
 | 1 | Idea + outline (~10 min) | idea-strategist | `01-outline.md` | **outline** |
 | 2 | Script (~20 min) | scriptwriter -> fact-checker | `02-script.md`, `02-factcheck.md`, `script.json` | **script** |
-| 3 | Voiceover (~1 h, background) | voiceover-producer | `work/voice/pNNN.wav` | - |
+| 3 | Voiceover (Kokoro af_heart, a few min) | voiceover-producer | `work/voice/pNNN.wav` | - |
 | 4 | Voice check (~15 min) | voice-qa-inspector | `work/voice/qa.json`, `preview.mp3` | **voice_preview** |
 | 5 | Visuals (~1-2 h) | visual-artist | `work/timing.json`, `scenes.json`, `work/renders/scenes/` | - |
 | 6 | Assembly (~20 min) | video-assembler | `final/*` | - |
