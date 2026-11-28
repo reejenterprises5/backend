@@ -48,7 +48,7 @@ Visual: Beat 1: a motor beside the grooved wheel, a small arrow showing it turn.
 And each rope isn't one thick strand. It's more than a hundred thin wires, twisted into strands, then twisted together. As a set, the ropes are rated to hold many times the weight of a fully loaded car.
 Visual: Beat 1: a rope end is cut open to show many small wires bundled into strands around a core. Beat 2: a single wire snaps and the others stay tight. Beat 3: a full car on a scale, with a long bar beside it labelled "rope strength", many times taller.
 
-Engineers call that margin the safety factor, and it's often around ten or more. So on paper, in a typical elevator, even one of those ropes alone would be strong enough to hold your car.
+Engineers call that margin the safety factor, and it's often around ten or more. So on paper, in a typical elevator, even one of those ropes alone could hold your car with you in it.
 Visual: Beat 1: the label "safety factor" with a small "x10" tag. Beat 2: five ropes fade out, leaving one, now orange, still holding the car level. Beat 3: a small "on paper" sticky note appears beside it.
 
 Ropes also don't just snap out of nowhere. They wear slowly, a wire at a time. Inspectors count broken wires and check for wear, and the ropes get replaced long before they come close to failing.
@@ -70,10 +70,10 @@ Visual: Beat 1: the thin orange rope traced as a long loop from the top wheel to
 Inside that wheel are weights on hinged arms. Remember a merry-go-round flinging you outward as it spins faster? The weights feel that same pull. At normal speed, springs hold them in. But the faster the wheel turns, the further out they swing.
 Visual: Beat 1: X-ray of the governor wheel showing two weights on hinged arms. Beat 2: a stickman on a merry-go-round leans outward as it spins. Beat 3: back in the governor, the weights swing out wider as the speedometer needle climbs.
 
-Once the car goes noticeably faster than normal, often around a fifth faster, depending on the elevator, the weights swing out far enough to hit a switch that cuts the motor and drops the main brake.
+Once the car goes noticeably faster than normal, the weights swing out far enough to hit a switch that cuts the motor and drops the main brake.
 Visual: Beat 1: a dotted line inside the wheel marks the trip point. Beat 2: the speedometer needle passes a small orange mark. Beat 3: a weight taps a switch and a motor icon goes dark.
 
-With every rope cut, that brake can't help, so the governor goes further. Jaws clamp onto its rope and hold it still. The rope stops, but your car is still dropping, and that difference is the whole trick.
+With every rope cut, that brake can't help. So as the car keeps speeding up, often to around a fifth over normal speed, the governor goes further. Jaws clamp onto its rope and hold it still. The rope stops, but your car is still dropping, and that difference is the whole trick.
 Visual: Beat 1: a pair of jaws snaps shut on the thin orange rope at the top. Beat 2: the rope freezes while the car keeps sliding down. Beat 3: a small gap opens between the car's clip and the rope, highlighted.
 
 The stopped rope yanks a lever on the car, which pulls up a set of steel wedges tucked beside the guide rails, the tall steel tracks the car slides along. This is called the safety gear.
@@ -148,8 +148,8 @@ Visual: Beat 1: the orange stickman steps out onto a landing and watches. Beat 2
 And here's the unsettling part. The classic safety wedges only grip when the car is going down. For a long time, many elevators had no separate safety to catch a car racing up.
 Visual: Beat 1: close-up of the wedges beside the rails, a small downward arrow with a tick. Beat 2: an upward arrow beside them with a cross. Beat 3: the empty car keeps rising past them untouched.
 
-So around the year two thousand, the major elevator safety codes in North America and Europe began requiring new elevators to guard against ascending overspeed, which just means going up too fast, by gripping the ropes, the rails, or the drive wheel.
-Visual: Beat 1: a rulebook labelled "safety code, about 2000" opens. Beat 2: three small icons: a clamp on the ropes, wedges facing both ways on the rails, a brake on the big wheel. Beat 3: the rising car slows and stops, an orange clamp on the ropes.
+So by around the year two thousand, the major elevator safety codes in North America and Europe were requiring new elevators to guard against ascending overspeed, which just means going up too fast, by gripping the ropes, the rails, or the drive wheel.
+Visual: Beat 1: a rulebook labelled "safety code, by about 2000" opens. Beat 2: three small icons: a clamp on the ropes, wedges facing both ways on the rails, a brake on the big wheel. Beat 3: the rising car slows and stops, an orange clamp on the ropes.
 
 Newer rules also guard against a car moving away from a floor with its doors still open, a rare accident, but a real and serious one. Falling had largely been solved. The bigger worry pointed the other way.
 Visual: Beat 1: a car at a landing with doors open and a small "stay put" lock icon on it. Beat 2: a checklist line "falling" with a faded tick. Beat 3: the orange "UP" arrow returns, large.
@@ -161,7 +161,7 @@ Visual: Beat 1: a plain bar on a white card labelled "US, per year". Beat 2: sma
 That's both combined, across billions of rides, and every one of those deaths is a real loss. But look at how they happen. It's almost never a car plunging down its shaft with passengers inside.
 Visual: Beat 1: a vast grid of tiny elevator icons filling the frame, labelled "billions of rides". Beat 2: the grid fades. Beat 3: a crossed-out icon of a car falling down a shaft.
 
-A large share are falls into an open shaft, often by people working on or near elevators. Others involve people caught by doors or moving parts. And many more injuries come from simple trips, when a car stops a little above or below the floor.
+A large share are falls into an open shaft, often by people working on or near elevators. Others involve people caught by doors or moving parts. And many more people are hurt in simple trips and falls, for example when a car stops a little above or below the floor.
 Visual: Beat 1: an open hoistway door with an empty shaft behind it and a yellow-and-black barrier, no figure shown falling. Beat 2: a doors-and-gears icon. Beat 3: a stickman stepping out of a car that sits a little above the floor, a small "watch your step" sign.
 
 So the biggest risk is usually not inside the box. It's the gap, the open shaft, the moving machinery. So here's the one practical thing worth remembering.

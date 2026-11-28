@@ -116,8 +116,8 @@
     {
       "id": "p015",
       "chapter": "Sabotage one: cut one cable",
-      "text": "Engineers call that margin the safety factor, and it's often around ten or more. So on paper, in a typical elevator, even one of those ropes alone would be strong enough to hold your car.",
-      "tts_text": "Engineers call that margin the safety factor, and it's often around ten or more. So on paper, in a typical elevator, even one of those ropes alone would be strong enough to hold your car.",
+      "text": "Engineers call that margin the safety factor, and it's often around ten or more. So on paper, in a typical elevator, even one of those ropes alone could hold your car with you in it.",
+      "tts_text": "Engineers call that margin the safety factor, and it's often around ten or more. So on paper, in a typical elevator, even one of those ropes alone could hold your car with you in it.",
       "visual": "Beat 1: the label \"safety factor\" with a small \"x10\" tag. Beat 2: five ropes fade out, leaving one, now orange, still holding the car level. Beat 3: a small \"on paper\" sticky note appears beside it.",
       "pause_after": 0.35
     },
@@ -172,16 +172,16 @@
     {
       "id": "p022",
       "chapter": "Sabotage two: cut them all",
-      "text": "Once the car goes noticeably faster than normal, often around a fifth faster, depending on the elevator, the weights swing out far enough to hit a switch that cuts the motor and drops the main brake.",
-      "tts_text": "Once the car goes noticeably faster than normal, often around a fifth faster, depending on the elevator, the weights swing out far enough to hit a switch that cuts the motor and drops the main brake.",
+      "text": "Once the car goes noticeably faster than normal, the weights swing out far enough to hit a switch that cuts the motor and drops the main brake.",
+      "tts_text": "Once the car goes noticeably faster than normal, the weights swing out far enough to hit a switch that cuts the motor and drops the main brake.",
       "visual": "Beat 1: a dotted line inside the wheel marks the trip point. Beat 2: the speedometer needle passes a small orange mark. Beat 3: a weight taps a switch and a motor icon goes dark.",
       "pause_after": 0.35
     },
     {
       "id": "p023",
       "chapter": "Sabotage two: cut them all",
-      "text": "With every rope cut, that brake can't help, so the governor goes further. Jaws clamp onto its rope and hold it still. The rope stops, but your car is still dropping, and that difference is the whole trick.",
-      "tts_text": "With every rope cut, that brake can't help, so the governor goes further. Jaws clamp onto its rope and hold it still. The rope stops, but your car is still dropping, and that difference is the whole trick.",
+      "text": "With every rope cut, that brake can't help. So as the car keeps speeding up, often to around a fifth over normal speed, the governor goes further. Jaws clamp onto its rope and hold it still. The rope stops, but your car is still dropping, and that difference is the whole trick.",
+      "tts_text": "With every rope cut, that brake can't help. So as the car keeps speeding up, often to around a fifth over normal speed, the governor goes further. Jaws clamp onto its rope and hold it still. The rope stops, but your car is still dropping, and that difference is the whole trick.",
       "visual": "Beat 1: a pair of jaws snaps shut on the thin orange rope at the top. Beat 2: the rope freezes while the car keeps sliding down. Beat 3: a small gap opens between the car's clip and the rope, highlighted.",
       "pause_after": 0.35
     },
@@ -372,9 +372,9 @@
     {
       "id": "p047",
       "chapter": "Twist: it wants to go up",
-      "text": "So around the year two thousand, the major elevator safety codes in North America and Europe began requiring new elevators to guard against ascending overspeed, which just means going up too fast, by gripping the ropes, the rails, or the drive wheel.",
-      "tts_text": "So around the year two thousand, the major elevator safety codes in North America and Europe began requiring new elevators to guard against ascending overspeed, which just means going up too fast, by gripping the ropes, the rails, or the drive wheel.",
-      "visual": "Beat 1: a rulebook labelled \"safety code, about 2000\" opens. Beat 2: three small icons: a clamp on the ropes, wedges facing both ways on the rails, a brake on the big wheel. Beat 3: the rising car slows and stops, an orange clamp on the ropes.",
+      "text": "So by around the year two thousand, the major elevator safety codes in North America and Europe were requiring new elevators to guard against ascending overspeed, which just means going up too fast, by gripping the ropes, the rails, or the drive wheel.",
+      "tts_text": "So by around the year two thousand, the major elevator safety codes in North America and Europe were requiring new elevators to guard against ascending overspeed, which just means going up too fast, by gripping the ropes, the rails, or the drive wheel.",
+      "visual": "Beat 1: a rulebook labelled \"safety code, by about 2000\" opens. Beat 2: three small icons: a clamp on the ropes, wedges facing both ways on the rails, a brake on the big wheel. Beat 3: the rising car slows and stops, an orange clamp on the ropes.",
       "pause_after": 0.35
     },
     {
@@ -404,8 +404,8 @@
     {
       "id": "p051",
       "chapter": "What actually hurts people",
-      "text": "A large share are falls into an open shaft, often by people working on or near elevators. Others involve people caught by doors or moving parts. And many more injuries come from simple trips, when a car stops a little above or below the floor.",
-      "tts_text": "A large share are falls into an open shaft, often by people working on or near elevators. Others involve people caught by doors or moving parts. And many more injuries come from simple trips, when a car stops a little above or below the floor.",
+      "text": "A large share are falls into an open shaft, often by people working on or near elevators. Others involve people caught by doors or moving parts. And many more people are hurt in simple trips and falls, for example when a car stops a little above or below the floor.",
+      "tts_text": "A large share are falls into an open shaft, often by people working on or near elevators. Others involve people caught by doors or moving parts. And many more people are hurt in simple trips and falls, for example when a car stops a little above or below the floor.",
       "visual": "Beat 1: an open hoistway door with an empty shaft behind it and a yellow-and-black barrier, no figure shown falling. Beat 2: a doors-and-gears icon. Beat 3: a stickman stepping out of a car that sits a little above the floor, a small \"watch your step\" sign.",
       "pause_after": 0.35
     },
@@ -458,6 +458,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 2268,
-  "estimated_minutes": 15.1
+  "word_count": 2279,
+  "estimated_minutes": 15.2
 }

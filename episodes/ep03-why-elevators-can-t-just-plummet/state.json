@@ -21,7 +21,10 @@
       "at": "2026-11-28T06:34:07+00:00",
       "note": "Approved as is. Defaults applied: title A (owner's title shortened), 'ridden elevators' hook, respectful treatment of real deaths as planned, no hydraulic aside, 15 min"
     },
-    "script": null,
+    "script": {
+      "at": "2026-11-28T08:20:38+00:00",
+      "note": "Owner: 'do whichever is better' -> all 4 fact-check wordings applied; visual label 'by about 2000'"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -61,7 +64,19 @@
     {
       "t": "2026-11-28T06:50:01+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-11-28T08:20:09+00:00",
+      "msg": "prep_script: 57 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-28T08:20:38+00:00",
+      "msg": "prep_script: 57 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-28T08:20:38+00:00",
+      "msg": "owner approved script"
     }
   ],
-  "updated": "2026-11-28T06:50:01+00:00"
+  "updated": "2026-11-28T08:20:38+00:00"
 }
