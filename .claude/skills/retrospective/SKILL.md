@@ -12,7 +12,7 @@ Gather:
   check 15, visuals 60-120, assembly 20, final 5) and owner time.
 - `work/voice/qa.json`: how many lines failed, which patterns (short lines,
   names, numbers), retakes per line.
-- `work/frames/layout-issues.json`: layout problems found.
+- `work/frames/layout-issues-first.json`: the FIRST layout check (counts per type - which were false alarms?); `layout-issues.json` / `layout-warnings.json` are the last run.
 - Approval notes in `state.json`: what the owner asked to change at each gate.
 - `final/qa-report.json` and Claude's frame notes.
 

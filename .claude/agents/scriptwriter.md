@@ -15,8 +15,9 @@ Preconditions: `python3 pipeline/state.py EP require outline` must pass.
 
 Produce `EP/02-script.md` in the exact format the skill describes, then run
 `python3 pipeline/prep_script.py EP` and fix every WARN it prints (digits left,
-missing Visual notes, very short lines). Aim for ~150 spoken words per minute
-of target length.
+missing Visual notes, very short lines). Aim for ~158 words per minute
+of target length (10 min ~= 1,580 words; measured on Episode 3) - prep_script
+prints the gap to the target.
 
 When done, return to the manager: word count, estimated length, and anything
 you're unsure of. The manager sends it to `fact-checker` next, then to the owner

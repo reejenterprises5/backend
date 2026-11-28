@@ -46,6 +46,25 @@ def build_narration(ep, timing, out: Path):
     raw.unlink()
 
 
+def merge_orphans(chunks, sec_per_word, max_chars, min_words=3, min_sec=0.8, merged_max=100):
+    """Join tiny cues (<= 2 words or < 0.8 s, e.g. "little." for 0.34 s in Episode 3) to the previous cue.
+    If that would make it too long to fit two lines, re-split the two cues evenly instead."""
+    out = []
+    for c in chunks:
+        if out and (len(c) < min_words or len(c) * sec_per_word < min_sec):
+            both = out.pop() + c
+            if len(" ".join(both)) <= merged_max:
+                out.append(both)
+            else:  # rebalance: split nearest the middle by characters, both sides >= min_words
+                mid = len(" ".join(both)) / 2
+                cuts = range(min_words, len(both) - min_words + 1) or [len(both) - len(c)]
+                k = min(cuts, key=lambda i: abs(len(" ".join(both[:i])) - mid))
+                out += [both[:k], both[k:]]
+        else:
+            out.append(c)
+    return out
+
+
 def cues_for(text: str, start: float, dur: float, max_chars=84):
     words = text.split()
     chunks, cur = [], []
@@ -56,6 +75,7 @@ def cues_for(text: str, start: float, dur: float, max_chars=84):
     if cur:
         chunks.append(cur)
     total = sum(len(c) for c in chunks) or 1
+    chunks = merge_orphans(chunks, dur / total, max_chars)
     t = start
     for c in chunks:
         d = dur * len(c) / total

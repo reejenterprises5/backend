@@ -14,7 +14,15 @@ folder, e.g. `episodes/ep02-how-batteries-work`.
 python3 pipeline/new_episode.py "how batteries work" --minutes 10   # prints EP
 python3 pipeline/state.py EP show                                   # resume: where are we?
 ```
-If `setup` isn't done in this environment, run `setup-engineer` first.
+**Readiness:** `python3 pipeline/check_env.py` (light, ~2 s; exit 0 = READY). Run
+this, never ad-hoc imports (Episode 3: `import kokoro` - wrong package name -
+caused a needless setup run). Only if it prints NOT READY, run `setup-engineer`.
+
+**Use the owner gate waits** (Episode 3: ~4 h of 5 h 25 min was waiting at gates).
+While waiting at the outline or script gate, do the light work that needs no
+approval: the readiness check (and `setup-engineer` if it fails), and packaging /
+trend research if wanted. Recording and everything downstream of a gate still
+waits for its approval.
 
 ## The steps
 
@@ -30,6 +38,11 @@ If `setup` isn't done in this environment, run `setup-engineer` first.
 | after | Improve | retrospective-coach -> pipeline-optimizer; later performance-analyst, audience-listener, trend-scout | `channel/*` | - |
 | after | Cleanup | asset-cleaner | only `final/` + `state.json` remain | - |
 
+**After the fact-check, and after ANY change to `02-script.md`** (owner edits at
+the script gate, a reworded voice line), the manager runs
+`python3 pipeline/prep_script.py EP` and fixes or reports its WARNs. The
+fact-checker has no shell; `script.json` is generated - never hand-edit it.
+
 For each step:
 ```bash
 python3 pipeline/state.py EP step <step> running
@@ -42,13 +55,14 @@ Step names: setup idea script voiceover voice_check visuals assembly final_check
 Ask the owner in one short message with exactly what to decide:
 - **outline**: show title options, hook, chapter list. "Approve or change?"
 - **script**: link the script + fact-check CHECK items. Nothing is recorded before this.
-- **voice_preview**: give `work/voice/preview.mp3` (~30 s). "Does the tone sound right?"
+- **voice_preview**: give `work/voice/preview.mp3` (~30 s of tone, then every line with a name)
+  and the inspector's list of where each name plays. "Does the tone sound right, and is every name said right?"
 - **final_watch**: give `final/episode.mp4`. "Please watch once - I can't hear audio."
 
 Record: `python3 pipeline/state.py EP approve <gate> --note "<what they said>"`.
 Downstream subagents verify with `pipeline/state.py EP require <gate>`.
-If the owner changes the script after voice exists: regenerate only changed
-paragraphs (`generate_voice.py --only ...`), then redo steps 4-7.
+If the owner changes the script after voice exists: re-run `prep_script.py`,
+regenerate only changed paragraphs (`generate_voice.py --only ...`), then redo steps 4-7.
 
 ## Heavy jobs - one at a time
 Prefix heavy commands with `pipeline/heavy.sh` (an exclusive lock). Heavy:

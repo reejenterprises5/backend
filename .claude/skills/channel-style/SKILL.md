@@ -25,7 +25,7 @@ back"). No jargon without an immediate plain-words explanation.
 **Visuals:** stickman drawings, black ink (#222222) on off-white (#F7F4EC),
 ONE accent colour - orange (#FF7A1A) - used for "the spark": the thing we're
 following / the key idea. Clean, sparse frames; at most ~3 labels on screen;
-lots of empty space; nothing in the bottom 140 px (subtitles).
+lots of empty space; nothing in the bottom 220 px (below y 860 - subtitles). No empty screens: a first element by 0.5 s, something new at least every 5 s.
 
-**Pacing:** ~150 words per minute. Longer pauses after questions (0.8 s) and at
+**Pacing:** ~158 words per minute of final video (the voice speaks ~164; measured Episode 3). Longer pauses after questions (0.8 s) and at
 chapter changes (1.4 s). A new visual beat at least every 5-8 seconds.

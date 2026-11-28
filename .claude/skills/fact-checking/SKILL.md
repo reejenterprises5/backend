@@ -17,5 +17,7 @@ description: How to fact-check an episode script - extract every checkable claim
 
 Verdicts: **OK**, **FIX** (clearly wrong - apply the fix in the script),
 **CHECK** (disputed/unclear - owner decides).
-4. Keep numbers written as words when editing; re-run `pipeline/prep_script.py EP`.
+4. Keep numbers written as words when editing. Edit only `02-script.md`, never
+   `script.json` (generated); the manager re-runs `pipeline/prep_script.py EP`
+   after the fact-check.
 5. Summary at the top: N claims, N fixed, N for the owner.

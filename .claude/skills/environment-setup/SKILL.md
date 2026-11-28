@@ -11,6 +11,13 @@ pipeline/heavy.sh bash pipeline/setup_env.sh
 ```
 
 ## Verify - report each as PASS/FAIL
+One command runs every check below (~2 s, light - no approval or heavy lock needed):
+```bash
+python3 pipeline/check_env.py            # exit 0 = READY; --no-push offline; --deep also loads Kokoro + af_heart
+```
+Never test readiness with ad-hoc imports: the package is `kokoro_onnx`, not
+`kokoro` (Episode 3: `import kokoro` raised a false alarm and a needless setup run).
+The individual checks, if you need to dig into one:
 ```bash
 ffmpeg -hide_banner -filters | grep -q " subtitles " && echo PASS libass
 python3 -c "import numpy, PIL; print('PASS core')"

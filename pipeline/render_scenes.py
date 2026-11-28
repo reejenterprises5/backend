@@ -5,7 +5,7 @@ scenes.json (written by the visual-artist agent):
 
     {
       "p001": {"elements": [
-          {"type": "stickman", "x": 700, "y": 900, "h": 360, "pose": "wave", "at": 0.2},
+          {"type": "stickman", "x": 700, "y": 850, "h": 360, "pose": "wave", "at": 0.2},
           {"type": "spark", "x": 1150, "y": 450, "r": 60, "at": "40%"},
           {"type": "label", "text": "battery", "x": 1150, "y": 300, "to": [1150, 400], "at": 1.5}
       ]},
@@ -147,7 +147,7 @@ def check_scene(pid, els, seg, words):
                 continue
             issues.append(f"{pid}: overlap {e1['type']} {e1.get('text', e1.get('label', ''))!r} x "
                           f"{e2['type']} {e2.get('text', e2.get('label', ''))!r}")
-    return issues
+    return list(dict.fromkeys(issues))  # sliding groups give identical start/end copies
 
 
 def minor(el) -> bool:

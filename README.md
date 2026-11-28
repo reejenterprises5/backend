@@ -38,4 +38,5 @@ preview. 4. Watch the final video once before posting.
 ## Tools (`pipeline/`)
 new_episode, state, prep_script, generate_voice, check_voice, voice_preview,
 build_timing, render_scenes (+ stickman drawing library), assemble,
-final_check, cut_short, cleanup, heavy.sh (one heavy job at a time), setup_env.sh.
+final_check, cut_short, cleanup, heavy.sh (one heavy job at a time), setup_env.sh,
+check_env (readiness PASS/FAIL list).

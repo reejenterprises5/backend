@@ -9,7 +9,8 @@ skills:
 ---
 
 You prepare the machine so every pipeline step can run. Follow the
-`environment-setup` skill exactly.
+`environment-setup` skill exactly. Start and finish with
+`python3 pipeline/check_env.py` - its PASS/FAIL list is your report's backbone.
 
 Report back to the manager:
 - each check as PASS / FAIL with the fix,

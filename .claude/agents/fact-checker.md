@@ -12,8 +12,9 @@ You verify `EP/02-script.md`. Follow the `fact-checking` skill.
 
 Write `EP/02-factcheck.md`: a table of each checkable claim -> verdict
 (OK / FIX / CHECK) -> source link -> suggested wording. Apply clear FIX items
-directly to the script (keeping numbers as words) and re-run
-`python3 pipeline/prep_script.py EP`. Leave CHECK items for the owner.
+directly to `02-script.md` (keeping numbers as words). Do not edit `script.json`
+(it is generated) and do not try to run `prep_script.py` - you have no shell;
+the manager re-runs it after your check. Leave CHECK items for the owner.
 
 Return a 3-5 line summary: how many claims, how many fixed, which ones the
 owner must look at.

@@ -16,7 +16,12 @@ import argparse
 import re
 import sys
 
-from common import PAUSES, episode_dir, save_json, log_event
+from common import PAUSES, episode_dir, load_state, save_json, log_event
+
+# Measured on Episode 3 (Kokoro af_heart, speed 0.85): 2,279 words -> 834.8 s of speech
+# (163.8 wpm) and an 865 s final with pauses (~158 wpm). Re-measure if the voice changes.
+WPM_FINAL = 158    # words per minute of finished video (pauses included) - use for length targets
+WPM_SPEECH = 164   # words per minute of speech only
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -170,8 +175,13 @@ def main():
 
     words = sum(len(p["tts_text"].split()) for p in out)
     save_json(ep / "script.json", {"title": title, "paragraphs": out, "word_count": words,
-                                   "estimated_minutes": round(words / 150, 1)})
-    print(f"{len(out)} paragraphs, {words} words, ~{words / 150:.1f} min at 150 wpm")
+                                   "estimated_minutes": round(words / WPM_FINAL, 1),
+                                   "estimated_speech_minutes": round(words / WPM_SPEECH, 1)})
+    print(f"{len(out)} paragraphs, {words} words, ~{words / WPM_FINAL:.1f} min final video "
+          f"({WPM_FINAL} wpm incl. pauses; speech alone ~{words / WPM_SPEECH:.1f} min at {WPM_SPEECH} wpm)")
+    target = load_state(ep).get("target_minutes")
+    if target:
+        print(f"target {target:g} min -> ~{round(target * WPM_FINAL, -1):,.0f} words ({words - round(target * WPM_FINAL):+,} now)")
     for pr in problems:
         print("WARN", pr)
     log_event(ep, f"prep_script: {len(out)} paragraphs, {len(problems)} warnings")

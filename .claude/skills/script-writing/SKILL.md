@@ -40,7 +40,9 @@ Hook question -> follow one thing -> twist -> payoff that answers the hook
 (max one sentence).
 
 ## Length
-~150 words per spoken minute. 10 min ~= 1,500 words.
+~158 words per minute of finished video (measured on Episode 3: Kokoro af_heart
+at 0.85 speaks ~164 wpm; pauses bring the final to ~158). 10 min ~= 1,580 words,
+15 min ~= 2,370. `prep_script.py` prints the estimate and the gap to the target.
 
 ## After writing
 ```bash
