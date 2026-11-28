@@ -1,0 +1,975 @@
+1
+00:00:00,500 --> 00:00:05,366
+You've ridden elevators your whole life,
+but have you ever wondered what actually
+
+2
+00:00:05,366 --> 00:00:10,980
+stops them from falling? Most people think
+one steel cable is holding you up, but
+
+3
+00:00:10,980 --> 00:00:12,852
+the reality is completely different.
+
+4
+00:00:13,202 --> 00:00:15,531
+So let's find out the hard way.
+
+5
+00:00:15,531 --> 00:00:20,521
+You're on the fortieth floor of a tower,
+about a hundred and twenty metres up.
+
+6
+00:00:20,521 --> 00:00:25,512
+You step into car three, the doors slide
+shut, and below your feet there's nothing
+
+7
+00:00:25,512 --> 00:00:27,175
+but a long, dark shaft.
+
+8
+00:00:27,525 --> 00:00:31,328
+Here's the plan. We're going to
+try to make this elevator fall.
+
+9
+00:00:31,328 --> 00:00:36,717
+We'll break it one piece at a time, each
+break worse than the last, and see what
+
+10
+00:00:36,717 --> 00:00:40,837
+catches you. By the end, you'll
+know why it simply refuses to drop.
+
+11
+00:00:42,237 --> 00:00:46,940
+To see why that's a fair question,
+go back about two hundred years.
+
+12
+00:00:46,940 --> 00:00:52,004
+Before the eighteen fifties, few buildings
+went much higher than five or six floors,
+
+13
+00:00:52,004 --> 00:00:55,260
+about as high as people
+were willing to climb.
+
+14
+00:00:55,260 --> 00:00:58,877
+And there was a good reason
+nobody rode up instead.
+
+15
+00:00:59,227 --> 00:01:04,465
+Factories and warehouses did have hoists,
+a platform hanging from a rope, pulled up
+
+16
+00:01:04,465 --> 00:01:10,825
+by a steam engine or by hand. But the
+rope was often hemp, and ropes wear out.
+
+17
+00:01:10,825 --> 00:01:14,566
+When one snapped, whatever was
+on the platform simply fell.
+
+18
+00:01:14,916 --> 00:01:17,639
+Then came a mechanic named Elisha Otis.
+
+19
+00:01:17,639 --> 00:01:23,086
+In eighteen fifty-four, at the Crystal
+Palace exhibition in New York, he rode a
+
+20
+00:01:23,086 --> 00:01:28,143
+platform high above a watching crowd,
+and had the rope holding it cut.
+
+21
+00:01:28,493 --> 00:01:33,465
+The platform dropped, but only a few
+inches, and then it stopped dead.
+
+22
+00:01:33,465 --> 00:01:39,201
+Otis is said to have called out to the
+crowd, all safe, gentlemen, all safe.
+
+23
+00:01:39,201 --> 00:01:44,173
+The story has probably grown in the
+retelling, but the demonstration was real.
+
+24
+00:01:44,523 --> 00:01:46,314
+His trick was beautifully simple.
+
+25
+00:01:46,314 --> 00:01:52,402
+On top of the platform sat a strong
+spring, held bent by the pull of the rope.
+
+26
+00:01:52,402 --> 00:01:57,057
+Cut the rope, and the spring snapped
+straight, shoving metal catches into toothed
+
+27
+00:01:57,057 --> 00:02:01,355
+rails that ran up both sides,
+like the teeth of a saw.
+
+28
+00:02:01,705 --> 00:02:05,640
+Here's the key idea, and it
+runs through this whole video.
+
+29
+00:02:05,640 --> 00:02:09,218
+Nobody had to notice the
+danger and pull a lever.
+
+30
+00:02:09,218 --> 00:02:11,364
+The failure itself fired the brake.
+
+31
+00:02:11,364 --> 00:02:15,657
+Losing the rope was the very
+thing that switched the safety on.
+
+32
+00:02:16,007 --> 00:02:21,540
+Together with steel frames, that idea
+let buildings grow far taller than anyone
+
+33
+00:02:21,540 --> 00:02:27,925
+could climb. The first passenger elevator
+with his safety opened in a New York store
+
+34
+00:02:27,925 --> 00:02:31,755
+in eighteen fifty-seven. So,
+back to the fortieth floor.
+
+35
+00:02:31,755 --> 00:02:33,458
+Let's start breaking things.
+
+36
+00:02:34,857 --> 00:02:40,379
+Here comes the saboteur. The scissors reach
+into the shaft and snip the cable above
+
+37
+00:02:40,379 --> 00:02:44,060
+your car. In a movie, this
+is where everyone screams.
+
+38
+00:02:44,060 --> 00:02:49,214
+In car three, you wouldn't even notice,
+because that was never the only one.
+
+39
+00:02:49,565 --> 00:02:52,913
+In a tall building, your car
+doesn't hang on one cable.
+
+40
+00:02:52,913 --> 00:02:56,565
+It hangs on a row of steel
+ropes, often four to eight.
+
+41
+00:02:56,565 --> 00:03:02,044
+They run up from your car, over a big
+grooved wheel at the top of the shaft, and
+
+42
+00:03:02,044 --> 00:03:03,261
+down the other side.
+
+43
+00:03:03,611 --> 00:03:08,768
+The motor turns that wheel, and the ropes
+ride in its grooves, held by friction,
+
+44
+00:03:08,768 --> 00:03:14,612
+like a belt on a wheel. This is called a
+traction elevator, and it carries people in
+
+45
+00:03:14,612 --> 00:03:15,643
+most tall buildings.
+
+46
+00:03:15,993 --> 00:03:18,598
+And each rope isn't one thick strand.
+
+47
+00:03:18,598 --> 00:03:23,437
+It's more than a hundred thin wires,
+twisted into strands, then twisted together.
+
+48
+00:03:23,437 --> 00:03:30,137
+As a set, the ropes are rated to hold many
+times the weight of a fully loaded car.
+
+49
+00:03:30,487 --> 00:03:35,505
+Engineers call that margin the safety
+factor, and it's often around ten or more.
+
+50
+00:03:35,505 --> 00:03:41,239
+So on paper, in a typical elevator, even
+one of those ropes alone could hold your
+
+51
+00:03:41,239 --> 00:03:43,031
+car with you in it.
+
+52
+00:03:43,381 --> 00:03:46,363
+Ropes also don't just snap out of nowhere.
+
+53
+00:03:46,363 --> 00:03:49,345
+They wear slowly, a wire at a time.
+
+54
+00:03:49,345 --> 00:03:54,564
+Inspectors count broken wires and check
+for wear, and the ropes get replaced long
+
+55
+00:03:54,564 --> 00:03:56,800
+before they come close to failing.
+
+56
+00:03:57,149 --> 00:04:00,085
+So the first cut does nothing at all.
+
+57
+00:04:00,085 --> 00:04:03,020
+The car hums along,
+and you keep scrolling.
+
+58
+00:04:03,020 --> 00:04:08,524
+Myth number one, busted. You were never
+hanging by a single thread, but our saboteur
+
+59
+00:04:08,524 --> 00:04:09,992
+is just getting started.
+
+60
+00:04:11,392 --> 00:04:14,900
+This time, the scissors go
+through every rope at once.
+
+61
+00:04:14,900 --> 00:04:18,057
+That almost never happens,
+but let's say it does.
+
+62
+00:04:18,057 --> 00:04:22,618
+Your car is hanging on nothing, and
+for a split second, you're falling.
+
+63
+00:04:22,618 --> 00:04:24,021
+So what catches you?
+
+64
+00:04:24,821 --> 00:04:30,136
+Meet the overspeed governor, a separate
+wheel at the top of the shaft with its own
+
+65
+00:04:30,136 --> 00:04:34,122
+rope. Its one job is noticing
+when the car goes too fast.
+
+66
+00:04:34,473 --> 00:04:40,006
+That governor rope makes a long loop, down
+the shaft, around a wheel in the pit, and
+
+67
+00:04:40,006 --> 00:04:42,610
+back up, and it's attached to your car.
+
+68
+00:04:42,610 --> 00:04:47,817
+So when the car moves, the governor wheel
+spins, and the faster you go, the faster
+
+69
+00:04:47,817 --> 00:04:48,468
+it spins.
+
+70
+00:04:48,817 --> 00:04:52,108
+Inside that wheel are
+weights on hinged arms.
+
+71
+00:04:52,108 --> 00:04:56,223
+Remember a merry-go-round flinging
+you outward as it spins faster?
+
+72
+00:04:56,223 --> 00:04:58,691
+The weights feel that same pull.
+
+73
+00:04:58,691 --> 00:05:01,571
+At normal speed, springs hold them in.
+
+74
+00:05:01,571 --> 00:05:06,097
+But the faster the wheel turns,
+the further out they swing.
+
+75
+00:05:06,447 --> 00:05:11,176
+Once the car goes noticeably faster than
+normal, the weights swing out far enough to
+
+76
+00:05:11,176 --> 00:05:14,959
+hit a switch that cuts the
+motor and drops the main brake.
+
+77
+00:05:15,309 --> 00:05:18,128
+With every rope cut,
+that brake can't help.
+
+78
+00:05:18,128 --> 00:05:23,767
+So as the car keeps speeding up, often
+to around a fifth over normal speed, the
+
+79
+00:05:23,767 --> 00:05:27,996
+governor goes further. Jaws clamp
+onto its rope and hold it still.
+
+80
+00:05:27,996 --> 00:05:33,282
+The rope stops, but your car is still
+dropping, and that difference is the whole
+
+81
+00:05:33,282 --> 00:05:33,634
+trick.
+
+82
+00:05:33,985 --> 00:05:39,778
+The stopped rope yanks a lever on the
+car, which pulls up a set of steel wedges
+
+83
+00:05:39,778 --> 00:05:44,208
+tucked beside the guide rails, the tall
+steel tracks the car slides along.
+
+84
+00:05:44,208 --> 00:05:46,252
+This is called the safety gear.
+
+85
+00:05:46,601 --> 00:05:51,952
+The wedges jam between the car and the
+rails, gripping harder the more the car
+
+86
+00:05:51,952 --> 00:05:55,163
+pushes down, like a doorstop
+under a shoved door.
+
+87
+00:05:55,163 --> 00:05:59,445
+The car grinds to a firm stop,
+usually within a few metres.
+
+88
+00:05:59,445 --> 00:06:03,369
+It's a jolt, but one you're
+meant to walk away from.
+
+89
+00:06:03,719 --> 00:06:07,234
+No electricity, no computer,
+nobody watching a screen.
+
+90
+00:06:07,234 --> 00:06:10,748
+Just spinning weights,
+a rope and some wedges.
+
+91
+00:06:10,748 --> 00:06:17,339
+It's Otis's idea all grown up. Once again,
+the failure itself is what fires the
+
+92
+00:06:17,339 --> 00:06:17,778
+brake.
+
+93
+00:06:19,178 --> 00:06:24,298
+New car, new ropes. This time, the saboteur
+cuts the power to the whole building.
+
+94
+00:06:24,298 --> 00:06:28,394
+The lights go out, and your
+car stops right where it is.
+
+95
+00:06:28,394 --> 00:06:31,125
+It doesn't drop an inch, and here's why.
+
+96
+00:06:31,475 --> 00:06:37,202
+Next to the motor sits the main brake,
+and strong springs push it shut.
+
+97
+00:06:37,202 --> 00:06:42,111
+The only thing holding it open is
+electricity, pulling against those springs.
+
+98
+00:06:42,111 --> 00:06:47,838
+Engineers call that fail-safe. If the
+power fails, the brake clamps on by itself.
+
+99
+00:06:48,187 --> 00:06:51,098
+So a power cut doesn't
+mean you're falling.
+
+100
+00:06:51,098 --> 00:06:54,373
+It means you're stuck,
+which is annoying, but safe.
+
+101
+00:06:54,373 --> 00:07:00,194
+Many newer elevators can even use a backup
+battery to creep to the nearest floor and
+
+102
+00:07:00,194 --> 00:07:01,286
+open the doors.
+
+103
+00:07:01,636 --> 00:07:04,654
+Now the saboteur gets sneaky,
+and breaks that brake.
+
+104
+00:07:04,654 --> 00:07:10,355
+Your car is full of people, so it's heavier
+than whatever hangs on the other side of
+
+105
+00:07:10,355 --> 00:07:13,038
+the ropes, and it starts to drift down.
+
+106
+00:07:13,038 --> 00:07:18,404
+It picks up speed, the governor spins up,
+and the safety gear grabs the rails again.
+
+107
+00:07:18,754 --> 00:07:25,266
+And if somehow even that failed, there's
+one last layer at the very bottom of the
+
+108
+00:07:25,266 --> 00:07:30,556
+shaft, the pit. Buffers, big springs on
+slower elevators and oil-filled pistons on
+
+109
+00:07:30,556 --> 00:07:34,626
+faster ones, cushion a car that
+overruns the bottom floor.
+
+110
+00:07:34,976 --> 00:07:41,279
+But here's the honest part. Buffers are
+built to catch a car going a bit too fast at
+
+111
+00:07:41,279 --> 00:07:44,431
+the bottom, not one that
+has fallen forty floors.
+
+112
+00:07:44,431 --> 00:07:49,333
+They're a cushion, not a parachute, which
+is why every layer above them matters.
+
+113
+00:07:50,733 --> 00:07:53,328
+So far, every attack has failed.
+
+114
+00:07:53,328 --> 00:07:59,815
+But once, an elevator really did fall, and
+because it happened to real people, it's
+
+115
+00:07:59,815 --> 00:08:05,005
+worth telling carefully. On the twenty-eighth
+of July, nineteen forty-five, a B
+
+116
+00:08:05,005 --> 00:08:09,762
+twenty-five bomber, lost in fog,
+flew into the Empire State Building.
+
+117
+00:08:10,113 --> 00:08:15,097
+It struck around the seventy-ninth floor,
+and fourteen people lost their lives.
+
+118
+00:08:15,097 --> 00:08:20,497
+Among those caught up in it was Betty
+Lou Oliver, a twenty-year-old elevator
+
+119
+00:08:20,497 --> 00:08:23,404
+operator, badly injured
+high in the building.
+
+120
+00:08:23,753 --> 00:08:29,353
+Rescuers gave her first aid and put
+her in an elevator to take her down.
+
+121
+00:08:29,353 --> 00:08:33,460
+No one realised the crash had badly
+damaged that elevator's cables.
+
+122
+00:08:33,460 --> 00:08:39,433
+Not long after, the car fell about seventy-five
+floors, all the way to the bottom of
+
+123
+00:08:39,433 --> 00:08:40,180
+the shaft.
+
+124
+00:08:40,530 --> 00:08:45,231
+Incredibly, she survived. Rescuers found
+her alive, with serious injuries, and
+
+125
+00:08:45,231 --> 00:08:51,642
+Guinness World Records still lists it as
+the longest fall anyone is known to have
+
+126
+00:08:51,642 --> 00:08:53,351
+survived in an elevator.
+
+127
+00:08:53,701 --> 00:08:56,561
+So why did every layer fail at once?
+
+128
+00:08:56,561 --> 00:09:01,566
+The layers we've seen are built for
+one thing going wrong at a time.
+
+129
+00:09:01,566 --> 00:09:06,213
+A bomber damaged several together, and
+exactly which parts failed that day isn't
+
+130
+00:09:06,213 --> 00:09:06,928
+fully known.
+
+131
+00:09:07,278 --> 00:09:10,364
+And why did she live?
+Nobody knows for certain.
+
+132
+00:09:10,364 --> 00:09:15,851
+The most common explanation is that the
+broken cable piled up in the pit like a
+
+133
+00:09:15,851 --> 00:09:20,994
+giant coiled spring, and that air squeezed
+under the car may have slowed it a
+
+134
+00:09:20,994 --> 00:09:21,337
+little.
+
+135
+00:09:21,687 --> 00:09:23,809
+That story feeds two famous myths.
+
+136
+00:09:23,809 --> 00:09:27,698
+One is that the air in the
+shaft will cushion you.
+
+137
+00:09:27,698 --> 00:09:33,002
+In most shafts, air escapes easily around
+the car, so it's nothing you could count
+
+138
+00:09:33,002 --> 00:09:33,356
+on.
+
+139
+00:09:33,706 --> 00:09:36,993
+The other is to jump at the last second.
+
+140
+00:09:36,993 --> 00:09:42,471
+The TV show MythBusters tested it and
+busted it, because a jump barely dents the
+
+141
+00:09:42,471 --> 00:09:47,584
+speed of a long fall. The usual advice,
+for something you'll almost certainly never
+
+142
+00:09:47,584 --> 00:09:51,967
+face, is to lie flat and spread
+the force across your body.
+
+143
+00:09:53,367 --> 00:09:58,181
+Now here's the twist. After all this talk
+of falling, a modern elevator doesn't
+
+144
+00:09:58,181 --> 00:10:04,714
+really want to fall at all. Much of the
+time, if you let it go, it would rather go
+
+145
+00:10:04,714 --> 00:10:05,058
+up.
+
+146
+00:10:05,408 --> 00:10:07,744
+Remember the other side of the ropes?
+
+147
+00:10:07,744 --> 00:10:13,417
+Follow them over the wheel and down the
+hidden side of the shaft, and you'll find a
+
+148
+00:10:13,417 --> 00:10:18,089
+counterweight, a huge stack of iron
+slabs on its own rails, always moving the
+
+149
+00:10:18,089 --> 00:10:19,424
+opposite way to you.
+
+150
+00:10:19,774 --> 00:10:23,970
+Your car and the counterweight hang
+like a see-saw over that wheel.
+
+151
+00:10:23,970 --> 00:10:29,565
+The counterweight is chosen to weigh as
+much as the empty car, plus about forty to
+
+152
+00:10:29,565 --> 00:10:33,761
+fifty percent of a full load.
+So the motor barely lifts you.
+
+153
+00:10:33,761 --> 00:10:35,859
+It mostly just tips the balance.
+
+154
+00:10:36,209 --> 00:10:42,180
+That saves a lot of energy. But it also
+means that unless your car is roughly half
+
+155
+00:10:42,180 --> 00:10:45,341
+full or more, the counterweight
+is the heavier side.
+
+156
+00:10:45,341 --> 00:10:50,609
+And plenty of rides, like you alone in
+car three, are far below half full.
+
+157
+00:10:50,959 --> 00:10:56,553
+So, the final experiment. You step out,
+and the saboteur goes to work on the empty
+
+158
+00:10:56,553 --> 00:11:01,798
+car. The ropes stay on, but the scissors
+take out the motor and the brake.
+
+159
+00:11:01,798 --> 00:11:03,895
+And the empty car doesn't fall.
+
+160
+00:11:03,895 --> 00:11:08,790
+The counterweight sinks, and the car is
+dragged up the shaft, faster and faster,
+
+161
+00:11:08,790 --> 00:11:09,839
+toward the roof.
+
+162
+00:11:10,189 --> 00:11:12,157
+And here's the unsettling part.
+
+163
+00:11:12,157 --> 00:11:16,882
+The classic safety wedges only
+grip when the car is going down.
+
+164
+00:11:16,882 --> 00:11:23,181
+For a long time, many elevators had no
+separate safety to catch a car racing up.
+
+165
+00:11:23,531 --> 00:11:29,641
+So by around the year two thousand, the
+major elevator safety codes in North America
+
+166
+00:11:29,641 --> 00:11:34,529
+and Europe were requiring new elevators to
+guard against ascending overspeed, which
+
+167
+00:11:34,529 --> 00:11:41,046
+just means going up too fast, by gripping
+the ropes, the rails, or the drive wheel.
+
+168
+00:11:41,396 --> 00:11:47,639
+Newer rules also guard against a car moving
+away from a floor with its doors still
+
+169
+00:11:47,639 --> 00:11:51,541
+open, a rare accident, but
+a real and serious one.
+
+170
+00:11:51,541 --> 00:11:53,492
+Falling had largely been solved.
+
+171
+00:11:53,492 --> 00:11:56,223
+The bigger worry pointed the other way.
+
+172
+00:11:57,623 --> 00:12:01,890
+So if elevators almost never
+plummet, what actually goes wrong?
+
+173
+00:12:01,890 --> 00:12:08,290
+Here are the honest numbers. In the United
+States, an older study by a construction
+
+174
+00:12:08,290 --> 00:12:12,983
+safety research group estimated that
+elevators and escalators together kill around
+
+175
+00:12:12,983 --> 00:12:14,690
+thirty people a year.
+
+176
+00:12:15,039 --> 00:12:20,808
+That's both combined, across billions of
+rides, and every one of those deaths is a
+
+177
+00:12:20,808 --> 00:12:23,885
+real loss. But look at how they happen.
+
+178
+00:12:23,885 --> 00:12:28,500
+It's almost never a car plunging down
+its shaft with passengers inside.
+
+179
+00:12:28,851 --> 00:12:34,988
+A large share are falls into an open
+shaft, often by people working on or near
+
+180
+00:12:34,988 --> 00:12:38,824
+elevators. Others involve people
+caught by doors or moving parts.
+
+181
+00:12:38,824 --> 00:12:44,961
+And many more people are hurt in simple
+trips and falls, for example when a car
+
+182
+00:12:44,961 --> 00:12:48,030
+stops a little above or below the floor.
+
+183
+00:12:48,379 --> 00:12:52,338
+So the biggest risk is
+usually not inside the box.
+
+184
+00:12:52,338 --> 00:12:55,900
+It's the gap, the open
+shaft, the moving machinery.
+
+185
+00:12:55,900 --> 00:12:59,067
+So here's the one practical
+thing worth remembering.
+
+186
+00:12:59,417 --> 00:13:02,073
+If you're ever stuck, stay inside the car.
+
+187
+00:13:02,073 --> 00:13:07,384
+Press the alarm or call button, use your
+phone if you can, and wait for help.
+
+188
+00:13:07,384 --> 00:13:10,039
+The car is the safest place to be.
+
+189
+00:13:10,039 --> 00:13:15,018
+Never pry the doors open, and never try
+to climb out, because that's how people
+
+190
+00:13:15,018 --> 00:13:16,014
+really get hurt.
+
+191
+00:13:16,365 --> 00:13:21,887
+And in a fire, take the stairs, not the
+elevator, unless firefighters tell you
+
+192
+00:13:21,887 --> 00:13:27,409
+otherwise. In real elevator stories, the
+danger is rarely the fall you were afraid
+
+193
+00:13:27,409 --> 00:13:32,931
+of. It's usually the moment someone ends
+up outside the system built to protect
+
+194
+00:13:32,931 --> 00:13:33,325
+them.
+
+195
+00:13:34,725 --> 00:13:40,255
+So let's go back to car three and zoom out,
+to everything that was quietly holding
+
+196
+00:13:40,255 --> 00:13:45,093
+you. The steel ropes, any one strong
+enough on paper to hold you alone.
+
+197
+00:13:45,093 --> 00:13:48,203
+The spinning governor. The
+wedges waiting by the rails.
+
+198
+00:13:48,203 --> 00:13:51,314
+The brake that clamps
+shut when the power dies.
+
+199
+00:13:51,314 --> 00:13:55,461
+The buffers in the pit. And the
+counterweight, pulling the other way.
+
+200
+00:13:55,811 --> 00:14:00,615
+The doors open on the ground floor,
+and you step out without a scratch.
+
+201
+00:14:00,615 --> 00:14:03,361
+So, what actually stops
+an elevator from falling?
+
+202
+00:14:03,361 --> 00:14:05,763
+It's not one cable holding you up.
+
+203
+00:14:05,763 --> 00:14:10,911
+It's a stack of backups, built by people
+who assumed every single one would fail.
+
+204
+00:14:10,911 --> 00:14:15,715
+And if it ever did run away, it
+would most likely run away up.
+
+205
+00:14:16,065 --> 00:14:21,171
+If that changes how you feel about your
+next elevator ride, subscribe, and come
+
+206
+00:14:21,171 --> 00:14:23,724
+break something else with me next time.
