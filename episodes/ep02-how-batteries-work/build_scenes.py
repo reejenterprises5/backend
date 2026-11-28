@@ -94,6 +94,19 @@ def mover(children, at, dx, dy, secs, until=None, motion="out", move_at=0, **kw)
              motion=motion, instant=True, **kw)
 
 
+def hold(g):
+    """Split a sliding group into the slide itself and a still copy at the end position. The layout check
+    treats a sliding group's start copy as on screen for the group's whole life; this keeps it honest."""
+    t_end = round(g["at"] + g["dur"], 2)
+    dx, dy = g["move"]
+    still = G([shift_element(c, dx, dy) for c in g["children"]], at=t_end, until=g.get("until"), instant=True, dur=0.01)
+    for k in ("clip", "allow_overlap"):
+        if k in g:
+            still[k] = g[k]
+    g = dict(g, until=t_end)
+    return [g, still]
+
+
 def travel(children, pts, at, speed=500, until=None, hold=True, **kw):
     """Move children (drawn around pts[0]) along the polyline pts. Returns (elements, arrival time)."""
     els, t = [], at
@@ -464,7 +477,7 @@ e += [P([(520, 600), (575, 600), (575, 650), (520, 650)], width=5, at=0.6, until
 plant_small = [B([1500, 240, 1560, 280], width=5), B([1545, 215, 1557, 240], width=4)]
 e += [G(hill, at=t_today, until=t_und, instant=True, dur=0.01)]
 e += [G(plant_small, at=t_today, until=t_pocket, dur=0.3)]
-e += [mover(plant_small, t_pocket, 548 - 1530, 625 - 260, 1.2, until=t_pocket + 1.2, motion="in")]
+e += [mover(plant_small, t_pocket, 548 - 1530, 625 - 260, 1.2, until=t_pocket + 1.2, motion="in", allow_overlap=True)]
 e += [G(burst(548, 625, 50), at=t_pocket + 1.2, until=t_und, dur=0.3)]
 ph, scr = phone(860, 250, 1060, 650)
 e += [G(ph + [B([905, 380, 1015, 520], width=5), B([940, 368, 980, 380], width=4, fill="ink")], at=t_und, until=t_atom)]
@@ -484,6 +497,8 @@ e += [G(lee(600, 694, 250, "offer", mood="worried", label="side", electron=True)
         at=t_not, instant=True, dur=0.01)]
 CLIP3 = [1240, 100, 1880, 800]
 card = lambda y0, ch, at: slide_in([B([1300, y0, 1780, y0 + 170], width=7)] + ch, at=at, dx=420, secs=0.8, clip=CLIP3)
+e += [B([1300, y0, 1780, y0 + 170], width=4, color="muted", dash=16, at=round(t_end + i * 0.3, 2), until=t_37 + 1.0)
+      for i, y0 in enumerate((140, 360, 580))]
 e += [card(140, [T("3.7 V", 1540, 225, 80)], t_37), card(360, [T("1.5 V", 1540, 445, 80)], t_15)]
 mini = [B([1430, 620, 1590, 740], width=6), P([(1590, 640), (1690, 640), (1690, 680), (1590, 680)], width=5),
         P([(1430, 680), (1590, 680)], width=4)]
@@ -563,7 +578,7 @@ e += [C(1430, 224, 34, width=7, at=t_higher, until=t_higher + 0.8)]
 e += [mover([C(1430, 224, 34, width=7)], t_higher + 0.8, 100, 0, 0.3, until=t_higher + 1.1, motion="linear")]
 e += [mover([C(1530, 224, 34, width=7)], t_higher + 1.1, 0, 542, 0.8, until=t_higher + 1.9, motion="in")]
 e += [C(1530, 766, 34, width=7, at=t_higher + 1.9, dur=0.01)]
-e += [G(burst(1530, 766, 110, width=9), at=t_more, dur=0.3), T("THUD!", 1700, 560, 76, color="accent", at=t_more)]
+e += [G(burst(1530, 770, 80, width=9), at=t_more, dur=0.3), T("THUD!", 1700, 560, 76, color="accent", at=t_more)]
 e += [T("big difference", 1310, 190, 48, at=t_more + 1.2)]
 
 e = scene("p007")
@@ -676,8 +691,8 @@ right = [B(RB, width=8)] + sheets(RB[0] + 20, RB[2] - 20, LAYERS, width=3, color
 e += [G([shift_element(c, 320, 0) for c in left], at=0, until=t_apart),
       G([shift_element(c, -320, 0) for c in right], at=0.2, until=t_apart)]
 e += [T("one idea", 960, 170, 72, color="accent", underline=True, at=0.5, until=t_fill)]
-e += [mover([shift_element(c, 320, 0) for c in left], t_apart, -320, 0, 1.6),
-      mover([shift_element(c, -320, 0) for c in right], t_apart, 320, 0, 1.6)]
+e += hold(mover([shift_element(c, 320, 0) for c in left], t_apart, -320, 0, 1.6))
+e += hold(mover([shift_element(c, -320, 0) for c in right], t_apart, 320, 0, 1.6))
 e += [T("giver", 470, 385, 48, at=t_put), T("grabber", 1450, 385, 48, at=t_other)]
 e += [B([GAP[0] + 4, GAP[1] + 4, GAP[2] - 4, GAP[3] - 4], width=1, color=WASH, fill=WASH, at=t_fill, dur=1.2)]
 e += [T("electrolyte", 960, 385, 52, at=t_called)]
@@ -699,7 +714,7 @@ e += [G(bouncer(1010, LEE_Y, 240), at=t_bouncer, until=t_waved)]
 e += [G(bouncer(1010, LEE_Y, 240, pose="point_right"), at=t_waved, until=t_turned, instant=True, dur=0.01)]
 e += ion_walk(720, 1200, t_waved, 1.8, h=130)
 e += [G(bouncer(1010, LEE_Y, 240, pose="stop"), at=t_turned, instant=True, dur=0.01)]
-e += [G([B([830, 420, 1190, 490], width=6), T("long way round", 1010, 455, 38)], at=t_turned, dur=0.5)]
+e += [G([B([830, 430, 1190, 500], width=6), T("long way round", 1010, 465, 38)], at=t_turned, dur=0.5)]
 els, _ = travel([dot(660, 700, 12, color="ink")], [(660, 700), (820, 700), (680, 700)], t_turned, speed=250)
 e += els
 
@@ -725,7 +740,7 @@ hp = hand(560, 785, 300, "offer")
 e += [dot(hp[0] + 4, hp[1] - 18, 15, at=t_pulled, until=t_pulled + 0.8)]
 e += [mover([dot(hp[0] + 4, hp[1] - 18, 15)], t_pulled + 0.8, 1000 - hp[0], 500 - hp[1] + 18, 1.2, until=t_two)]
 e += [P([(hp[0] + 20, hp[1] - 30), (1000, 500)], width=4, color="muted", dash=12, at=t_pulled + 0.8, until=t_two, dur=1.2)]
-e += [G(lee(560, 785, 300, "offer", mood="surprised"), at=t_ion, until=t_two, instant=True, dur=0.01)]
+e += [G(lee(560, 785, 300, "offer", mood="surprised"), at=t_ion, until=t_plus, instant=True, dur=0.01)]
 e += [G(lee(560, 785, 300, "offer", mood="surprised", plus=True), at=t_plus, until=t_two, instant=True, dur=0.01)]
 e += [G(lee(560, 785, 300, "point_right", plus=True), at=t_two, instant=True, dur=0.01)]
 e += [P([(760, 810), (1820, 810)], width=8, at=t_two, dur=0.8),
@@ -862,12 +877,13 @@ ladder = [P([(900, 150), (900, 800)], width=8), P([(1020, 150), (1020, 800)], wi
 ladder += [P([(900, y), (1020, y)], width=5) for y in range(200, 800, 65)]
 e += [G(ladder, at=t_set, dur=1.0)]
 e += [T("how badly it wants electrons", 960, 90, 48, at=t_chem)]
-e += [G([P([(640, 300), (880, 300)], width=6), SM(760, 300, 190, "offer")], at=t_number),
-      dot(*hand(760, 300, 190, "offer"), r=11, color="ink", at=t_number)]
+e += [G([P([(640, 330), (880, 330)], width=6), SM(760, 330, 190, "offer")], at=t_number),
+      dot(*hand(760, 330, 190, "offer"), r=11, color="ink", at=t_number)]
+e += [P([(870, 230), (1120, 430), (1170, 640)], width=5, color="accent", dash=14, at=A("to give or grab"), dur=1.2)]
 e += [G([P([(1040, 770), (1280, 770)], width=6), SM(1160, 770, 190, "stand")], at=t_number + 0.8),
       C(*hand(1160, 770, 190, "stand"), 12, width=7, at=t_number + 0.8)]
-e += [AR((1400, 520), (1400, 300), width=8, color="accent", at=t_volt), AR((1400, 520), (1400, 770), width=8, color="accent", at=t_volt),
-      P([(800, 300), (1400, 300)], width=3, color="muted", dash=12, at=t_volt), P([(1200, 770), (1400, 770)], width=3, color="muted", dash=12, at=t_volt)]
+e += [AR((1400, 550), (1400, 330), width=8, color="accent", at=t_volt), AR((1400, 550), (1400, 770), width=8, color="accent", at=t_volt),
+      P([(800, 330), (1400, 330)], width=3, color="muted", dash=12, at=t_volt), P([(1200, 770), (1400, 770)], width=3, color="muted", dash=12, at=t_volt)]
 e += [T("voltage", 1580, 535, 64, color="accent", at=t_gap)]
 
 e = scene("p020")
@@ -896,7 +912,7 @@ e += [G([C(720, 400, 22, width=5), C(790, 360, 18, width=5)], at=t_h, until=t_cl
 e += [mover([C(720, 400, 22, width=5), C(790, 360, 18, width=5), C(860, 410, 26, width=5)], t_h + 1.2, 0, -60, 2.0, until=t_clever)]
 e[-3]["until"] = t_h + 1.2
 e[-2]["until"] = t_h + 1.2
-e += [T("H2", 660, 300, 48, at=t_h + 0.3, until=t_clever), T("O2", 960, 330, 48, at=t_h + 0.6, until=t_clever)]
+e += [T("H2", 620, 360, 48, at=t_h + 0.3, until=t_clever), T("O2", 960, 330, 48, at=t_h + 0.6, until=t_clever)]
 e += [P([(300, 560), (1100, 560)], width=5, color="accent", dash=18, at=t_theory, dur=0.8), T("1.23 V", 1000, 520, 48, color="accent", at=t_theory + 0.4)]
 e += [G(drop(760, MID - 30, 30) + [tick(560, MID - 60, 1.0)], at=t_clever, dur=0.6)]
 car = [B([1250, 460, 1800, 780], width=8), B([1320, 420, 1400, 460], width=6, fill="ink"), B([1650, 420, 1730, 460], width=6, fill="ink")]
@@ -908,11 +924,11 @@ e = scene("p022")
 t_split, t_lith, t_fizz, t_so, t_organic = A("splitting its own"), A("and lithium can't"), A("fizzing off"), A("so a lithium battery"), A("an organic liquid")
 e += [G(cliff(300, 800, TALL, xr=1100), at=0, until=t_lith), G(drop(760, TALL - 30, 30), at=0.3, until=t_split + 0.5)]
 for k in range(3):
-    e += [mover(bubbles(740 + k * 30, TALL - 40, n=3, r=16), round(t_split + k * 0.6, 2), 0, -120, 1.5, until=t_lith)]
-e += [mover(lee(860, 800, 320, "stop"), t_lith, -260, 0, 1.0, until=t_so)]
+    e += [mover(bubbles(740 + k * 30, TALL - 30, n=2, r=16), round(t_split + k * 0.6, 2), 0, -60, 1.5, until=t_lith)]
+e += [mover(lee(860, 800, 320, "stop"), t_lith, -260, 0, 1.0, until=t_lith + 1.0)]
 e += [G(lee(600, 800, 320, "stop", mood="surprised"), at=t_lith + 1.0, instant=True, dur=0.01)]
 e += [G(drop(1060, 770, 45), at=t_lith, dur=0.4)]
-e += [T("no!", 860, 380, 72, color="accent", at=t_lith + 0.8)]
+e += [T("no!", 860, 380, 72, color="accent", at=t_lith + 1.0)]
 for k in range(3):
     e += [mover(bubbles(1040 + k * 25, 640, n=3, r=14), round(t_fizz + k * 0.5, 2), 0, -140, 1.4)]
 e += [slide_in(flask(1550, 800) + [T("water-free\nelectrolyte", 1550, 420, 52)], at=t_so, dx=360, secs=1.0, clip=[1260, 300, 1880, 820])]
@@ -923,7 +939,7 @@ t_cob, t_drop, t_good, t_1980, t_doubled = A("with cobalt oxide"), A("and the dr
 e += [G(cliff(450, 800, TALL, xr=1800), at=0)]
 e += [T("graphite", 625, 190, 52, at=0.5, until=t_1980)]
 blk = [B([950, 690, 1250, 800], width=8), T("cobalt oxide", 1100, 745, 40)]
-e += [slide_in(blk, at=t_cob, dy=-250, secs=0.8)]
+e += hold(slide_in(blk, at=t_cob, dy=-250, secs=0.8))
 e += [AR((875, 520), (875, 250), width=7, color="accent", at=t_drop), AR((875, 520), (875, 790), width=7, color="accent", at=t_drop),
       P([(800, TALL), (875, TALL)], width=3, color="muted", dash=10, at=t_drop)]
 e += [T("3.7 V", 1080, 470, 72, color="accent", at=t_drop + 0.4)]
@@ -937,7 +953,7 @@ e += [T("earlier", 265, 470, 44, color="muted", at=t_doubled + 0.6)]
 
 e = scene("p024")
 t_sale, t_1991, t_2019, t_nobel = A("went on sale"), A("nineteen ninety-one"), A("and in twenty"), A("shared the nobel")
-cam = [B([560, 380, 1060, 620], width=8), B([1060, 430, 1180, 570], width=8), C(1220, 500, 50, width=8),
+cam = [B([560, 380, 1060, 620], width=8), B([1060, 430, 1180, 570], width=8), C(1220, 500, 50, width=8, allow_overlap=True),
        B([620, 320, 780, 380], width=6), B([460, 420, 560, 580], width=6, fill=GREY)]
 e += [G(cam, at=0, until=t_2019, dur=0.8)]
 e += [G([P([(1350, 250), (1450, 210), (1520, 280), (1420, 320), (1350, 250)], width=5), C(1385, 258, 9, width=4)], at=t_sale, until=t_2019)]
@@ -1126,7 +1142,7 @@ e += [G(batt(1560, 420, 200, 90, level=0.2, text="still there", size=44), at=t_h
 e += [AR((1560, 520), (1560, 680), width=8, at=t_sags, until=t_warm), T("voltage", 1560, 730, 44, at=t_sags + 0.3, until=t_warm)]
 hp = (760 + 30, 800 - 380 * 0.42)
 e += [G([SM(760, 800, 380, "stand"), P([(790, 610), (860, 610), (860, 690), (790, 690)], width=6)], at=t_warm)]
-e += [mover(phone(1000, 150, 1100, 320)[0], t_warm, -180, 400, 1.0, motion="in", until=t_warm + 1.0)]
+e += [mover(phone(1000, 150, 1100, 320)[0], t_warm, -180, 400, 1.0, motion="in", until=t_warm + 1.0, allow_overlap=True)]
 e += [C(825, 650, 60, width=5, color="accent", at=t_warm + 1.2, allow_overlap=True),
       C(825, 650, 95, width=4, color="accent", at=t_warm + 1.6, allow_overlap=True)]
 ph2, scr2 = phone(1300, 200, 1560, 700)
@@ -1374,7 +1390,7 @@ sun = [C(1640, 330, 55, width=7)] + [P([(1640 + 75 * math.cos(a * math.pi / 4), 
 e += [G(sun, at=A("a hot afternoon"))]
 ph, scr = phone(1380, 430, 1500, 610)
 e += [G(ph + [T("100%", 1440, 520, 30)], at=t_dash - 1.0)]
-e += [G(lee(500, 795, 300, "wave"), at=t_caught)]
+e += [G(lee(500, 795, 300, "wave"), at=t_caught, until=t_never + 0.6)]
 for r in range(4):
     e += [G(brick_row(r, cover=(380, 620)), at=round(t_caught + 0.6 + r * 0.2, 2), dur=0.3)]
 e += [G(brick_row(4, cover=(200, 440)) + brick_row(4, cover=(560, 800)), at=t_never, dur=0.6)]
@@ -1403,6 +1419,7 @@ sun2 = [C(1560, 330, 50, width=7)] + [P([(1560 + 68 * math.cos(a * math.pi / 4),
                                        for a in range(8)]
 e += [G(sun2, at=t_heat), X(1560, 330, 110, at=t_heat + 0.6, dur=0.5)]
 e += [G([B([1420, 530, 1700, 690], width=7), T("100%", 1560, 610, 60)], at=t_100), X(1560, 610, 110, at=t_100 + 0.8, dur=0.5)]
+e += [G(clock(1560, 770, 40), at=A("for days"))]
 
 # ---------------- Chapter 8: The dark side - spikes and fire
 def spike(x0, length, yc=500, half=70, teeth=5, fill="ink"):
@@ -1599,9 +1616,9 @@ e = scene("p049")
 t_sub, t_follow = A("subscribe"), A("and follow the")
 cab, tray, tfloor, (tx0, tx1) = drawer(560, 800)
 e += [G(cab + [P([(tx0, 500), (tx0 + 26, 500), (tx0 + 26, 530), (tx0, 530)], width=6)], at=0, dur=0.4)]
-e += [slide_in(lee(560, 460, 220, "stand"), at=0.3, dy=240, secs=0.6, until=1.2, clip=[40, 40, 1880, 458])]
-e += [G(lee(560, 460, 220, "wave"), at=1.2, until=t_sub - 0.4, instant=True, dur=0.01)]
-els, arr = travel(lee(560, 460, 220, "stand"), [(560, 460), (700, 380), (840, 800)], t_sub - 0.4, speed=900, hold=False)
+e += [slide_in(lee(560, 460, 220, "stand"), at=0.3, dy=240, secs=0.6, until=1.2, clip=[40, 40, 1880, 458], allow_overlap=True)]
+e += [G(lee(560, 460, 220, "wave"), at=1.2, until=t_sub - 0.4, instant=True, dur=0.01, allow_overlap=True)]
+els, arr = travel(lee(560, 460, 220, "stand"), [(560, 460), (700, 380), (840, 800)], t_sub - 0.4, speed=900, hold=False, allow_overlap=True)
 e += els
 e += [G([B([1300, 560, 1700, 680], width=8), T("subscribe", 1500, 620, 56)], at=0.5)]
 e += lee_walk(840, 1150, 800, 220, arr, max(0.6, t_follow - arr), until=None, end_pose="point_right")
