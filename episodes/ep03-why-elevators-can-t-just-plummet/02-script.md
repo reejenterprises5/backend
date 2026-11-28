@@ -161,7 +161,7 @@ Visual: Beat 1: a plain bar on a white card labelled "US, per year". Beat 2: sma
 That's both combined, across billions of rides, and every one of those deaths is a real loss. But look at how they happen. It's almost never a car plunging down its shaft with passengers inside.
 Visual: Beat 1: a vast grid of tiny elevator icons filling the frame, labelled "billions of rides". Beat 2: the grid fades. Beat 3: a crossed-out icon of a car falling down a shaft.
 
-A large share are falls into an open shaft, often people who install and repair elevators for a living. Others involve people caught by doors or moving parts. And many more injuries come from simple trips, when a car stops a little above or below the floor.
+A large share are falls into an open shaft, often by people working on or near elevators. Others involve people caught by doors or moving parts. And many more injuries come from simple trips, when a car stops a little above or below the floor.
 Visual: Beat 1: an open hoistway door with an empty shaft behind it and a yellow-and-black barrier, no figure shown falling. Beat 2: a doors-and-gears icon. Beat 3: a stickman stepping out of a car that sits a little above the floor, a small "watch your step" sign.
 
 So the biggest risk is usually not inside the box. It's the gap, the open shaft, the moving machinery. So here's the one practical thing worth remembering.
