@@ -193,7 +193,7 @@ s.add(magnifier(600, 300, 70), at=s.w("heavier by"))
 s.add(label("half a nanogram heavier", 640, 120), at=s.w("half a nanogram"))
 pc = [(1560, 760), (1560, 430), (1600, 390), (1640, 430), (1640, 720), (1620, 740), (1600, 720), (1600, 470)]
 s.add(path(paperclip(1620, 560), "ink", 8), at=s.w("of a paperclip"), dur=1.0)
-s.add(label("a billion times heavier", 1560, 250), at=s.w("of a paperclip", 0.3))
+s.add(label("over a billion times heavier", 1560, 250), at=s.w("of a paperclip", 0.3))
 
 # ======================= why it dies in a drawer
 s = S("p036")
