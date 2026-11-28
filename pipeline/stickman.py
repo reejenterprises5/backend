@@ -53,6 +53,10 @@ POSES = {
     "shrug":       dict(lu=-60, ll=-150, ru=60, rl=150, lleg=-12, rleg=12),
     "sit":         dict(lu=-20, ll=-40, ru=20, rl=40, lleg=-80, rleg=80),
     "walk":        dict(lu=-25, ll=-10, ru=25, rl=10, lleg=-25, rleg=25),
+    # Episode 2 (batteries): additive poses
+    "offer":       dict(lu=-28, ll=-10, ru=55,  rl=100, lleg=-12, rleg=12),   # right hand out, palm up
+    "push":        dict(lu=75,  ll=90,  ru=85,  rl=95,  lleg=-20, rleg=20),   # both arms straight to the right
+    "stop":        dict(lu=-28, ll=-10, ru=95,  rl=170, lleg=-12, rleg=12),   # right forearm up, "stop" hand
 }
 
 
@@ -158,6 +162,8 @@ def draw_stickman(cv: Canvas, el: dict, p: float, t: float):
             cv.arc(x, my - ex * 0.15, ex, ex * 0.65, 20, 160, col, w * 0.6)
         elif mood == "surprised":
             cv.circle(x, my, ex * 0.4, col, w * 0.6)
+        elif mood == "worried":  # Episode 2: downturned mouth (uncomfortable / sad)
+            cv.arc(x, my + ex * 0.35, ex * 0.8, ex * 0.5, 200, 340, col, w * 0.6)
 
 
 def draw_spark(cv: Canvas, el: dict, p: float, t: float):
