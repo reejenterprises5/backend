@@ -29506,6 +29506,37 @@
        ]
       ],
       "width": 6
+     },
+     {
+      "type": "circle",
+      "x": 1140,
+      "y": 210,
+      "r": 22,
+      "width": 5
+     },
+     {
+      "type": "box",
+      "xy": [
+       1104,
+       198,
+       1114,
+       222
+      ],
+      "width": 3,
+      "fill": "ink",
+      "allow_overlap": true
+     },
+     {
+      "type": "box",
+      "xy": [
+       1166,
+       198,
+       1176,
+       222
+      ],
+      "width": 3,
+      "fill": "ink",
+      "allow_overlap": true
      }
     ],
     "at": 0.2
