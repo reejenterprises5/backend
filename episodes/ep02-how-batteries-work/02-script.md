@@ -3,8 +3,8 @@
 <!-- Spoken name of the lithium atom is written "Lee" so the voice says it right; on screen its label is always "Li". -->
 
 ## Intro
-Nothing inside a battery spins. Nothing burns. So where does its power come from, and why does it drain away, even in a drawer?
-Visual: A plain drawn battery sits alone in the centre. Beat 1: a crossed-out spinning turbine pops up beside it. Beat 2: a crossed-out flame. Beat 3: an open drawer slides in and the battery drops into it, with a big orange question mark above.
+You've charged a battery almost every day of your life, but have you ever wondered what's actually inside it? Most people think a battery is a little tank full of electricity, but the reality is completely different. Nothing inside it spins. Nothing burns. So where does its power come from, and why does it drain away, even in a drawer?
+Visual: Beat 1: a stickman plugs in a phone, a small battery icon fills up. Beat 2: a battery drawn as a tank full of crackling electricity, stamped "MYTH" and crossed out. Beat 3: a crossed-out spinning turbine, then a crossed-out flame. Beat 4: an open drawer slides in and the battery drops into it, with a big orange question mark above.
 
 Last time, your power came from a plant miles away. Today, the power plant fits in your pocket. To understand it, we're going to follow one single atom of lithium inside your phone battery. Let's call it Lee.
 Visual: Beat 1: a tiny sketch of the Episode 1 power plant on a far hill shrinks and flies into a stickman's pocket. Beat 2: the pocket becomes a phone, and we zoom through the phone into its battery. Beat 3: deep inside, one small orange spark of a stickman appears with the label "Li" and waves.

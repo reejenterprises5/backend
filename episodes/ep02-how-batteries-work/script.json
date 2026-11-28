@@ -4,9 +4,9 @@
     {
       "id": "p001",
       "chapter": "Intro",
-      "text": "Nothing inside a battery spins. Nothing burns. So where does its power come from, and why does it drain away, even in a drawer?",
-      "tts_text": "Nothing inside a battery spins. Nothing burns. So where does its power come from, and why does it drain away, even in a drawer?",
-      "visual": "A plain drawn battery sits alone in the centre. Beat 1: a crossed-out spinning turbine pops up beside it. Beat 2: a crossed-out flame. Beat 3: an open drawer slides in and the battery drops into it, with a big orange question mark above.",
+      "text": "You've charged a battery almost every day of your life, but have you ever wondered what's actually inside it? Most people think a battery is a little tank full of electricity, but the reality is completely different. Nothing inside it spins. Nothing burns. So where does its power come from, and why does it drain away, even in a drawer?",
+      "tts_text": "You've charged a battery almost every day of your life, but have you ever wondered what's actually inside it? Most people think a battery is a little tank full of electricity, but the reality is completely different. Nothing inside it spins. Nothing burns. So where does its power come from, and why does it drain away, even in a drawer?",
+      "visual": "Beat 1: a stickman plugs in a phone, a small battery icon fills up. Beat 2: a battery drawn as a tank full of crackling electricity, stamped \"MYTH\" and crossed out. Beat 3: a crossed-out spinning turbine, then a crossed-out flame. Beat 4: an open drawer slides in and the battery drops into it, with a big orange question mark above.",
       "pause_after": 0.8
     },
     {
@@ -394,6 +394,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 2245,
-  "estimated_minutes": 15.0
+  "word_count": 2281,
+  "estimated_minutes": 15.2
 }
