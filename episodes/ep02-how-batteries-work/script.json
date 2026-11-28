@@ -36,8 +36,8 @@
     {
       "id": "p005",
       "chapter": "Atoms that want to trade",
-      "text": "Chemists have names for both halves of that trade. Giving an electron away is called oxidation. Taking one in is called reduction. One can't happen without the other, so together they're called a redox reaction. Almost all of chemistry is atoms trading electrons like this.",
-      "tts_text": "Chemists have names for both halves of that trade. Giving an electron away is called oxidation. Taking one in is called reduction. One can't happen without the other, so together they're called a redox reaction. Almost all of chemistry is atoms trading electrons like this.",
+      "text": "Chemists have names for both halves of that trade. Giving an electron away is called oxidation. Taking one in is called reduction. One can't happen without the other, so together they're called a redox reaction. A huge part of chemistry, from rust to fire to the way you breathe, is atoms trading electrons like this.",
+      "tts_text": "Chemists have names for both halves of that trade. Giving an electron away is called oxidation. Taking one in is called reduction. One can't happen without the other, so together they're called a redox reaction. A huge part of chemistry, from rust to fire to the way you breathe, is atoms trading electrons like this.",
       "visual": "Beat 1: the giver stickman gets a label \"oxidation = give\". Beat 2: the grabber gets \"reduction = take\". Beat 3: a bracket joins them with the single word \"redox\", underlined in orange.",
       "pause_after": 0.35
     },
@@ -62,7 +62,7 @@
       "chapter": "Atoms that want to trade",
       "text": "But here's the problem. If you simply press a loose holder against a hard grabber, the trade happens instantly, right where they touch. All that energy comes out as a little burst of heat, and it's gone. You can't charge a phone with that.",
       "tts_text": "But here's the problem. If you simply press a loose holder against a hard grabber, the trade happens instantly, right where they touch. All that energy comes out as a little burst of heat, and it's gone. You can't charge a phone with that.",
-      "visual": "Beat 1: two metal blocks pushed together by stickman hands. Beat 2: at the contact line, tiny electrons jump straight across and a puff of wavy heat lines rises. Beat 3: a sad phone beside them with an empty battery icon.",
+      "visual": "Beat 1: two blocks, a giver and a grabber, pushed together by stickman hands. Beat 2: at the contact line, tiny electrons jump straight across and a puff of wavy heat lines rises. Beat 3: a sad phone beside them with an empty battery icon.",
       "pause_after": 0.35
     },
     {
@@ -78,7 +78,7 @@
       "chapter": "The trick: split the pair",
       "text": "So here is the whole genius of a battery, in one idea. Keep the giver and the grabber apart. Put the giver on one side, the grabber on the other, and fill the space between them with a special material called the electrolyte.",
       "tts_text": "So here is the whole genius of a battery, in one idea. Keep the giver and the grabber apart. Put the giver on one side, the grabber on the other, and fill the space between them with a special material called the electrolyte.",
-      "visual": "Beat 1: the two metal blocks are pulled apart by a stickman. Beat 2: the left block is labelled \"giver\", the right \"grabber\". Beat 3: the gap between them fills with a light grey wash labelled \"electrolyte\".",
+      "visual": "Beat 1: the two blocks are pulled apart by a stickman. Beat 2: the left block is labelled \"giver\", the right \"grabber\". Beat 3: the gap between them fills with a light grey wash labelled \"electrolyte\".",
       "pause_after": 0.35
     },
     {
@@ -108,8 +108,8 @@
     {
       "id": "p014",
       "chapter": "The trick: split the pair",
-      "text": "That's why the electrolyte must block electrons. If electrons could cross inside, they'd take the short cut too, and the energy would turn into heat inside the battery, just like pressing the metals together. Forcing them the long way is what puts your phone in the middle of the trip.",
-      "tts_text": "That's why the electrolyte must block electrons. If electrons could cross inside, they'd take the short cut too, and the energy would turn into heat inside the battery, just like pressing the metals together. Forcing them the long way is what puts your phone in the middle of the trip.",
+      "text": "That's why the electrolyte must block electrons. If electrons could cross inside, they'd take the short cut too, and the energy would turn into heat inside the battery, just like pressing the two sides together. Forcing them the long way is what puts your phone in the middle of the trip.",
+      "tts_text": "That's why the electrolyte must block electrons. If electrons could cross inside, they'd take the short cut too, and the energy would turn into heat inside the battery, just like pressing the two sides together. Forcing them the long way is what puts your phone in the middle of the trip.",
       "visual": "Beat 1: a \"what if\" thought bubble: the bouncer steps aside and electrons stream straight through the gap. Beat 2: the battery glows with wavy heat lines and the phone stays dark. Beat 3: the bubble pops; the bouncer is back and the phone glows again.",
       "pause_after": 0.35
     },
@@ -172,8 +172,8 @@
     {
       "id": "p022",
       "chapter": "Why 1.5 V? Why 3.7 V?",
-      "text": "Push much past that, and the battery starts splitting its own water. And lithium can't even touch water, it reacts with it violently. So a lithium battery needs an electrolyte with no water at all, an organic liquid, a bit like a solvent.",
-      "tts_text": "Push much past that, and the battery starts splitting its own water. And lithium can't even touch water, it reacts with it violently. So a lithium battery needs an electrolyte with no water at all, an organic liquid, a bit like a solvent.",
+      "text": "Push much past that, and the battery starts splitting its own water. And lithium can't even touch water, it reacts with it, fizzing off flammable hydrogen. So a lithium battery needs an electrolyte with no water at all, an organic liquid, a bit like a solvent.",
+      "tts_text": "Push much past that, and the battery starts splitting its own water. And lithium can't even touch water, it reacts with it, fizzing off flammable hydrogen. So a lithium battery needs an electrolyte with no water at all, an organic liquid, a bit like a solvent.",
       "visual": "Beat 1: a water drop at the edge of the tall cliff fizzes away into bubbles. Beat 2: orange Li backs away from a water drop with a \"no!\" gesture. Beat 3: a small flask labelled \"water-free electrolyte\" slides in.",
       "pause_after": 0.35
     },
@@ -278,7 +278,7 @@
       "chapter": "Twist: a dead battery isn't empty",
       "text": "And if you want to be really precise? Einstein's E equals m c squared says energy has a tiny bit of mass. So a charged phone battery is heavier, by about half a nanogram. That's less than a billionth of a paperclip, far too little for any scale to ever notice.",
       "tts_text": "And if you want to be really precise? Einstein's E equals m c squared says energy has a tiny bit of mass. So a charged phone battery is heavier, by about half a nanogram. That's less than a billionth of a paperclip, far too little for any scale to ever notice.",
-      "visual": "Beat 1: a chalkboard with \"E = mc²\" and a stickman Einstein with wild hair. Beat 2: the balance scale tips by a tiny hair's width, with a magnifying glass on it. Beat 3: a paperclip beside the scale, labelled \"a billion times heavier\".",
+      "visual": "Beat 1: a chalkboard with \"E = mc²\" and a stickman Einstein with wild hair. Beat 2: the balance scale tips by a tiny hair's width, with a magnifying glass on it. Beat 3: a paperclip beside the scale, labelled \"over a billion times heavier\".",
       "pause_after": 1.4
     },
     {
@@ -364,8 +364,8 @@
     {
       "id": "p046",
       "chapter": "The dark side: spikes and fire",
-      "text": "This is the price of three point seven volts. The water-free electrolyte that gives lithium its height is the same one that can burn. That's why chargers slow down when your battery is cold or nearly full, and why every lithium battery has a little chip watching over it.",
-      "tts_text": "This is the price of three point seven volts. The water-free electrolyte that gives lithium its height is the same one that can burn. That's why chargers slow down when your battery is cold or nearly full, and why every lithium battery has a little chip watching over it.",
+      "text": "This is the price of three point seven volts. The water-free electrolyte that gives lithium its height is the same one that can burn. That's why chargers slow down when your battery is cold or nearly full, and why the battery in your phone has a little chip watching over it.",
+      "tts_text": "This is the price of three point seven volts. The water-free electrolyte that gives lithium its height is the same one that can burn. That's why chargers slow down when your battery is cold or nearly full, and why the battery in your phone has a little chip watching over it.",
       "visual": "Beat 1: the tall cliff again, with the water-free flask sitting at its foot. Beat 2: a charger cable with a speedometer needle easing down as a gauge nears full. Beat 3: a tiny chip stickman with binoculars on top of the battery.",
       "pause_after": 1.4
     },
@@ -394,6 +394,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 2229,
-  "estimated_minutes": 14.9
+  "word_count": 2245,
+  "estimated_minutes": 15.0
 }

@@ -57,7 +57,19 @@
     {
       "t": "2026-11-28T04:47:10+00:00",
       "msg": "prep_script: 49 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-28T04:52:29+00:00",
+      "msg": "prep_script: 49 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-28T04:52:35+00:00",
+      "msg": "prep_script: 49 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-28T04:52:35+00:00",
+      "msg": "fact-check done: 65 claims, 4 fixed, 2 for owner"
     }
   ],
-  "updated": "2026-11-28T04:47:10+00:00"
+  "updated": "2026-11-28T04:52:35+00:00"
 }

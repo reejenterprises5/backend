@@ -16,7 +16,7 @@ Visual: Beat 1: orange Li squeezed between stacked black horizontal lines, a sma
 Every atom is a tiny core wrapped in electrons, and the ones on the outside are the deal-makers. Some atoms hold their outer electrons loosely, like loose change in a pocket. Others grab electrons hard and won't let go. Put a loose holder next to a hard grabber, and an electron jumps across.
 Visual: Beat 1: a round atom with a dot-core and a ring of electrons. Beat 2: two stickman atoms side by side, one holding a dot limply on an open palm, the other with a tight fist. Beat 3: the dot hops from the open palm into the fist with a small orange arc.
 
-Chemists have names for both halves of that trade. Giving an electron away is called oxidation. Taking one in is called reduction. One can't happen without the other, so together they're called a redox reaction. Almost all of chemistry is atoms trading electrons like this.
+Chemists have names for both halves of that trade. Giving an electron away is called oxidation. Taking one in is called reduction. One can't happen without the other, so together they're called a redox reaction. A huge part of chemistry, from rust to fire to the way you breathe, is atoms trading electrons like this.
 Visual: Beat 1: the giver stickman gets a label "oxidation = give". Beat 2: the grabber gets "reduction = take". Beat 3: a bracket joins them with the single word "redox", underlined in orange.
 
 When an electron moves from a loose grip to a tight one, energy is released. It's like a ball rolling off a shelf onto the floor. The bigger the difference in grip, the higher the shelf, and the more energy you get from the fall.
@@ -26,14 +26,14 @@ People stumbled onto this long before anyone knew what an electron was. In the s
 Visual: Beat 1: a quick sketch of a stickman scientist in a wig poking a drawn frog leg with two metal rods; the leg kicks. Beat 2: a second stickman stacks coins into a tall pile with wet cardboard between. Beat 3: a wire from the pile lights a small orange spark, with the label "around 1800".
 
 But here's the problem. If you simply press a loose holder against a hard grabber, the trade happens instantly, right where they touch. All that energy comes out as a little burst of heat, and it's gone. You can't charge a phone with that.
-Visual: Beat 1: two metal blocks pushed together by stickman hands. Beat 2: at the contact line, tiny electrons jump straight across and a puff of wavy heat lines rises. Beat 3: a sad phone beside them with an empty battery icon.
+Visual: Beat 1: two blocks, a giver and a grabber, pushed together by stickman hands. Beat 2: at the contact line, tiny electrons jump straight across and a puff of wavy heat lines rises. Beat 3: a sad phone beside them with an empty battery icon.
 
 And of all the metals, by the chemists' standard measure, lithium is the most eager electron giver there is. That's why Lee is so uncomfortable where it's parked, and why lithium makes such a powerful battery, if only we can control where its electron goes.
 Visual: Beat 1: a lineup of metal stickmen ranked by eagerness, with orange Li at the far end, already holding its electron out at arm's length. Beat 2: zoom on Li fidgeting between the carbon sheets. Beat 3: a question mark appears over the electron's path.
 
 ## The trick: split the pair
 So here is the whole genius of a battery, in one idea. Keep the giver and the grabber apart. Put the giver on one side, the grabber on the other, and fill the space between them with a special material called the electrolyte.
-Visual: Beat 1: the two metal blocks are pulled apart by a stickman. Beat 2: the left block is labelled "giver", the right "grabber". Beat 3: the gap between them fills with a light grey wash labelled "electrolyte".
+Visual: Beat 1: the two blocks are pulled apart by a stickman. Beat 2: the left block is labelled "giver", the right "grabber". Beat 3: the gap between them fills with a light grey wash labelled "electrolyte".
 
 The electrolyte is picky. It lets ions through, and an ion is just an atom that's missing an electron, or has an extra one, so it carries an electric charge. But it blocks electrons completely. Think of it as a bouncer at a door: ions get waved in, electrons get turned away.
 Visual: Beat 1: a small stickman with a plus badge labelled "ion". Beat 2: a big stickman bouncer with a velvet rope stands in the electrolyte gap. Beat 3: the ion is waved through; a little electron dot walks up and the bouncer holds up a sign: "long way round".
@@ -44,7 +44,7 @@ Visual: Beat 1: a finger taps an app icon on a drawn phone. Beat 2: inside the b
 Lee, the ion, takes the short cut, straight through the electrolyte. The electron isn't allowed through, so it takes the long road: out of the battery, through the wire, through the chips in your phone, and back in at the other side. On that long road, it does the work. It lights your screen.
 Visual: Beat 1: Li with its "+" badge walks a short straight tunnel through the electrolyte, past the bouncer. Beat 2: the orange electron dot runs a long looping road up through a drawn phone, arrows labelled "electrons". Beat 3: as the dot passes, the phone screen lights up.
 
-That's why the electrolyte must block electrons. If electrons could cross inside, they'd take the short cut too, and the energy would turn into heat inside the battery, just like pressing the metals together. Forcing them the long way is what puts your phone in the middle of the trip.
+That's why the electrolyte must block electrons. If electrons could cross inside, they'd take the short cut too, and the energy would turn into heat inside the battery, just like pressing the two sides together. Forcing them the long way is what puts your phone in the middle of the trip.
 Visual: Beat 1: a "what if" thought bubble: the bouncer steps aside and electrons stream straight through the gap. Beat 2: the battery glows with wavy heat lines and the phone stays dark. Beat 3: the bubble pops; the bouncer is back and the phone glows again.
 
 But why do the ions have to move as well? Because charge can't pile up. If electrons arrived at the far side and nothing balanced them, that side would turn negative within a split second and push every new electron back. The flow would stop dead.
@@ -69,7 +69,7 @@ Visual: Beat 1: a double-A battery is cut open like a drawing in a textbook. Bea
 The answer is water. The electrolyte in a double-A is water-based, and electricity can tear water apart into hydrogen and oxygen. In theory, that starts at a little over one point two volts. With clever chemistry, you can stretch it to about two volts, like each cell in a car battery.
 Visual: Beat 1: a water drop stickman sits at the edge of the short cliff. Beat 2: as the cliff grows taller, the drop wobbles and splits into bubbles labelled "H2" and "O2". Beat 3: a car battery appears with six small cells, one highlighted, labelled "about 2 V".
 
-Push much past that, and the battery starts splitting its own water. And lithium can't even touch water, it reacts with it violently. So a lithium battery needs an electrolyte with no water at all, an organic liquid, a bit like a solvent.
+Push much past that, and the battery starts splitting its own water. And lithium can't even touch water, it reacts with it, fizzing off flammable hydrogen. So a lithium battery needs an electrolyte with no water at all, an organic liquid, a bit like a solvent.
 Visual: Beat 1: a water drop at the edge of the tall cliff fizzes away into bubbles. Beat 2: orange Li backs away from a water drop with a "no!" gesture. Beat 3: a small flask labelled "water-free electrolyte" slides in.
 
 Pair lithium in graphite with cobalt oxide on the other side, and the drop becomes about three point seven volts. That cobalt oxide side was John Goodenough's breakthrough around nineteen eighty, and it roughly doubled the voltage of earlier lithium designs.
@@ -111,7 +111,7 @@ That's the real answer to where the power comes from. The energy lives in the ar
 Visual: Beat 1: orange Li perched at the top of the tall cliff, electron in hand. Beat 2: a closed gate blocks the long road. Beat 3: a stickman hand holds a plug near the gate, about to open it.
 
 And if you want to be really precise? Einstein's E equals m c squared says energy has a tiny bit of mass. So a charged phone battery is heavier, by about half a nanogram. That's less than a billionth of a paperclip, far too little for any scale to ever notice.
-Visual: Beat 1: a chalkboard with "E = mc²" and a stickman Einstein with wild hair. Beat 2: the balance scale tips by a tiny hair's width, with a magnifying glass on it. Beat 3: a paperclip beside the scale, labelled "a billion times heavier".
+Visual: Beat 1: a chalkboard with "E = mc²" and a stickman Einstein with wild hair. Beat 2: the balance scale tips by a tiny hair's width, with a magnifying glass on it. Beat 3: a paperclip beside the scale, labelled "over a billion times heavier".
 
 ## Why it dies in a drawer
 So if nothing runs out, why does a battery die in a drawer? Because the door is never perfectly shut. The electrolyte is a very good bouncer, but it isn't a perfect one. Even switched off and unplugged, a battery is never completely still inside.
@@ -145,7 +145,7 @@ Visual: Clearly a drawing, in the same stickman style. Beat 1: a row of dominoes
 Dendrites are only one way it can start. A crushed or punctured cell, overcharging, or a tiny factory defect can do it too. So please, don't try any of this at home. Never puncture, crush or heat a battery, and take a swollen or damaged one to a proper recycling point.
 Visual: Beat 1: three small icons: a crushed battery, a charger with too many arrows, a magnifying glass on a tiny flaw. Beat 2: a stickman with a firm "stop" hand next to a crossed-out battery and a pin. Beat 3: a stickman dropping a puffy battery into a recycling bin.
 
-This is the price of three point seven volts. The water-free electrolyte that gives lithium its height is the same one that can burn. That's why chargers slow down when your battery is cold or nearly full, and why every lithium battery has a little chip watching over it.
+This is the price of three point seven volts. The water-free electrolyte that gives lithium its height is the same one that can burn. That's why chargers slow down when your battery is cold or nearly full, and why the battery in your phone has a little chip watching over it.
 Visual: Beat 1: the tall cliff again, with the water-free flask sitting at its foot. Beat 2: a charger cable with a speedometer needle easing down as a gauge nears full. Beat 3: a tiny chip stickman with binoculars on top of the battery.
 
 ## Payoff
