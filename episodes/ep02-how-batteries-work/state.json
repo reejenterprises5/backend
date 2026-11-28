@@ -100,7 +100,11 @@
     {
       "t": "2026-11-28T05:25:17+00:00",
       "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-11-28T05:28:00+00:00",
+      "msg": "check_voice: 1 lines need regenerating"
     }
   ],
-  "updated": "2026-11-28T05:25:17+00:00"
+  "updated": "2026-11-28T05:28:00+00:00"
 }
