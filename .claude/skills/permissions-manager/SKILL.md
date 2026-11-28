@@ -44,6 +44,7 @@ which has its own safety checks.
   GitHub releases (`github.com`, `release-assets.githubusercontent.com`); Whisper
   models from Hugging Face (`huggingface.co`, `cas-bridge.xethub.hf.co`).
   Only the optional Chatterbox engine needs `download.pytorch.org`.
+- Git LFS pushes of final videos need `lfs.github.com` (allowed 2026-11-28).
 - If a host is blocked, read the environment docs (`read_documentation`
   topic `environment.network`) and propose the exact host - never "unrestricted".
 - API keys go through the credential tool, never into files or chat.
