@@ -12,8 +12,8 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
-    "delivered": "pending",
+    "final_check": "done",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -29,7 +29,10 @@
       "at": "2026-11-28T08:46:17+00:00",
       "note": "Owner approved preview (hook + Elisha Otis line + B-25 line) as is"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-11-28T11:43:14+00:00",
+      "note": "Owner watched and approved; minor issues (subtitle overlap in shaft scenes, short empty beats at 9:22 and 12:05) left as is"
+    }
   },
   "log": [
     {
@@ -147,7 +150,19 @@
     {
       "t": "2026-11-28T09:37:18+00:00",
       "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-11-28T11:43:14+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-11-28T11:43:14+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-11-28T11:43:15+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-11-28T09:37:18+00:00"
+  "updated": "2026-11-28T11:43:15+00:00"
 }
