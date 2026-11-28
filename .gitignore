@@ -1,0 +1,10 @@
+# Intermediate production materials - never committed, removed by asset-cleaner
+episodes/*/work/
+*.raw
+*.tmp
+__pycache__/
+*.pyc
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store

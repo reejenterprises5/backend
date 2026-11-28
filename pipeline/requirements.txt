@@ -1,0 +1,7 @@
+# Core (assembly, visuals, checks)
+numpy
+pillow
+# Voice (step 3) - cloned voice TTS
+chatterbox-tts
+# Voice check (step 4) - transcribe lines back
+faster-whisper

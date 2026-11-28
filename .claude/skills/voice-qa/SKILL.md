@@ -1,0 +1,31 @@
+---
+name: voice-qa
+description: Step 4 - transcribe every voice line with Whisper, compare to the script, regenerate slips (especially very short lines), and build the 30-second preview for the owner. Use after voice generation.
+---
+
+# Voice QA (step 4)
+
+```bash
+python3 pipeline/state.py EP step voice_check running
+pipeline/heavy.sh python3 pipeline/check_voice.py EP          # exit 2 = some lines bad
+```
+Output: `work/voice/qa.json` (expected vs heard, error, pace) and a
+`REGENERATE: p004 p017` line.
+
+## Loop (max 3 rounds per line)
+1. Regenerate the bad ids with a new seed (voiceover-chatterbox skill).
+2. Re-check only those: `pipeline/heavy.sh python3 pipeline/check_voice.py EP --only p004 p017`
+3. Still failing after 3 tries -> reword/merge the line in the script.
+
+## What fails a line
+- Normal lines: word error > 8% (names/terms Whisper mishears can be accepted
+  manually - note it in qa.json with `"accepted": "reason"`).
+- Short lines (<= 4 words, e.g. "They spin."): ANY difference - the usual problem.
+- Pace outside 1.2-4.2 words/s (garbled, rushed, long silences or hallucinated sounds).
+
+## Preview for the owner
+```bash
+python3 pipeline/voice_preview.py EP      # -> work/voice/preview.mp3 (~30 s)
+```
+Send it to the manager for the **voice_preview** gate. Claude cannot hear audio:
+the owner judges tone. Only after approval: `pipeline/state.py EP step voice_check done`.

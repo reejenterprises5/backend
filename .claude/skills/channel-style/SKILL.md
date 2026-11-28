@@ -1,0 +1,29 @@
+---
+name: channel-style
+description: The channel's creative identity - voice, story structure, visual style (stickman drawings on off-white with the orange spark), pacing and tone - that every writing and visual agent must follow. Use whenever writing outlines, scripts, titles, scenes or thumbnails.
+---
+
+# Channel style
+
+Full guide: `channel/style-guide.md` (keep it updated as the channel evolves).
+
+**Format:** narrated explainer, ~10 min, one big question per episode.
+
+**Story structure (from Episode 1):**
+1. **Hook question** in the first 10 seconds - a "wait, why?" question.
+2. **Follow one thing** through the story (an electron, a coin, a drop of water) -
+   the viewer always knows what we're tracking.
+3. **Twist** around 60-70% in - the surprising fact that reframes the question.
+4. **Payoff** that explicitly answers the hook in one memorable line.
+
+**Voice:** the owner's cloned voice, friendly, lively, talking to a friend.
+Short sentences. Second person ("you"). No filler intros ("Hey guys, welcome
+back"). No jargon without an immediate plain-words explanation.
+
+**Visuals:** stickman drawings, black ink (#222222) on off-white (#F7F4EC),
+ONE accent colour - orange (#FF7A1A) - used for "the spark": the thing we're
+following / the key idea. Clean, sparse frames; at most ~3 labels on screen;
+lots of empty space; nothing in the bottom 140 px (subtitles).
+
+**Pacing:** ~150 words per minute. Longer pauses after questions (0.8 s) and at
+chapter changes (1.4 s). A new visual beat at least every 5-8 seconds.
