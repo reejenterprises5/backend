@@ -11,7 +11,7 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "running",
+    "assembly": "done",
     "final_check": "pending",
     "delivered": "pending",
     "cleaned": "pending"
@@ -147,7 +147,15 @@
     {
       "t": "2026-11-29T06:58:35+00:00",
       "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-11-29T07:02:03+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-11-29T07:02:10+00:00",
+      "msg": "step assembly -> done"
     }
   ],
-  "updated": "2026-11-29T06:58:35+00:00"
+  "updated": "2026-11-29T07:02:10+00:00"
 }

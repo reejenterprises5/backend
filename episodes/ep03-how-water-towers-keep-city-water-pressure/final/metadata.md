@@ -1,8 +1,7 @@
 # Episode 3 - YouTube packaging (Behind the Walls)
 
 Status: DRAFT for the owner. Nothing has been uploaded or published.
-Chapter times are PROVISIONAL (from the outline's estimates). Replace them with
-`final/chapters.txt` once assembly has written it. See "Chapters" below.
+Chapter times: from the assembled final (`final/chapters.txt`).
 
 # Title options
 1. **How Water Towers Really Work (There's No Pump Inside)** (53 chars). APPROVED, use this one.
@@ -46,18 +45,14 @@ We follow one drop of water, Drip, from the top of a water tower all the way to 
 - Why does New York City hide thousands of wooden barrels on its rooftops?
 
 Chapters:
-<!-- PROVISIONAL: outline estimates. Replace this whole block with final/chapters.txt
-     pasted exactly, once assembly has written it. The ~5 s "Behind the Walls"
-     intro sting is NOT its own chapter (YouTube needs every chapter to be at
-     least 10 s). It is folded into "Five questions". -->
 0:00 Intro
-0:30 Five questions
-1:15 Q1: No pump. So what pushes?
-4:00 Q2: Fuller = stronger shower? And why golf balls?
-6:30 Q3: Why not just pump straight to your tap?
-9:30 Q4: Why don't they freeze?
-11:30 Q5: NYC's wooden barrels
-14:00 Payoff
+0:37 Five questions
+1:28 Q1: No pump. So what pushes?
+4:35 Q2: Fuller = stronger shower? And why golf balls?
+6:54 Q3: Why not just pump straight to your tap?
+9:45 Q4: Why don't they freeze?
+11:37 Q5: NYC's wooden barrels
+13:44 Payoff
 
 Missed the last one? How Batteries Really Work: <link to Ep2>
 
