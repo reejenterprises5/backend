@@ -13,7 +13,7 @@
     "visuals": "done",
     "assembly": "done",
     "final_check": "done",
-    "delivered": "pending",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -29,7 +29,10 @@
       "at": "2026-11-29T06:14:29+00:00",
       "note": "Owner: Approved"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-11-29T21:11:59+00:00",
+      "note": "Owner: video good, uploaded to YouTube; optional polish fixes not applied"
+    }
   },
   "log": [
     {
@@ -171,7 +174,15 @@
     {
       "t": "2026-11-29T07:08:12+00:00",
       "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-11-29T21:11:59+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-11-29T21:11:59+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-11-29T07:08:12+00:00"
+  "updated": "2026-11-29T21:11:59+00:00"
 }
