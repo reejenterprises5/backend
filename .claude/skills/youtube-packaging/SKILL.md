@@ -38,7 +38,8 @@ Sources:
 ```
 
 ## Thumbnail image (if asked)
-Style: off-white background, one big expressive stickman, the orange spark,
+Style: off-white background, one big expressive stickman (from Episode 3: Ada, the
+`host` element - she is the channel's face, keep her recognisable), the orange spark,
 <= 3 bold words, readable at 160x90. Options: draw with `pipeline/stickman.py`
 (Canvas + draw functions, save a 1280x720 PNG), or Canva / vidIQ thumbnail tools
 if connected (these may spend credits -> ask the manager first). Score with

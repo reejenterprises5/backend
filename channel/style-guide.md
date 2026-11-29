@@ -3,6 +3,11 @@
 Living document - `pipeline-optimizer` updates it when lessons or analytics
 show something better.
 
+## Host (Episode 3 onward)
+- Permanent character **Ada** - nerdy stick woman, `host` element - explains every video.
+- Intro: hook first, then Ada's intro line. Outro chapter: payoff + Ada asks viewers to subscribe.
+- Details: `channel/character.md`, lines in `channel/character.json`, look in `channel/assets/host-model-sheet.png`.
+
 ## Story
 - **Open with the owner's 3-beat hook** (see `hook-examples.md`): "You've used X your whole life, but have you ever wondered...? Most people think..., but the reality is completely different."
 - Hook question in the first 10 seconds.

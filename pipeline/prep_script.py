@@ -16,7 +16,7 @@ import argparse
 import re
 import sys
 
-from common import PAUSES, episode_dir, save_json, log_event
+from common import CHANNEL, PAUSES, episode_dir, load_json, save_json, log_event
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -135,6 +135,26 @@ def parse(md: str):
     return title, paras
 
 
+def host_problems(ep, out) -> list[str]:
+    """From character.json's from_episode on, the host must do the intro and outro."""
+    char = load_json(CHANNEL / "character.json", {})
+    epno = load_json(ep / "state.json", {}).get("episode", 0)
+    if not char or not out or epno < char.get("from_episode", 10**9):
+        return []
+    probs = []
+    first_chapter = [p["text"].lower() for p in out if p["chapter"] == out[0]["chapter"]]
+    if not any(char["name"].lower() in t for t in first_chapter):
+        probs.append(f"intro: the host doesn't introduce herself in the first chapter - add the intro_line from channel/character.json")
+    last = out[-1]
+    if last["chapter"].strip().lower() != "outro":
+        probs.append("outro: the last chapter must be '## Outro' (payoff + outro_line from channel/character.json)")
+    outro_text = " ".join(p["text"].lower() for p in out if p["chapter"] == last["chapter"])
+    for w in char.get("outro_must_contain", []):
+        if w.lower() not in outro_text:
+            probs.append(f"outro: missing {w!r} - use the outro_line from channel/character.json")
+    return probs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
@@ -168,6 +188,7 @@ def main():
         out.append({"id": pid, "chapter": p["chapter"], "text": p["text"], "tts_text": tts,
                     "visual": p.get("visual", ""), "pause_after": pause})
 
+    problems += host_problems(ep, out)
     words = sum(len(p["tts_text"].split()) for p in out)
     save_json(ep / "script.json", {"title": title, "paragraphs": out, "word_count": words,
                                    "estimated_minutes": round(words / 150, 1)})

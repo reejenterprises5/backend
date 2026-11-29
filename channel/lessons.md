@@ -13,6 +13,11 @@ Newest first. `retrospective-coach` adds a section after every episode;
 - Kokoro is deterministic: retake a bad line by nudging speed or fixing the text, not by re-running.
 - Whisper writes numbers as digits - the voice checker converts them before comparing.
 
+## Host character (owner, 2026-11-28)
+- From Episode 3 every video is explained by **Ada**, a nerdy stick woman (`host`
+  element), with an intro after the hook and an outro asking viewers to subscribe.
+  Episodes 1-2 stay as they are. Rules: `channel/character.md`.
+
 ## Audience
 _(filled in from analytics)_
 
