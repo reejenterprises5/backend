@@ -3,11 +3,11 @@
   "topic": "how water towers keep city water pressure",
   "target_minutes": 15.0,
   "created": "2026-11-29T03:50:16+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-11-29T04:02:48+00:00",
+      "note": "Owner: channel name 'Behind the Walls'; delegated rest -> manager chose: intro sting with tagline 'Follow the spark' for every episode from ep03, all 5 questions, title 1, 18s hook OK, feet/psi spoken + metric on screen"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -38,7 +41,15 @@
     {
       "t": "2026-11-29T03:53:38+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-11-29T04:02:48+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-11-29T04:02:51+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-11-29T03:53:38+00:00"
+  "updated": "2026-11-29T04:02:51+00:00"
 }

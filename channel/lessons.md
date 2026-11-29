@@ -3,6 +3,11 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## Channel intro + episode structure (owner, 2026-11-29)
+- Channel name: **Behind the Walls**.
+- From Episode 3 on: cold-open hook -> "In this video we're going to answer N questions" (list 4-5 intriguing questions) -> ~5 s branded intro sting (stickman, "?" -> orange spark -> lightbulb, "Behind the Walls" writes on, tagline "Follow the spark.") -> one chapter per question in order -> outro asking to like, comment the next topic, and subscribe.
+- This replaces "no channel intro" in hook-examples.md. Hook may run ~18 s with the questions teaser.
+
 ## Hook rule (owner, 2026-11-28)
 - Every video opens: "You've used X your whole life, but have you ever wondered...? Most people think..., but the reality is completely different." See `channel/hook-examples.md`. Applies from Episode 2 on; Episode 1 unchanged.
 
