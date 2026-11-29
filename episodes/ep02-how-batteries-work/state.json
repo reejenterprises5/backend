@@ -12,8 +12,8 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
-    "delivered": "pending",
+    "final_check": "done",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -29,7 +29,10 @@
       "at": "2026-11-28T05:47:46+00:00",
       "note": "Owner: voice is good. Opening changed to hook formula; p001 re-recorded and passed QA"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-11-29T02:58:53+00:00",
+      "note": "Owner watched the final and uploaded it to YouTube themselves"
+    }
   },
   "log": [
     {
@@ -183,7 +186,19 @@
     {
       "t": "2026-11-28T13:47:36+00:00",
       "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-11-29T02:58:53+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-11-29T02:58:53+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-11-29T02:58:53+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-11-28T13:47:36+00:00"
+  "updated": "2026-11-29T02:58:53+00:00"
 }
