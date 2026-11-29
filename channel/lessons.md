@@ -23,6 +23,10 @@ Newest first. `retrospective-coach` adds a section after every episode;
   human-scale payoff number, number + famous name in the title, complete mini-story
   Shorts. Full notes: `channel/references/ref-001-louisiana-purchase-short.md`.
 
+## Reference: "Why They Put Tires on a Train" Short - 2026-11-29
+- Techniques: odd pairing in the title, a person with something to lose, a setback
+  before the twist, history-engineering oddities. Notes: `channel/references/ref-002-*`.
+
 ## Audience
 _(filled in from analytics)_
 
