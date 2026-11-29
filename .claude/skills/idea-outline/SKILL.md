@@ -5,7 +5,7 @@ description: Step 1 - how to turn a topic and target length into title options, 
 
 # Idea + outline (step 1)
 
-Inputs: topic, target minutes, owner notes. Read first: `channel/lessons.md`,
+Inputs: topic, target minutes, owner notes. Read first: `channel/references/*.md`, `channel/lessons.md`,
 `channel/ideas.md`, newest `channel/analytics/*.md`.
 
 ## Write `EP/01-outline.md`
@@ -29,10 +29,10 @@ See `channel/character.md`. Include the Outro (~0.25 min) in the chapter table.
 <object/character> - how it moves through the story
 
 ## Twist
-<surprising reframe, ~60-70% in>
+<surprising reframe, ~60-70% in - ideally a domino chain of 3-5 causes (channel/references/, T2)>
 
 ## Payoff
-<one line that answers the hook>
+<one line that answers the hook, with one human-scale number (T4)>
 
 ## Chapters
 | # | Chapter | Covers | Min |

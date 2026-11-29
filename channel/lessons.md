@@ -18,6 +18,11 @@ Newest first. `retrospective-coach` adds a section after every episode;
   element), with an intro after the hook and an outro asking viewers to subscribe.
   Episodes 1-2 stay as they are. Rules: `channel/character.md`.
 
+## Reference: Louisiana Purchase Short (19M views) - 2026-11-29
+- Techniques adopted: expectation flip, domino-chain twist, two sides with needs,
+  human-scale payoff number, number + famous name in the title, complete mini-story
+  Shorts. Full notes: `channel/references/ref-001-louisiana-purchase-short.md`.
+
 ## Audience
 _(filled in from analytics)_
 

@@ -50,6 +50,17 @@ Hook question -> follow one thing -> twist -> payoff that answers the hook
 Episodes 1-2 (before `from_episode`): end with one line of payoff + a soft call to
 action (max one sentence).
 
+## Storytelling techniques (from reference videos - `channel/references/`)
+- **Domino chain twist (T2):** explain the real cause as 3-5 linked steps ("and
+  because of that... so... which meant..."). One step per paragraph, so each can
+  get its own drawing.
+- **Two sides with needs (T3):** if people, objects or forces "want" something,
+  say what each one needs. It makes the ending feel obvious afterwards.
+- **Human-scale number (T4):** the payoff gets one number brought down to everyday
+  size: per person, per day, per acre, per second ("four cents an acre").
+- **Expectation flip (T1):** when it fits, the myth/reality beat sets up a small
+  expectation and the story delivers a much bigger (or smaller) truth.
+
 ## Length
 ~150 words per spoken minute. 10 min ~= 1,500 words.
 

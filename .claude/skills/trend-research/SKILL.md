@@ -17,3 +17,8 @@ Keep `channel/ideas.md` as a ranked table:
 | Rank | Working title | Hook question | One thing to follow | Scores (C/D/G/F/E) | Evidence |
 
 Top 3 get a short paragraph each. Remove ideas already made (check `episodes/`).
+
+## Owner's reference videos
+Read `channel/references/*.md`. Check the areas they point to (e.g. ref-001:
+history and geography "deals, borders, maps" Shorts get millions of views) for
+ideas that fit our "how does X really work" style, and mark them `ref-NNN` in Evidence.

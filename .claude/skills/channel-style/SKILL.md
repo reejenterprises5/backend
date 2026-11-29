@@ -35,3 +35,7 @@ lots of empty space; Ada (`host`) is the recurring character from Episode 3; not
 
 **Pacing:** ~150 words per minute. Longer pauses after questions (0.8 s) and at
 chapter changes (1.4 s). A new visual beat at least every 5-8 seconds.
+
+**Reference videos:** `channel/references/*.md` - outside videos the owner chose as
+examples, with the techniques we copy (story, titles, Shorts). Read them before
+outlines, scripts, packaging and Shorts. Copy techniques, never content.
