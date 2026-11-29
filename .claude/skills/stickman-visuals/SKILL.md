@@ -31,14 +31,15 @@ said.
 **Elements**
 | type | keys |
 |---|---|
-| stickman | x, y (feet), h (height, 250-450), pose: stand wave point_right point_left think cheer shrug sit walk; mood: smile/surprised/none; flip |
+| stickman | x, y (feet), h (height, 250-450), pose: stand wave point_right point_left think cheer shrug sit walk; mood: smile/surprised/none; flip; `from: [x,y]` slides in from there during `dur` (walk-ins) |
+| drop | the water-drop character (ep03 "Drip"): x, y (body centre), r, arms none/down/wave/up/relax/thumb/hold, legs, mood smile/surprised/worried/sweat/none, squash 0-1, color (accent); `path: [[x,y],...]` travels along it during `dur` (+ `trail: true` dashed orange trail); `anim: true` keeps waving/sweat animating |
 | spark | x, y, r, rays, pulse(bool), spin - the orange "thing we follow" |
-| text | text, x, y (centre), size (64), color (ink/accent/muted/#hex), underline |
+| text | text, x, y (centre), size (64), color (ink/accent/muted/#hex), underline; `write: true` writes on left-to-right over `dur` instead of fading |
 | label | like text, size 44, `to: [x,y]` draws a leader line |
 | arrow | from [x,y], to [x,y], color, width, head |
-| box | xy [x0,y0,x1,y1], label, size |
+| box | xy [x0,y0,x1,y1], label, size; `from: [x0,y0,x1,y1]` (+ `from_size`) moves/resizes from there during `dur` (card flips, slide into a corner) |
 | circle | x, y, r, label |
-| path | points [[x,y],...] drawn progressively (wires, paths, graphs) |
+| path | points [[x,y],...] drawn progressively (wires, paths, graphs); `dash: [on, off]` for dashed/dotted lines |
 | image | path, x, y, w (use sparingly; must match the style) |
 
 **Style rules:** off-white background, black ink, orange ONLY for the spark /

@@ -3,15 +3,15 @@
   "topic": "how water towers keep city water pressure",
   "target_minutes": 15.0,
   "created": "2026-11-29T03:50:16+00:00",
-  "step": "visuals",
+  "step": "assembly",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
-    "assembly": "pending",
+    "visuals": "done",
+    "assembly": "running",
     "final_check": "pending",
     "delivered": "pending",
     "cleaned": "pending"
@@ -127,7 +127,23 @@
     {
       "t": "2026-11-29T06:14:45+00:00",
       "msg": "timing built: 869.7s"
+    },
+    {
+      "t": "2026-11-29T06:56:28+00:00",
+      "msg": "render_scenes: 55 scenes rendered"
+    },
+    {
+      "t": "2026-11-29T06:56:53+00:00",
+      "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-11-29T06:57:33+00:00",
+      "msg": "render_scenes: 1 scenes rendered"
+    },
+    {
+      "t": "2026-11-29T06:58:21+00:00",
+      "msg": "step assembly -> running"
     }
   ],
-  "updated": "2026-11-29T06:14:45+00:00"
+  "updated": "2026-11-29T06:58:21+00:00"
 }

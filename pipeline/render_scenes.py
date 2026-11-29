@@ -66,6 +66,10 @@ def element_bbox(el):
     if t == "spark":
         r = el.get("r", 40)
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
+    if t == "drop":
+        r = el.get("r", 30)
+        x, y = el["path"][-1] if el.get("path") else (el["x"], el["y"])
+        return (x - r * 1.6, y - r * 1.9, x + r * 1.6, y + r * 1.6)
     if t == "circle":
         return (el["x"] - el["r"], el["y"] - el["r"], el["x"] + el["r"], el["y"] + el["r"])
     return None
@@ -121,7 +125,7 @@ def frame_state(els, t, seg, words):
         if "until" in el and t >= resolve_time(el["until"], seg, words):
             continue
         p = min(1.0, (t - a0) / el.get("dur", 0.5))
-        if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk":
+        if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk" or el.get("anim"):
             anim = True
         state.append((el, p))
     return state, anim
