@@ -1,0 +1,85 @@
+{
+  "checked": "2026-11-29T07:06:49+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 869.57s audio 869.67s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "869.57s vs plan 869.67s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 869.57s audio 869.67s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "869.57s vs plan 869.67s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 868.2s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "8 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.7 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_verdict": "PASS (minor polish notes)",
+  "claude_notes": [
+    "Contact sheet (8 tiles p003,p017,p025,p027,p032,p033,p049,p055): every tile shows the right scene for its VISUAL note and SAYS line; no black, frozen or cut-off frames.",
+    "Extra frames checked in work/frames/final-check/extra/: sting 84.3/85.5/87.3 s (stickman, ?, orange spark, bulb, 'Behind the Walls / Follow the spark' title, all as written); Q3 twist p038 552.5/557.5/563.5/565.8 s (battery icon appears, fills orange with Drip high at night, drains as taps open, 'charged = height' label) matches the words; p027 tall+narrow tank appears on cue; p055 thumbs-up/speech bubble/SUBSCRIBE all draw, Drip walks off by the last frame.",
+    "Burned subtitles sit in the bottom band below the ground line on every sampled frame; no overlap with labels or drawings; layout-issues.json is empty.",
+    "Captions: 'psi' fix confirmed (cues at 'one psi', 'forty to eighty psi', 'sixty-five psi'); no 'P S I' left.",
+    "Chapters.txt timestamps match timing.json chapter starts (Behind the Walls sting deliberately folded into Five questions).",
+    "Minor (optional fix, video-assembler/caption build, step 6): four one- or two-word cues flash very briefly: #14 'shower?' 0.30 s at 0:52, #22 'rooftops?' 0.39 s at 1:22, #58 'below it.' 0.71 s at 3:51, #156 'from below.' 0.72 s at 10:54. Merge them into the previous cue for readability.",
+    "Minor cosmetic: p012 (~2:05) the 'riser' label text touches the tower's right leg/cross-brace.",
+    "Minor: Q5 opening (p046, ~11:37-11:42) is a nearly empty frame (only card 5 and the ground line) for about 5 s while the question is read; the tower and house come in by ~11:43.",
+    "Claude cannot hear audio: the loudness number (-14.7 LUFS) is measured, but voice quality and sync by ear need the owner's final_watch."
+  ]
+}
