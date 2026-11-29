@@ -3,6 +3,11 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## Host character (owner, 2026-11-28)
+- From Episode 3 every video is explained by **Ada**, a nerdy stick woman (`host`
+  element), with an intro after the hook and an outro asking viewers to subscribe.
+  Episodes 1-2 stay as they are. Rules: `channel/character.md`.
+
 ## Hook rule (owner, 2026-11-28)
 - Every video opens: "You've used X your whole life, but have you ever wondered...? Most people think..., but the reality is completely different." See `channel/hook-examples.md`. Applies from Episode 2 on; Episode 1 unchanged.
 

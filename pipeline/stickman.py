@@ -125,13 +125,17 @@ def draw_stickman(cv: Canvas, el: dict, p: float, t: float):
     hip = (x, y - h * 0.45)
     neck = (x, y - h * 0.80)
     head_r = h * 0.1
-    cv.line([hip, neck], col, w)
-    cv.circle(x, neck[1] - head_r, head_r, col, w)
+    only = el.get("_only")  # "arms" = redraw just the arms (used by draw_host over the skirt)
     shoulder = (x, neck[1] + h * 0.05)
+    if only != "arms":
+        cv.line([hip, neck], col, w)
+        cv.circle(x, neck[1] - head_r, head_r, col, w)
     for up, low in (("lu", "ll"), ("ru", "rl")):
         elbow = _pt(shoulder, pose[up], h * 0.2)
         hand = _pt(elbow, pose[low], h * 0.2)
         cv.line([shoulder, elbow, hand], col, w)
+    if only == "arms":
+        return
     for leg in ("lleg", "rleg"):
         knee = _pt(hip, pose[leg], h * 0.23)
         foot = _pt(knee, pose[leg] * 0.6, h * 0.23)
@@ -239,7 +243,52 @@ def draw_image(cv: Canvas, el: dict, p: float, t: float):
     cv.img.paste(im, (int(cv.s(el["x"]) - im.width / 2), int(cv.s(el["y"]) - im.height / 2)), im)
 
 
-DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
+def draw_host(cv: Canvas, el: dict, p: float, t: float):
+    """The channel's permanent host (see channel/character.md): a nerdy stick woman -
+    big round glasses, hair in a bun with a pencil through it, A-line skirt.
+    Same keys as stickman (x, y, h, pose, mood, flip). Episode 3 onward."""
+    x, y, h = el["x"], el["y"], el.get("h", 360)
+    hs = h * (0.85 + 0.15 * ease(p))
+    col = el.get("color", "ink")
+    w = max(6, hs * 0.035)
+    neck_y = y - hs * 0.80
+    head_r = hs * 0.1
+    hy = neck_y - head_r
+    side = -1 if el.get("flip") else 1
+    # hair first (behind the head): a bun on top with a pencil through it, short side locks
+    bx, by, br = x - side * head_r * 0.35, hy - head_r * 1.05, head_r * 0.42
+    cv.line([(bx - side * br * 1.9, by + br * 0.9), (bx + side * br * 1.7, by - br * 1.3)], col, w * 0.7)
+    cv.circle(bx, by, br, col, w * 0.8, fill=col)
+    # body + limbs (plain stickman, face drawn below)
+    draw_stickman(cv, {**el, "face": False}, p, t)
+    cv.d.arc([cv.s(x - head_r), cv.s(hy - head_r), cv.s(x + head_r), cv.s(hy + head_r)], 180, 360,
+             fill=color(col), width=int(cv.s(w * 1.6)))  # thicker top of head = fringe
+    for dx in (-1, 1):  # side locks
+        cv.line([(x + dx * head_r * 0.98, hy - head_r * 0.1), (x + dx * head_r * 1.12, hy + head_r * 0.85)], col, w * 0.9)
+    # A-line skirt from the waist, filled with the background so it reads as clothing
+    waist, hem = y - hs * 0.60, y - hs * 0.38
+    tri = [(x - hs * 0.05, waist), (x + hs * 0.05, waist), (x + hs * 0.15, hem), (x - hs * 0.15, hem)]
+    cv.d.polygon([(cv.s(a), cv.s(b)) for a, b in tri], fill=color("bg"))
+    cv.line(tri + [tri[0]], col, w)
+    draw_stickman(cv, {**el, "_only": "arms"}, p, t)  # arms in front of the skirt
+    if h * 0.85 > 150:
+        # big round glasses with dot eyes inside
+        ex, ey, lr = head_r * 0.44, hy - head_r * 0.12, head_r * 0.38
+        for dx in (-ex, ex):
+            cv.circle(x + dx, ey, lr, col, w * 0.45)
+            cv.circle(x + dx, ey, hs * 0.004 + 1, col, w * 0.4, fill=col)
+        cv.line([(x - ex + lr, ey), (x + ex - lr, ey)], col, w * 0.45)
+        mood = el.get("mood", "smile")
+        my = hy + head_r * 0.5
+        m = head_r * 0.3
+        if mood == "smile":
+            cv.d.arc([cv.s(x - m), cv.s(my - m * 0.8), cv.s(x + m), cv.s(my + m * 0.4)], 20, 160,
+                     fill=color(col), width=int(cv.s(w * 0.5)))
+        elif mood == "surprised":
+            cv.circle(x, my, m * 0.35, col, w * 0.5)
+
+
+DRAW = {"stickman": draw_stickman, "host": draw_host, "spark": draw_spark, "text": draw_text, "label": draw_text,
         "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image}
 CONTINUOUS = {"spark"}  # always animating
 
@@ -264,6 +313,9 @@ def bounds(el: dict) -> tuple[float, float, float, float]:
     elif t == "stickman":
         h = el.get("h", 320)
         pts += [(el["x"] - h * 0.45, el["y"] - h), (el["x"] + h * 0.45, el["y"])]
+    elif t == "host":  # bun + pencil reach above the head
+        h = el.get("h", 360)
+        pts += [(el["x"] - h * 0.45, el["y"] - h * 1.13), (el["x"] + h * 0.45, el["y"])]
     elif t in ("spark", "circle"):
         r = el.get("r", 40)
         pts += [(el["x"] - r, el["y"] - r), (el["x"] + r, el["y"] + r)]

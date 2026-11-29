@@ -33,7 +33,7 @@ import sys
 
 from PIL import Image
 
-from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json, subtitle_box
+from common import CHANNEL, VIDEO, episode_dir, load_json, load_script, load_state, log_event, save_json, subtitle_box
 from stickman import CONTINUOUS, DRAW, ENTRANCES, H, SLIDE_DUR, W, Canvas, shifted, slide_offset, text_bbox
 
 FPS = VIDEO["fps"]
@@ -75,6 +75,9 @@ def element_bbox(el):
     if t == "stickman":
         h = el.get("h", 320)
         return (el["x"] - h * 0.3, el["y"] - h, el["x"] + h * 0.3, el["y"])
+    if t == "host":  # bun + pencil reach above the head
+        h = el.get("h", 360)
+        return (el["x"] - h * 0.3, el["y"] - h * 1.13, el["x"] + h * 0.3, el["y"])
     if t == "spark":
         r = el.get("r", 40)
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
@@ -126,6 +129,20 @@ def check_scene(pid, els, seg, words):
             issues.append(f"{pid}: overlap {e1['type']} {e1.get('text', e1.get('label', ''))!r} x "
                           f"{e2['type']} {e2.get('text', e2.get('label', ''))!r}")
     return issues
+
+
+def host_issues(ep, timing, scenes):
+    """From character.json's from_episode on, the host must be in the first and last scene."""
+    char = load_json(CHANNEL / "character.json", {})
+    if not char or load_state(ep).get("episode", 0) < char.get("from_episode", 10**9):
+        return []
+    out = []
+    segs = timing["segments"]
+    for seg in {segs[0]["id"]: 1, segs[-1]["id"]: 1}:
+        els = scenes.get(seg, {}).get("elements", [])
+        if not any(e["type"] == char.get("element", "host") for e in els):
+            out.append(f"{seg}: intro/outro scene without the host ({char['name']}) - add a 'host' element")
+    return out
 
 
 def inside(a, b):
@@ -211,6 +228,8 @@ def main():
             issues.append(f"{seg['id']}: no scene in scenes.json")
             continue
         issues += check_scene(seg["id"], scenes[seg["id"]]["elements"], seg, words[seg["id"]])
+
+    issues += host_issues(ep, timing, scenes)
 
     if a.check:
         frames = ep / "work" / "frames"

@@ -46,6 +46,7 @@ said.
 | type | keys |
 |---|---|
 | stickman | x, y (feet), h (height, 250-450), pose: stand wave point_right point_left think cheer shrug sit walk; mood: smile/surprised/none; flip |
+| host | **Ada, the channel host (Episode 3+)** - same keys/poses as stickman (h 200-420); nerdy stick woman with round glasses, bun + pencil, skirt. Must be in the first and last scene and in >= 1 scene per chapter. See `channel/character.md` |
 | spark | x, y, r, rays, pulse(bool), spin - the orange "thing we follow" |
 | text | text, x, y (centre), size (64), color (ink/accent/muted/#hex), underline |
 | label | like text, size 44, `to: [x,y]` draws a leader line |
@@ -76,8 +77,9 @@ list with `python3 pipeline/sfx.py cues EP` (needs `work/timing.json`).
 
 **Style rules:** off-white background, black ink, orange ONLY for the spark /
 the one key idea; <= 3 labels on screen; big empty space; one new visual beat
-every 5-8 s (split long paragraphs into several timed elements); keep a
-recurring stickman character across the episode for continuity.
+every 5-8 s (split long paragraphs into several timed elements); from Episode 3 the
+recurring character is the host Ada (`host` element) - use plain `stickman`s only for
+other people in the story; `--check` flags intro/outro scenes without her.
 
 ## 2. Check layout (fast) - repeat until 0 issues
 ```bash

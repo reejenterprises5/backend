@@ -1,0 +1,9 @@
+{
+  "name": "Ada",
+  "element": "host",
+  "from_episode": 3,
+  "look": "nerdy stick woman: big round glasses, hair in a bun with a pencil through it, short side locks, A-line skirt; black ink only (never orange - orange stays the spark)",
+  "intro_line": "I'm Ada, and today we're going to find out what's really going on.",
+  "outro_line": "If you like stuff like this, please subscribe and hit the like button, so you don't miss the next one. I'm Ada, and I'll see you next time.",
+  "outro_must_contain": ["subscribe"]
+}

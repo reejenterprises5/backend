@@ -21,6 +21,10 @@ Inputs: topic, target minutes, owner notes. Read first: `channel/lessons.md`,
 <spoken words, in the owner's 3-beat pattern from channel/hook-examples.md:
  familiar -> "have you ever wondered...?" -> "Most people think..., but the reality is completely different.">
 
+## Host intro / outro (Episode 3 onward)
+Ada's intro line after the hook, and a final `Outro` chapter (payoff + subscribe ask).
+See `channel/character.md`. Include the Outro (~0.25 min) in the chapter table.
+
 ## The one thing we follow
 <object/character> - how it moves through the story
 

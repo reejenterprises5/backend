@@ -36,8 +36,19 @@ Pause: 1.2        <- optional, seconds of silence after this paragraph
 The first paragraph MUST use the owner's hook pattern in `channel/hook-examples.md`
 (familiar -> "have you ever wondered...?" -> "Most people think..., but the reality is completely different.").
 Hook question -> follow one thing -> twist -> payoff that answers the hook
-(see `channel-style`). End with one line of payoff + a soft call to action
-(max one sentence).
+(see `channel-style`).
+
+**Episode 3 onward - host intro and outro** (`channel/character.md`):
+- Right after the hook, Ada introduces herself with `intro_line` from
+  `channel/character.json` (in the hook paragraph or the next one - never a short
+  standalone line). Visual: Ada waves.
+- The last chapter is `## Outro`: the payoff line, then `outro_line` from
+  `character.json` (the subscribe ask). Visual: Ada waves goodbye beside the spark.
+- Narration is in Ada's voice ("I", "let's") where it feels natural.
+- `prep_script.py` warns if the intro or outro is missing.
+
+Episodes 1-2 (before `from_episode`): end with one line of payoff + a soft call to
+action (max one sentence).
 
 ## Length
 ~150 words per spoken minute. 10 min ~= 1,500 words.

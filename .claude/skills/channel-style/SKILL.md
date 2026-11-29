@@ -9,6 +9,12 @@ Full guide: `channel/style-guide.md` (keep it updated as the channel evolves).
 
 **Format:** narrated explainer, ~10 min, one big question per episode.
 
+**Host (Episode 3 onward - owner's rule):** every video is explained by the same
+permanent character, **Ada**, a nerdy stick woman (round glasses, bun with a
+pencil, A-line skirt), drawn with the `host` scene element. She does the
+intro and the outro. Full rules: `channel/character.md`; name and lines:
+`channel/character.json`. Episodes 1-2 are not changed.
+
 **Opening (owner's rule):** every video opens with the 3-beat hook in `channel/hook-examples.md`: familiar thing ("You've used X your whole life") -> "but have you ever wondered...?" -> "Most people think..., but the reality is completely different."
 
 **Story structure (from Episode 1):**
@@ -20,12 +26,12 @@ Full guide: `channel/style-guide.md` (keep it updated as the channel evolves).
 
 **Voice:** Kokoro "af_heart" at speed 0.85 (the Episode 1 AI voice), friendly, talking to a friend.
 Short sentences. Second person ("you"). No filler intros ("Hey guys, welcome
-back"). No jargon without an immediate plain-words explanation.
+back") - from Episode 3 the only intro is Ada's one line after the hook. No jargon without an immediate plain-words explanation.
 
 **Visuals:** stickman drawings, black ink (#222222) on off-white (#F7F4EC),
 ONE accent colour - orange (#FF7A1A) - used for "the spark": the thing we're
 following / the key idea. Clean, sparse frames; at most ~3 labels on screen;
-lots of empty space; nothing in the bottom 140 px (subtitles).
+lots of empty space; Ada (`host`) is the recurring character from Episode 3; nothing in the bottom 140 px (subtitles).
 
 **Sound effects:** a few soft, tasteful effects under the voice (whoosh for a sliding diagram, pop for a label, ding for the spark / key reveal), about 18 dB below speech and sparse (about 2-6 a minute). They support the words and never compete with them.
 
