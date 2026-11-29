@@ -7,7 +7,7 @@
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "running",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -57,7 +57,15 @@
     {
       "t": "2026-11-29T04:06:57+00:00",
       "msg": "prep_script: 55 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-29T04:10:34+00:00",
+      "msg": "prep_script: 55 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-29T04:10:37+00:00",
+      "msg": "step script -> done"
     }
   ],
-  "updated": "2026-11-29T04:06:57+00:00"
+  "updated": "2026-11-29T04:10:37+00:00"
 }

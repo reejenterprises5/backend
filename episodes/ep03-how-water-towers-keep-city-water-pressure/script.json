@@ -140,8 +140,8 @@
     {
       "id": "p018",
       "chapter": "Q1: No pump. So what pushes?",
-      "text": "That's why water towers stand on tall legs, and why they're so often built on the highest hill in town. Every extra foot of height is free pressure for every home below it.",
-      "tts_text": "That's why water towers stand on tall legs, and why they're so often built on the highest hill in town. Every extra foot of height is free pressure for every home below it.",
+      "text": "That's why water towers stand on tall legs, and why they're so often built on the highest hill in town. Every extra foot of height means more pressure for every home below it.",
+      "tts_text": "That's why water towers stand on tall legs, and why they're so often built on the highest hill in town. Every extra foot of height means more pressure for every home below it.",
       "visual": "Beat 1: a tower on a hilltop above a small town in a valley. Beat 2: little orange arrows run down from the tower to every house. Beat 3: the tower's legs stretch taller, label \"height = pressure\".",
       "pause_after": 0.35
     },
@@ -220,8 +220,8 @@
     {
       "id": "p028",
       "chapter": "Q2: Fuller = stronger shower? And why golf balls?",
-      "text": "That's where the famous shapes come from. The golf ball, the mushroom, the wide bowl on a single fat column. Rounded shapes are also strong, and a sphere holds the most water for the least amount of steel. Wide, rounded, and up high. That's the whole design.",
-      "tts_text": "That's where the famous shapes come from. The golf ball, the mushroom, the wide bowl on a single fat column. Rounded shapes are also strong, and a sphere holds the most water for the least amount of steel. Wide, rounded, and up high. That's the whole design.",
+      "text": "That's where the famous shapes come from. The golf ball, the mushroom, the wide bowl on a single fat column. Rounded shapes are also strong, and a sphere wraps the most water in the least surface, so it needs less steel. Wide, rounded, and up high. That's the whole design.",
+      "tts_text": "That's where the famous shapes come from. The golf ball, the mushroom, the wide bowl on a single fat column. Rounded shapes are also strong, and a sphere wraps the most water in the least surface, so it needs less steel. Wide, rounded, and up high. That's the whole design.",
       "visual": "Beat 1: three tower silhouettes in a row, labelled \"sphere\", \"mushroom\" and \"fluted column\". Beat 2: the sphere gets a small note \"most volume, least surface\". Beat 3: all three shrink to icons above the words \"wide + high\", underlined in orange.",
       "pause_after": 0.35
     },
@@ -284,8 +284,8 @@
     {
       "id": "p036",
       "chapter": "Q3: Why not just pump straight to your tap?",
-      "text": "Fourth, fires. In many towers, part of the water is held back as a reserve for the fire hydrants, so firefighters can count on it in an emergency. And fifth, the tower smooths things out. It soaks up sudden jolts and swings in pressure, so your taps get a steadier supply.",
-      "tts_text": "Fourth, fires. In many towers, part of the water is held back as a reserve for the fire hydrants, so firefighters can count on it in an emergency. And fifth, the tower smooths things out. It soaks up sudden jolts and swings in pressure, so your taps get a steadier supply.",
+      "text": "Fourth, fires. In many towers, part of the water is held back as a reserve for the fire hydrants, so firefighters can count on it in an emergency. And fifth, the tower smooths things out. As pumps switch on and off and demand rises and falls, it evens out the swings in pressure, so your taps get a steadier supply.",
+      "tts_text": "Fourth, fires. In many towers, part of the water is held back as a reserve for the fire hydrants, so firefighters can count on it in an emergency. And fifth, the tower smooths things out. As pumps switch on and off and demand rises and falls, it evens out the swings in pressure, so your taps get a steadier supply.",
       "visual": "Beat 1: a fire truck at a hydrant; the bottom of the tank is shaded and labelled \"fire reserve\". Beat 2: a wiggly pressure line runs towards the tower. Beat 3: the wiggles flatten into a smooth line as they pass the tower.",
       "pause_after": 0.35
     },
@@ -442,6 +442,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 2335,
+  "word_count": 2347,
   "estimated_minutes": 15.6
 }

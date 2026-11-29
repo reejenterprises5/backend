@@ -60,7 +60,7 @@ Visual: Beat 1: a thin square column of water beside a ruler, labels "1 sq in" a
 Most homes want somewhere around forty to eighty P S I. So the water's surface usually sits roughly a hundred to a hundred and eighty feet above the taps it serves. Water sitting a hundred and fifty feet up gives you about sixty-five P S I.
 Visual: Beat 1: a pressure gauge with a shaded band "40-80 psi (about 275-550 kPa)". Beat 2: a tower beside a house with a height arrow "about 100-180 ft (30-55 m)". Beat 3: the gauge needle settles in the band, label "150 ft (46 m) = about 65 psi".
 
-That's why water towers stand on tall legs, and why they're so often built on the highest hill in town. Every extra foot of height is free pressure for every home below it.
+That's why water towers stand on tall legs, and why they're so often built on the highest hill in town. Every extra foot of height means more pressure for every home below it.
 Visual: Beat 1: a tower on a hilltop above a small town in a valley. Beat 2: little orange arrows run down from the tower to every house. Beat 3: the tower's legs stretch taller, label "height = pressure".
 
 If that sounds familiar, it should. In our battery episode, I said voltage is like a cliff, and the higher the cliff, the bigger the push. Today, the cliff is real. It's made of water, and Drip is standing on the edge.
@@ -91,7 +91,7 @@ Visual: Beat 1: Drip floats on the water surface in the bowl. Beat 2: the level 
 Their answer is the shape. Make the bowl wide and shallow. Then even a big morning rush usually drops the level by only a few feet, and your shower barely changes. A tall, narrow tank would lose height much faster, and you'd feel the difference.
 Visual: Beat 1: a wide shallow bowl and a tall narrow tank holding the same amount of water. Beat 2: the same amount drains from both; the wide bowl dips a little, the narrow tank plunges. Beat 3: Drip in the wide bowl, still comfortably high.
 
-That's where the famous shapes come from. The golf ball, the mushroom, the wide bowl on a single fat column. Rounded shapes are also strong, and a sphere holds the most water for the least amount of steel. Wide, rounded, and up high. That's the whole design.
+That's where the famous shapes come from. The golf ball, the mushroom, the wide bowl on a single fat column. Rounded shapes are also strong, and a sphere wraps the most water in the least surface, so it needs less steel. Wide, rounded, and up high. That's the whole design.
 Visual: Beat 1: three tower silhouettes in a row, labelled "sphere", "mushroom" and "fluted column". Beat 2: the sphere gets a small note "most volume, least surface". Beat 3: all three shrink to icons above the words "wide + high", underlined in orange.
 
 So what happens when the tank does run low, say on a hot day when the whole town is watering lawns? The pressure sags. And the first people to notice are the ones closest to the water's surface, the homes on high ground and the top floors of tall buildings.
@@ -116,7 +116,7 @@ Visual: Beat 1: a giant pump, bigger than the houses, mostly asleep with a "Zzz"
 The second reason is cost. Pumping at night, when demand is low, often means cheaper electricity, and it leaves the daytime to the tower. Third, power cuts. If the electricity goes out, the tower can keep water flowing for hours, because gravity doesn't need any power at all.
 Visual: Beat 1: a moon next to a price tag labelled "cheaper at night". Beat 2: a power line snaps and the town's windows go dark. Beat 3: the tower still sends orange arrows to every tap, label "no power needed".
 
-Fourth, fires. In many towers, part of the water is held back as a reserve for the fire hydrants, so firefighters can count on it in an emergency. And fifth, the tower smooths things out. It soaks up sudden jolts and swings in pressure, so your taps get a steadier supply.
+Fourth, fires. In many towers, part of the water is held back as a reserve for the fire hydrants, so firefighters can count on it in an emergency. And fifth, the tower smooths things out. As pumps switch on and off and demand rises and falls, it evens out the swings in pressure, so your taps get a steadier supply.
 Visual: Beat 1: a fire truck at a hydrant; the bottom of the tank is shaded and labelled "fire reserve". Beat 2: a wiggly pressure line runs towards the tower. Beat 3: the wiggles flatten into a smooth line as they pass the tower.
 
 Now look at what the tower is really doing. At night, the pumps lift water up and store it there. During the day, the town lets it back down, just by opening taps. Lifting at night, spending all day. Doesn't that sound like something we've met before?
