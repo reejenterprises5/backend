@@ -11,7 +11,15 @@ python3 pipeline/final_check.py EP          # exit 0 = all automated checks pass
 ```
 Checks: all deliverables exist; video and audio lengths match (<0.15 s) and
 match the timing plan (<0.5 s); last caption ends inside the video; chapters
-start at 0:00 and there are >= 3; loudness -14 LUFS (+-2).
+start at 0:00 and there are >= 3; loudness -14 LUFS (+-2), measured with the
+sound effects mixed in; `work/sfx_cues.json` exists.
+
+**Sound effects:** skim `work/sfx_cues.json`. Are there few cues (about 2-6 a
+minute)? Is each at a moment worth marking? Is `mix.peak_dbfs` below -1?
+Claude cannot hear them, so taste and level are checked by the owner's final
+watch. Ask the owner to say if any effect is too loud, too frequent or
+distracting. Fix that in `channel/sfx/config.json` (`volume_db`,
+`min_gap_s`, `max_per_scene`) or with per-element `sfx`, then re-assemble.
 
 ## Visual check (you do this)
 Read `EP/work/frames/final-check/final-contact-sheet.png`. For each tile:

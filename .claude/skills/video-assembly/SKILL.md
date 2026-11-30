@@ -15,6 +15,16 @@ What it does:
 1. Narration track: each voice line placed at its planned time, pauses from the
    script (0.35 s default, 0.8 s after questions, 1.4 s at chapter changes),
    normalized to -14 LUFS.
+1b. Sound effects (`pipeline/sfx.py`): cues derived from `scenes.json`
+   (see stickman-visuals), placed at segment start + element time (so the
+   lead-in and every pause are included), and mixed under the voice. Each
+   effect's loudest 100 ms sits `volume_db` (-18) below the average speech
+   level; overall loudness stays at -14 LUFS. Both videos get this track.
+   The cue list (kept and dropped, with reasons, plus mix levels) is in
+   `work/sfx_cues.json`. Settings are in `channel/sfx/config.json`: `enabled`,
+   `volume_db`, `min_gap_s`, `max_per_scene`, `trim_db`, `auto`. Use
+   `--no-sfx` for a version without them. The sounds are made by code:
+   `python3 pipeline/sfx.py make` regenerates `channel/sfx/*.wav`.
 2. Picture: scene clips concatenated (stream copy - they're already timed).
 3. `final/captions.srt` from the script text (not the TTS text), max 2 lines of 42 chars.
 4. `final/episode-no-subs.mp4` (clean version) and `final/episode.mp4` (subtitles burned in).

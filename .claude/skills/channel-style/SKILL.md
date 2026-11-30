@@ -27,5 +27,7 @@ ONE accent colour - orange (#FF7A1A) - used for "the spark": the thing we're
 following / the key idea. Clean, sparse frames; at most ~3 labels on screen;
 lots of empty space; nothing in the bottom 140 px (subtitles).
 
+**Sound effects:** a few soft, tasteful effects under the voice (whoosh for a sliding diagram, pop for a label, ding for the spark / key reveal), about 18 dB below speech and sparse (about 2-6 a minute). They support the words and never compete with them.
+
 **Pacing:** ~150 words per minute. Longer pauses after questions (0.8 s) and at
 chapter changes (1.4 s). A new visual beat at least every 5-8 seconds.

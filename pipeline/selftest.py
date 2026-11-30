@@ -124,6 +124,25 @@ def test_sfx():
     expect([c["t"] for c in res2["cues"] if c["scene"] == "p002"] == [8.1, 9.9, 11.4],
            "a 1 s longer pause shifts p002 cues by 1 s")
     expect(sfx.derive_cues(timing, scenes, words, dict(cfg, enabled=False))["enabled"] is False, "enabled flag carried")
+    # faked motion (ep03): a blink re-shown at successive positions is one entrance, not 6
+    seg1 = {"id": "p001", "start": 0.0, "speech_start": 0.0, "speech": 12.0, "end": 12.0, "duration": 12.0}
+    blink = [{"type": "spark", "x": 100 + 150 * k, "y": 500, "r": 24, "at": round(2 + 0.25 * k, 2),
+              "until": round(2.25 + 0.25 * k, 2)} for k in range(6)]
+    hop = [{"type": "spark", "x": 1100, "y": 200 + 220 * k, "r": 26, "at": 6.0 + 2.4 * k,
+            "until": 5.6 + 2.4 * (k + 1)} for k in range(2)]                   # 0.4 s handoff gaps
+    twins = [{"type": "label", "text": "fish", "x": 300 + 200 * k, "y": 300, "at": 11.0} for k in range(2)]
+    one = {"total": 12.0, "segments": [seg1]}
+    big = dict(cfg, max_per_scene=99, min_gap_s=0.1)
+    els = blink + hop + twins
+    r = sfx.derive_cues(one, {"p001": {"elements": els}}, {"p001": 20}, big)
+    expect([c["element"] for c in r["cues"]] == [0, 6, 8],
+           f"stepping blink / handoff spark / duplicate labels -> 1 cue each: {[c['element'] for c in r['cues']]}")
+    els2 = [{"type": "label", "text": "a", "x": 300, "y": 300, "at": 1.0},
+            {"type": "label", "text": "b", "x": 300, "y": 500, "at": 1.2},                 # different text
+            {"type": "spark", "x": 900, "y": 400, "r": 24, "at": 2.0, "until": 3.0},
+            {"type": "spark", "x": 900, "y": 400, "r": 24, "at": 5.0}]                    # back 2 s later
+    r = sfx.derive_cues(one, {"p001": {"elements": els2}}, {"p001": 20}, big)
+    expect([c["element"] for c in r["cues"]] == [0, 1, 2, 3], "different text, or a re-show after 2 s, still cue")
     # layout check knows the new fields
     seg = {"start": 0, "speech_start": 0, "speech": 3, "duration": 3}
     iss = check_scene("p903", [{"type": "box", "xy": [200, 200, 600, 500], "enter": "slide-sideways"},

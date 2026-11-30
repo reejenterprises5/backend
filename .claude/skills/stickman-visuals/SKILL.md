@@ -55,6 +55,25 @@ said.
 | path | points [[x,y],...] drawn progressively (wires, paths, graphs) |
 | image | path, x, y, w (use sparingly; must match the style) |
 
+**Any element** can also take:
+| key | meaning |
+|---|---|
+| `enter` | `"slide-left"` / `"slide-right"` / `"slide-up"` / `"slide-down"` = slides in already drawn, moving in that direction, from just off-frame, eased, 0.4 s (`enter_dur` to change). So `slide-left` comes in from the RIGHT edge. Clearer aliases: `"from-left"`, `"from-right"`, `"from-top"`, `"from-bottom"` (the edge it comes from). Without `enter`, elements draw in as before. |
+| `sfx` | sound effect for this element's entrance: `"whoosh"`, `"pop"`, `"ding"`, `"thud"`, `"scribble"`, or `"none"` to silence an automatic one. |
+
+**Slides and sound effects.** Use a slide for a whole diagram or panel arriving
+(e.g. a box with its contents, a map), not for single labels. Sound effects
+come automatically from `pipeline/sfx.py`: slide = whoosh, spark / orange or
+underlined text = ding, text and labels = pop. Paths, circles, boxes, arrows
+and stickmen get no automatic sound, so dashed lines and drawings stay silent.
+A shape re-shown at new positions (faked motion), or identical copies, counts
+as one entrance. Effects are rate-limited: at most 1 automatic cue per scene
+and none within 1.5 s of another (Ep03 about 3-4 per minute). Keep them sparse.
+Use `sfx` only for moments that really earn a sound, e.g. `"thud"` when a
+cable hits the seabed, and `"none"` on anything that would distract from the
+words. Explicit `sfx` cues are always kept, so don't pile them up. Check the
+list with `python3 pipeline/sfx.py cues EP` (needs `work/timing.json`).
+
 **Style rules:** off-white background, black ink, orange ONLY for the spark /
 the one key idea; <= 3 labels on screen; big empty space; one new visual beat
 every 5-8 s (split long paragraphs into several timed elements); keep a
@@ -64,7 +83,8 @@ recurring stickman character across the episode for continuity.
 ```bash
 python3 pipeline/render_scenes.py EP --check
 ```
-Fix every ISSUE (overlaps, edges, elements appearing after the scene ends).
+Fix every ISSUE (overlaps, edges, elements appearing after the scene ends,
+unknown `enter` / `sfx` names).
 Then **Read `work/frames/contact-sheet-*.png` and look**: does each frame match
 its Visual note? readable? balanced? Fix and re-check.
 

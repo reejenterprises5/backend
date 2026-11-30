@@ -19,11 +19,16 @@ Cues (auto, from element entrances; per-element `sfx: "<name>"` / `"none"` overr
       or underlined               -> ding     (3)
     text                          -> pop      (2)
     label                         -> pop      (1)
-    anything else, and any element already on screen at the scene's first
-    frame (it arrives with the cut)  -> no auto cue
+    no auto cue: other types (path, circle, box, arrow, stickman - so dashed
+    lines drawn dash by dash stay silent); anything on screen at the scene's
+    first frame (it arrives with the cut); and "continuations" - an element whose
+    identical sibling (same type/text/size/r/colour) was on screen in the 0.6 s
+    before it appears (motion faked by re-showing a shape at new positions,
+    e.g. the blink stepping along a cable, or duplicate copies).
 Sparse by design: auto cues are kept in priority order only if no kept cue is
-within `min_gap_s`, and at most `max_per_scene` auto cues per scene. Explicit
-`sfx` overrides are always kept.
+within `min_gap_s`, and at most `max_per_scene` (default 1) auto cues per scene.
+Explicit `sfx` overrides are always kept and do not use up the scene's quota.
+Ep03 (53 scenes, 15 min): ~3.4 cues/min with the defaults.
 
 Settings: channel/sfx/config.json (enabled, volume_db, min_gap_s, max_per_scene,
 trim_db, auto). volume_db = level of each effect's loudest 100 ms relative to
@@ -50,7 +55,7 @@ DEFAULTS = {
     "enabled": True,
     "volume_db": -18.0,
     "min_gap_s": 1.5,
-    "max_per_scene": 2,
+    "max_per_scene": 1,
     "trim_db": {"whoosh": 0.0, "pop": 0.0, "ding": -2.0, "thud": 0.0, "scribble": -3.0},
     "auto": {"slide": "whoosh", "spark": "ding", "highlight": "ding", "text": "pop", "label": "pop"},
 }
@@ -215,6 +220,40 @@ def auto_kind(el: dict) -> str | None:
     return None
 
 
+CONTINUATION_S = 0.6
+
+
+def shape_key(el: dict) -> tuple:
+    """Elements with the same key are 'the same thing' (used to spot faked motion)."""
+    return (el.get("type"), el.get("text", el.get("label")), el.get("r"), el.get("size"), el.get("h"),
+            el.get("color"))
+
+
+def continuations(els: list, seg: dict, words: int) -> set:
+    """Indexes of elements that continue an identical sibling rather than enter: motion faked
+    by re-showing the same shape at successive positions (a blink stepping along a cable, a
+    moving fish), or identical copies appearing together. A sibling counts if it was on screen
+    at any point in the CONTINUATION_S before this element appears."""
+    from render_scenes import resolve_time
+    span = []
+    for el in els:
+        a0 = resolve_time(el.get("at"), seg, words)
+        a1 = resolve_time(el["until"], seg, words) if "until" in el else float("inf")
+        span.append((a0, a1))
+    out = set()
+    for i, el in enumerate(els):
+        k, (a0, _) = shape_key(el), span[i]
+        for j, other in enumerate(els):
+            if j == i or shape_key(other) != k:
+                continue
+            b0, b1 = span[j]
+            earlier = b0 < a0 or (b0 == a0 and j < i)
+            if earlier and b1 >= a0 - CONTINUATION_S:  # still on screen, or left < 0.6 s ago
+                out.add(i)
+                break
+    return out
+
+
 def derive_cues(timing: dict, scenes: dict, words: dict, cfg: dict | None = None) -> dict:
     """Pick sparse SFX cues from element entrances. Times are absolute (seconds in the
     final video): segment start (which already includes every earlier pause) + the
@@ -224,7 +263,9 @@ def derive_cues(timing: dict, scenes: dict, words: dict, cfg: dict | None = None
     cands = []
     for seg in timing["segments"]:
         pid = seg["id"]
-        for i, el in enumerate(scenes.get(pid, {}).get("elements", [])):
+        els = scenes.get(pid, {}).get("elements", [])
+        cont = continuations(els, seg, words.get(pid, 1))
+        for i, el in enumerate(els):
             rel = resolve_time(el.get("at"), seg, words.get(pid, 1))
             if rel >= seg["duration"]:
                 continue
@@ -241,6 +282,8 @@ def derive_cues(timing: dict, scenes: dict, words: dict, cfg: dict | None = None
                 continue
             if kind != "slide" and rel <= 0.05:
                 continue  # already on screen when the scene cuts in: arrives with the cut, not an entrance
+            if i in cont:
+                continue  # same shape re-shown (faked motion / duplicate): not a new entrance
             cands.append(dict(base, sound=sound, why=f"auto: {kind}", prio=AUTO_PRIORITY[kind]))
     gap, per_scene = float(cfg["min_gap_s"]), int(cfg.get("max_per_scene") or 10 ** 6)
     kept, dropped, count = [], [], {}
