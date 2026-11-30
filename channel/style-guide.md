@@ -22,5 +22,11 @@ show something better.
 - Sparse frames, max ~3 labels, nothing in the bottom 140 px (subtitles).
 - A new visual beat every 5-8 seconds; things appear when they're said.
 
+## Sound
+- **Sound effects yes, music never** (owner, 2026-11-30: videos felt hard to watch for long). No songs, melodic beds or tonal loops.
+- Subtle, event-synced effects on every episode: paper whoosh on scene changes, a longer swish on chapter changes, soft pop/tick when dots and labels appear, pencil/marker scribble while lines draw, a stronger "reveal" accent for sparks, MYTH stamps and big orange text.
+- Narration always dominant: effects about 25 dB under the voice in pauses and ~31 dB under while it speaks (sidechain ducking); a very quiet room tone (~35 dB under) fills the gaps.
+- All sounds are synthesised locally from noise (`pipeline/sfx_library.py`); levels in `channel/sfx/config.json`.
+
 ## Deliverables
 - episode.mp4 (burned subtitles), episode-no-subs.mp4, captions.srt, chapters.txt.

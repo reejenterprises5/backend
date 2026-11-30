@@ -8,6 +8,11 @@ Outputs in final/:
     chapters.txt          chapter timestamps for the description
     script.md             the approved script (kept with the final version)
 
+Sound: narration + background sound effects (NO music - owner rule). sfx.py
+builds work/renders/sfx.wav from scenes.json; it is ducked under the voice
+(sidechain) and mixed with a very quiet room tone. Levels: channel/sfx/config.json.
+--no-sfx = narration only (debug; final_check fails if sfx is enabled in config).
+
 HEAVY JOB: run through pipeline/heavy.sh.
 """
 import argparse
@@ -20,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
-from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, srt_ts, voice_path
+from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, save_json, srt_ts, voice_path
 
 SR = 48000
 
@@ -72,6 +77,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--skip-burn", action="store_true")
+    ap.add_argument("--no-sfx", action="store_true", help="narration only, no sound effects / ambience")
+    ap.add_argument("--no-ambience", action="store_true", help="sound effects without the room-tone bed")
     a = ap.parse_args()
     ep = episode_dir(a.episode)
     script = load_script(ep)
@@ -87,6 +94,19 @@ def main():
     # 1. narration with the pauses baked in
     narration = renders / "narration.wav"
     build_narration(ep, timing, narration)
+
+    # 1b. sound effects (ducked under the voice) + quiet room tone -> mix.wav
+    import sfx
+    cfg = sfx.config()
+    audio, mixinfo = narration, {"sfx": False, "reason": "--no-sfx" if a.no_sfx else "disabled in config"}
+    if cfg["enabled"] and not a.no_sfx:
+        amb = cfg["ambience"] and not a.no_ambience
+        stats = sfx.build(ep, ambience=amb)
+        audio = renders / "mix.wav"
+        levels = sfx.mix(narration, renders / "sfx.wav", renders / "ambience.wav" if amb else None, audio, cfg)
+        mixinfo = {"sfx": True, "ambience": amb, "events": stats, "levels": levels}
+        print("mix levels:", levels)
+    save_json(renders / "mix.json", mixinfo)
 
     # 2. picture: concat scenes (all same codec/size/fps -> stream copy)
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as lst:
@@ -108,7 +128,7 @@ def main():
 
     # 4. clean version
     clean = final / "episode-no-subs.mp4"
-    run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", narration, "-map", "0:v", "-map", "1:a",
+    run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", audio, "-map", "0:v", "-map", "1:a",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", clean])
 
     # 5. burned-in subtitles

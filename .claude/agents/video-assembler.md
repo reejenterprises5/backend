@@ -13,4 +13,9 @@ You handle **step 6: assemble the video**. Follow the `video-assembly` skill.
 Run `pipeline/heavy.sh python3 pipeline/assemble.py EP`. Resolve any WARN
 (e.g. chapters under 10 seconds: tell the manager which chapters to merge or
 add a `Pause:` line in the script - do not silently change content).
-Report the list of files in `EP/final/` with sizes and durations.
+Every episode gets background sound effects (never music): assemble.py builds
+them with `pipeline/sfx.py` and ducks them under the voice. Do not use
+`--no-sfx` for a deliverable. Report the list of files in `EP/final/` with sizes
+and durations, plus the sound numbers from `EP/work/renders/mix.json`
+(effects per minute, dB under the voice while speaking / in pauses). You can't
+hear audio - say so; the owner's final watch judges the sound.

@@ -11,7 +11,9 @@ python3 pipeline/final_check.py EP          # exit 0 = all automated checks pass
 ```
 Checks: all deliverables exist; video and audio lengths match (<0.15 s) and
 match the timing plan (<0.5 s); last caption ends inside the video; chapters
-start at 0:00 and there are >= 3; loudness -14 LUFS (+-2).
+start at 0:00 and there are >= 3; loudness -14 LUFS (+-2); the background
+sound-effects track was mixed in (`work/renders/mix.json`, when enabled in
+`channel/sfx/config.json`) and sits >= 18 dB under the voice while it speaks.
 
 ## Visual check (you do this)
 Read `EP/work/frames/final-check/final-contact-sheet.png`. For each tile:

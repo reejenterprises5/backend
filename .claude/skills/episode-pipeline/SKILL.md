@@ -25,7 +25,7 @@ If `setup` isn't done in this environment, run `setup-engineer` first.
 | 3 | Voiceover (Kokoro af_heart, a few min) | voiceover-producer | `work/voice/pNNN.wav` | - |
 | 4 | Voice check (~15 min) | voice-qa-inspector | `work/voice/qa.json`, `preview.mp3` | **voice_preview** |
 | 5 | Visuals (~1-2 h) | visual-artist | `work/timing.json`, `scenes.json`, `work/renders/scenes/` | - |
-| 6 | Assembly (~20 min) | video-assembler | `final/*` | - |
+| 6 | Assembly (~20 min) | video-assembler | `final/*` (narration + background sound effects, never music) | - |
 | 7 | Final check + delivery | final-qa-inspector -> delivery-manager (+ packaging-specialist) | `final/qa-report.json`, pushed | **final_watch** |
 | after | Improve | retrospective-coach -> pipeline-optimizer; later performance-analyst, audience-listener, trend-scout | `channel/*` | - |
 | after | Cleanup | asset-cleaner | only `final/` + `state.json` remain | - |

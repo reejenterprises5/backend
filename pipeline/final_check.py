@@ -2,7 +2,9 @@
 """Step 7: automated final check. Writes final/qa-report.json.
 
 Checks: video/audio lengths match, length matches the timing plan, captions
-end inside the video, chapters valid, loudness near -14 LUFS, and extracts
+end inside the video, chapters valid, loudness near -14 LUFS, the sound-effects
+track was mixed in (if enabled in channel/sfx/config.json) and stays well under
+the narration, and extracts
 sample frames (with the words that should be spoken there) for a visual check.
 Claude cannot hear audio: the owner's single watch-through is the final check.
 """
@@ -11,6 +13,7 @@ import random
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 from PIL import Image, ImageDraw
 
@@ -63,6 +66,19 @@ def main():
     if (final / "episode.mp4").exists():
         lufs = loudness(final / "episode.mp4")
         check("loudness about -14 LUFS", lufs is not None and -16.5 <= lufs <= -12.5, f"{lufs} LUFS")
+
+    # background sound effects (owner rule: sound effects yes, music never)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import sfx
+    if sfx.config()["enabled"]:
+        mix = load_json(ep / "work" / "renders" / "mix.json", {})
+        check("sfx track exists", (ep / "work" / "renders" / "sfx.wav").exists() and mix.get("sfx"),
+              "" if mix.get("sfx") else f"assembled without sfx ({mix.get('reason', 'no mix.json')}) - re-run assemble.py")
+        lv = mix.get("levels", {})
+        below = lv.get("sfx_under_voice_db_speaking")
+        check("narration dominant over sfx (>= 18 dB while speaking)", below is not None and below >= 18,
+              f"sfx {below} dB under voice while speaking, {lv.get('sfx_under_voice_db_pause')} dB in pauses, "
+              f"{mix.get('events', {}).get('per_minute')} effects/min")
 
     # sample frames for Claude to look at: does the picture match the words?
     by_id = {p["id"]: p for p in script["paragraphs"]}

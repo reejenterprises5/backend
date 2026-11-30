@@ -16,5 +16,9 @@ tile: does the picture match its VISUAL note and the SAYS text, are subtitles
 readable and not covering the drawing, any glitches? Set
 `frames_reviewed_by_claude` to true in `final/qa-report.json` and add your notes.
 
+The check also confirms the background sound-effects track was mixed in and
+stays well under the voice (numbers from `work/renders/mix.json`); quote those
+numbers in your notes.
+
 Return PASS/FAIL with reasons. Remind the manager: you can't hear audio, so the
 owner must watch once before posting (`final_watch` gate).
