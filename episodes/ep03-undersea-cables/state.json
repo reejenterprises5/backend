@@ -3,11 +3,11 @@
   "topic": "the brutal engineering of how undersea cables keep the global internet alive",
   "target_minutes": 15.0,
   "created": "2026-11-30T03:52:13+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-11-30T04:33:29+00:00",
+      "note": "Approved as is, title 1: How Undersea Cables Really Keep the Internet Alive"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -34,7 +37,15 @@
     {
       "t": "2026-11-30T03:54:53+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-11-30T04:33:29+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-11-30T04:33:29+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-11-30T03:54:53+00:00"
+  "updated": "2026-11-30T04:33:29+00:00"
 }
