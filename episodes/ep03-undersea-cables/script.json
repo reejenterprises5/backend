@@ -44,8 +44,8 @@
     {
       "id": "p006",
       "chapter": "Why not satellites?",
-      "text": "Distance matters too. The big traditional satellites hang about thirty-six thousand kilometres up, so your signal has to climb all the way there and come back down. Light in a cable just goes straight across. Newer low satellites are much closer and faster, but they still can't match a cable's capacity.",
-      "tts_text": "Distance matters too. The big traditional satellites hang about thirty-six thousand kilometres up, so your signal has to climb all the way there and come back down. Light in a cable just goes straight across. Newer low satellites are much closer and faster, but they still can't match a cable's capacity.",
+      "text": "Distance matters too. The big traditional satellites hang about thirty-six thousand kilometres up, so your signal has to climb all the way there and come back down. Light in a cable just goes straight across. Newer low satellites are much closer and faster, but each one carries only a sliver of what a single cable can.",
+      "tts_text": "Distance matters too. The big traditional satellites hang about thirty-six thousand kilometres up, so your signal has to climb all the way there and come back down. Light in a cable just goes straight across. Newer low satellites are much closer and faster, but each one carries only a sliver of what a single cable can.",
       "visual": "Beat 1: the Earth drawn small, with a satellite far above it and a long dashed line climbing up and down, labelled \"36,000 km up\". Beat 2: a short straight orange line along the seabed between two coasts. Beat 3: a swarm of small satellites closer in, each with a small straw.",
       "pause_after": 0.35
     },
@@ -76,8 +76,8 @@
     {
       "id": "p010",
       "chapter": "Anatomy of a garden hose",
-      "text": "So what is the blink travelling through? Let's slice the cable open, like a tree trunk. Right in the middle sit a few glass fibres, each thinner than a human hair. They work in pairs, one for each direction, so your friend's face can travel back to you at the same time.",
-      "tts_text": "So what is the blink travelling through? Let's slice the cable open, like a tree trunk. Right in the middle sit a few glass fibres, each thinner than a human hair. They work in pairs, one for each direction, so your friend's face can travel back to you at the same time.",
+      "text": "So what is the blink travelling through? Let's slice the cable open, like a tree trunk. Right in the middle sit a few glass fibres, each about as thin as a human hair. They work in pairs, one for each direction, so your friend's face can travel back to you at the same time.",
+      "tts_text": "So what is the blink travelling through? Let's slice the cable open, like a tree trunk. Right in the middle sit a few glass fibres, each about as thin as a human hair. They work in pairs, one for each direction, so your friend's face can travel back to you at the same time.",
       "visual": "Beat 1: a stickman saws through a cable, and the cut end turns to face us like tree rings. Beat 2: zoom to the centre: a few tiny orange threads, labelled \"glass fibres\". Beat 3: two threads glow, with arrows pointing in opposite directions.",
       "pause_after": 0.35
     },
@@ -228,8 +228,8 @@
     {
       "id": "p029",
       "chapter": "Keeping the light alive",
-      "text": "Here's the amazing part. The repeater never turns the light back into electricity. Inside it is a coil of special fibre, laced with a rare element called erbium. A small pump laser shines into that coil, and fills its atoms with energy, like stretching thousands of tiny springs.",
-      "tts_text": "Here's the amazing part. The repeater never turns the light back into electricity. Inside it is a coil of special fibre, laced with a rare element called erbium. A small pump laser shines into that coil, and fills its atoms with energy, like stretching thousands of tiny springs.",
+      "text": "Here's the amazing part. The repeater never turns the light back into electricity. Inside it is a coil of special fibre, laced with a rare-earth element called erbium. A small pump laser shines into that coil, and fills its atoms with energy, like stretching thousands of tiny springs.",
+      "tts_text": "Here's the amazing part. The repeater never turns the light back into electricity. Inside it is a coil of special fibre, laced with a rare-earth element called erbium. A small pump laser shines into that coil, and fills its atoms with energy, like stretching thousands of tiny springs.",
       "visual": "Beat 1: the cylinder cut open, revealing a neat coil of fibre labelled \"erbium fibre\". Beat 2: a small box labelled \"pump laser\" shines into the coil. Beat 3: tiny springs inside the coil stretch and tense.",
       "pause_after": 0.35
     },
@@ -268,8 +268,8 @@
     {
       "id": "p034",
       "chapter": "Twist: it's a power line",
-      "text": "Remember the copper? This is its job. The cable carrying your internet is also a power line. At the landing station on each beach, a power feed station pushes electricity straight down the cable, at more than ten thousand volts.",
-      "tts_text": "Remember the copper? This is its job. The cable carrying your internet is also a power line. At the landing station on each beach, a power feed station pushes electricity straight down the cable, at more than ten thousand volts.",
+      "text": "Remember the copper? This is its job. The cable carrying your internet is also a power line. At the landing stations on both beaches, power feed equipment pushes electricity straight down the cable, one end positive and the other negative, with more than ten thousand volts between them.",
+      "tts_text": "Remember the copper? This is its job. The cable carrying your internet is also a power line. At the landing stations on both beaches, power feed equipment pushes electricity straight down the cable, one end positive and the other negative, with more than ten thousand volts between them.",
       "visual": "Beat 1: the cable slice returns, and the copper ring lights up in orange. Beat 2: the landing station from earlier, now with a big box inside labelled \"power feed\". Beat 3: a bolt symbol and the label \"10,000+ V\" flash at the start of the cable.",
       "pause_after": 0.35
     },
@@ -300,8 +300,8 @@
     {
       "id": "p038",
       "chapter": "Twist: it's a power line",
-      "text": "And remember eighteen fifty-eight? Whitehouse pushed about two thousand volts into the cable to shout the signal across. Today's cables carry even more voltage, but it never carries the message. It powers the amplifiers, so the signal can stay gentle, just as Thomson said.",
-      "tts_text": "And remember eighteen fifty-eight? Whitehouse pushed about two thousand volts into the cable to shout the signal across. Today's cables carry even more voltage, but it never carries the message. It powers the amplifiers, so the signal can stay gentle, just as Thomson said.",
+      "text": "And remember eighteen fifty-eight? Whitehouse pushed up to about two thousand volts into the cable to shout the signal across. Today's cables carry even more voltage, but it never carries the message. It powers the amplifiers, so the signal can stay gentle, just as Thomson said.",
+      "tts_text": "And remember eighteen fifty-eight? Whitehouse pushed up to about two thousand volts into the cable to shout the signal across. Today's cables carry even more voltage, but it never carries the message. It powers the amplifiers, so the signal can stay gentle, just as Thomson said.",
       "visual": "Beat 1: the sepia Whitehouse lever from earlier. Beat 2: it morphs into the modern power feed box. Beat 3: a tiny calm Thomson nods beside a softly pulsing orange dot.",
       "pause_after": 1.4
     },
@@ -324,8 +324,8 @@
     {
       "id": "p041",
       "chapter": "What breaks them",
-      "text": "Nature can be brutal too. In two thousand and six, an earthquake off southern Taiwan set off underwater landslides that swept down the slopes and cut many cables at once. Internet across large parts of East Asia was disrupted for weeks.",
-      "tts_text": "Nature can be brutal too. In two thousand and six, an earthquake off southern Taiwan set off underwater landslides that swept down the slopes and cut many cables at once. Internet across large parts of East Asia was disrupted for weeks.",
+      "text": "Nature can be brutal too. In two thousand and six, an earthquake off southern Taiwan set off underwater landslides that swept down the slopes and cut many cables, one after another. Internet across large parts of East Asia was disrupted for weeks.",
+      "tts_text": "Nature can be brutal too. In two thousand and six, an earthquake off southern Taiwan set off underwater landslides that swept down the slopes and cut many cables, one after another. Internet across large parts of East Asia was disrupted for weeks.",
       "visual": "Beat 1: a shaking seabed with the label \"Taiwan, 2006\". Beat 2: a cloud of mud and rock pours down an underwater slope over several cables. Beat 3: the cables snap one after another, and a map of East Asia dims.",
       "pause_after": 0.35
     },
@@ -348,8 +348,8 @@
     {
       "id": "p044",
       "chapter": "What breaks them",
-      "text": "So what happens to the blink when its cable is cut? Within a fraction of a second, the network sends it a different way, through another cable, sometimes the long way round the world. At most, you might notice your video call freeze or go a little blurry.",
-      "tts_text": "So what happens to the blink when its cable is cut? Within a fraction of a second, the network sends it a different way, through another cable, sometimes the long way round the world. At most, you might notice your video call freeze or go a little blurry.",
+      "text": "So what happens to the blink when its cable is cut? Within moments, often in a fraction of a second, the network sends it a different way, through another cable, sometimes the long way round the world. On a busy route like this one, you might just notice your video call freeze or go a little blurry.",
+      "tts_text": "So what happens to the blink when its cable is cut? Within moments, often in a fraction of a second, the network sends it a different way, through another cable, sometimes the long way round the world. On a busy route like this one, you might just notice your video call freeze or go a little blurry.",
       "visual": "Beat 1: the journey map, with the cable snapping in the middle and the orange dot stopping short. Beat 2: a new path lights up through a second cable on a longer route. Beat 3: the friend's screen freezes for a moment, then clears.",
       "pause_after": 1.4
     },
@@ -426,6 +426,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 2313,
-  "estimated_minutes": 15.4
+  "word_count": 2340,
+  "estimated_minutes": 15.6
 }

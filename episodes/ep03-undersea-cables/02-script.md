@@ -21,7 +21,7 @@ Visual: Beat 1: a satellite in orbit beams a narrow dashed line down to a tiny s
 That's far more than a satellite could ever carry. Picture every video call and every film flowing between two continents at once. A satellite sends a trickle of that. A cable sends a river.
 Visual: Beat 1: two continents drawn as simple blobs with crowds of tiny stickmen on phones. Beat 2: a thin dripping tap labelled "satellite" between them. Beat 3: a wide river labelled "cables" flows across the sea.
 
-Distance matters too. The big traditional satellites hang about thirty-six thousand kilometres up, so your signal has to climb all the way there and come back down. Light in a cable just goes straight across. Newer low satellites are much closer and faster, but they still can't match a cable's capacity.
+Distance matters too. The big traditional satellites hang about thirty-six thousand kilometres up, so your signal has to climb all the way there and come back down. Light in a cable just goes straight across. Newer low satellites are much closer and faster, but each one carries only a sliver of what a single cable can.
 Visual: Beat 1: the Earth drawn small, with a satellite far above it and a long dashed line climbing up and down, labelled "36,000 km up". Beat 2: a short straight orange line along the seabed between two coasts. Beat 3: a swarm of small satellites closer in, each with a small straw.
 
 So the world's internet runs on a few hundred of these cables, around six hundred systems. In Episode One, we followed electricity to your house. In Episode Two, it went into your pocket. Today, it's doing a hidden job again, and we'll get to that.
@@ -34,7 +34,7 @@ The blink races through city cables to a quiet building near the coast, called a
 Visual: Beat 1: the orange dot zips along a street under tiny houses. Beat 2: a plain box-shaped building near a beach, labelled "landing station". Beat 3: a line runs from the building under the sand and into the waves, with the dot following it.
 
 ## Anatomy of a garden hose
-So what is the blink travelling through? Let's slice the cable open, like a tree trunk. Right in the middle sit a few glass fibres, each thinner than a human hair. They work in pairs, one for each direction, so your friend's face can travel back to you at the same time.
+So what is the blink travelling through? Let's slice the cable open, like a tree trunk. Right in the middle sit a few glass fibres, each about as thin as a human hair. They work in pairs, one for each direction, so your friend's face can travel back to you at the same time.
 Visual: Beat 1: a stickman saws through a cable, and the cut end turns to face us like tree rings. Beat 2: zoom to the centre: a few tiny orange threads, labelled "glass fibres". Beat 3: two threads glow, with arrows pointing in opposite directions.
 
 The fibres sit inside a tube filled with a soft gel that keeps out water and cushions them. Around that tube are strong steel wires, like the cables on a bridge, which take the strain when the cable hangs off a ship. Without them, the glass would snap under its own weight.
@@ -94,7 +94,7 @@ Visual: Beat 1: the orange dot racing along a straight fibre. Beat 2: a stickman
 So every fifty to ninety kilometres or so, the cable passes through a repeater, a sealed metal cylinder spliced right into the line. Its job is simple. It takes the dim blink and makes it bright again.
 Visual: Beat 1: a long cable on the seabed with evenly spaced cylinders, labelled "every 50-90 km". Beat 2: zoom to one sealed cylinder, labelled "repeater". Beat 3: a pale dot goes in one end and a bright orange dot comes out the other.
 
-Here's the amazing part. The repeater never turns the light back into electricity. Inside it is a coil of special fibre, laced with a rare element called erbium. A small pump laser shines into that coil, and fills its atoms with energy, like stretching thousands of tiny springs.
+Here's the amazing part. The repeater never turns the light back into electricity. Inside it is a coil of special fibre, laced with a rare-earth element called erbium. A small pump laser shines into that coil, and fills its atoms with energy, like stretching thousands of tiny springs.
 Visual: Beat 1: the cylinder cut open, revealing a neat coil of fibre labelled "erbium fibre". Beat 2: a small box labelled "pump laser" shines into the coil. Beat 3: tiny springs inside the coil stretch and tense.
 
 When the dim blink passes through, it triggers those charged-up atoms to release their energy as light, in exactly the same colour and the same direction as the blink. So the blink comes out as a brighter copy of itself. The glass is primed to shine, and the blink tells it when.
@@ -110,7 +110,7 @@ But think about where these repeaters sit: kilometres underwater, in total darkn
 Visual: Beat 1: a repeater alone on a dark seabed. Beat 2: a calendar flips through many years, labelled "~25 years". Beat 3: a large orange question mark appears over the repeater, with a crossed-out battery and a crossed-out plug beside it.
 
 ## Twist: it's a power line
-Remember the copper? This is its job. The cable carrying your internet is also a power line. At the landing station on each beach, a power feed station pushes electricity straight down the cable, at more than ten thousand volts.
+Remember the copper? This is its job. The cable carrying your internet is also a power line. At the landing stations on both beaches, power feed equipment pushes electricity straight down the cable, one end positive and the other negative, with more than ten thousand volts between them.
 Visual: Beat 1: the cable slice returns, and the copper ring lights up in orange. Beat 2: the landing station from earlier, now with a big box inside labelled "power feed". Beat 3: a bolt symbol and the label "10,000+ V" flash at the start of the cable.
 
 That current runs along the copper, from one repeater to the next, across the whole ocean. Each repeater takes a small slice of the voltage to run its laser and passes the rest along. And there's no second wire to bring the current back. The ocean does that.
@@ -122,7 +122,7 @@ Visual: Beat 1: a metal plate in the seabed near the beach, labelled "sea earth"
 So look at that slice again. The thing carrying your video call is mostly a power cable, with a few hair-thin threads of glass hidden in the middle. Your data is pure light, and the electricity never touches it.
 Visual: Beat 1: the slice, with the copper glowing and the fibres a tiny orange dot. Beat 2: two labels: "light = your data" and "electricity = power". Beat 3: the orange dot glides through a repeater, which flickers with power.
 
-And remember eighteen fifty-eight? Whitehouse pushed about two thousand volts into the cable to shout the signal across. Today's cables carry even more voltage, but it never carries the message. It powers the amplifiers, so the signal can stay gentle, just as Thomson said.
+And remember eighteen fifty-eight? Whitehouse pushed up to about two thousand volts into the cable to shout the signal across. Today's cables carry even more voltage, but it never carries the message. It powers the amplifiers, so the signal can stay gentle, just as Thomson said.
 Visual: Beat 1: the sepia Whitehouse lever from earlier. Beat 2: it morphs into the modern power feed box. Beat 3: a tiny calm Thomson nods beside a softly pulsing orange dot.
 
 ## What breaks them
@@ -132,7 +132,7 @@ Visual: Beat 1: a world map with small black crosses popping up across the ocean
 Fishing trawlers drag heavy nets along the seabed, and they can snag a cable and rip it. Ships drop anchors in the wrong place, or drag them along the bottom in a storm. That's exactly why the cable is armoured and buried near the shore, where those boats work.
 Visual: Beat 1: a trawler drags a wide net across the seabed, hooking a cable. Beat 2: a ship's anchor bounces along the bottom and catches the cable. Beat 3: the armoured, buried cable near the beach, with the net sliding harmlessly over the sand.
 
-Nature can be brutal too. In two thousand and six, an earthquake off southern Taiwan set off underwater landslides that swept down the slopes and cut many cables at once. Internet across large parts of East Asia was disrupted for weeks.
+Nature can be brutal too. In two thousand and six, an earthquake off southern Taiwan set off underwater landslides that swept down the slopes and cut many cables, one after another. Internet across large parts of East Asia was disrupted for weeks.
 Visual: Beat 1: a shaking seabed with the label "Taiwan, 2006". Beat 2: a cloud of mud and rock pours down an underwater slope over several cables. Beat 3: the cables snap one after another, and a map of East Asia dims.
 
 And sharks? There's a famous video of a shark biting an undersea cable, and some cables really were given extra protective wrapping. But in the industry's own fault records, fish bites basically never cause failures. Sharks are far less dangerous to the internet than a fishing boat.
@@ -141,7 +141,7 @@ Visual: Beat 1: a cartoon shark chomps on a cable, looking pleased. Beat 2: a bi
 Then there's sabotage. In recent years, several cable cuts, for example in the Baltic Sea, have been investigated as suspected deliberate damage. It's a real worry for governments, but these cases are still rare compared with everyday anchors and nets.
 Visual: Beat 1: a shadowy ship silhouette with a question mark over it. Beat 2: a magnifying glass over a cut cable, labelled "suspected". Beat 3: a small pile labelled "sabotage" next to a much larger pile labelled "anchors + nets".
 
-So what happens to the blink when its cable is cut? Within a fraction of a second, the network sends it a different way, through another cable, sometimes the long way round the world. At most, you might notice your video call freeze or go a little blurry.
+So what happens to the blink when its cable is cut? Within moments, often in a fraction of a second, the network sends it a different way, through another cable, sometimes the long way round the world. On a busy route like this one, you might just notice your video call freeze or go a little blurry.
 Visual: Beat 1: the journey map, with the cable snapping in the middle and the orange dot stopping short. Beat 2: a new path lights up through a second cable on a longer route. Beat 3: the friend's screen freezes for a moment, then clears.
 
 ## Fishing a cable out of the abyss
