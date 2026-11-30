@@ -3,14 +3,14 @@
   "topic": "the brutal engineering of how undersea cables keep the global internet alive",
   "target_minutes": 15.0,
   "created": "2026-11-30T03:52:13+00:00",
-  "step": "final_check",
+  "step": "visuals",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "done",
+    "visuals": "running",
     "assembly": "done",
     "final_check": "done",
     "delivered": "pending",
@@ -243,7 +243,19 @@
     {
       "t": "2026-11-30T10:22:46+00:00",
       "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-11-30T13:27:00+00:00",
+      "msg": "Owner final watch: NOT approved - no audible sound effects; host Ada missing (owner rule from other branch not merged). Redoing: merge rules, louder SFX, Ada intro/outro + visuals"
+    },
+    {
+      "t": "2026-11-30T13:27:00+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-11-30T13:27:09+00:00",
+      "msg": "prep_script: 53 paragraphs, 0 warnings"
     }
   ],
-  "updated": "2026-11-30T10:22:46+00:00"
+  "updated": "2026-11-30T13:27:09+00:00"
 }

@@ -4,9 +4,9 @@
     {
       "id": "p001",
       "chapter": "Intro",
-      "text": "You've used the internet your whole life, but have you ever wondered how it crosses the ocean? Most people think it bounces off satellites, but the reality is completely different. Almost all of it travels through glass cables about as thick as a garden hose, lying on the bottom of the sea.",
-      "tts_text": "You've used the internet your whole life, but have you ever wondered how it crosses the ocean? Most people think it bounces off satellites, but the reality is completely different. Almost all of it travels through glass cables about as thick as a garden hose, lying on the bottom of the sea.",
-      "visual": "Beat 1: a stickman scrolls on a phone, little web pages flicker on its screen. Beat 2: a dashed line shoots from the phone up to a tiny satellite and down across an ocean, then gets stamped \"MYTH\" and crossed out. Beat 3: the camera drops below the waves to a thin black cable lying on the seabed, with a garden hose drawn beside it for scale.",
+      "text": "You've used the internet your whole life, but have you ever wondered how it crosses the ocean? Most people think it bounces off satellites, but the reality is completely different. I'm Ada, and today we're going to find out what's really going on. Almost all of it travels through glass cables about as thick as a garden hose, lying on the bottom of the sea.",
+      "tts_text": "You've used the internet your whole life, but have you ever wondered how it crosses the ocean? Most people think it bounces off satellites, but the reality is completely different. I'm Ada, and today we're going to find out what's really going on. Almost all of it travels through glass cables about as thick as a garden hose, lying on the bottom of the sea.",
+      "visual": "Beat 1: a stickman scrolls on a phone, little web pages flicker on its screen. Beat 2: a dashed line shoots from the phone up to a tiny satellite and down across an ocean, then gets stamped \"MYTH\" and crossed out. Beat 3: Ada (host), a nerdy stick woman with glasses, pops in beside the crossed-out line, waves and introduces herself. Beat 4: the camera drops below the waves to a thin black cable lying on the seabed, with a garden hose drawn beside it for scale.",
       "pause_after": 0.35
     },
     {
@@ -415,17 +415,17 @@
       "text": "The whole crossing, about six thousand kilometres, took roughly a thirtieth of a second. Your internet doesn't fall from space. It's a blink of light in a glass thread on the seafloor, kept alive by thousands of volts and the ocean itself, and by ships ready to pull it back up when it breaks.",
       "tts_text": "The whole crossing, about six thousand kilometres, took roughly a thirtieth of a second. Your internet doesn't fall from space. It's a blink of light in a glass thread on the seafloor, kept alive by thousands of volts and the ocean itself, and by ships ready to pull it back up when it breaks.",
       "visual": "Beat 1: a stopwatch labelled \"~1/30 s\" beside the journey map. Beat 2: the crossed-out satellite from the intro reappears and floats away. Beat 3: the friend smiles on screen as the orange dot settles into the call.",
-      "pause_after": 0.35
+      "pause_after": 1.4
     },
     {
       "id": "p053",
-      "chapter": "Payoff",
-      "text": "If the blink's trip changed how you see your next video call, subscribe, and follow the next spark with me.",
-      "tts_text": "If the blink's trip changed how you see your next video call, subscribe, and follow the next spark with me.",
-      "visual": "The orange dot hops out of the friend's phone, bounces once, and rolls off screen towards a subscribe button drawn in black ink.",
+      "chapter": "Outro",
+      "text": "If you like stuff like this, please subscribe and hit the like button, so you don't miss the next one. I'm Ada, and I'll see you next time.",
+      "tts_text": "If you like stuff like this, please subscribe and hit the like button, so you don't miss the next one. I'm Ada, and I'll see you next time.",
+      "visual": "Ada (host) waves goodbye with the orange spark beside her. Beat 1: the orange dot hops out of the friend's phone and lands beside Ada. Beat 2: a subscribe button drawn in black ink pops up next to her. Beat 3: Ada waves goodbye as the spark pulses.",
       "pause_after": 1.5
     }
   ],
-  "word_count": 2345,
-  "estimated_minutes": 15.6
+  "word_count": 2366,
+  "estimated_minutes": 15.8
 }

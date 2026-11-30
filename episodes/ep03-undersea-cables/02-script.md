@@ -5,8 +5,8 @@
 <!-- "The blink" is the orange pulse of light we follow; on screen it is always the orange dot, never labelled with text after its first introduction. -->
 
 ## Intro
-You've used the internet your whole life, but have you ever wondered how it crosses the ocean? Most people think it bounces off satellites, but the reality is completely different. Almost all of it travels through glass cables about as thick as a garden hose, lying on the bottom of the sea.
-Visual: Beat 1: a stickman scrolls on a phone, little web pages flicker on its screen. Beat 2: a dashed line shoots from the phone up to a tiny satellite and down across an ocean, then gets stamped "MYTH" and crossed out. Beat 3: the camera drops below the waves to a thin black cable lying on the seabed, with a garden hose drawn beside it for scale.
+You've used the internet your whole life, but have you ever wondered how it crosses the ocean? Most people think it bounces off satellites, but the reality is completely different. I'm Ada, and today we're going to find out what's really going on. Almost all of it travels through glass cables about as thick as a garden hose, lying on the bottom of the sea.
+Visual: Beat 1: a stickman scrolls on a phone, little web pages flicker on its screen. Beat 2: a dashed line shoots from the phone up to a tiny satellite and down across an ocean, then gets stamped "MYTH" and crossed out. Beat 3: Ada (host), a nerdy stick woman with glasses, pops in beside the crossed-out line, waves and introduces herself. Beat 4: the camera drops below the waves to a thin black cable lying on the seabed, with a garden hose drawn beside it for scale.
 
 Around ninety-nine percent of the data that crosses oceans goes through cables like this. To see how, we're going to follow one tiny pulse of light carrying your face across the world on a video call to a friend on another continent. Let's call it the blink.
 Visual: Beat 1: the signature journey map: a side-on ocean cross-section, a stickman with a phone on the left coast, a friend on the right coast, a cable dipping down between them, a label "~99% of data between continents". Beat 2: the stickman starts a video call. Beat 3: one small orange dot appears at the left end of the cable and pulses, with the label "the blink".
@@ -170,5 +170,6 @@ Visual: The signature shot replayed fast. Beat 1: the stickman on the left coast
 The whole crossing, about six thousand kilometres, took roughly a thirtieth of a second. Your internet doesn't fall from space. It's a blink of light in a glass thread on the seafloor, kept alive by thousands of volts and the ocean itself, and by ships ready to pull it back up when it breaks.
 Visual: Beat 1: a stopwatch labelled "~1/30 s" beside the journey map. Beat 2: the crossed-out satellite from the intro reappears and floats away. Beat 3: the friend smiles on screen as the orange dot settles into the call.
 
-If the blink's trip changed how you see your next video call, subscribe, and follow the next spark with me.
-Visual: The orange dot hops out of the friend's phone, bounces once, and rolls off screen towards a subscribe button drawn in black ink.
+## Outro
+If you like stuff like this, please subscribe and hit the like button, so you don't miss the next one. I'm Ada, and I'll see you next time.
+Visual: Ada (host) waves goodbye with the orange spark beside her. Beat 1: the orange dot hops out of the friend's phone and lands beside Ada. Beat 2: a subscribe button drawn in black ink pops up next to her. Beat 3: Ada waves goodbye as the spark pulses.
