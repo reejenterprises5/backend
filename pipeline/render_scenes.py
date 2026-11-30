@@ -15,6 +15,10 @@ scenes.json (written by the visual-artist agent):
 `at` = when the element appears: seconds after the paragraph's speech starts,
 or a percentage of the spoken line ("40%"), or "word:N" (approx time of word N).
 `until` (same formats) makes an element disappear. `dur` = draw-in time (0.5s).
+`enter: "slide-left|slide-right|slide-up|slide-down"` (or "from-left|from-right|
+from-top|from-bottom") slides the finished element into frame (eased, `enter_dur`
+0.4 s) instead of drawing it in. `sfx: "<sound>"|"none"` overrides the automatic
+sound effect for this element (pipeline/sfx.py, mixed by assemble.py).
 
     python3 pipeline/render_scenes.py EP --check     # overlap check + sample frames only
     python3 pipeline/render_scenes.py EP             # render all missing scenes
@@ -30,7 +34,7 @@ import sys
 from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json, subtitle_box
-from stickman import CONTINUOUS, DRAW, H, W, Canvas, text_bbox
+from stickman import CONTINUOUS, DRAW, ENTRANCES, H, SLIDE_DUR, W, Canvas, shifted, slide_offset, text_bbox
 
 FPS = VIDEO["fps"]
 # Area covered by burned subtitles, derived from the subtitle style in common.py
@@ -99,6 +103,15 @@ def check_scene(pid, els, seg, words):
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} reaches into the subtitle area {tuple(round(v) for v in bb)}")
         if a0 >= seg["duration"]:
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} appears after the scene ends")
+    for el in els:
+        if el.get("enter") is not None and el["enter"] not in ENTRANCES:
+            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} unknown enter {el['enter']!r} "
+                          f"(use {', '.join(ENTRANCES)})")
+        if el.get("sfx") not in (None, "none"):
+            from sfx import SOUNDS
+            if el["sfx"] not in SOUNDS:
+                issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} unknown sfx {el['sfx']!r} "
+                              f"(use {', '.join(SOUNDS)} or none)")
     for (e1, b1, s1, t1), (e2, b2, s2, t2) in itertools.combinations(timed, 2):
         if s1 >= t2 or s2 >= t1:
             continue  # never on screen together
@@ -127,6 +140,16 @@ def frame_state(els, t, seg, words):
         if t < a0:
             continue
         if "until" in el and t >= resolve_time(el["until"], seg, words):
+            continue
+        if el.get("enter") in ENTRANCES:  # slides in already drawn
+            q = (t - a0) / el.get("enter_dur", SLIDE_DUR)
+            if q < 1:
+                anim = True
+                state.append((shifted(el, *slide_offset(el, q)), 1.0))
+                continue
+            state.append((el, 1.0))
+            if el["type"] in CONTINUOUS or el.get("pose") == "walk":
+                anim = True
             continue
         p = min(1.0, (t - a0) / el.get("dur", 0.5))
         if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk":

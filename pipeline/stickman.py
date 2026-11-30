@@ -242,3 +242,74 @@ def draw_image(cv: Canvas, el: dict, p: float, t: float):
 DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
         "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image}
 CONTINUOUS = {"spark"}  # always animating
+
+
+# ---------- entrances: optional `enter` field slides a finished element into frame
+# Named by the direction of MOVEMENT ("slide-left" moves left, i.e. comes in from
+# the right edge); "from-<edge>" aliases name the edge it comes in from.
+ENTRANCES = {"slide-left": (-1, 0), "slide-right": (1, 0), "slide-up": (0, -1), "slide-down": (0, 1),
+             "from-right": (-1, 0), "from-left": (1, 0), "from-bottom": (0, -1), "from-top": (0, 1)}
+SLIDE_DUR = 0.4
+
+
+def bounds(el: dict) -> tuple[float, float, float, float]:
+    """Rough bounding box of any element (for slide distances)."""
+    t = el["type"]
+    pts = []
+    if t in ("text", "label"):
+        l, tp, r, b = text_bbox(el["text"], el["x"], el["y"], el.get("size", 64 if t == "text" else 44))
+        pts += [(l, tp), (r, b)]
+        if el.get("to"):
+            pts.append(tuple(el["to"]))
+    elif t == "stickman":
+        h = el.get("h", 320)
+        pts += [(el["x"] - h * 0.45, el["y"] - h), (el["x"] + h * 0.45, el["y"])]
+    elif t in ("spark", "circle"):
+        r = el.get("r", 40)
+        pts += [(el["x"] - r, el["y"] - r), (el["x"] + r, el["y"] + r)]
+    elif t == "box":
+        pts += [tuple(el["xy"][:2]), tuple(el["xy"][2:])]
+    elif t == "arrow":
+        hl = el.get("head", 34)
+        pts += [(x + d, y + d) for x, y in (el["from"], el["to"]) for d in (-hl, hl)]
+    elif t == "path":
+        pts += [tuple(p) for p in el["points"]]
+    elif t == "image":
+        w = el.get("w", 400)
+        pts += [(el["x"] - w / 2, el["y"] - w / 2), (el["x"] + w / 2, el["y"] + w / 2)]
+    xs, ys = [p[0] for p in pts] or [0], [p[1] for p in pts] or [0]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def shifted(el: dict, dx: float, dy: float) -> dict:
+    """Copy of an element moved by (dx, dy)."""
+    e = dict(el)
+    if "x" in e:
+        e["x"], e["y"] = e["x"] + dx, e["y"] + dy
+    if "xy" in e:
+        x0, y0, x1, y1 = e["xy"]
+        e["xy"] = [x0 + dx, y0 + dy, x1 + dx, y1 + dy]
+    for k in ("from", "to"):
+        if k in e and e[k] is not None:
+            e[k] = [e[k][0] + dx, e[k][1] + dy]
+    if "points" in e:
+        e["points"] = [[x + dx, y + dy] for x, y in e["points"]]
+    return e
+
+
+def slide_offset(el: dict, q: float) -> tuple[float, float]:
+    """Offset at slide progress q (0 = just off-frame, 1 = in place), eased (fast in, soft landing)."""
+    mx, my = ENTRANCES[el["enter"]]
+    l, t, r, b = bounds(el)
+    pad = 20
+    # start just outside the frame on the side it comes in from
+    if mx < 0:
+        d = (W + pad) - l
+    elif mx > 0:
+        d = r + pad
+    elif my < 0:
+        d = (H + pad) - t
+    else:
+        d = b + pad
+    k = 1 - ease(q)
+    return -mx * d * k, -my * d * k

@@ -2,7 +2,7 @@
 """Step 7: automated final check. Writes final/qa-report.json.
 
 Checks: video/audio lengths match, length matches the timing plan, captions
-end inside the video, chapters valid, loudness near -14 LUFS, and extracts
+end inside the video, chapters valid, loudness near -14 LUFS, sfx cue list written, and extracts
 sample frames (with the words that should be spoken there) for a visual check.
 Claude cannot hear audio: the owner's single watch-through is the final check.
 """
@@ -63,6 +63,16 @@ def main():
     if (final / "episode.mp4").exists():
         lufs = loudness(final / "episode.mp4")
         check("loudness about -14 LUFS", lufs is not None and -16.5 <= lufs <= -12.5, f"{lufs} LUFS")
+    # sound effects (pipeline/sfx.py): the cue list must exist so a human can see what was mixed where.
+    # Claude cannot hear them - the owner's final watch is the real check of taste and level.
+    cues = load_json(ep / "work" / "sfx_cues.json")
+    if cues is None:
+        check("sfx cue list written (work/sfx_cues.json)", False, "missing - re-run assemble.py")
+    else:
+        mx = cues.get("mix", {})
+        check("sfx cue list written (work/sfx_cues.json)", True,
+              f"{len(cues['cues'])} cues, enabled={cues['enabled']}, volume {cues['volume_db']} dB vs speech, "
+              f"peak {mx.get('peak_dbfs')} dBFS")
 
     # sample frames for Claude to look at: does the picture match the words?
     by_id = {p["id"]: p for p in script["paragraphs"]}

@@ -8,6 +8,10 @@ Outputs in final/:
     chapters.txt          chapter timestamps for the description
     script.md             the approved script (kept with the final version)
 
+Sound effects (pipeline/sfx.py, channel/sfx/config.json) are derived from
+scenes.json, listed in work/sfx_cues.json for QA, and mixed ~18 dB under the
+voice into both videos. `--no-sfx` (or "enabled": false) leaves them out.
+
 HEAVY JOB: run through pipeline/heavy.sh.
 """
 import argparse
@@ -20,7 +24,9 @@ from pathlib import Path
 
 import numpy as np
 
-from common import SUBTITLE_CUE_CHARS, SUBTITLE_LINE_CHARS, subtitle_force_style, episode_dir, fmt_ts, load_json, load_script, log_event, run, srt_ts, voice_path
+import sfx
+from common import (SUBTITLE_CUE_CHARS, SUBTITLE_LINE_CHARS, episode_dir, fmt_ts, load_json, load_script, log_event, run,
+                    save_json, srt_ts, subtitle_force_style, voice_path)
 
 SR = 48000
 
@@ -44,6 +50,23 @@ def build_narration(ep, timing, out: Path):
     run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", SR, "-ac", 1, "-i", raw,
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", SR, out])
     raw.unlink()
+
+
+def add_sfx(ep, timing, narration: Path, out: Path, enabled=True) -> dict:
+    """Mix the sound-effect cues under the (already normalized) narration -> out.
+    Cue times come straight from timing.json segment starts, which already include
+    the lead-in and every paragraph pause. Writes work/sfx_cues.json for QA."""
+    cfg = sfx.config()
+    if not enabled:
+        cfg["enabled"] = False
+    cues = sfx.episode_cues(ep, timing, cfg)
+    mixed, stats = sfx.mix(sfx.read_audio(narration), cues, cfg)
+    sfx.write_wav(out, mixed)
+    report = dict(cues, mix=stats)
+    save_json(ep / "work" / "sfx_cues.json", report)
+    print(f"sfx: {stats['placed']} cues mixed (enabled={cues['enabled']}, {len(cues['dropped'])} dropped by the "
+          f"rate limit), speech {stats['speech_level_dbfs']} dBFS, effects {stats['sfx_peak_dbfs']}")
+    return report
 
 
 def cues_for(text: str, start: float, dur: float, max_chars=SUBTITLE_CUE_CHARS):
@@ -72,6 +95,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--skip-burn", action="store_true")
+    ap.add_argument("--no-sfx", action="store_true", help="leave sound effects out (cue list still written)")
     a = ap.parse_args()
     ep = episode_dir(a.episode)
     script = load_script(ep)
@@ -87,6 +111,9 @@ def main():
     # 1. narration with the pauses baked in
     narration = renders / "narration.wav"
     build_narration(ep, timing, narration)
+    # 1b. sound effects, quiet under the voice (both videos take this track)
+    soundtrack = renders / "soundtrack.wav"
+    add_sfx(ep, timing, narration, soundtrack, enabled=not a.no_sfx)
 
     # 2. picture: concat scenes (all same codec/size/fps -> stream copy)
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as lst:
@@ -108,7 +135,7 @@ def main():
 
     # 4. clean version
     clean = final / "episode-no-subs.mp4"
-    run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", narration, "-map", "0:v", "-map", "1:a",
+    run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", soundtrack, "-map", "0:v", "-map", "1:a",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", clean])
 
     # 5. burned-in subtitles

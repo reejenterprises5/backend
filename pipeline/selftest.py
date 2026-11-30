@@ -14,10 +14,14 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
+
 import common
+import sfx
 from check_voice import bad_summary
 from prep_script import hook_missing
-from render_scenes import SUB_BOX, check_scene, issues_summary
+from render_scenes import SUB_BOX, check_scene, frame_state, issues_summary
+from stickman import bounds
 
 FAILS = []
 
@@ -80,6 +84,74 @@ def test_logs():
     expect(msg == "render_scenes --check: 3 layout issues in p020 p027", f"layout log: {msg}")
 
 
+def test_sfx():
+    # two scenes with a 1.4 s chapter pause after the first: p002 starts at 0.5 + 4 + 1.4 = 5.9 s
+    timing = {"total": 12.4, "segments": [
+        {"id": "p001", "start": 0.0, "speech_start": 0.5, "speech": 4.0, "end": 5.9, "duration": 5.9},
+        {"id": "p002", "start": 5.9, "speech_start": 5.9, "speech": 6.0, "end": 12.4, "duration": 6.5}]}
+    words = {"p001": 10, "p002": 12}
+    cfg = dict(sfx.DEFAULTS, min_gap_s=1.5, max_per_scene=2, enabled=True)
+    scenes = {
+        "p001": {"elements": [
+            {"type": "stickman", "x": 500, "y": 800, "at": 1.0},                  # no auto cue
+            {"type": "box", "xy": [900, 200, 1400, 600], "enter": "slide-left", "at": 1.0},   # whoosh @ 1.5
+            {"type": "label", "text": "too close", "x": 1000, "y": 700, "at": 1.5},           # pop @ 2.0: dropped
+            {"type": "spark", "x": 1200, "y": 400, "at": "90%"},                              # ding @ 4.1
+            {"type": "label", "text": "silenced", "x": 300, "y": 300, "at": 3.0, "sfx": "none"}]},
+        "p002": {"elements": [
+            {"type": "label", "text": "on the cut", "x": 900, "y": 300, "at": 0},  # arrives with the cut: no cue
+            {"type": "text", "text": "plain", "x": 900, "y": 300, "at": 1.0},                 # pop @ 6.9 loses
+            {"type": "text", "text": "KEY", "x": 900, "y": 500, "at": 1.2, "color": "accent"},  # ding @ 7.1
+            {"type": "label", "text": "late a", "x": 300, "y": 300, "at": 3.0},              # pop @ 8.9
+            {"type": "label", "text": "under", "x": 300, "y": 700, "at": 4.0},               # 9.9: near thud
+            {"type": "path", "points": [[100, 900], [1800, 900]], "at": 4.5, "sfx": "thud"},  # explicit @ 10.4
+            {"type": "label", "text": "late b", "x": 300, "y": 500, "at": 6.2}]}}            # 12.1: 3rd auto
+    res = sfx.derive_cues(timing, scenes, words, cfg)
+    got = [(c["t"], c["sound"], c["scene"], c["element"]) for c in res["cues"]]
+    expect(got == [(1.5, "whoosh", "p001", 1), (4.1, "ding", "p001", 3), (7.1, "ding", "p002", 2),
+                   (8.9, "pop", "p002", 3), (10.4, "thud", "p002", 5)], f"cues derived + rate-limited: {got}")
+    dropped = {(c["scene"], c["element"]): c["dropped"] for c in res["dropped"]}
+    expect(("p001", 2) in dropped and "within 1.5 s" in dropped[("p001", 2)], "label 0.5 s after a whoosh is dropped")
+    expect(("p002", 1) in dropped, "plain text loses to the accent text 0.2 s later (priority)")
+    expect(("p002", 4) in dropped and "thud" in dropped[("p002", 4)], "explicit sfx wins over a nearby auto cue")
+    expect(("p002", 6) in dropped and "already has 2" in dropped[("p002", 6)], "max 2 auto cues per scene")
+    made = {(c["scene"], c["element"]) for c in res["cues"] + res["dropped"]}
+    expect(not made & {("p001", 0), ("p001", 4), ("p002", 0)}, "stickman, sfx:none and on-the-cut label make no cue")
+    # pause offset: same p002 element moves with the segment start (pauses live in timing.json)
+    later = {"total": 13.4, "segments": [dict(timing["segments"][0], end=6.9, duration=6.9),
+                                        dict(timing["segments"][1], start=6.9, speech_start=6.9, end=13.4)]}
+    res2 = sfx.derive_cues(later, scenes, words, cfg)
+    expect([c["t"] for c in res2["cues"] if c["scene"] == "p002"] == [8.1, 9.9, 11.4],
+           "a 1 s longer pause shifts p002 cues by 1 s")
+    expect(sfx.derive_cues(timing, scenes, words, dict(cfg, enabled=False))["enabled"] is False, "enabled flag carried")
+    # layout check knows the new fields
+    seg = {"start": 0, "speech_start": 0, "speech": 3, "duration": 3}
+    iss = check_scene("p903", [{"type": "box", "xy": [200, 200, 600, 500], "enter": "slide-sideways"},
+                               {"type": "label", "text": "x", "x": 1200, "y": 300, "sfx": "boing"}], seg, 5)
+    expect(sum("unknown enter" in i or "unknown sfx" in i for i in iss) == 2, "unknown enter / sfx flagged")
+    # slide: off-frame at the start, in place after enter_dur
+    el = {"type": "box", "xy": [900, 200, 1400, 600], "enter": "slide-left", "at": 0}
+    st0, a0 = frame_state([el], 0.0, seg, 5)
+    st1, a1 = frame_state([el], 0.2, seg, 5)
+    st2, a2 = frame_state([el], 0.5, seg, 5)
+    expect(bounds(st0[0][0])[0] > common.VIDEO["width"] and a0, "slide-left starts beyond the right edge")
+    expect(900 < bounds(st1[0][0])[0] < common.VIDEO["width"], "half-way through the slide it is moving in")
+    expect(st2[0][0] is el and st2[0][1] == 1.0 and not a2, "after 0.4 s it sits in place, static (cacheable)")
+    st, _ = frame_state([dict(el, enter="from-top")], 0.0, seg, 5)
+    expect(bounds(st[0][0])[3] < 0, "from-top starts above the frame")
+    # mix level: effects sit volume_db under the speech level
+    rng = np.random.default_rng(0)
+    t = np.arange(sfx.SR * 4) / sfx.SR
+    voice = 0.15 * rng.standard_normal(len(t)) * (np.sin(2 * np.pi * 3 * t) > -0.3)   # speech-like bursts
+    cues = {"enabled": True, "cues": [{"t": 1.0, "sound": n} for n in ("whoosh",)]}
+    mixed, stats = sfx.mix(voice, cues, dict(sfx.DEFAULTS, volume_db=-18.0))
+    added = mixed - voice
+    rel = sfx.sound_peak_db(added) - sfx.speech_level_db(voice)
+    expect(abs(rel + 18) < 0.3, f"whoosh mixed {rel:.1f} dB vs speech (target -18)")
+    off, _ = sfx.mix(voice, dict(cues, enabled=False))
+    expect(np.array_equal(off, voice), "enabled=false leaves the voice untouched")
+
+
 def measure_subtitles():
     """Burn the longest real 2-line cue (ep02 captions, 46-char lines) on one frame;
     drawn pixels must be inside SUB_BOX."""
@@ -105,6 +177,7 @@ def main():
     test_sub_box()
     test_hook()
     test_logs()
+    test_sfx()
     if a.measure:
         measure_subtitles()
     print(f"{len(FAILS)} failures")

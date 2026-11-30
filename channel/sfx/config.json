@@ -1,0 +1,9 @@
+{
+  "_help": "Sound effects mixed under the narration by pipeline/assemble.py. See pipeline/sfx.py. volume_db = loudest 100 ms of each effect relative to the average speech level. Sounds: whoosh pop ding thud scribble (python3 pipeline/sfx.py make).",
+  "enabled": true,
+  "volume_db": -18.0,
+  "min_gap_s": 1.5,
+  "max_per_scene": 2,
+  "trim_db": {"whoosh": 0.0, "pop": 0.0, "ding": -2.0, "thud": 0.0, "scribble": -3.0},
+  "auto": {"slide": "whoosh", "spark": "ding", "highlight": "ding", "text": "pop", "label": "pop"}
+}
