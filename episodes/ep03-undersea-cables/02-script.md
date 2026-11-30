@@ -81,14 +81,14 @@ Visual: Beat 1: a sepia-tinted sketch of an old sailing-era ship laying cable, l
 But the signal that came out at the far end was incredibly faint and painfully slow. Even a short message took a very long time to get through. The chief electrician, a man named Whitehouse, decided the answer was more power.
 Visual: Beat 1: a stickman squints at a tiny flickering needle on an old instrument. Beat 2: a clock spins fast beside a half-written telegram. Beat 3: a stickman with a big moustache, labelled "Whitehouse", rolls up his sleeves next to a large machine.
 
-He reportedly pushed up to about two thousand volts into the cable to force the signal through. Within a few weeks of the celebrations, the cable went silent for good. It had also been badly made and badly stored, but the high voltage likely finished it off.
+He reportedly pushed up to about two thousand volts into the cable to force the signal through. Within a few weeks, the cable was failing, and by October it had gone silent for good. It had also been badly made and badly stored, but the high voltage likely finished it off.
 Visual: Beat 1: a lever pushed all the way up, labelled "~2,000 V". Beat 2: sparks crackle along the cable under the sea, and then it goes dark. Beat 3: a flat line on the old instrument, and a small calendar marked "weeks".
 
 A young scientist named William Thomson, later Lord Kelvin, had argued for the opposite. Use a weak, gentle current, and build a detector sensitive enough to read it. He was right. And his lesson still rules every cable today. You can't shout across an ocean. You have to keep a weak signal alive, gently, again and again.
 Visual: Beat 1: a calm stickman with a beard, labelled "Thomson (Lord Kelvin)", holds a small battery. Beat 2: a tiny mirror on a thread reflects a dot of light that moves gently. Beat 3: a stickman shouting across the sea is crossed out; a stickman whispering with a small relay of helpers is ticked.
 
 ## Keeping the light alive
-Back to the blink, because it has a problem. The glass in a modern fibre is astonishingly clear, far clearer than any window. But over thousands of kilometres, even this glass slowly dims the blink.
+Back to the blink, because it has a problem. The glass in a modern fibre is astonishingly clear, far clearer than any window. But after a few dozen kilometres, even this glass has dimmed the blink.
 Visual: Beat 1: the orange dot racing along a straight fibre. Beat 2: a stickman peers through a long glass rod as if it were a window, smiling. Beat 3: the orange dot gradually fades from bright orange to pale peach.
 
 So every fifty to ninety kilometres or so, the cable passes through a repeater, a sealed metal cylinder spliced right into the line. Its job is simple. It takes the dim blink and makes it bright again.
