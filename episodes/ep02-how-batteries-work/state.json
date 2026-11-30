@@ -194,7 +194,11 @@
     {
       "t": "2026-11-28T09:14:58+00:00",
       "msg": "step delivered -> done"
+    },
+    {
+      "t": "2026-11-30T04:55:01+00:00",
+      "msg": "Owner: Episode 2 already posted; no further packaging needed"
     }
   ],
-  "updated": "2026-11-28T09:14:58+00:00"
+  "updated": "2026-11-30T04:55:01+00:00"
 }
