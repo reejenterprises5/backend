@@ -73,6 +73,16 @@
       "detail": "57 cues, enabled=True, volume -18.0 dB vs speech, peak -1.0 dBFS"
     }
   ],
-  "frames_reviewed_by_claude": false,
-  "owner_watched": false
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_verdict": "PASS",
+  "claude_notes": [
+    "Re-run after sync fixes to p027, p046, p047, p051. Automated checks all pass: both MP4s are 908.10 s video / 908.18 s audio (plan 908.18 s), last caption 906.7 s, 10 chapters from 0:00, -14.7 LUFS, 57 SFX cues, peak -1.0 dBFS.",
+    "p047 at 797/800/803/806.5/809.5/810.5/811/811.5/811.9/812.1/812.6/813.2 s: the grapnel is visible in every frame. It drops on the line (800 s, 'grapnel' label at 803 s), then drags right along the seabed with scrape marks behind it (809.5-811.9 s), reaches the cable at 812.1 s and is shown 'caught!' with a thick, taut line at 812.6 s. This matches the 812.13 s thud. The previous gap (809.8-812.1 s) is fixed.",
+    "p051 at 865/867/868/868.4/868.8/869.2/869.7/870.2/871/874/878 s, plus full-resolution crops every 0.15 s from 869.0 to 870.95 s and a per-frame orange-pixel scan from 867 to 872 s: the blink appears at the phone at 867.23 s (ding at 867.2 s). It stays on the left beach and then dives down the shelf on 'dove off the beach'. Only one blink is on screen at a time, so there is no stray second blink. It fades near the repeaters (874 s, 'faded and was brightened'), and power arrows plus a rising blink on the right slope appear at 878 s. The 868.4-869.7 s gap is fixed. Not blocking: the dot moves in small steps about every 0.25 s, and one single frame (870.2 s) shows only a tiny dot, which is invisible at normal speed.",
+    "p027 at 459.5/462/464.5/467.5/470/471.8 s, plus a per-frame scan from 458.6 to 472.3 s: exactly one blink is on screen in every frame, so the duplicate is gone. Beat 1: the dot races along the fibre. Beat 2: the stickman with the glass rod and 'clearer than any window'. Beat 3: the dot fades to pale peach (from 468.6 s) with 'after a few dozen km'.",
+    "p046 at 780/784/788/792/795.5 s: the engineer and screen sit in the 'landing station'. One pulse goes out (784 s), there is an echo at the jagged break (788 s), the pulse returns to the station with a stopwatch (792 s), and 'break at ~1,200 km' shows at 795.5 s. There are no leftover pulse dots at the end of the scene.",
+    "Contact-sheet spot check (p003, p017, p025, p026, p027, p032, p033, p049): each picture matches its VISUAL note and SAYS line, with no regressions. The p017 tile at 287.8 s catches the tanks mid-draw-in. At 288.5 and 290 s they are shown with coils, workers and '1,000s of km of cable'. Subtitles are readable in the bottom band and do not cover drawings. No black, frozen or cut-off frames.",
+    "Claude cannot hear audio. Before posting, the owner must watch once (final_watch gate) to judge the voice, how the sound effects taste and their level, and the speech/SFX balance. Peak is right at -1.0 dBFS: if any clipping is heard, lower sfx volume_db."
+  ]
 }
