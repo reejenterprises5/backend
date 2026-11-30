@@ -303,7 +303,9 @@ def slide_offset(el: dict, q: float) -> tuple[float, float]:
     l, t, r, b = bounds(el)
     pad = 20
     # start just outside the frame on the side it comes in from
-    if mx < 0:
+    if el.get("enter_dist") is not None:  # shared distance so a multi-element diagram slides as one piece
+        d = float(el["enter_dist"])
+    elif mx < 0:
         d = (W + pad) - l
     elif mx > 0:
         d = r + pad

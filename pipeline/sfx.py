@@ -225,8 +225,10 @@ CONTINUATION_S = 0.6
 
 def shape_key(el: dict) -> tuple:
     """Elements with the same key are 'the same thing' (used to spot faked motion)."""
+    # `enter` is part of the key: a diagram sliding in is a new entrance, not a continuation of
+    # some same-coloured path that happens to be on screen already.
     return (el.get("type"), el.get("text", el.get("label")), el.get("r"), el.get("size"), el.get("h"),
-            el.get("color"))
+            el.get("color"), el.get("enter"))
 
 
 def continuations(els: list, seg: dict, words: int) -> set:

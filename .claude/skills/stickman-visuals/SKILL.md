@@ -58,7 +58,7 @@ said.
 **Any element** can also take:
 | key | meaning |
 |---|---|
-| `enter` | `"slide-left"` / `"slide-right"` / `"slide-up"` / `"slide-down"` = slides in already drawn, moving in that direction, from just off-frame, eased, 0.4 s (`enter_dur` to change). So `slide-left` comes in from the RIGHT edge. Clearer aliases: `"from-left"`, `"from-right"`, `"from-top"`, `"from-bottom"` (the edge it comes from). Without `enter`, elements draw in as before. |
+| `enter` | `"slide-left"` / `"slide-right"` / `"slide-up"` / `"slide-down"` = slides in already drawn, moving in that direction, from just off-frame, eased, 0.4 s (`enter_dur` to change). So `slide-left` comes in from the RIGHT edge. Clearer aliases: `"from-left"`, `"from-right"`, `"from-top"`, `"from-bottom"` (the edge it comes from). Without `enter`, elements draw in as before. Optional `enter_dist` (px) = slide distance; give every part of a multi-element diagram the same value so it slides in as one piece. |
 | `sfx` | sound effect for this element's entrance: `"whoosh"`, `"pop"`, `"ding"`, `"thud"`, `"scribble"`, or `"none"` to silence an automatic one. |
 
 **Slides and sound effects.** Use a slide for a whole diagram or panel arriving
