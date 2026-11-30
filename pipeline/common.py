@@ -63,6 +63,43 @@ PAUSES = {"default": 0.35, "question": 0.8, "chapter_end": 1.4, "final": 1.5}
 VIDEO = {"width": 1920, "height": 1080, "fps": 30}
 STYLE = {"bg": "#F7F4EC", "ink": "#222222", "accent": "#FF7A1A", "muted": "#8A8A8A"}
 
+# Burned-in subtitle style (assemble.py) and the screen area it covers
+# (render_scenes.py keeps drawings out of it). One source, so the layout check
+# follows any style change. libass renders SRT on a 288-px-high script canvas,
+# so sizes scale by H / 288.
+SUBTITLE_STYLE = {"FontName": "Inter", "FontSize": 13, "Bold": 1, "PrimaryColour": "&H00222222",
+                  "OutlineColour": "&H00ECF4F7", "BorderStyle": 1, "Outline": 2, "Shadow": 0,
+                  "MarginV": 22, "Alignment": 2}
+SUBTITLE_CUE_CHARS = 84    # max characters per cue
+SUBTITLE_LINE_CHARS = 42   # cues longer than this are split into 2 balanced lines
+SUBTITLE_LIBASS_RES_Y = 288
+SUBTITLE_CHAR_W = 0.5      # average glyph width / font px (Inter Bold); calibrated on ep02
+SUBTITLE_PAD = 12          # px of clearance around the text
+
+
+def subtitle_force_style() -> str:
+    return ",".join(f"{k}={v}" for k, v in SUBTITLE_STYLE.items())
+
+
+def subtitle_box() -> tuple[int, int, int, int]:
+    """(x0, y0, x1, y1) that burned subtitles can cover, with clearance.
+
+    ep02 measurement (2 lines): x 536-1382, y 902-996 - must stay inside this box.
+    """
+    st = SUBTITLE_STYLE
+    if st.get("Alignment") != 2:
+        raise ValueError("subtitle_box() only models bottom-centre subtitles (Alignment=2)")
+    W, H = VIDEO["width"], VIDEO["height"]
+    k = H / SUBTITLE_LIBASS_RES_Y
+    font, outline, margin = st["FontSize"] * k, st.get("Outline", 0) * k, st["MarginV"] * k
+    lines = 2 if SUBTITLE_CUE_CHARS > SUBTITLE_LINE_CHARS else 1
+    line_chars = SUBTITLE_CUE_CHARS / 2 + 2 if lines == 2 else SUBTITLE_LINE_CHARS  # balanced split +- a word gap
+    half_w = line_chars * SUBTITLE_CHAR_W * font / 2
+    bottom = H - margin
+    top = bottom - lines * font
+    pad = outline + SUBTITLE_PAD
+    return (round(W / 2 - half_w - pad), round(top - pad), round(W / 2 + half_w + pad), round(bottom + pad))
+
 
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")

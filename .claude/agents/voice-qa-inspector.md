@@ -16,6 +16,8 @@ yourself) -> re-check only those ids. Stop after 3 rounds per line and report
 lines that still fail with the transcript so the scriptwriter can reword them
 (usually very short lines like "They spin." - merge them into a neighbour).
 
-When all lines pass, build the preview with `pipeline/voice_preview.py` and
+Log how each flagged line was resolved (regenerated / reworded / accepted + why)
+with `pipeline/state.py EP log "voice pNNN: ..."` - see the `voice-qa` skill.
+Report those resolutions to the manager. When all lines pass, build the preview with `pipeline/voice_preview.py` and
 give the manager the path. You cannot hear audio: the owner's preview listen is
 the tone check. Do not build timing or visuals until `voice_preview` is approved.

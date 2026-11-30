@@ -26,9 +26,16 @@ If `setup` isn't done in this environment, run `setup-engineer` first.
 | 4 | Voice check (~15 min) | voice-qa-inspector | `work/voice/qa.json`, `preview.mp3` | **voice_preview** |
 | 5 | Visuals (~1-2 h) | visual-artist | `work/timing.json`, `scenes.json`, `work/renders/scenes/` | - |
 | 6 | Assembly (~20 min) | video-assembler | `final/*` | - |
-| 7 | Final check + delivery | final-qa-inspector -> delivery-manager (+ packaging-specialist) | `final/qa-report.json`, pushed | **final_watch** |
-| after | Improve | retrospective-coach -> pipeline-optimizer; later performance-analyst, audience-listener, trend-scout | `channel/*` | - |
+| 7 | Final check + delivery | final-qa-inspector -> delivery-manager | `final/qa-report.json`, pushed | **final_watch** |
+| 7a | Retrospective (same session, right after final_watch) | retrospective-coach | dated section in `channel/lessons.md` | - |
+| after | Packaging, shorts | packaging-specialist, shorts-editor | `final/metadata.md`, thumbnails | - |
+| after | Improve | pipeline-optimizer; later performance-analyst, audience-listener, trend-scout | `channel/*` | - |
 | after | Cleanup | asset-cleaner | only `final/` + `state.json` remain | - |
+
+**Order after the final_watch approval:** retrospective FIRST, in the same
+session, while `work/voice/qa.json` and `work/frames/layout-issues.json` still
+exist; then packaging/thumbnails; then cleanup. (Ep02's retrospective ran 2 days
+later with `work/` already gone, so voice and layout details were lost.)
 
 For each step:
 ```bash
@@ -37,6 +44,10 @@ python3 pipeline/state.py EP step <step> running
 python3 pipeline/state.py EP step <step> done     # or failed
 ```
 Step names: setup idea script voiceover voice_check visuals assembly final_check delivered cleaned.
+
+Before `step voice_check done`: the state log must have one resolution line per
+id flagged by `check_voice` (regenerated / reworded / accepted + why) - see the
+`voice-qa` skill. Don't write "voice QA passed" while one is missing.
 
 ## Approval gates (owner decisions)
 Ask the owner in one short message with exactly what to decide:
@@ -64,4 +75,4 @@ isn't working, tell the owner to download deliverables right away.
 ## Done = 
 `final/` has episode.mp4, episode-no-subs.mp4, captions.srt, chapters.txt,
 script.md, qa-report.json (pass), metadata.md if requested; pushed; owner
-approved final_watch; retrospective done; cleanup done.
+approved final_watch; retrospective done (before packaging and cleanup); cleanup done.

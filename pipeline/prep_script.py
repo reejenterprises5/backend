@@ -102,6 +102,25 @@ def tts_text(text: str) -> str:
     return t
 
 
+# Owner's opening rule (channel/hook-examples.md), matched loosely.
+HOOK_BEATS = [
+    ("familiar ('...your whole life' / 'every day')",
+     [r"\b(whole|entire) life\b", r"\ball (of )?your life\b", r"\bof your life\b", r"\bevery ?day\b", r"\bdaily\b"]),
+    ("question ('have you ever wondered...?')",
+     [r"\bever (wondered|asked yourself|thought about)\b", r"\bhave you ever\b"]),
+    ("myth ('Most people think...')",
+     [r"\bmost (people|of us)\b[^.?!]{0,20}\b(think|believe|assume|imagine|picture)", r"\byou (probably|might) think\b"]),
+    ("reality ('...but the reality is completely different')",
+     [r"\breality\b", r"\btruth is\b", r"\bcompletely different\b", r"\bactually\b"]),
+]
+
+
+def hook_missing(text: str) -> list[str]:
+    """Return the hook beats the opening paragraph is missing (empty = hook OK)."""
+    t = text.lower().replace("’", "'")
+    return [name for name, pats in HOOK_BEATS if not any(re.search(pt, t) for pt in pats)]
+
+
 def parse(md: str):
     title, chapter = None, "Intro"
     paras, buf, pending = [], [], {}
@@ -137,14 +156,26 @@ def parse(md: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("episode")
+    ap.add_argument("episode", nargs="?")
+    ap.add_argument("--check-hook", metavar="TEXT", help="only check an opening (e.g. the outline's hook) and exit")
     a = ap.parse_args()
+    if a.check_hook is not None:
+        miss = hook_missing(a.check_hook)
+        for m in miss:
+            print("WARN hook: missing beat:", m)
+        print("hook OK" if not miss else "see channel/hook-examples.md")
+        return
+    if not a.episode:
+        ap.error("episode is required")
     ep = episode_dir(a.episode)
     title, paras = parse((ep / "02-script.md").read_text())
     if not paras:
         sys.exit("no paragraphs found in 02-script.md")
 
     out, problems = [], []
+    miss = hook_missing(paras[0]["text"])
+    if miss:  # warn, don't fail: the owner may approve an exception
+        problems.append(f"p001: opening lacks the owner's hook beat(s): {', '.join(miss)} - see channel/hook-examples.md")
     for i, p in enumerate(paras, 1):
         pid = f"p{i:03d}"
         tts = tts_text(p["text"])

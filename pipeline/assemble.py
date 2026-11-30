@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, srt_ts, voice_path
+from common import SUBTITLE_CUE_CHARS, SUBTITLE_LINE_CHARS, subtitle_force_style, episode_dir, fmt_ts, load_json, load_script, log_event, run, srt_ts, voice_path
 
 SR = 48000
 
@@ -46,7 +46,7 @@ def build_narration(ep, timing, out: Path):
     raw.unlink()
 
 
-def cues_for(text: str, start: float, dur: float, max_chars=84):
+def cues_for(text: str, start: float, dur: float, max_chars=SUBTITLE_CUE_CHARS):
     words = text.split()
     chunks, cur = [], []
     for w in words:
@@ -60,7 +60,7 @@ def cues_for(text: str, start: float, dur: float, max_chars=84):
     for c in chunks:
         d = dur * len(c) / total
         line = " ".join(c)
-        if len(line) > 42:  # break into two balanced lines
+        if len(line) > SUBTITLE_LINE_CHARS:  # break into two balanced lines
             mid = len(line) // 2
             cut = min((i for i, ch in enumerate(line) if ch == " "), key=lambda i: abs(i - mid))
             line = line[:cut] + "\n" + line[cut + 1:]
@@ -113,8 +113,7 @@ def main():
 
     # 5. burned-in subtitles
     if not a.skip_burn:
-        style = ("FontName=Inter,FontSize=13,Bold=1,PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7,"
-                 "BorderStyle=1,Outline=2,Shadow=0,MarginV=22,Alignment=2")
+        style = subtitle_force_style()  # same style render_scenes.SUB_BOX is derived from
         srt_esc = str(srt).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
         run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-vf", f"subtitles='{srt_esc}':force_style='{style}'",
              "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-threads", "4", "-c:a", "copy",

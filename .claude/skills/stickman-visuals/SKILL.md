@@ -12,6 +12,18 @@ python3 pipeline/build_timing.py EP          # -> work/timing.json
 python3 pipeline/state.py EP step visuals running
 ```
 
+## 0b. Apply fact-check rows that touch the screen (before any scenes / `scenes-src/`)
+```bash
+grep -n -i "visual\|label\|on screen\|on-screen\|optional" EP/02-factcheck.md
+```
+List every row in the `02-factcheck.md` table whose Paragraph column says
+"(Visual)", or whose verdict / suggested wording mentions a Visual line, label,
+caption or other on-screen text - including **OK rows with an "Optional:"
+wording**. For each one, use the checked wording in the scene (or note why not
+in your report). Script `visual` fields already include applied FIX rows; the
+optional label wordings are NOT applied anywhere else. Ep02: row #64 ("over a
+billion times heavier") was missed, so p035 had to be rendered twice.
+
 ## 1. Write `EP/scenes.json`
 One key per paragraph id (`p001`...), read the `visual` field in `script.json`.
 ```json
@@ -21,7 +33,9 @@ One key per paragraph id (`p001`...), read the `visual` field in `script.json`.
   {"type": "label", "text": "electron", "x": 1200, "y": 330, "to": [1200, 430], "at": "word:9"}
 ]}}
 ```
-Canvas 1920x1080. Keep everything inside x 40-1880, y 40-940 (bottom is subtitles).
+Canvas 1920x1080. Keep everything inside x 40-1880, y 40-1040, and out of the
+subtitle box `render_scenes.SUB_BOX` (about x 404-1516, y 880-1017; derived from
+the subtitle style in `pipeline/common.py`). In the centre that means y < 880.
 
 **Timing** (`at`, optional `until`, `dur` = draw-in, default 0.5 s):
 `1.5` = seconds after this paragraph's speech starts, `"40%"` = 40% through the

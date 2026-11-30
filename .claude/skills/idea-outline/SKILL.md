@@ -44,6 +44,8 @@ Inputs: topic, target minutes, owner notes. Read first: `channel/lessons.md`,
 
 ## Quality bar
 - Hook MUST follow `channel/hook-examples.md` (owner's rule) and name a real, common myth the episode disproves.
+  Check it before the outline gate: `python3 pipeline/prep_script.py --check-hook "<hook text>"` (prints `hook OK`
+  or a WARN per missing beat; `prep_script.py EP` repeats the check on the script's first paragraph).
 - Hook is a genuine question a curious 14-year-old would ask.
 - Titles <= 60 characters, curiosity without clickbait lies; score with vidIQ
   `vidiq_score_title` if available.

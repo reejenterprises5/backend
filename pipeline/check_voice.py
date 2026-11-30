@@ -36,6 +36,16 @@ def load_16k(path):
     return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
 
 
+def bad_summary(results: dict, bad: list[str], limit: int = 20) -> str:
+    """One state-log line naming each failing id and why, so it survives loss of work/."""
+    msg = f"check_voice: {len(bad)} lines need regenerating"
+    if bad:
+        parts = [f"{pid} ({'; '.join(results.get(pid, {}).get('reasons') or [results.get(pid, {}).get('reason', '?')])})"
+                 for pid in bad[:limit]]
+        msg += ": " + ", ".join(parts) + (f", +{len(bad) - limit} more (see qa.json)" if len(bad) > limit else "")
+    return msg
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
@@ -83,7 +93,7 @@ def main():
         if not ok:
             bad.append(p["id"])
     save_json(qa_path, results)
-    log_event(ep, f"check_voice: {len(bad)} lines need regenerating")
+    log_event(ep, bad_summary(results, bad))
     if bad:
         print("REGENERATE:", " ".join(bad))
         sys.exit(2)

@@ -1,11 +1,14 @@
 ---
 name: retrospective
-description: After each episode, measure what took long or went wrong (step times, voice retakes, layout fixes, owner change requests) and record dated lessons in channel/lessons.md plus proposals for the pipeline-optimizer. Use right after delivery, before cleanup.
+description: After each episode, measure what took long or went wrong (step times, voice retakes, layout fixes, owner change requests) and record dated lessons in channel/lessons.md plus proposals for the pipeline-optimizer. Use right after the final_watch approval, before packaging and cleanup.
 ---
 
 # Retrospective
 
-Run BEFORE cleanup - it needs `work/`.
+Run right after the owner's final_watch approval, in the same session, before
+packaging and cleanup - it needs `work/`. If `work/` is gone, use the state log:
+`check_voice:` lines list failing ids + reasons, `voice pNNN:` lines say how
+each was resolved, and `render_scenes --check:` lines list layout-issue scene ids.
 
 Gather:
 - `EP/state.json` log: time per step (vs guide: idea 10 min, script 20, voice ~60,

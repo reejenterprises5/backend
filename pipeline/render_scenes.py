@@ -29,13 +29,21 @@ import sys
 
 from PIL import Image
 
-from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
+from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json, subtitle_box
 from stickman import CONTINUOUS, DRAW, H, W, Canvas, text_bbox
 
 FPS = VIDEO["fps"]
-# Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
-# Keep drawings out of this box (with margin); outside it, drawings may go to y 1040.
-SUB_BOX = (420, 880, 1500, 1010)
+# Area covered by burned subtitles, derived from the subtitle style in common.py
+# (ep02 measured 2 lines at x 536-1382, y 902-996). Keep drawings out of it;
+# outside it, drawings may go to y 1040.
+SUB_BOX = subtitle_box()
+
+
+def issues_summary(issues: list[str], limit: int = 30) -> str:
+    """State-log line: issue count + scene ids, so it survives loss of work/frames/."""
+    ids = sorted({i.split(":", 1)[0] for i in issues})
+    shown = " ".join(ids[:limit]) + (f" +{len(ids) - limit} more" if len(ids) > limit else "")
+    return f"render_scenes --check: {len(issues)} layout issues" + (f" in {shown}" if ids else "")
 
 
 def resolve_time(v, seg, words: int) -> float:
@@ -206,6 +214,7 @@ def main():
         for i in issues:
             print("ISSUE", i)
         print(f"{len(issues)} layout issues; sample frames in {frames}")
+        log_event(ep, issues_summary(issues))
         sys.exit(1 if issues else 0)
 
     if issues:
