@@ -14,7 +14,20 @@ Newest first. `retrospective-coach` adds a section after every episode;
 - Whisper writes numbers as digits - the voice checker converts them before comparing.
 
 ## Audience
-_(filled in from analytics)_
+### First public check (2026-11-30, public page only - no Studio data yet)
+Channel "Behind the walls." (@Behindthewalls-121), 4 long videos, all 14-15 min, all posted within ~2 days:
+| Video | Age | Views | Thumbnail |
+|---|---|---|---|
+| You haven't really receiving electrons!! #electricity ... | 2d | 25 | auto frame from the video, no text |
+| Why does our phone battery dies even when not used?? | 1d | 7 | AI photo style, not channel style |
+| You'll never fear elevators after this!! #elevators ... | 1d | 9 | AI photo style |
+| Why do we need water towers in modern day? #water ... | 10h | 4 | AI photo style |
+- Too early to judge: YouTube needs ~1-2 weeks per video. Views per day are about the same across videos, so there is no real decline yet.
+- Titles: fix grammar before upload (dies -> die, "haven't really receiving"), no hashtags or !!/?? in titles (hashtags go in the description), include the search phrase.
+- Thumbnails: always make a custom one; never the auto frame. Match the video's look (stickman, off-white, orange spark): photo-real AI thumbnails promise a different video, and viewers who click leave early.
+- Title and thumbnail must say the same promise (elevator: "never fear" vs "refuse to fall").
+- Intro: get to the content within ~30 s; don't refer to earlier episodes in the hook.
+- Next: connect the channel to vidIQ or send Studio numbers (impressions, CTR, avg view duration, retention) after 7 days.
 
 ## Episode 1 (from the production guide; the voice notes apply to the cloned voice, no longer used)
 - **Voice sample sets the tone.** A sample read from a script gave a flat clone;
