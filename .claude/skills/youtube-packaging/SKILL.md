@@ -5,6 +5,10 @@ description: Write YouTube packaging for an episode - title options, thumbnail c
 
 # YouTube packaging (optional extra)
 
+Title pattern that works (see `channel/references/`, T5): curiosity + a famous name or
+object + one concrete number, e.g. "How America Bought Louisiana - Napoleon's $15M Deal".
+One emoji at most in long-video titles; Shorts may use 1-2.
+
 Inputs: `EP/final/script.md`, `EP/final/chapters.txt`, `01-outline.md` (if still
 present), `channel/analytics/` for what has worked.
 

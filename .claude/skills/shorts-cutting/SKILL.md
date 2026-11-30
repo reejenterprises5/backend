@@ -19,5 +19,10 @@ description: Cut a vertical 9:16 YouTube Short / reel (<= 60 s) from the best se
    ```bash
    ffmpeg -v error -ss 5 -i EP/final/short.mp4 -frames:v 1 /tmp/short-a.png
    ```
-5. Write `EP/final/short.md`: title (<= 40 chars), caption, 3-5 hashtags.
+5. Write `EP/final/short.md`: title (<= 60 chars; famous name or object + a concrete
+   number + one emoji is fine, e.g. "How a Battery Really Works 🔋🤯"), caption (2-3 lines
+   telling the mini-story), 8-15 hashtags from most specific to broad.
+   The Short must be a **complete mini-story**: question -> twist -> payoff with a number
+   (see `channel/references/ref-001-*`). If no 30-60 s stretch of the episode does that,
+   tell the manager - a Short written for Shorts may be the better option.
 Alternatives if connected: Descript `create_social_clips`, OpusClip (may cost credits - ask).

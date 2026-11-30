@@ -38,6 +38,11 @@ _Retrospective run 2 days after delivery. `work/` (voice `qa.json`, `frames/layo
 5. **Run the retrospective right after the final-watch approval, in the same session** (add it to the delivery step in `episode-pipeline` and `yt-channel-manager`, before packaging and thumbnails). Evidence: the ep02 retrospective ran 2 days later and `work/` was already gone. Gain: the full `qa.json` and `layout-issues.json` are available, as the retrospective skill expects.
 6. (Small) **Let the fact-checker run `prep_script.py`**: Bash restricted to `python3 pipeline/prep_script.py *`, or the manager always runs it as part of the fact-check step and the skill says so. Evidence: the ep02 fact-check notes "could not be run (no shell tool)". Gain: the fact-check hands back a script with 0 warnings already confirmed.
 
+## Reference: Louisiana Purchase Short (19M views) - 2026-11-29
+- Techniques adopted: expectation flip, domino-chain twist, two sides with needs,
+  human-scale payoff number, number + famous name in the title, complete mini-story
+  Shorts. Full notes: `channel/references/ref-001-louisiana-purchase-short.md`.
+
 ## Audience
 _(filled in from analytics)_
 
