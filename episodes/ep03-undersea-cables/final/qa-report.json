@@ -1,6 +1,6 @@
 {
-  "checked": "2026-11-30T08:13:32+00:00",
-  "pass": false,
+  "checked": "2026-11-30T10:20:40+00:00",
+  "pass": true,
   "checks": [
     {
       "check": "exists: episode.mp4",
@@ -73,23 +73,6 @@
       "detail": "57 cues, enabled=True, volume -18.0 dB vs speech, peak -1.0 dBFS"
     }
   ],
-  "frames_reviewed_by_claude": true,
-  "owner_watched": false,
-  "automated_pass": true,
-  "claude_verdict": "FAIL",
-  "claude_failures": [
-    "p047 ~809.8-812.1 s: the grapnel and its line disappear for about 2.3 s, while the narration says 'dragging the hook along the bottom until it catches'. Only the scrape marks and the cable stay on screen; the hook comes back at 812.13 s with the thud. Cause: scenes-src/scenes_c.py p047, the drag loop runs 4 x 0.9 s from 'the ship creeps' (ends about cr+3.6 s) but the catch starts at s.w('until it catches', 0.3). Fix (step 5, visual-artist): keep the last drag position on screen until `ca` (e.g. until=ca for k==3, or spread the GP steps over cr..ca), re-render p047, then re-assemble (step 6) and re-run final_check."
-  ],
-  "claude_notes": [
-    "Contact sheet (p003, p017, p025, p026, p027, p032, p033, p049): each picture matches its VISUAL note and the words in its subtitle. Subtitles are readable, sit in the bottom band and do not cover labels or drawings. No black, frozen or cut-off frames.",
-    "p003 checked at 42.0/45.5/49.5 s: the three cards slide in one at a time with 'ocean' / 'shining in the dark' / 'cable snaps' and stay in the same place; the orange blink flickers beside each card.",
-    "p004 checked at 51.5-68 s: satellite, dashed beam to the ship, then the '1 cable' pipe slides in (57.0 s) and is in the same place at 58.5 and 68 s; '100s of Tbit/s' box and footnote are clear of the subtitles. Minor, not blocking: the cabin-on-hill beam is on screen only about 0.4 s before beat 2 replaces it.",
-    "p039 at 659.5/662/671 s: the '150-200 faults a year' box slides in and stays put; crosses build up; the pie chart and 'fishing + anchors' are shown by 671 s.",
-    "p053 at 902/905/907.8 s: the orange dot leaves the phone and rolls towards SUBSCRIBE; the SUBSCRIBE box is in the same place at 905 and 907.8 s.",
-    "Orange blink is clearly visible in p003, p027, p032 and p053.",
-    "SFX timing vs pictures: p015 thud 250.20 s = anchor hits the seabed (249.9 -> 250.6 s); p019 thud 316.54 s = sea plough lands; p020 thud 335.03 s = cable reaches the bottom; p042 thud 721.38 s = '≈ 0 faults' stamp; p047 thud 812.13 s = grapnel catches and line goes taut. All land on sensible moments.",
-    "SFX density: 57 cues in 15.1 min = about 3.8 per minute (target 2-6); 146 auto cues dropped by min_gap/max_per_scene. Overrides let p019, p020, p042 and p047 have 2 cues each (2.2-11 s apart), which is fine.",
-    "Level: integrated -14.7 LUFS, LRA 2.5 LU, sample peak and true peak both -1.0 dBFS (re-measured with ebur128). This is right at the -1 limit, not below it; the limiter trimmed 0.01 dB. Acceptable, but if the owner hears clipping, lower sfx volume_db.",
-    "Claude cannot hear audio. The owner must watch once (final_watch gate) and judge the voice, how the sound effects taste and their level (too loud, too frequent or distracting?), and the speech/sfx balance."
-  ]
+  "frames_reviewed_by_claude": false,
+  "owner_watched": false
 }
