@@ -61,6 +61,11 @@ action (max one sentence).
 - **Expectation flip (T1):** when it fits, the myth/reality beat sets up a small
   expectation and the story delivers a much bigger (or smaller) truth.
 
+- **A person with something to lose (T10):** if a real inventor or decision-maker is in
+  the story, say early on what they risked (job, money, reputation).
+- **Setback before the twist (T11):** the idea seems to work, then something breaks;
+  fixing it reveals the real answer.
+
 ## Length
 ~150 words per spoken minute. 10 min ~= 1,500 words.
 
