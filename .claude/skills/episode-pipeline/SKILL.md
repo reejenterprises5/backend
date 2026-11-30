@@ -16,6 +16,12 @@ python3 pipeline/state.py EP show                                   # resume: wh
 ```
 If `setup` isn't done in this environment, run `setup-engineer` first.
 
+**Use the owner gate waits** (elevator Episode 3: ~4 h of 5 h 25 min was waiting at gates).
+While waiting at the outline or script gate, do the light work that needs no
+approval: the readiness check (and `setup-engineer` if it fails), and packaging /
+trend research if wanted. Recording and everything downstream of a gate still
+waits for its approval.
+
 ## The steps
 
 | # | Step | Subagent | Output | Gate after |
@@ -36,6 +42,11 @@ If `setup` isn't done in this environment, run `setup-engineer` first.
 session, while `work/voice/qa.json` and `work/frames/layout-issues.json` still
 exist; then packaging/thumbnails; then cleanup. (Ep02's retrospective ran 2 days
 later with `work/` already gone, so voice and layout details were lost.)
+
+**After the fact-check, and after ANY change to `02-script.md`** (owner edits at
+the script gate, a reworded voice line), the manager runs
+`python3 pipeline/prep_script.py EP` and fixes or reports its WARNs. The
+fact-checker has no shell; `script.json` is generated - never hand-edit it.
 
 For each step:
 ```bash
@@ -58,8 +69,8 @@ Ask the owner in one short message with exactly what to decide:
 
 Record: `python3 pipeline/state.py EP approve <gate> --note "<what they said>"`.
 Downstream subagents verify with `pipeline/state.py EP require <gate>`.
-If the owner changes the script after voice exists: regenerate only changed
-paragraphs (`generate_voice.py --only ...`), then redo steps 4-7.
+If the owner changes the script after voice exists: re-run `prep_script.py`,
+regenerate only changed paragraphs (`generate_voice.py --only ...`), then redo steps 4-7.
 
 ## Heavy jobs - one at a time
 Prefix heavy commands with `pipeline/heavy.sh` (an exclusive lock). Heavy:

@@ -80,6 +80,23 @@ the one key idea; <= 3 labels on screen; big empty space; one new visual beat
 every 5-8 s (split long paragraphs into several timed elements); from Episode 3 the
 recurring character is the host Ada (`host` element) - use plain `stickman`s only for
 other people in the story; `--check` flags intro/outro scenes without her.
+**No empty screens:** every scene has a first element at `at` <= 0.5 s (each
+scene starts blank - nothing carries over from the previous one), and never
+more than 5 s without something new appearing or moving. A small grey note
+does not count as a beat (elevator Episode 3: a scene blank for 2.1 s, another near-empty
+for ~6 s; water-tower Episode 3: a chapter opener empty for ~5 s). Not checked
+automatically on this branch - look for it on the contact sheet.
+
+**Save mid-step (Episode 2 lost its whole visuals step when a session ended).**
+`work/` is not saved, so commit + push `scenes.json` and any generator script
+(`scenes-src/`, and any renderer change) at three points: (1) as soon as the first
+draft exists, (2) when `--check` reaches 0 issues, (3) before the full render.
+```bash
+git add EP/scenes.json pipeline/stickman.py pipeline/render_scenes.py
+[ -d EP/scenes-src ] && git add EP/scenes-src    # the generator, if you use one
+git commit -m "EP: visuals - <draft | layout check clean | before render>"
+git push -u origin "$(git branch --show-current)"    # never force-push
+```
 
 ## 2. Check layout (fast) - repeat until 0 issues
 ```bash

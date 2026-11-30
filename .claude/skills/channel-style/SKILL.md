@@ -35,7 +35,7 @@ lots of empty space; Ada (`host`) is the recurring character from Episode 3; not
 
 **Sound effects:** a few soft, tasteful effects under the voice (whoosh for a sliding diagram, pop for a label, ding for the spark / key reveal), about 18 dB below speech and sparse (about 2-6 a minute). They support the words and never compete with them.
 
-**Pacing:** ~150 words per minute. Longer pauses after questions (0.8 s) and at
+**Pacing:** ~158 words per minute of final video (the voice speaks ~164; measured Episode 3). Longer pauses after questions (0.8 s) and at
 chapter changes (1.4 s). A new visual beat at least every 5-8 seconds.
 
 **Reference videos:** `channel/references/*.md` - outside videos the owner chose as

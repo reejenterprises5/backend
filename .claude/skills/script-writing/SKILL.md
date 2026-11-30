@@ -67,7 +67,10 @@ action (max one sentence).
   fixing it reveals the real answer.
 
 ## Length
-~150 words per spoken minute. 10 min ~= 1,500 words.
+~158 words per minute of finished video (measured on the elevator Episode 3: Kokoro
+af_heart at 0.85 speaks ~164 wpm; pauses bring the final to ~158). 10 min ~= 1,580
+words, 15 min ~= 2,370. (`prep_script.py` on this branch still estimates at 150 wpm,
+so its minutes run ~5% high.)
 
 ## After writing
 ```bash
