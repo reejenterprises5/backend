@@ -24,10 +24,10 @@ XS = [(510, 330), (480, 600), (770, 520), (860, 500), (950, 470), (1200, 450), (
       (1220, 250), (880, 560), (1160, 520)]
 for k, (x, y) in enumerate(XS):
     s.add(xmark(x, y, 14, width=6), at=s.w("around the world") + 0.5 * k)
-s.add(box(1290, 120, 1830, 250, "150-200 faults a year", size=40, width=8), at=s.w("one hundred and fifty", -0.3))
+s.add(slide([box(1290, 120, 1830, 250, "150-200 faults a year", size=40, width=8)], "from-right"), at=s.w("one hundred and fifty", -0.3))
 s.add(text("a few every week", 1560, 300, 36, "muted"), at=s.w("a few every week"))
 PC = (1560, 560, 170)
-s.add(pie(*PC, 0.75), at=s.w("and most of them"))
+s.add(slide(pie(*PC, 0.75), "from-right"), at=s.w("and most of them"))
 s.add(pie_hatch(*PC, 0.75), at=s.w("seventy to eighty"))
 s.add(label("fishing + anchors", 1560, 800), at=s.w("ordinary work at sea"))
 
@@ -98,8 +98,8 @@ for k in range(4):
     s.add(path([(1080, 600), (1100, 640)], "ink", 5), path([(1120, 600), (1100, 640)], "ink", 5), at=t0, until=t0 + 0.2)
 s.add(box(1070, 470, 1220, 770, width=5, color="muted"), at=s.w("extra protective"), until=b3)
 s.add(label("extra wrapping", 1145, 820, size=36), at=s.w("extra protective"), until=b3)
-s.add(box(1300, 260, 1780, 400, "≈ 0 faults", size=64, width=12), at=s.w("basically never"))
-s.add(text("in the industry's records", 1540, 445, 32, "muted"), at=s.w("basically never", 0.5))
+s.add(box(1300, 260, 1780, 400, "≈ 0 faults", size=64, width=12, sfx="thud", dur=0.15), at=s.w("basically never"))
+s.add(text("in the industry's records", 1540, 445, 32, "muted", sfx="none"), at=s.w("basically never", 0.5))
 for k, x in enumerate((700, 450, 220)):
     t0 = b3 + 0.6 * k
     s.add(shark(x, 470, 0.8, "sulk", flip=True), at=t0, until=t0 + 0.6 if k < 2 else None, dur=0.1)
@@ -118,9 +118,9 @@ s.add(path([(1080, 640), (1380, 640), (1395, 625), (1405, 655)], "ink", 9),
 s.add(magnifier(1430, 600, 100), at=s.w("investigated as"), until=s.w("still rare"))
 s.add(label("suspected", 1430, 420), at=s.w("suspected deliberate"), until=s.w("still rare"))
 s.add(text("Baltic Sea", 1430, 320, 36, "muted"), at=s.w("the baltic sea"), until=s.w("still rare"))
-s.add(pile(520, 780, 220, 90), at=s.w("still rare"))
+s.add(slide([pile(520, 780, 220, 90)], "from-left"), at=s.w("still rare"))
 s.add(label("sabotage", 520, 640), at=s.w("still rare"))
-s.add(pile(1200, 780, 700, 400), at=s.w("everyday anchors"))
+s.add(slide([pile(1200, 780, 700, 400)], "from-right"), at=s.w("everyday anchors"))
 s.add(label("anchors + nets", 1200, 320), at=s.w("anchors and nets"))
 
 s = S("p044")
@@ -181,7 +181,7 @@ s = S("p046")
 s.add(box(80, 300, 600, 800, width=8), path([(60, 300), (340, 160), (620, 300)], "ink", 8), at=0)
 s.add(man(220, 790, 280, "point_right"), at=0.3)
 s.add(box(380, 520, 560, 640, width=6), path([(470, 640), (470, 700)], "ink", 6), path([(400, 700), (540, 700)], "ink", 6), at=0.5)
-s.add(label("landing station", 340, 110, size=36), at=0.5)
+s.add(label("landing station", 340, 110, size=36, sfx="none"), at=0.5)
 BRK = 1560
 s.add(path([(600, 720), (BRK, 720)], "ink", 8), path([(BRK, 720), (BRK + 20, 700), (BRK + 10, 735), (BRK + 30, 715)], "ink", 6),
       at=s.w("first they have"))
@@ -210,7 +210,7 @@ for k, (x, y) in enumerate(GP):
     s.add(path([(660, 195), (x, y - 40)], "ink", 4), grapnel(x, y - 20, 1.0), at=t0, until=t0 + 0.9, dur=0.15)
     s.add(path([(x - 60, 772), (x - 20, 766)], "muted", 4), at=t0 + 0.3, until=s.w("until it catches", 0.6))
 ca = s.w("until it catches", 0.3)
-s.add(path([(660, 195), (CX - 10, 735)], "ink", 9), grapnel(CX - 10, 750, 1.0), at=ca)
+s.add(path([(660, 195), (CX - 10, 735)], "ink", 9, sfx="thud"), grapnel(CX - 10, 750, 1.0), at=ca)
 s.add(label("grapnel", 900, 600, to=(CX - 40, 720)), at=ca)
 s.add(text("caught!", 1500, 620, 48), at=ca + 0.3)
 
@@ -269,7 +269,7 @@ s.add(label("long loop", 960, 690), at=s.w("long loop"), until=s.w("a repair can
 rc = s.w("a repair can")
 s.add(calendar(420, 420, 180, 160), at=rc)
 s.add(label("days to weeks", 420, 580), at=s.w("days or weeks"))
-s.add(money(1480, 560, 5), at=s.w("hundreds of thousands", -0.3))
+s.add(slide([dict(e, sfx="none") if e["type"] == "text" else e for e in money(1480, 560, 5)], "from-right"), at=s.w("hundreds of thousands", -0.3))
 s.add(label("$100,000s to $1,000,000s", 1480, 650), at=s.w("hundreds of thousands"))
 
 # ======================= PAYOFF
@@ -323,5 +323,5 @@ s.add(phone(FP[0], FP[1], 150, 250, 7), at=0)
 s.add(spark(FP[0], FP[1] - 20, 30), at=0, until=s.w("subscribe", -1.6))
 HOP = arc((FP[0], FP[1] - 20), (980, 790), 120, 12) + arc((980, 790), (1240, 790), 90, 10)[1:] + [(1300, 790), (1360, 790)]
 s.travel(HOP, s.w("subscribe", -1.6), s.w("subscribe", 0.6), n=14, r=30, until_last=s.w("next spark"))
-s.add(box(1420, 520, 1820, 650, "SUBSCRIBE", size=52, width=10), at=s.w("subscribe", -0.6))
+s.add(slide([box(1420, 520, 1820, 650, "SUBSCRIBE", size=52, width=10)], "from-right"), at=s.w("subscribe", -0.6))
 s.travel([(1360, 790), (1620, 760), (1620, 700)], s.w("next spark"), s.w("next spark", 0.8), n=4, r=30)

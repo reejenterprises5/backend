@@ -803,3 +803,19 @@ def machine(cx, cy, w=380, h=340):
         y = cy + h * 0.12 + i * 18
         els.append(path([(x0 + 40, y), (x1 - 40, y)], "ink", 5))
     return els
+
+
+# ---------- slide-ins (pipeline `enter`): a whole diagram slides as one piece
+def slide(els, direction="from-right", dur=None):
+    from stickman import bounds, W as _W, H as _H
+    els = [dict(e) for e in flat(els)]
+    bb = [bounds(e) for e in els]
+    l, t = min(b[0] for b in bb), min(b[1] for b in bb)
+    r, b_ = max(b[2] for b in bb), max(b[3] for b in bb)
+    d = {"from-right": _W + 20 - l, "from-left": r + 20, "from-top": b_ + 20, "from-bottom": _H + 20 - t}[direction]
+    for e in els:
+        e["enter"] = direction
+        e["enter_dist"] = round(d, 1)
+        if dur:
+            e["enter_dur"] = dur
+    return els

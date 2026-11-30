@@ -66,14 +66,13 @@ s = S("p003")
 s.add(man(560, 860, 400, "point_right"), at=0)
 CARDS = [(1180, 110, 1740, 290), (1180, 330, 1740, 510), (1180, 550, 1740, 730)]
 c1, c2, c3 = s.w("survive a trip"), s.w("what keeps it"), s.w("what happens on")
-for (x0, y0, x1, y1), t in zip(CARDS, (c1, c2, c3)):
-    s.add(box(x0, y0, x1, y1, width=7), at=t, dur=0.4)
-# card icons
-s.add(wavy_h(1260, 1660, 185, 12, 3, 6), wavy_h(1260, 1660, 225, 12, 3, 5, "muted"), at=c1 + 0.3)
-s.add(path([(1260, 480), (1660, 480)], "muted", 5), circ(1460, 400, 34, width=7),
-      box(1444, 434, 1476, 462, width=5, allow_overlap=True), at=c2 + 0.3)
-s.add(path([(1260, 640), (1420, 640), (1440, 628), (1450, 652)], "ink", 9),
-      path([(1490, 628), (1500, 652), (1520, 640), (1660, 640)], "ink", 9), at=c3 + 0.3)
+ICONS = [[wavy_h(1260, 1660, 185, 12, 3, 6), wavy_h(1260, 1660, 225, 12, 3, 5, "muted")],
+         [path([(1260, 480), (1660, 480)], "muted", 5), circ(1460, 400, 34, width=7),
+          box(1444, 434, 1476, 462, width=5, allow_overlap=True)],
+         [path([(1260, 640), (1420, 640), (1440, 628), (1450, 652)], "ink", 9),
+          path([(1490, 628), (1500, 652), (1520, 640), (1660, 640)], "ink", 9)]]
+for (x0, y0, x1, y1), t, ic in zip(CARDS, (c1, c2, c3), ICONS):
+    s.add(slide([box(x0, y0, x1, y1, width=7), ic], "from-right"), at=t)
 end = s.w("snaps", 0.9)
 s.add(spark(1110, 200, 26), at=c1 + 0.4, until=c2)
 s.add(spark(1110, 420, 26), at=c2 + 0.4, until=c3)
@@ -90,14 +89,16 @@ s.add(dashed([(960, 190), (640, 620)], width=5, t0=s.w("ships"), t1=s.w("ships",
 s.add(dashed([(1000, 190), (1390, 600)], width=5, t0=s.w("remote places"), t1=s.w("remote places", 0.8)), until=mid)
 s.add(text("why not satellites?", 960, 330, 56), at=0.2, until=s.w("especially to ships"))
 # beat 2: pipe vs straw
-s.add(path([(240, 300), (1000, 300)], "ink", 10), path([(240, 430), (1000, 430)], "ink", 10), at=mid, dur=0.6)
-s.add(path(ellipse(1000, 365, 22, 65, 0, 360), "ink", 8), at=mid + 0.3)
+s.add(slide([path([(240, 300), (1000, 300)], "ink", 10), path([(240, 430), (1000, 430)], "ink", 10),
+             path(ellipse(1000, 365, 22, 65, 0, 360), "ink", 8)], "from-left"), at=mid)
 s.add(label("1 cable", 620, 230), at=mid + 0.4)
-s.add(path([(240, 640), (1000, 640)], "ink", 4), path([(240, 652), (1000, 652)], "ink", 4), at=s.w("how much they"))
+s.add(slide([path([(240, 640), (1000, 640)], "ink", 4), path([(240, 652), (1000, 652)], "ink", 4)], "from-left"),
+      at=s.w("how much they"))
 s.add(label("1 satellite", 620, 590, size=40), at=s.w("how much they"))
 cnt = s.w("hundreds of terabits")
 for i, (t, d0, d1) in enumerate([("1 Tbit/s", -1.6, -0.8), ("10 Tbit/s", -0.8, 0.0)]):
-    s.add(box(1180, 300, 1760, 430, t, size=56, width=8), at=cnt + d0, until=cnt + d1, dur=0.2)
+    b_ = box(1180, 300, 1760, 430, t, size=56, width=8)
+    s.add(slide([b_], "from-right") if i == 0 else b_, at=cnt + d0, until=cnt + d1, dur=0.2)
 s.add(box(1180, 300, 1760, 430, "100s of Tbit/s", size=56, width=8), at=cnt, dur=0.2)
 s.add(text("1 terabit = 1,000,000,000,000 bits", 1470, 480, 30, "muted"), at=s.w("a terabit is"))
 
@@ -163,9 +164,9 @@ for k, c in enumerate(CBL):
 s.add(label("~600 cable systems", 700, 850), at=s.w("six hundred systems"))
 # callbacks
 pyl = 1420
-s.add(path([(pyl - 70, 520), (pyl, 220), (pyl + 70, 520)], "ink", 7), path([(pyl - 80, 300), (pyl + 80, 300)], "ink", 6),
-      path([(pyl - 60, 360), (pyl + 60, 360)], "ink", 6), path([(pyl - 50, 360), (pyl + 30, 450)], "ink", 4),
-      path([(pyl + 50, 360), (pyl - 30, 450)], "ink", 4), at=ep1, until=s.w("today"))
+s.add(slide([path([(pyl - 70, 520), (pyl, 220), (pyl + 70, 520)], "ink", 7), path([(pyl - 80, 300), (pyl + 80, 300)], "ink", 6),
+             path([(pyl - 60, 360), (pyl + 60, 360)], "ink", 6), path([(pyl - 50, 360), (pyl + 30, 450)], "ink", 4),
+             path([(pyl + 50, 360), (pyl - 30, 450)], "ink", 4)], "from-right"), at=ep1, until=s.w("today"))
 s.add(label("Ep 1", pyl, 600, size=36), at=ep1, until=s.w("today"))
 s.add(battery_h(1680, 380, 160, 70), at=s.w("episode two"), until=s.w("today"))
 for i in range(3):
@@ -248,8 +249,8 @@ s.add(slice_els(layers=("fibres",)), at=s.w("inside a tube"))
 s.add(label("gel", 1250, 200, to=(SL[0] + 40, SL[1] - 30)), at=s.w("soft gel"))
 s.add(slice_els(layers=("steel",)), at=s.w("steel wires", -0.3))
 s.add(label("steel wires", 1300, 360, to=(SL[0] + 150, SL[1] - 50)), at=s.w("steel wires"))
-s.add(bridge(1180, 1800, 720, 190), at=s.w("on a bridge"), dur=0.6)
-s.add(path([(1180, 720), (1180, 800)], "muted", 5), path([(1800, 720), (1800, 800)], "muted", 5), at=s.w("on a bridge"))
+s.add(slide([bridge(1180, 1800, 720, 190), path([(1180, 720), (1180, 800)], "muted", 5),
+             path([(1800, 720), (1800, 800)], "muted", 5)], "from-right"), at=s.w("on a bridge"))
 
 s = S("p012")
 full = s.w("and that's it")
@@ -264,8 +265,8 @@ s.add(slice_els(layers=("copper", "shine", "gel", "tube", "steel", "fibres")), a
 s.add(label("plastic", 1330, 650, to=(SL[0] + 250, SL[1] + 90)), at=s.w("plastic insulation"), until=full + 0.8)
 hz = full + 0.8
 s.add(slice_els(cx=700, cy=480, s=1.0), at=hz)
-s.add(circ(1180, 480, 100, width=12), circ(1180, 480, 70, width=6), at=hz + 0.3)
-s.add(path([(1180, 380), (1760, 300)], "ink", 8), path([(1180, 580), (1760, 500)], "ink", 8), at=hz + 0.5)
+s.add(slide([circ(1180, 480, 100, width=12), circ(1180, 480, 70, width=6),
+             path([(1180, 380), (1760, 300)], "ink", 8), path([(1180, 580), (1760, 500)], "ink", 8)], "from-right"), at=hz + 0.3)
 s.add(label("deep-sea cable", 700, 680), at=hz + 0.2)
 s.add(label("garden hose", 1240, 680), at=s.w("garden hose"))
 
@@ -302,7 +303,7 @@ SY, BY = 230, 740
 s.add(wavy_h(80, 1840, SY, 8, 12, 5), path([(80, BY), (1840, BY)], "ink", 6), at=0)
 s.add(ship(460, SY, 0.6), at=s.w("ships drop"), dur=0.4)
 s.add(path([(1300, SY + 10), (1330, 500), (1380, BY - 70)], "ink", 4, dur=0.7), at=s.w("drop anchors"))
-s.add(anchor(1390, BY - 60, 0.8), at=s.w("drop anchors", 0.5))
+s.add(anchor(1390, BY - 60, 0.8)[0] | {"sfx": "thud"}, anchor(1390, BY - 60, 0.8)[1:], at=s.w("drop anchors", 0.5))
 s.add(ship(1300, SY, 0.6), at=s.w("ships drop", -0.3))
 s.add(path([(330, SY + 10), (560, BY - 30)], "ink", 4, dur=0.6), at=s.w("fishing boats"))
 s.add(net(560, BY - 80, 820, BY - 4, 4), at=s.w("heavy nets"))
