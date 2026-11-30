@@ -24,7 +24,7 @@ Rules:
 - The myth must be something most viewers really believe, and the episode must
   prove it wrong (usually the twist or payoff answers it).
 - Keep it to 2-3 short sentences, under ~12 seconds.
-- Then go straight into the story - no channel intro, no "welcome back".
+- Then (from Episode 3): announce the 4-5 questions, play the "Behind the Walls" intro sting, then start - no "welcome back". See channel/lessons.md.
 
 ## More examples in the pattern
 - Batteries: "You've charged a battery almost every day of your life, but have

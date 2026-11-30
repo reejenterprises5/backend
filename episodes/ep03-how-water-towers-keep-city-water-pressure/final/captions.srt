@@ -1,0 +1,981 @@
+1
+00:00:00,500 --> 00:00:02,653
+You've seen these your whole life.
+
+2
+00:00:02,653 --> 00:00:07,676
+They're called water towers. But have you
+ever wondered how they keep water pushing
+
+3
+00:00:07,676 --> 00:00:10,906
+out of every tap in town, all day long?
+
+4
+00:00:10,906 --> 00:00:16,288
+Most people think there's a giant pump up
+there doing the pushing, but they'd be
+
+5
+00:00:16,288 --> 00:00:18,441
+wrong. The reality is
+completely different.
+
+6
+00:00:18,791 --> 00:00:21,182
+Because inside that tank, nothing moves.
+
+7
+00:00:21,182 --> 00:00:26,762
+No motor, no fan, no piston. Just water,
+sitting very still, very high up.
+
+8
+00:00:26,762 --> 00:00:32,741
+And somehow, that's enough. To find out
+how, we're going to follow one single drop
+
+9
+00:00:32,741 --> 00:00:35,132
+of water. Let's call it Drip.
+
+10
+00:00:36,533 --> 00:00:39,673
+So in this video, we're going
+to answer five questions.
+
+11
+00:00:39,673 --> 00:00:45,325
+Each one moves Drip a step further on its
+trip, from the top of the tower all the
+
+12
+00:00:45,325 --> 00:00:46,581
+way to your shower.
+
+13
+00:00:46,931 --> 00:00:52,286
+Number one. How can a tank with no moving
+parts push water all the way up into your
+
+14
+00:00:52,286 --> 00:00:52,584
+shower?
+
+15
+00:00:53,384 --> 00:00:58,966
+Number two. Does a fuller tower give you
+a stronger shower, and why are so many of
+
+16
+00:00:58,966 --> 00:01:00,936
+them shaped like giant golf balls?
+
+17
+00:01:01,736 --> 00:01:06,856
+Number three. If pumps fill the tower
+anyway, why not skip it and pump the water
+
+18
+00:01:06,856 --> 00:01:08,136
+straight to your tap?
+
+19
+00:01:08,936 --> 00:01:14,678
+Number four. How does a tank of water, high
+up in the freezing wind, not turn into a
+
+20
+00:01:14,678 --> 00:01:15,635
+giant ice cube?
+
+21
+00:01:16,435 --> 00:01:22,235
+And number five. Why does New York City
+hide thousands of wooden barrels on its
+
+22
+00:01:22,235 --> 00:01:22,622
+rooftops?
+
+23
+00:01:24,021 --> 00:01:26,474
+Behind the Walls. Follow the spark.
+
+24
+00:01:27,975 --> 00:01:33,430
+Question one. How can a tank with no
+moving parts push water into your shower?
+
+25
+00:01:33,430 --> 00:01:35,248
+It starts with something simple.
+
+26
+00:01:35,248 --> 00:01:41,066
+Water is heavy. A single gallon weighs a
+little over eight pounds, and a big water
+
+27
+00:01:41,066 --> 00:01:43,975
+tower can hold hundreds
+of thousands of gallons.
+
+28
+00:01:44,325 --> 00:01:49,859
+Now picture the water in that tank as
+drops, stacked on top of each other like a
+
+29
+00:01:49,859 --> 00:01:52,789
+giant human pyramid. Drip
+is right at the top.
+
+30
+00:01:52,789 --> 00:01:57,998
+Below it there's another drop, and another,
+all the way down the tank and down the
+
+31
+00:01:57,998 --> 00:02:00,602
+tall pipe in the middle of the tower.
+
+32
+00:02:00,952 --> 00:02:06,215
+That pipe is called the riser. It connects
+the tank to the water mains under the
+
+33
+00:02:06,215 --> 00:02:09,175
+street, and from there
+to every house in town.
+
+34
+00:02:09,175 --> 00:02:12,465
+So the column of water
+doesn't stop at the tower.
+
+35
+00:02:12,465 --> 00:02:15,096
+It reaches all the way to your tap.
+
+36
+00:02:15,446 --> 00:02:21,348
+Every drop in that column is pressed down
+by the weight of all the drops above it.
+
+37
+00:02:21,348 --> 00:02:23,778
+Drip, at the top, feels almost nothing.
+
+38
+00:02:23,778 --> 00:02:27,944
+But the drops at the bottom are
+squeezed by the whole column.
+
+39
+00:02:27,944 --> 00:02:30,721
+That squeeze has a name.
+It's called pressure.
+
+40
+00:02:31,071 --> 00:02:36,083
+Now you open your shower. Suddenly
+the bottom drops have somewhere to go.
+
+41
+00:02:36,083 --> 00:02:41,866
+The weight of the whole column shoves them
+out of the showerhead, and every drop
+
+42
+00:02:41,866 --> 00:02:44,950
+above them, including
+Drip, moves down one step.
+
+43
+00:02:44,950 --> 00:02:47,263
+No pump did that. Gravity did.
+
+44
+00:02:47,613 --> 00:02:50,115
+Here's the part that
+surprises most people.
+
+45
+00:02:50,115 --> 00:02:54,762
+The pressure at your tap doesn't
+depend on how big the tank is.
+
+46
+00:02:54,762 --> 00:02:59,766
+It depends on height, on how far the
+water's surface sits above your tap.
+
+47
+00:02:59,766 --> 00:03:03,698
+More height means more weight
+stacked on top, and more pressure.
+
+48
+00:03:04,048 --> 00:03:06,628
+And there's a neat number for it.
+
+49
+00:03:06,628 --> 00:03:12,158
+Picture a skinny column of water, one inch
+square and about two point three feet
+
+50
+00:03:12,158 --> 00:03:18,056
+tall. It weighs one pound. So at the
+bottom, it presses one pound onto one square
+
+51
+00:03:18,056 --> 00:03:22,480
+inch. Engineers call that one
+pound per square inch, or one psi.
+
+52
+00:03:22,830 --> 00:03:26,474
+Most homes want somewhere
+around forty to eighty psi.
+
+53
+00:03:26,474 --> 00:03:32,546
+So the water's surface usually sits roughly
+a hundred to a hundred and eighty feet
+
+54
+00:03:32,546 --> 00:03:39,023
+above the taps it serves. Water sitting a
+hundred and fifty feet up gives you about
+
+55
+00:03:39,023 --> 00:03:39,833
+sixty-five psi.
+
+56
+00:03:40,183 --> 00:03:45,841
+That's why water towers stand on tall
+legs, and why they're so often built on the
+
+57
+00:03:45,841 --> 00:03:51,145
+highest hill in town. Every extra foot of
+height means more pressure for every home
+
+58
+00:03:51,145 --> 00:03:51,852
+below it.
+
+59
+00:03:52,202 --> 00:03:54,317
+If that sounds familiar, it should.
+
+60
+00:03:54,317 --> 00:03:59,957
+In our battery episode, I said voltage is
+like a cliff, and the higher the cliff,
+
+61
+00:03:59,957 --> 00:04:03,130
+the bigger the push.
+Today, the cliff is real.
+
+62
+00:04:03,130 --> 00:04:07,007
+It's made of water, and Drip
+is standing on the edge.
+
+63
+00:04:07,357 --> 00:04:13,145
+But there's a catch. A tower can only
+push water up to the height of its own
+
+64
+00:04:13,145 --> 00:04:19,274
+surface, never higher. A house on a hill
+above the tower, or the top floor of a very
+
+65
+00:04:19,274 --> 00:04:21,658
+tall building, gets little or no pressure.
+
+66
+00:04:21,658 --> 00:04:24,722
+Remember that, because it's
+the key to question five.
+
+67
+00:04:25,073 --> 00:04:28,968
+So, myth busted, part one.
+Nothing in the tank is pushing.
+
+68
+00:04:28,968 --> 00:04:33,926
+The water is simply heavy, and it's
+high up, and gravity does the rest.
+
+69
+00:04:35,326 --> 00:04:39,394
+Question two. Does a fuller
+tower give you a stronger shower?
+
+70
+00:04:39,394 --> 00:04:43,831
+You'd think a full tank would push
+harder than a half-empty one.
+
+71
+00:04:43,831 --> 00:04:48,638
+After all, there's more water. But remember,
+pressure only cares about height, not
+
+72
+00:04:48,638 --> 00:04:50,857
+about how much water is there.
+
+73
+00:04:51,207 --> 00:04:55,435
+Here's a strange experiment. Imagine
+two towers of the same height.
+
+74
+00:04:55,435 --> 00:05:02,739
+One is a huge tank. The other is a pipe
+as thin as a pencil, filled to the same
+
+75
+00:05:02,739 --> 00:05:08,505
+level. Check the pressure at the bottom
+of each, and you get exactly the same
+
+76
+00:05:08,505 --> 00:05:11,196
+number. Physicists call this
+the hydrostatic paradox.
+
+77
+00:05:11,546 --> 00:05:14,409
+So why not build the cheap skinny pipe?
+
+78
+00:05:14,409 --> 00:05:17,271
+Because pressure isn't
+the only thing you need.
+
+79
+00:05:17,271 --> 00:05:22,996
+You also need enough water. Open the taps
+across town, and the skinny pipe drains in
+
+80
+00:05:22,996 --> 00:05:25,501
+moments, and its pressure falls with it.
+
+81
+00:05:25,501 --> 00:05:27,290
+The giant tank barely notices.
+
+82
+00:05:27,640 --> 00:05:32,232
+So a water tower has two jobs,
+and two parts to do them.
+
+83
+00:05:32,232 --> 00:05:35,411
+The legs give it height,
+and height gives pressure.
+
+84
+00:05:35,411 --> 00:05:38,590
+The bowl gives it volume,
+and volume gives time.
+
+85
+00:05:38,590 --> 00:05:42,829
+Time to get a whole town through
+breakfast before anything runs low.
+
+86
+00:05:43,179 --> 00:05:48,619
+Now back to the question. A fuller tower
+does give a little more pressure, because
+
+87
+00:05:48,619 --> 00:05:50,795
+its surface is a little higher.
+
+88
+00:05:50,795 --> 00:05:55,872
+As the town uses water, the level
+falls, and the pressure falls with it.
+
+89
+00:05:55,872 --> 00:05:59,499
+Engineers want that change
+to be as small as possible.
+
+90
+00:05:59,849 --> 00:06:03,974
+Their answer is the shape. Make
+the bowl wide and shallow.
+
+91
+00:06:03,974 --> 00:06:10,349
+Then even a big morning rush usually drops
+the level by only a few feet, and your
+
+92
+00:06:10,349 --> 00:06:15,599
+shower barely changes. A tall, narrow tank
+would lose height much faster, and you'd
+
+93
+00:06:15,599 --> 00:06:16,724
+feel the difference.
+
+94
+00:06:17,074 --> 00:06:19,669
+That's where the famous shapes come from.
+
+95
+00:06:19,669 --> 00:06:24,490
+The golf ball, the mushroom, the
+wide bowl on a single fat column.
+
+96
+00:06:24,490 --> 00:06:30,051
+Rounded shapes are also strong, and a
+sphere wraps the most water in the least
+
+97
+00:06:30,051 --> 00:06:32,276
+surface, so it needs less steel.
+
+98
+00:06:32,276 --> 00:06:35,613
+Wide, rounded, and up high.
+That's the whole design.
+
+99
+00:06:35,963 --> 00:06:42,262
+So what happens when the tank does run low,
+say on a hot day when the whole town is
+
+100
+00:06:42,262 --> 00:06:43,919
+watering lawns? The pressure sags.
+
+101
+00:06:43,919 --> 00:06:48,892
+And the first people to notice are the
+ones closest to the water's surface, the
+
+102
+00:06:48,892 --> 00:06:52,539
+homes on high ground and the
+top floors of tall buildings.
+
+103
+00:06:53,939 --> 00:06:57,201
+Question three. And here's
+where we have to be honest.
+
+104
+00:06:57,201 --> 00:07:02,095
+The tower doesn't have a pump inside,
+but pumps are still part of the story.
+
+105
+00:07:02,095 --> 00:07:07,315
+So let's rewind. How did Drip get all
+the way up there in the first place?
+
+106
+00:07:08,115 --> 00:07:11,717
+It's three in the morning,
+and the town is asleep.
+
+107
+00:07:11,717 --> 00:07:17,842
+Almost nobody is using water. At the treatment
+plant, or at a well, a pump starts up
+
+108
+00:07:17,842 --> 00:07:23,606
+and pushes Drip along the mains and up
+the riser, usually the same pipe the water
+
+109
+00:07:23,606 --> 00:07:27,208
+comes back down. By sunrise,
+the tower is full again.
+
+110
+00:07:27,558 --> 00:07:30,810
+So pumps do fill the
+tower, often at night.
+
+111
+00:07:30,810 --> 00:07:36,231
+Which raises a fair question. If you need
+pumps anyway, why not skip the tower
+
+112
+00:07:36,231 --> 00:07:39,483
+entirely, and pump the
+water straight to your tap?
+
+113
+00:07:40,283 --> 00:07:46,101
+The first reason is rush hour. Lots of
+people shower in the morning, and cook and
+
+114
+00:07:46,101 --> 00:07:51,192
+wash up in the evening. In between,
+and at night, demand drops right down.
+
+115
+00:07:51,192 --> 00:07:56,283
+A town's water use goes up and down
+all day, like a roller coaster.
+
+116
+00:07:56,633 --> 00:08:01,694
+To pump straight to every tap, you'd need
+pumps big enough for the very busiest
+
+117
+00:08:01,694 --> 00:08:06,417
+minute of the day, and they'd sit
+mostly idle the rest of the time.
+
+118
+00:08:06,417 --> 00:08:11,140
+With a tower, smaller pumps can run
+steadily, and the tower covers the rush.
+
+119
+00:08:11,490 --> 00:08:17,403
+The second reason is cost. Pumping at night,
+when demand is low, often means cheaper
+
+120
+00:08:17,403 --> 00:08:20,952
+electricity, and it leaves
+the daytime to the tower.
+
+121
+00:08:20,952 --> 00:08:26,865
+Third, power cuts. If the electricity goes
+out, the tower can keep water flowing for
+
+122
+00:08:26,865 --> 00:08:30,413
+hours, because gravity
+doesn't need any power at all.
+
+123
+00:08:30,763 --> 00:08:37,170
+Fourth, fires. In many towers, part of the
+water is held back as a reserve for the
+
+124
+00:08:37,170 --> 00:08:41,316
+fire hydrants, so firefighters
+can count on it in an emergency.
+
+125
+00:08:41,316 --> 00:08:43,954
+And fifth, the tower smooths things out.
+
+126
+00:08:43,954 --> 00:08:50,361
+As pumps switch on and off and demand
+rises and falls, it evens out the swings in
+
+127
+00:08:50,361 --> 00:08:53,376
+pressure, so your taps
+get a steadier supply.
+
+128
+00:08:53,726 --> 00:08:56,896
+Now look at what the
+tower is really doing.
+
+129
+00:08:56,896 --> 00:09:00,771
+At night, the pumps lift
+water up and store it there.
+
+130
+00:09:00,771 --> 00:09:05,350
+During the day, the town lets it
+back down, just by opening taps.
+
+131
+00:09:05,350 --> 00:09:07,463
+Lifting at night, spending all day.
+
+132
+00:09:07,463 --> 00:09:10,281
+Doesn't that sound like
+something we've met before?
+
+133
+00:09:11,081 --> 00:09:14,532
+A water tower is a battery made of water.
+
+134
+00:09:14,532 --> 00:09:19,134
+The pumps charge it at night.
+The town discharges it all day.
+
+135
+00:09:19,134 --> 00:09:24,503
+And just like in our battery episode,
+charged isn't a substance, it's a position.
+
+136
+00:09:24,503 --> 00:09:26,420
+Here, that position is height.
+
+137
+00:09:26,769 --> 00:09:28,846
+So the tower doesn't make pressure.
+
+138
+00:09:28,846 --> 00:09:34,384
+It stores it. The thing most people imagine
+as a giant pump is really the pump's
+
+139
+00:09:34,384 --> 00:09:39,922
+savings account. The pumps are real, but
+they're not in the tower, and they don't do
+
+140
+00:09:39,922 --> 00:09:43,729
+the pushing. They do the lifting,
+and gravity does the pushing.
+
+141
+00:09:45,129 --> 00:09:51,121
+Question four. How does a tank of water,
+high up in the freezing wind, not turn into
+
+142
+00:09:51,121 --> 00:09:56,760
+a giant ice cube? Picture a tower in a
+northern winter, with the air at twenty
+
+143
+00:09:56,760 --> 00:10:01,342
+degrees below zero. A bucket of water
+left out there would freeze solid.
+
+144
+00:10:01,693 --> 00:10:05,222
+The first reason is where
+the water comes from.
+
+145
+00:10:05,222 --> 00:10:10,320
+In many towns, Drip starts its trip deep
+underground, where the temperature stays
+
+146
+00:10:10,320 --> 00:10:13,457
+mild all year, often around
+fifty degrees Fahrenheit.
+
+147
+00:10:13,457 --> 00:10:18,162
+That's cold for a swim, but
+it's a long way from freezing.
+
+148
+00:10:18,512 --> 00:10:25,158
+The second reason is size. A glass of water
+in the freezer can turn to ice in a few
+
+149
+00:10:25,158 --> 00:10:30,755
+hours. A swimming pool in the same cold
+would take far, far longer, because a big
+
+150
+00:10:30,755 --> 00:10:33,203
+mass of water loses its heat slowly.
+
+151
+00:10:33,203 --> 00:10:37,051
+A full tower behaves more
+like the pool than the glass.
+
+152
+00:10:37,401 --> 00:10:42,049
+But the biggest reason is that the
+water never sits still for long.
+
+153
+00:10:42,049 --> 00:10:46,697
+Every day, the town drains some
+of it and the pumps refill it.
+
+154
+00:10:46,697 --> 00:10:49,915
+So Drip doesn't stay in
+the tower for months.
+
+155
+00:10:49,915 --> 00:10:54,563
+The water is typically replaced within
+days, and fresh, milder water keeps arriving
+
+156
+00:10:54,563 --> 00:10:55,278
+from below.
+
+157
+00:10:55,628 --> 00:10:59,382
+In a cold snap, operators
+often help it along.
+
+158
+00:10:59,382 --> 00:11:05,639
+They deliberately let the level drop and
+refill more than usual, so more of that
+
+159
+00:11:05,639 --> 00:11:11,479
+milder water flows in. In very cold places,
+towers may also have insulated pipes,
+
+160
+00:11:11,479 --> 00:11:15,233
+mixers that keep the water
+stirring, and sometimes heaters.
+
+161
+00:11:15,583 --> 00:11:20,444
+Here's an honest note, though. Those mixers
+and heaters are there for the winter,
+
+162
+00:11:20,444 --> 00:11:23,569
+and they have nothing to
+do with the pressure.
+
+163
+00:11:23,569 --> 00:11:29,819
+And towers can freeze. Ice can build up
+inside, or block the vent at the top, and a
+
+164
+00:11:29,819 --> 00:11:33,639
+blocked vent can even let a
+draining tank get sucked inward.
+
+165
+00:11:33,639 --> 00:11:35,722
+That's why winter care really matters.
+
+166
+00:11:37,122 --> 00:11:42,225
+Question five. Why does New York City
+hide thousands of wooden barrels on its
+
+167
+00:11:42,225 --> 00:11:44,777
+rooftops? Remember the
+catch from question one?
+
+168
+00:11:44,777 --> 00:11:49,880
+A tower can only push water up to
+the height of its own surface.
+
+169
+00:11:49,880 --> 00:11:53,890
+And in New York, the buildings
+are taller than the pressure.
+
+170
+00:11:54,240 --> 00:11:58,991
+The city's water arrives with enough
+pressure for the lower floors of a building,
+
+171
+00:11:58,991 --> 00:12:02,046
+but it runs out somewhere
+around the sixth floor.
+
+172
+00:12:02,046 --> 00:12:07,476
+Above that, if nothing else helped, you'd
+turn on your tap and get a sad little
+
+173
+00:12:07,476 --> 00:12:09,173
+trickle, or nothing at all.
+
+174
+00:12:09,523 --> 00:12:13,870
+So taller buildings do the same
+trick as the town, just smaller.
+
+175
+00:12:13,870 --> 00:12:16,767
+Let's follow Drip to a
+Manhattan apartment block.
+
+176
+00:12:16,767 --> 00:12:23,288
+A pump in the basement lifts Drip all
+the way up to a wooden tank on the roof.
+
+177
+00:12:23,288 --> 00:12:27,272
+And from there, gravity takes over
+again, feeding every floor below.
+
+178
+00:12:27,623 --> 00:12:29,796
+It's a water tower in miniature.
+
+179
+00:12:29,796 --> 00:12:35,591
+The same idea, the same gravity, just
+perched on a roof instead of standing on legs
+
+180
+00:12:35,591 --> 00:12:41,748
+at the edge of town. And New York has
+thousands of them, so many that most people
+
+181
+00:12:41,748 --> 00:12:43,559
+walking below never even notice.
+
+182
+00:12:43,909 --> 00:12:48,475
+But why wood, in one of the most
+modern cities in the world?
+
+183
+00:12:48,475 --> 00:12:50,582
+Because wood has some clever tricks.
+
+184
+00:12:50,582 --> 00:12:55,850
+The tanks are often made of cedar or redwood
+boards, held together by steel hoops,
+
+185
+00:12:55,850 --> 00:13:01,820
+with no glue. When the tank fills, the wood
+soaks up water and swells, and the gaps
+
+186
+00:13:01,820 --> 00:13:02,874
+seal themselves shut.
+
+187
+00:13:03,224 --> 00:13:09,342
+Wood is also a good insulator, so it helps
+keep the water from freezing on a winter
+
+188
+00:13:09,342 --> 00:13:11,502
+rooftop, just like in question four.
+
+189
+00:13:11,502 --> 00:13:15,821
+And wooden tanks are fairly cheap
+and quick to build and replace.
+
+190
+00:13:15,821 --> 00:13:21,579
+Many are still put together by hand, by a
+few family companies that have been doing
+
+191
+00:13:21,579 --> 00:13:22,659
+it for generations.
+
+192
+00:13:23,009 --> 00:13:26,055
+And remember the fire
+reserve from question three?
+
+193
+00:13:26,055 --> 00:13:32,146
+In many buildings, the bottom part of the
+rooftop tank is kept back for the fire
+
+194
+00:13:32,146 --> 00:13:37,476
+sprinklers. The everyday water is drawn
+from higher up, so there's always some left
+
+195
+00:13:37,476 --> 00:13:42,806
+for an emergency. One small barrel,
+quietly doing every job the big tower does.
+
+196
+00:13:44,206 --> 00:13:46,367
+So let's follow Drip one last time.
+
+197
+00:13:46,367 --> 00:13:50,997
+At three in the morning, while you
+slept, a pump lifted it up the riser.
+
+198
+00:13:50,997 --> 00:13:55,627
+All day, it waited high up in the
+bowl, with the whole town below it.
+
+199
+00:13:55,627 --> 00:13:59,331
+And the moment you turned on
+your shower, it fell to you.
+
+200
+00:13:59,681 --> 00:14:05,337
+So how does a water tower keep water pushing
+out of every tap, with no pump inside
+
+201
+00:14:05,337 --> 00:14:07,666
+the tank? It doesn't push your water.
+
+202
+00:14:07,666 --> 00:14:12,656
+Gravity does. The pumps lift it once, at
+night, and gravity spends that height all
+
+203
+00:14:12,656 --> 00:14:15,318
+day, every time you turn on a tap.
+
+204
+00:14:15,669 --> 00:14:20,604
+If this changed how you see the
+tower on the edge of town, hit like.
+
+205
+00:14:20,604 --> 00:14:24,551
+Tell me in the comments what everyday
+thing you want explained next.
+
+206
+00:14:24,551 --> 00:14:28,170
+And subscribe, so you can
+follow the next spark with me.

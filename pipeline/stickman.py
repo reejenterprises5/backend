@@ -118,8 +118,11 @@ def draw_stickman(cv: Canvas, el: dict, p: float, t: float):
     if el.get("flip"):
         pose = {k: -v for k, v in pose.items()}
     k = ease(p)
-    scale = 0.85 + 0.15 * k
-    h *= scale
+    if el.get("from"):  # slide in from another spot (walk-ins); no pop-in scaling
+        fx, fy = el["from"]
+        x, y = fx + (x - fx) * k, fy + (y - fy) * k
+    else:
+        h *= 0.85 + 0.15 * k
     col = el.get("color", "ink")
     w = max(6, h * 0.035)
     hip = (x, y - h * 0.45)
@@ -164,9 +167,31 @@ def draw_spark(cv: Canvas, el: dict, p: float, t: float):
     cv.circle(x, y, rr * 0.22, "accent", 2, fill="accent")
 
 
+def _write_on(cv: Canvas, txt, x, y, size, col, k):
+    """draw text revealed left-to-right up to fraction k (hand-written feel)."""
+    if k <= 0:
+        return
+    if k >= 1:
+        cv.text(txt, x, y, size, col)
+        return
+    S = int(cv.s(size))
+    l, tp, r, b = text_bbox(txt, cv.s(x), cv.s(y), S)
+    pad = int(S * 0.2)
+    l, tp, r, b = int(l) - pad, int(tp) - pad, int(r) + pad, int(b) + pad
+    layer = Image.new("RGBA", (r - l, b - tp), (0, 0, 0, 0))
+    ImageDraw.Draw(layer).multiline_text((cv.s(x) - l, cv.s(y) - tp), txt, font=font(S), fill=color(col), anchor="mm",
+                                         align="center", spacing=int(S * 0.2))
+    cut = max(1, int((r - l) * k))
+    layer = layer.crop((0, 0, cut, b - tp))
+    cv.img.paste(layer, (l, tp), layer)
+
+
 def draw_text(cv: Canvas, el: dict, p: float, t: float):
     size = el.get("size", 64 if el["type"] == "text" else 44)
-    cv.text(el["text"], el["x"], el["y"], size, el.get("color", "ink"), alpha=ease(p * 1.5))
+    if el.get("write"):
+        _write_on(cv, el["text"], el["x"], el["y"], size, el.get("color", "ink"), min(1.0, p))
+    else:
+        cv.text(el["text"], el["x"], el["y"], size, el.get("color", "ink"), alpha=ease(p * 1.5))
     if el.get("underline"):
         l, tp, r, b = text_bbox(el["text"], el["x"], el["y"], size)
         cv.line([(l, b + 10), (l + (r - l) * ease(p), b + 10)], "accent", 6)
@@ -196,6 +221,15 @@ def draw_box(cv: Canvas, el: dict, p: float, t: float):
     x0, y0, x1, y1 = el["xy"]
     k = ease(p)
     col, w = el.get("color", "ink"), el.get("width", 8)
+    if el.get("from"):  # move/resize from another rectangle (card flips, slides into a corner)
+        f = el["from"]
+        x0, y0, x1, y1 = (a + (b - a) * k for a, b in zip(f, (x0, y0, x1, y1)))
+        cv.line([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], col, w)
+        if el.get("label"):
+            size = el.get("size", 48)
+            size = el.get("from_size", size) + (size - el.get("from_size", size)) * k
+            cv.text(el["label"], (x0 + x1) / 2, (y0 + y1) / 2, max(1, int(size)), col)
+        return
     per = 2 * ((x1 - x0) + (y1 - y0))
     pts, left = [(x0, y0)], per * k
     for nx, ny in ((x1, y0), (x1, y1), (x0, y1), (x0, y0)):
@@ -224,8 +258,42 @@ def draw_circle(cv: Canvas, el: dict, p: float, t: float):
         cv.text(el["label"], x, y, el.get("size", 44), col, alpha=ease(p * 1.5 - 0.5))
 
 
+def _poly_len(pts):
+    return sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+
+
+def _poly_at(pts, d):
+    """point at distance d along the polyline, plus the sub-polyline up to it."""
+    out = [tuple(pts[0])]
+    for a, b in zip(pts, pts[1:]):
+        seg = math.dist(a, b)
+        if d <= seg and seg > 0:
+            f = d / seg
+            q = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+            out.append(q)
+            return q, out
+        d -= seg
+        out.append(tuple(b))
+    return tuple(pts[-1]), out
+
+
+def _dashed(cv, pts, upto, on, off, col, w):
+    d = 0.0
+    while d < upto:
+        e = min(d + on, upto)
+        _, a = _poly_at(pts, d)
+        q, b = _poly_at(pts, e)
+        seg = [a[-1]] + b[len(a) - 1:-1] + [q]
+        cv.line(seg, col, w)
+        d += on + off
+
+
 def draw_path(cv: Canvas, el: dict, p: float, t: float):
     pts = el["points"]
+    if el.get("dash"):
+        on, off = el["dash"]
+        _dashed(cv, pts, _poly_len(pts) * ease(p), on, off, el.get("color", "ink"), el.get("width", 8))
+        return
     n = max(2, int(round(1 + (len(pts) - 1) * ease(p))))
     cv.line(pts[:n], el.get("color", "ink"), el.get("width", 8))
 
@@ -239,6 +307,82 @@ def draw_image(cv: Canvas, el: dict, p: float, t: float):
     cv.img.paste(im, (int(cv.s(el["x"]) - im.width / 2), int(cv.s(el["y"]) - im.height / 2)), im)
 
 
-DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
+DROP_ARMS = {  # (upper, lower) angles like POSES, left arm then right arm
+    "none": None, "down": ((-40, -20), (40, 20)), "wave": ((-40, -20), (130, 170)), "up": ((-140, -165), (140, 165)),
+    "relax": ((-140, -60), (140, 60)), "thumb": ((-40, -20), (120, 180)), "hold": ((-70, -110), (70, 110)),
+}
+
+
+def draw_drop(cv: Canvas, el: dict, p: float, t: float):
+    """Drip: a little water-drop character. x, y = centre of the round body, r = body radius.
+    Optional: path [[x,y],...] -> travels along it during `dur` (ends at the last point; x, y ignored),
+    trail (bool) -> dashed orange trail behind it, arms (see DROP_ARMS), legs (bool),
+    mood smile/surprised/worried/sweat/none, squash 0..1 (flattened by pressure), color (accent)."""
+    r = el.get("r", 30)
+    col = el.get("color", "accent")
+    k = ease(p)
+    if el.get("path"):
+        pts = el["path"]
+        L = _poly_len(pts)
+        kk = p * p * (3 - 2 * p) if p < 1 else 1.0  # ease in-out for travel
+        (x, y), done = _poly_at(pts, L * kk)
+        if el.get("trail") and len(done) > 1:
+            _dashed(cv, done + [(x, y)], _poly_len(done + [(x, y)]), 22, 16, "accent", max(4, r * 0.18))
+    else:
+        x, y = el["x"], el["y"]
+        r *= 0.6 + 0.4 * k
+    sq = el.get("squash", 0)
+    sx, sy = 1 + 0.35 * sq, 1 - 0.45 * sq
+    y_base = y + r  # keep the bottom on the same line when squashed
+    cy = y_base - r * sy
+    d = 1.9 * r
+    phi = math.acos(r / d)
+    pts = [(0, -d)]
+    for i in range(41):
+        a = -math.pi / 2 + phi + (2 * math.pi - 2 * phi) * i / 40
+        pts.append((math.cos(a) * r, math.sin(a) * r))
+    pts.append((0, -d))
+    poly = [(cv.s(x + px * sx), cv.s(cy + py * sy)) for px, py in pts]
+    cv.d.polygon(poly, fill=color(col))
+    lw = max(3, r * 0.16)
+    arms = DROP_ARMS.get(el.get("arms", "none"))
+    if arms:
+        for side, (up, low) in zip((-1, 1), arms):
+            sh = (x + side * r * 0.85 * sx, cy + r * 0.05 * sy)
+            if el.get("arms") == "wave" and side == 1:
+                low = low + 25 * math.sin(t * 8)
+            el_ = _pt(sh, up, r * 0.6)
+            cv.line([sh, el_, _pt(el_, low, r * 0.55)], col, lw)
+            if el.get("arms") == "thumb" and side == 1:
+                hx, hy = _pt(el_, low, r * 0.55)
+                cv.line([(hx, hy), (hx, hy - r * 0.35)], col, lw)
+    if el.get("legs", True):
+        for side in (-1, 1):
+            hp = (x + side * r * 0.35 * sx, cy + r * 0.9 * sy)
+            cv.line([hp, (hp[0] + side * r * 0.15, y_base + r * 0.55)], col, lw)
+    mood = el.get("mood", "smile")
+    if mood != "none" and r * sy >= 12:
+        ex, ey = r * 0.33 * sx, cy - r * 0.1 * sy
+        er = max(2.0, r * 0.1)
+        for dx in (-ex, ex):
+            cv.circle(x + dx, ey, er, "ink", 1, fill="ink")
+        my = cy + r * 0.35 * sy
+        mw = r * 0.32 * sx
+        if mood in ("smile", "sweat"):
+            cv.d.arc([cv.s(x - mw), cv.s(my - mw * 0.7), cv.s(x + mw), cv.s(my + mw * 0.4)], 20, 160, fill=color("ink"),
+                     width=int(cv.s(max(2, r * 0.07))))
+        elif mood == "surprised":
+            cv.circle(x, my, mw * 0.4, "ink", max(2, r * 0.07))
+        elif mood == "worried":
+            cv.d.arc([cv.s(x - mw), cv.s(my), cv.s(x + mw), cv.s(my + mw)], 200, 340, fill=color("ink"),
+                     width=int(cv.s(max(2, r * 0.07))))
+        if mood == "sweat":
+            for dx in (-1, 1):
+                bx = x + dx * (r * sx + r * 0.35)
+                by = cy - r * 0.5 * sy + r * 0.12 * math.sin(t * 6 + dx)
+                cv.circle(bx, by, r * 0.12, "muted", 2, fill="muted")
+
+
+DRAW = {"drop": draw_drop, "stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
         "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image}
 CONTINUOUS = {"spark"}  # always animating

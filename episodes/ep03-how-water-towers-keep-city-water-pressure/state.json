@@ -1,0 +1,205 @@
+{
+  "episode": 3,
+  "topic": "how water towers keep city water pressure",
+  "target_minutes": 15.0,
+  "created": "2026-11-29T03:50:16+00:00",
+  "step": "final_check",
+  "steps": {
+    "setup": "done",
+    "idea": "done",
+    "script": "done",
+    "voiceover": "done",
+    "voice_check": "done",
+    "visuals": "done",
+    "assembly": "done",
+    "final_check": "done",
+    "delivered": "done",
+    "cleaned": "done"
+  },
+  "approvals": {
+    "outline": {
+      "at": "2026-11-29T04:02:48+00:00",
+      "note": "Owner: channel name 'Behind the Walls'; delegated rest -> manager chose: intro sting with tagline 'Follow the spark' for every episode from ep03, all 5 questions, title 1, 18s hook OK, feet/psi spoken + metric on screen"
+    },
+    "script": {
+      "at": "2026-11-29T04:51:39+00:00",
+      "note": "Owner: Approved (hook 'nothing moves' kept)"
+    },
+    "voice_preview": {
+      "at": "2026-11-29T06:14:29+00:00",
+      "note": "Owner: Approved"
+    },
+    "final_watch": {
+      "at": "2026-11-29T21:11:59+00:00",
+      "note": "Owner: video good, uploaded to YouTube; optional polish fixes not applied"
+    }
+  },
+  "log": [
+    {
+      "t": "2026-11-29T03:50:35+00:00",
+      "msg": "step setup -> running"
+    },
+    {
+      "t": "2026-11-29T03:50:35+00:00",
+      "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-11-29T03:51:36+00:00",
+      "msg": "step setup -> done"
+    },
+    {
+      "t": "2026-11-29T03:53:38+00:00",
+      "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-11-29T04:02:48+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-11-29T04:02:51+00:00",
+      "msg": "step script -> running"
+    },
+    {
+      "t": "2026-11-29T04:06:47+00:00",
+      "msg": "prep_script: 55 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-29T04:06:57+00:00",
+      "msg": "prep_script: 55 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-29T04:10:34+00:00",
+      "msg": "prep_script: 55 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-29T04:10:37+00:00",
+      "msg": "step script -> done"
+    },
+    {
+      "t": "2026-11-29T04:51:39+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-11-29T04:51:39+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-11-29T04:51:47+00:00",
+      "msg": "prep_script: 55 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-29T04:51:49+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-11-29T04:54:35+00:00",
+      "msg": "generate_voice: 55 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-11-29T04:54:38+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-11-29T04:54:46+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-11-29T04:54:55+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-11-29T04:58:19+00:00",
+      "msg": "check_voice: 1 lines need regenerating"
+    },
+    {
+      "t": "2026-11-29T04:58:42+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-11-29T04:58:53+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-11-29T06:14:29+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-11-29T06:14:29+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-11-29T06:14:45+00:00",
+      "msg": "timing built: 869.7s"
+    },
+    {
+      "t": "2026-11-29T06:56:28+00:00",
+      "msg": "render_scenes: 55 scenes rendered"
+    },
+    {
+      "t": "2026-11-29T06:56:53+00:00",
+      "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-11-29T06:57:33+00:00",
+      "msg": "render_scenes: 1 scenes rendered"
+    },
+    {
+      "t": "2026-11-29T06:58:21+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-11-29T06:58:35+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-11-29T07:02:03+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-11-29T07:02:10+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-11-29T07:05:51+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-11-29T07:06:07+00:00",
+      "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-11-29T07:06:18+00:00",
+      "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-11-29T07:08:12+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-11-29T21:11:59+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-11-29T21:11:59+00:00",
+      "msg": "step delivered -> done"
+    },
+    {
+      "t": "2026-11-29T21:13:24+00:00",
+      "msg": "cleanup: deleted 7 items, freed 147.4 MB"
+    }
+  ],
+  "updated": "2026-11-29T21:13:24+00:00",
+  "cleaned": {
+    "at": "2026-11-29T21:13:24+00:00",
+    "freed_mb": 147.4,
+    "deleted": [
+      "01-outline.md",
+      "02-factcheck.md",
+      "02-script.md",
+      "scenes-src",
+      "scenes.json",
+      "script.json",
+      "work"
+    ]
+  }
+}

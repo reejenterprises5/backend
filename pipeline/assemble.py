@@ -46,8 +46,19 @@ def build_narration(ep, timing, out: Path):
     raw.unlink()
 
 
+DISPLAY_MAP = {"PSI": "psi"}
+
+
+def display_text(text: str) -> str:
+    """Caption-only: join spelled-out letters ("P S I") into an acronym; never touches voice text."""
+    def join(m):
+        word = m.group(0).replace(" ", "")
+        return DISPLAY_MAP.get(word, word)
+    return re.sub(r"\b[A-Z](?: [A-Z]\b)+", join, text)
+
+
 def cues_for(text: str, start: float, dur: float, max_chars=84):
-    words = text.split()
+    words = display_text(text).split()
     chunks, cur = [], []
     for w in words:
         if cur and (len(" ".join(cur + [w])) > max_chars or re.search(r"[.?!]$", cur[-1]) and len(" ".join(cur)) > 30):
