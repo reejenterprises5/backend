@@ -3,13 +3,13 @@
   "topic": "the brutal engineering of how undersea cables keep the global internet alive",
   "target_minutes": 15.0,
   "created": "2026-11-30T03:52:13+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -96,7 +96,23 @@
     {
       "t": "2026-11-30T06:48:49+00:00",
       "msg": "prep_script: 53 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-30T06:53:14+00:00",
+      "msg": "generate_voice: 53 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-11-30T06:53:30+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-11-30T06:53:30+00:00",
+      "msg": "voiceover: 53/53 lines, 877.8 s audio, 4.4 min"
+    },
+    {
+      "t": "2026-11-30T06:53:30+00:00",
+      "msg": "step voice_check -> running"
     }
   ],
-  "updated": "2026-11-30T06:48:49+00:00"
+  "updated": "2026-11-30T06:53:30+00:00"
 }
