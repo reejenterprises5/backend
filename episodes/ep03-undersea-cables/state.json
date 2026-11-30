@@ -255,7 +255,19 @@
     {
       "t": "2026-11-30T13:27:09+00:00",
       "msg": "prep_script: 53 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-11-30T13:59:01+00:00",
+      "msg": "generate_voice: 2 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-11-30T13:59:33+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-11-30T13:59:39+00:00",
+      "msg": "timing built: 914.7s"
     }
   ],
-  "updated": "2026-11-30T13:27:09+00:00"
+  "updated": "2026-11-30T13:59:39+00:00"
 }
