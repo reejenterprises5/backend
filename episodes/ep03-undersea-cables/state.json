@@ -29,7 +29,10 @@
       "at": "2026-11-30T07:05:58+00:00",
       "note": "Owner: voice is good. Requested small sound effects (e.g. swish when a diagram slides in)"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-11-30T14:00:15+00:00",
+      "note": "Owner: post as is (the 10:18 final without Ada; quiet SFX). Ada + louder SFX deferred to next episode. Asked for a thumbnail."
+    }
   },
   "log": [
     {
@@ -267,7 +270,15 @@
     {
       "t": "2026-11-30T13:59:39+00:00",
       "msg": "timing built: 914.7s"
+    },
+    {
+      "t": "2026-11-30T14:00:15+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-11-30T14:00:15+00:00",
+      "msg": "Ada visuals work stopped at owner's request; p001/p053 voice + script now include Ada lines but final/ is the earlier cut"
     }
   ],
-  "updated": "2026-11-30T13:59:39+00:00"
+  "updated": "2026-11-30T14:00:15+00:00"
 }
