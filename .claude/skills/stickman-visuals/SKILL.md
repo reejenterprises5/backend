@@ -60,19 +60,26 @@ said.
 | key | meaning |
 |---|---|
 | `enter` | `"slide-left"` / `"slide-right"` / `"slide-up"` / `"slide-down"` = slides in already drawn, moving in that direction, from just off-frame, eased, 0.4 s (`enter_dur` to change). So `slide-left` comes in from the RIGHT edge. Clearer aliases: `"from-left"`, `"from-right"`, `"from-top"`, `"from-bottom"` (the edge it comes from). Without `enter`, elements draw in as before. Optional `enter_dist` (px) = slide distance; give every part of a multi-element diagram the same value so it slides in as one piece. |
-| `sfx` | sound effect for this element's entrance: `"whoosh"`, `"pop"`, `"ding"`, `"thud"`, `"scribble"`, or `"none"` to silence an automatic one. |
+| `sfx` | sound effect for this element's entrance: `"whoosh"`, `"swish"`, `"pop"`, `"ding"`, `"thud"`, `"scribble"`, `"marker"`, or `"none"` to silence an automatic one. A `"thud"` on a sliding element plays when it lands. |
 
 **Slides and sound effects.** Use a slide for a whole diagram or panel arriving
 (e.g. a box with its contents, a map), not for single labels. Sound effects
-come automatically from `pipeline/sfx.py`: slide = whoosh, spark / orange or
-underlined text = ding, text and labels = pop. Paths, circles, boxes, arrows
-and stickmen get no automatic sound, so dashed lines and drawings stay silent.
-A shape re-shown at new positions (faked motion), or identical copies, counts
-as one entrance. Effects are rate-limited: at most 1 automatic cue per scene
-and none within 1.5 s of another (Ep03 about 3-4 per minute). Keep them sparse.
-Use `sfx` only for moments that really earn a sound, e.g. `"thud"` when a
-cable hits the seabed, and `"none"` on anything that would distract from the
-words. Explicit `sfx` cues are always kept, so don't pile them up. Check the
+come automatically from `pipeline/sfx.py` and must be clearly audible (owner,
+Ep03: at -18 dB he heard none; now ~9 dB under the voice, ~7-10 a minute):
+- scene change = whoosh, chapter change = a longer swish (just before the cut);
+- slide-in = whoosh; drop from the top (`from-top` / `slide-down`) = thud when it lands;
+- spark / orange or underlined text = ding; text and labels = pop;
+- a line / arrow / unlabelled box that draws in over >= 0.3 s and >= 150 px =
+  pencil scribble (orange = marker), cut to the drawing's `dur`.
+Silent: stickmen / host / circles / images, short strokes (dashes drawn one by
+one), anything already there on the scene's first frame (the cut has its own
+whoosh), and a shape re-shown at new positions (faked motion) or identical copies.
+Rate limit: none within 2 s of another, at most 2 entrance cues per scene (cut
+whooshes don't count); higher priority wins (chapter > slide/drop/ding > cut/pop >
+scribble). Repeats use 3 round-robin variants. Use `sfx` for moments that
+really earn a sound (e.g. `"thud"` when a cable hits the seabed) and `"none"` on
+anything that would distract from the words. Explicit `sfx` cues are always kept,
+so don't pile them up. Check the
 list with `python3 pipeline/sfx.py cues EP` (needs `work/timing.json`).
 
 **Style rules:** off-white background, black ink, orange ONLY for the spark /

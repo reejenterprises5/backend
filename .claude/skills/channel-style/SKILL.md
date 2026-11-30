@@ -33,7 +33,7 @@ ONE accent colour - orange (#FF7A1A) - used for "the spark": the thing we're
 following / the key idea. Clean, sparse frames; at most ~3 labels on screen;
 lots of empty space; Ada (`host`) is the recurring character from Episode 3; nothing in the bottom 140 px (subtitles).
 
-**Sound effects:** a few soft, tasteful effects under the voice (whoosh for a sliding diagram, pop for a label, ding for the spark / key reveal), about 18 dB below speech and sparse (about 2-6 a minute). They support the words and never compete with them.
+**Sound effects (yes) - music (never):** tasteful effects under the voice that the viewer clearly hears: whoosh for a scene change or a sliding diagram, a longer swish at chapter changes, pop for a label, ding for the spark / key reveal, thud when something lands, pencil/marker scribble when a drawing draws in. About 9 dB below speech, about 6-10 a minute with at least 2 s between them. They support the words and never compete with them. (Ep03 at 18 dB below: the owner heard none.)
 
 **Pacing:** ~158 words per minute of final video (the voice speaks ~164; measured Episode 3). Longer pauses after questions (0.8 s) and at
 chapter changes (1.4 s). A new visual beat at least every 5-8 seconds.

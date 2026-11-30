@@ -12,10 +12,12 @@ python3 pipeline/final_check.py EP          # exit 0 = all automated checks pass
 Checks: all deliverables exist; video and audio lengths match (<0.15 s) and
 match the timing plan (<0.5 s); last caption ends inside the video; chapters
 start at 0:00 and there are >= 3; loudness -14 LUFS (+-2), measured with the
-sound effects mixed in; `work/sfx_cues.json` exists.
+sound effects mixed in; true peak <= -1 dBTP; `work/sfx_cues.json` exists, its
+`volume_db` is -12..-6 (audible but under the voice) and `mix.peak_dbfs` <= -1.
 
-**Sound effects:** skim `work/sfx_cues.json`. Are there few cues (about 2-6 a
-minute)? Is each at a moment worth marking? Is `mix.peak_dbfs` below -1?
+**Sound effects:** skim `work/sfx_cues.json`. About 6-10 cues a minute
+(`per_minute`)? Is each at a moment worth marking? Effects at -18 dB were
+inaudible to the owner on Ep03 - don't lower `volume_db` below -12 without his OK.
 Claude cannot hear them, so taste and level are checked by the owner's final
 watch. Ask the owner to say if any effect is too loud, too frequent or
 distracting. Fix that in `channel/sfx/config.json` (`volume_db`,

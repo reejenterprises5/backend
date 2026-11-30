@@ -18,11 +18,16 @@ from common import episode_dir, load_json, load_script, now, run, save_json, str
 from stickman import font
 
 
-def loudness(path):
-    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"],
-                         capture_output=True, text=True).stderr
+def loudness(path, with_peak=False):
+    """Integrated loudness (LUFS); with_peak=True -> (LUFS, true peak dBTP)."""
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
-    return float(m[-1]) if m else None
+    lufs = float(m[-1]) if m else None
+    if not with_peak:
+        return lufs
+    p = re.findall(r"Peak:\s+(-?[\d.]+|-inf) dBFS", err)
+    return lufs, (float(p[-1]) if p and p[-1] != "-inf" else None)
 
 
 def main():
@@ -61,8 +66,9 @@ def main():
     check("chapters start at 0:00", bool(chap) and chap[0].startswith("0:00"))
     check("at least 3 chapters", len(chap) >= 3, f"{len(chap)} chapters")
     if (final / "episode.mp4").exists():
-        lufs = loudness(final / "episode.mp4")
+        lufs, tp = loudness(final / "episode.mp4", with_peak=True)
         check("loudness about -14 LUFS", lufs is not None and -16.5 <= lufs <= -12.5, f"{lufs} LUFS")
+        check("true peak under -1 dBTP", tp is not None and tp <= -1.0, f"{tp} dBTP")
     # sound effects (pipeline/sfx.py): the cue list must exist so a human can see what was mixed where.
     # Claude cannot hear them - the owner's final watch is the real check of taste and level.
     cues = load_json(ep / "work" / "sfx_cues.json")
@@ -71,8 +77,14 @@ def main():
     else:
         mx = cues.get("mix", {})
         check("sfx cue list written (work/sfx_cues.json)", True,
-              f"{len(cues['cues'])} cues, enabled={cues['enabled']}, volume {cues['volume_db']} dB vs speech, "
-              f"peak {mx.get('peak_dbfs')} dBFS")
+              f"{len(cues['cues'])} cues ({cues.get('per_minute')}/min), enabled={cues['enabled']}, "
+              f"volume {cues['volume_db']} dB vs speech, peak {mx.get('peak_dbfs')} dBFS")
+        if cues["enabled"]:
+            # Ep03 lesson: at -18 dB the owner heard no effects at all. Audible but under the voice = -6..-12.
+            check("sfx level audible but under the voice (-12..-6 dB vs speech)",
+                  -12.0 <= float(cues["volume_db"]) <= -6.0, f"{cues['volume_db']} dB")
+            check("sfx mix peak under -1 dBFS (limiter)", mx.get("peak_dbfs") is not None and mx["peak_dbfs"] <= -1.0,
+                  f"{mx.get('peak_dbfs')} dBFS, limiter max {mx.get('limiter_max_reduction_db')} dB")
 
     # sample frames for Claude to look at: does the picture match the words?
     by_id = {p["id"]: p for p in script["paragraphs"]}

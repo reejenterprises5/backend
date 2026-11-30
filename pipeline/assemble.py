@@ -9,7 +9,7 @@ Outputs in final/:
     script.md             the approved script (kept with the final version)
 
 Sound effects (pipeline/sfx.py, channel/sfx/config.json) are derived from
-scenes.json, listed in work/sfx_cues.json for QA, and mixed ~18 dB under the
+scenes.json, listed in work/sfx_cues.json for QA, and mixed ~9 dB under the
 voice into both videos. `--no-sfx` (or "enabled": false) leaves them out.
 
 HEAVY JOB: run through pipeline/heavy.sh.

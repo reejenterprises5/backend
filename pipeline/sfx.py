@@ -1,38 +1,55 @@
 #!/usr/bin/env python3
 """Sound effects: a small synthesized library, cue derivation from scenes.json,
-and mixing under the narration (used by assemble.py).
+and mixing under the narration (used by assemble.py). One system for the channel
+(2026-11-30: merged the good ideas of the competing branch ccr-58e8754d: scene/chapter
+swishes, pencil vs marker scribbles, round-robin variants). Sound effects yes, music never.
 
-    python3 pipeline/sfx.py make                 # (re)generate channel/sfx/*.wav
+    python3 pipeline/sfx.py make [names]         # (re)generate channel/sfx/*.wav
     python3 pipeline/sfx.py cues EP              # print the cue list (light, no audio)
+    pipeline/heavy.sh python3 pipeline/sfx.py preview EP --ss 40 --t 60 --out EP/work/sfx-preview.mp4
+                                                 # re-assemble a short excerpt with the current mix (HEAVY)
 
 Library (channel/sfx/, 48 kHz mono, made by code - no downloads, no licences):
-    whoosh    filtered-noise sweep, 0.45 s  - something slides into frame
+    whoosh    filtered-noise sweep, 0.45 s  - a slide-in / a scene change
+    swish     longer, deeper sweep, 0.9 s   - a chapter change
     pop       soft low "bloop", 0.12 s      - a label / text appears
     ding      soft bell, 1.2 s              - the orange spark / a key reveal
-    thud      low soft knock, 0.4 s         - something lands (override only)
-    scribble  light pencil texture, 0.6 s   - drawing-in (override only)
+    thud      low soft knock, 0.4 s         - something lands (drops from the top)
+    scribble  light pencil texture, 0.6 s   - an ink line / arrow / box draws in
+    marker    felt-tip strokes, 0.7 s       - an ORANGE line / arrow / box draws in
+Each cue plays one of `variants` (3) round-robin copies of its sound (small pitch
+and level changes) so repeats don't sound mechanical. Scribbles stop when the
+drawing finishes (cut to the element's `dur`).
 
-Cues (auto, from element entrances; per-element `sfx: "<name>"` / `"none"` overrides):
-    enter slide-*                 -> whoosh   (priority 3)
+Cues (auto; per-element `sfx: "<name>"` / `"none"` overrides):
+    chapter change (cut)          -> swish    (priority 4)  `cut_lead_s` before the cut
+    scene change (cut)            -> whoosh   (2)
+    enter slide-* / from-*        -> whoosh   (3)
+    enter from-top / slide-down   -> thud     (3)  at the landing (at + enter_dur)
     spark                         -> ding     (3)
     text/label in accent colour
       or underlined               -> ding     (3)
     text                          -> pop      (2)
-    label                         -> pop      (1)
-    no auto cue: other types (path, circle, box, arrow, stickman - so dashed
-    lines drawn dash by dash stay silent); anything on screen at the scene's
-    first frame (it arrives with the cut); and "continuations" - an element whose
-    identical sibling (same type/text/size/r/colour) was on screen in the 0.6 s
-    before it appears (motion faked by re-showing a shape at new positions,
-    e.g. the blink stepping along a cable, or duplicate copies).
-Sparse by design: auto cues are kept in priority order only if no kept cue is
-within `min_gap_s`, and at most `max_per_scene` (default 1) auto cues per scene.
-Explicit `sfx` overrides are always kept and do not use up the scene's quota.
-Ep03 (53 scenes, 15 min): ~3.4 cues/min with the defaults.
+    label                         -> pop      (2)
+    path/arrow/unlabelled box drawn in (dur >= `draw_min_s`, length >= `draw_min_px`)
+                                  -> scribble (1), marker if orange
+    no auto cue: stickman/host/circle/image; anything on screen at the scene's first
+    frame (it arrives with the cut, which has its own whoosh); short strokes (dashes
+    drawn one by one); and "continuations" - an element whose identical sibling
+    (same type/text/size/r/colour) was on screen in the 0.6 s before it appears
+    (motion faked by re-showing a shape at new positions, or duplicate copies).
+Rate limit: auto cues are kept in priority order only if no kept cue is within
+`min_gap_s`, and at most `max_per_scene` auto cues per scene. Explicit `sfx`
+overrides are always kept (an explicit `thud` on a sliding element plays at the
+landing). Ep03 (53 scenes, 15 min) with the defaults: see `sfx.py cues`.
+
+Level (owner, 2026-11-30: "heard no sound effects" at -18 dB): `volume_db` = each
+effect's loudest 100 ms relative to the average speech level; -9 = clearly
+audible but under the voice. A look-ahead peak limiter keeps the sum under
+`ceiling_dbfs` (-1.5) without lowering the whole track.
 
 Settings: channel/sfx/config.json (enabled, volume_db, min_gap_s, max_per_scene,
-trim_db, auto). volume_db = level of each effect's loudest 100 ms relative to
-the average speech level (-18 = 18 dB under the voice).
+trim_db, auto, cut_lead_s, draw_min_s, draw_min_px, variants, ceiling_dbfs).
 """
 from __future__ import annotations
 
@@ -53,13 +70,22 @@ SFX_DIR = CHANNEL / "sfx"
 CONFIG = SFX_DIR / "config.json"
 DEFAULTS = {
     "enabled": True,
-    "volume_db": -18.0,
-    "min_gap_s": 1.5,
-    "max_per_scene": 1,
-    "trim_db": {"whoosh": 0.0, "pop": 0.0, "ding": -2.0, "thud": 0.0, "scribble": -3.0},
-    "auto": {"slide": "whoosh", "spark": "ding", "highlight": "ding", "text": "pop", "label": "pop"},
+    "volume_db": -9.0,
+    "min_gap_s": 2.0,
+    "max_per_scene": 2,
+    "trim_db": {"whoosh": 0.0, "swish": 0.0, "pop": 0.0, "ding": -2.0, "thud": 0.0, "scribble": -2.0, "marker": -2.0},
+    "auto": {"chapter": "swish", "cut": "whoosh", "slide": "whoosh", "drop": "thud", "spark": "ding",
+             "highlight": "ding", "text": "pop", "label": "pop", "draw": "scribble", "draw_accent": "marker"},
+    "cut_lead_s": 0.12,
+    "draw_min_s": 0.3,
+    "draw_min_px": 150,
+    "variants": 3,
+    "ceiling_dbfs": -1.5,
 }
-AUTO_PRIORITY = {"slide": 3, "spark": 3, "highlight": 3, "text": 2, "label": 1}
+AUTO_PRIORITY = {"chapter": 4, "slide": 3, "drop": 3, "spark": 3, "highlight": 3, "cut": 2, "text": 2, "label": 2,
+                 "draw": 1, "draw_accent": 1}
+DROPS = {"from-top", "slide-down"}
+VARIANTS = [(1.0, 0.0), (1.06, -1.0), (0.95, -0.5)]  # (pitch/speed factor, gain dB) for round-robin copies
 EXPLICIT_PRIORITY = 9
 
 
@@ -156,7 +182,38 @@ def make_scribble(rng):
     return grit * strokes * np.sin(np.pi * t / d) ** 0.5
 
 
-SOUNDS = {"whoosh": make_whoosh, "pop": make_pop, "ding": make_ding, "thud": make_thud, "scribble": make_scribble}
+def make_swish(rng):
+    """Chapter change: a longer, deeper, two-stage sweep (reads as 'page turn', not 'slide')."""
+    d = 0.9
+    t = np.arange(int(SR * d)) / SR
+    u = t / d
+    fc = 220 * 6.0 ** np.sin(np.pi * u ** 0.7)             # 220 Hz -> ~1.3 kHz -> back down
+    air = _svf_bandpass(_svf_bandpass(rng.standard_normal(len(t)), fc, 0.9), fc, 0.9)
+    air = _lowpass(_lowpass(air, 3500), 3500)
+    body = _lowpass(_lowpass(rng.standard_normal(len(t)), 250), 250) * 0.12
+    env = np.sin(np.pi * u ** 0.6) ** 2
+    return (air + body) * env
+
+
+def make_marker(rng):
+    """Felt-tip marker: lower, smoother and longer strokes than the pencil scribble."""
+    d = 0.7
+    t = np.arange(int(SR * d)) / SR
+    fc = np.full(len(t), 1700.0)
+    grit = _lowpass(_svf_bandpass(_svf_bandpass(rng.standard_normal(len(t)), fc, 0.8), fc, 0.8), 4000)
+    strokes = np.zeros_like(t)
+    pos = 0.0
+    while pos < d:
+        ln = rng.uniform(0.12, 0.22)
+        m = (t >= pos) & (t < pos + ln)
+        strokes[m] = rng.uniform(0.7, 1.0) * np.sin(np.pi * (t[m] - pos) / ln) ** 1.2
+        pos += ln + rng.uniform(0.02, 0.05)
+    return grit * strokes * np.sin(np.pi * t / d) ** 0.4
+
+
+# order matters: the seed of each sound is 1000 + its index (new sounds go at the end)
+SOUNDS = {"whoosh": make_whoosh, "pop": make_pop, "ding": make_ding, "thud": make_thud, "scribble": make_scribble,
+          "swish": make_swish, "marker": make_marker}
 
 
 def write_wav(path: Path, x: np.ndarray):
@@ -194,6 +251,29 @@ def load_sound(name: str) -> np.ndarray:
     return read_wav(p)
 
 
+def variant(x: np.ndarray, k: int) -> np.ndarray:
+    """Round-robin copy k of a sound: resampled (pitch + length change) and slightly re-levelled.
+    k = 0 is the stored file unchanged."""
+    f, g = VARIANTS[k % len(VARIANTS)]
+    if f != 1.0:
+        n = int(len(x) / f)
+        x = np.interp(np.arange(n) * f, np.arange(len(x)), x)
+    return x * 10 ** (g / 20)
+
+
+def fit_length(x: np.ndarray, seconds: float | None) -> np.ndarray:
+    """Cut a sound to `seconds` with a 40 ms fade-out (scribbles stop when the drawing stops)."""
+    if not seconds:
+        return x
+    n = int(SR * seconds)
+    if n >= len(x):
+        return x
+    y = x[:n].copy()
+    f = min(n, int(SR * 0.04))
+    y[n - f:] *= np.linspace(1, 0, f)
+    return y
+
+
 def config() -> dict:
     cfg = json.loads(json.dumps(DEFAULTS))
     user = load_json(CONFIG, {}) or {}
@@ -206,10 +286,25 @@ def config() -> dict:
 
 
 # ---------------------------------------------------------------- cues
-def auto_kind(el: dict) -> str | None:
+def stroke_length(el: dict) -> float:
+    """Drawn length in px of a path / arrow / box outline (0 for other types)."""
+    t = el.get("type")
+    if t == "path":
+        pts = el.get("points") or []
+        return float(sum(math.dist(a, b) for a, b in zip(pts, pts[1:])))
+    if t == "arrow":
+        return float(math.dist(el["from"], el["to"]))
+    if t == "box":
+        x0, y0, x1, y1 = el["xy"]
+        return 2.0 * (abs(x1 - x0) + abs(y1 - y0))
+    return 0.0
+
+
+def auto_kind(el: dict, cfg: dict | None = None) -> str | None:
     """Which auto rule an element's entrance falls under (None = no auto cue)."""
+    cfg = cfg or DEFAULTS
     if el.get("enter"):
-        return "slide"
+        return "drop" if el["enter"] in DROPS else "slide"
     t = el.get("type")
     if t == "spark":
         return "spark"
@@ -217,7 +312,19 @@ def auto_kind(el: dict) -> str | None:
         if el.get("color") == "accent" or el.get("underline"):
             return "highlight"
         return t
+    if t in ("path", "arrow") or (t == "box" and not el.get("label")):
+        if float(el.get("dur", 0.5)) >= float(cfg.get("draw_min_s", 0.3)) and \
+                stroke_length(el) >= float(cfg.get("draw_min_px", 150)):
+            return "draw_accent" if el.get("color") == "accent" else "draw"
     return None
+
+
+def landing(el: dict) -> float:
+    """Seconds from an element's `at` to the moment a sliding element lands (0 if it doesn't slide)."""
+    if not el.get("enter"):
+        return 0.0
+    from stickman import SLIDE_DUR
+    return float(el.get("enter_dur", SLIDE_DUR)) * 0.95
 
 
 CONTINUATION_S = 0.6
@@ -263,9 +370,17 @@ def derive_cues(timing: dict, scenes: dict, words: dict, cfg: dict | None = None
     from render_scenes import resolve_time  # local: render_scenes imports this module's names lazily too
     cfg = cfg or config()
     cands = []
-    for seg in timing["segments"]:
+    chapter_starts = [c["start"] for c in timing.get("chapters", [])[1:]]
+    for n, seg in enumerate(timing["segments"]):
         pid = seg["id"]
         els = scenes.get(pid, {}).get("elements", [])
+        if n:  # the cut into this scene: a chapter swish or a scene whoosh, just before the cut
+            kind = "chapter" if any(abs(seg["start"] - c) < 0.05 for c in chapter_starts) else "cut"
+            sound = cfg["auto"].get(kind)
+            if sound:
+                cands.append({"t": round(max(0.0, seg["start"] - float(cfg.get("cut_lead_s", 0.12))), 3),
+                              "scene": pid, "element": None, "type": "cut", "text": "", "sound": sound,
+                              "why": f"auto: {kind}", "prio": AUTO_PRIORITY[kind]})
         cont = continuations(els, seg, words.get(pid, 1))
         for i, el in enumerate(els):
             rel = resolve_time(el.get("at"), seg, words.get(pid, 1))
@@ -276,16 +391,22 @@ def derive_cues(timing: dict, scenes: dict, words: dict, cfg: dict | None = None
             if "sfx" in el:
                 if el["sfx"] in (None, "none"):
                     continue
+                if el["sfx"] == "thud" and el.get("enter"):  # a thud belongs to the landing, not the start
+                    base["t"] = round(base["t"] + landing(el), 3)
                 cands.append(dict(base, sound=el["sfx"], why="override", prio=EXPLICIT_PRIORITY))
                 continue
-            kind = auto_kind(el)
+            kind = auto_kind(el, cfg)
             sound = cfg["auto"].get(kind) if kind else None
             if not sound:
                 continue
-            if kind != "slide" and rel <= 0.05:
+            if kind not in ("slide", "drop") and rel <= 0.05:
                 continue  # already on screen when the scene cuts in: arrives with the cut, not an entrance
             if i in cont:
                 continue  # same shape re-shown (faked motion / duplicate): not a new entrance
+            if kind == "drop":
+                base["t"] = round(base["t"] + landing(el), 3)
+            if kind in ("draw", "draw_accent"):
+                base["dur"] = round(max(0.25, float(el.get("dur", 0.5))), 3)  # scribble stops with the drawing
             cands.append(dict(base, sound=sound, why=f"auto: {kind}", prio=AUTO_PRIORITY[kind]))
     gap, per_scene = float(cfg["min_gap_s"]), int(cfg.get("max_per_scene") or 10 ** 6)
     kept, dropped, count = [], [], {}
@@ -296,15 +417,22 @@ def derive_cues(timing: dict, scenes: dict, words: dict, cfg: dict | None = None
                 c["note"] = f"within {gap} s of {near['sound']} at {near['t']} (kept: explicit)"
         elif near:
             dropped.append(dict(c, dropped=f"within {gap} s of {near['sound']} at {near['t']}")); continue
-        elif count.get(c["scene"], 0) >= per_scene:
+        elif c["type"] != "cut" and count.get(c["scene"], 0) >= per_scene:
             dropped.append(dict(c, dropped=f"scene already has {per_scene} cues")); continue
-        if c["prio"] != EXPLICIT_PRIORITY:
-            count[c["scene"]] = count.get(c["scene"], 0) + 1  # the per-scene cap counts auto cues only
+        if c["prio"] != EXPLICIT_PRIORITY and c["type"] != "cut":
+            count[c["scene"]] = count.get(c["scene"], 0) + 1  # the cap counts auto entrance cues (not cuts, not explicit)
         kept.append(c)
     strip = lambda c: {k: v for k, v in c.items() if k != "prio"}
+    kept.sort(key=lambda c: c["t"])
+    rr = {}
+    for c in kept:  # round-robin variants per sound, in time order
+        c["variant"] = rr.get(c["sound"], 0) % max(1, int(cfg.get("variants", 1)))
+        rr[c["sound"]] = rr.get(c["sound"], 0) + 1
+    total = timing.get("total") or (timing["segments"][-1]["end"] if timing["segments"] else 0)
     return {"enabled": bool(cfg["enabled"]), "volume_db": cfg["volume_db"], "min_gap_s": gap,
             "max_per_scene": cfg.get("max_per_scene"),
-            "cues": [strip(c) for c in sorted(kept, key=lambda c: c["t"])],
+            "per_minute": round(len(kept) / (total / 60), 1) if total else None,
+            "cues": [strip(c) for c in kept],
             "dropped": [strip(c) for c in sorted(dropped, key=lambda c: c["t"])]}
 
 
@@ -353,33 +481,138 @@ def mix(voice: np.ndarray, cues: dict, cfg: dict | None = None) -> tuple[np.ndar
     if not cues["enabled"]:
         return out, stats
     cache = {}
+    nvar = max(1, int(cfg.get("variants", 1)))
     for c in cues["cues"]:
-        if c["sound"] not in cache:
-            x = load_sound(c["sound"])
+        key = (c["sound"], c.get("variant", 0) % nvar)
+        if key not in cache:
+            base = load_sound(c["sound"])
             target = speech + float(cfg["volume_db"]) + float(cfg["trim_db"].get(c["sound"], 0.0))
-            g = 10 ** ((target - sound_peak_db(x)) / 20)
-            cache[c["sound"]] = x * g
-            stats["sfx_peak_dbfs"][c["sound"]] = round(target, 1)
-        x = cache[c["sound"]]
+            g = 10 ** ((target - sound_peak_db(base)) / 20)   # level set on the stored sound; variants differ by <= 1 dB
+            cache[key] = variant(base, key[1]) * g
+            stats["sfx_peak_dbfs"].setdefault(c["sound"], round(target, 1))
+        x = fit_length(cache[key], c.get("dur"))
         s = int(round(c["t"] * SR))
         if s >= len(out):
             continue
         e = min(len(out), s + len(x))
         out[s:e] += x[: e - s]
         stats["placed"] += 1
-    peak = float(np.max(np.abs(out))) if len(out) else 0.0
-    ceiling = 10 ** (-1.0 / 20)
-    if peak > ceiling:  # never clip: a gentle overall trim (sfx are ~18 dB down, so this is rare)
-        out *= ceiling / peak
-        stats["trimmed_db"] = round(20 * math.log10(ceiling / peak), 2)
+    out, red = limit(out, float(cfg.get("ceiling_dbfs", -1.5)))
+    stats["limiter_max_reduction_db"] = red
     stats["peak_dbfs"] = round(20 * math.log10(max(float(np.max(np.abs(out))), 1e-9)), 2)
     return out, stats
+
+
+def limit(x: np.ndarray, ceiling_dbfs: float = -1.5, window_ms: float = 20.0):
+    """Look-ahead peak limiter. Only the ~20 ms around each over-ceiling peak are turned
+    down, so the track's overall loudness is not lowered (the old code trimmed the whole
+    track). Gain = min of the needed gain over a +-window/2 hold, then smoothed with a
+    Hann window of the same width - the smoothed gain never exceeds what a peak needs, so
+    the output never exceeds the ceiling, and the gain changes without clicks.
+    Works region by region (peaks are rare), so it is fast on a 15-min track.
+    Returns (limited, max gain reduction in dB)."""
+    from numpy.lib.stride_tricks import sliding_window_view
+    ceil = 10 ** (ceiling_dbfs / 20)
+    a = np.abs(x)
+    over = np.nonzero(a > ceil)[0]
+    if not len(over):
+        return x, 0.0
+    half = max(1, int(SR * window_ms / 2000))
+    win = np.hanning(2 * half + 3)[1:-1]
+    win /= win.sum()
+    y = x.copy()
+    worst = 1.0
+    breaks = np.nonzero(np.diff(over) > 4 * half)[0]
+    for grp in np.split(over, breaks + 1):
+        s, e = max(0, grp[0] - 3 * half), min(len(x), grp[-1] + 3 * half + 1)
+        need = np.minimum(1.0, ceil / np.maximum(a[s:e], 1e-12))
+        padded = np.concatenate([np.ones(half), need, np.ones(half)])
+        hold = sliding_window_view(padded, 2 * half + 1).min(axis=1)
+        g = np.convolve(np.concatenate([np.ones(half), hold, np.ones(half)]), win, mode="valid")
+        g = np.minimum(g, 1.0)
+        y[s:e] *= g
+        worst = min(worst, float(g.min()))
+    y = np.clip(y, -ceil, ceil)  # numerical safety only
+    return y, round(20 * math.log10(max(worst, 1e-9)), 2)
 
 
 def read_audio(path: Path) -> np.ndarray:
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.int16).astype(np.float64) / 32768
+
+
+def measure(voice: np.ndarray, effects: np.ndarray, cues: list, t0: float = 0.0) -> dict:
+    """Levels of the effects vs the speech, from the separate tracks (dBFS).
+    speech_level = average speech level (100 ms windows above -45 dBFS, as used for mixing);
+    per cue: the effect's loudest 100 ms and its sample peak."""
+    out = {"speech_level_dbfs": round(speech_level_db(voice), 1),
+           "speech_loudest_100ms_dbfs": round(sound_peak_db(voice), 1),
+           "speech_sample_peak_dbfs": round(20 * math.log10(max(float(np.abs(voice).max()), 1e-9)), 1), "cues": []}
+    for c in cues:
+        s = int((c["t"] - t0) * SR)
+        if s < 0 or s >= len(effects):
+            continue
+        seg = effects[s: s + int(SR * 1.3)]
+        out["cues"].append({"t": c["t"], "sound": c["sound"], "loudest_100ms_dbfs": round(sound_peak_db(seg), 1),
+                            "sample_peak_dbfs": round(20 * math.log10(max(float(np.abs(seg).max()), 1e-9)), 1)})
+    if out["cues"]:
+        l100 = [q["loudest_100ms_dbfs"] for q in out["cues"]]
+        out["effects_loudest_100ms_range_dbfs"] = [min(l100), max(l100)]
+        out["effects_vs_speech_db"] = [round(min(l100) - out["speech_level_dbfs"], 1),
+                                       round(max(l100) - out["speech_level_dbfs"], 1)]
+    return out
+
+
+def preview(ep: Path, ss: float, dur: float, out: Path, enabled: bool = True) -> dict:
+    """HEAVY. Re-assemble only [ss, ss+dur] of an episode with the current sfx settings and the
+    existing scene renders (no subtitles): a quick audible check for the owner. Writes out
+    (.mp4) and out.json (cues + measured levels)."""
+    import tempfile
+    from assemble import build_narration
+    from common import ffprobe_duration
+    from final_check import loudness
+    timing = load_json(ep / "work" / "timing.json")
+    if not timing:
+        sys.exit("work/timing.json missing (build_timing.py)")
+    cfg = config()
+    if not enabled:
+        cfg["enabled"] = False
+    segs = [g for g in timing["segments"] if g["end"] > ss and g["start"] < ss + dur]
+    files = [ep / "work" / "renders" / "scenes" / f"{g['id']}.mp4" for g in segs]
+    missing = [f.name for f in files if not f.exists()]
+    if missing:
+        sys.exit(f"missing scene renders: {missing}")
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        narr = td / "narration.wav"
+        build_narration(ep, timing, narr)                     # whole track: same loudnorm as the real assembly
+        voice = read_audio(narr)
+        cues = episode_cues(ep, timing, cfg)
+        mixed, stats = mix(voice, cues, cfg)
+        a, b = int(ss * SR), int((ss + dur) * SR)
+        write_wav(td / "excerpt.wav", mixed[a:b])
+        lst = td / "list.txt"
+        lst.write_text("".join(f"file '{f}'\n" for f in files))
+        off = ss - segs[0]["start"]
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                        "-i", str(td / "excerpt.wav"), "-ss", f"{off:.3f}", "-t", f"{dur:.3f}", "-map", "0:v",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-threads", "4", "-an",
+                        str(td / "pic.mp4")], check=True)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(td / "pic.mp4"), "-i", str(td / "excerpt.wav"),
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                        "-movflags", "+faststart", str(out)], check=True)
+        in_win = [c for c in cues["cues"] if ss <= c["t"] < ss + dur]
+        lev = measure(voice[a:b], (mixed - voice)[a:b], in_win, ss)
+    lufs, tp = loudness(out, with_peak=True)
+    rep = {"episode": ep.name, "window_s": [ss, ss + dur], "out": str(out), "duration_s": ffprobe_duration(out),
+           "volume_db": cfg["volume_db"], "enabled": cfg["enabled"], "cues_in_window": len(in_win),
+           "per_minute_in_window": round(len(in_win) / (dur / 60), 1), "episode_per_minute": cues.get("per_minute"),
+           "clip_lufs": lufs, "clip_true_peak_dbtp": tp, "mix": stats, "levels": lev,
+           "cues": [{k: c[k] for k in ("t", "sound", "scene", "why")} for c in in_win]}
+    save_json(out.with_suffix(".json"), rep)
+    return rep
 
 
 def main():
@@ -389,7 +622,25 @@ def main():
     m.add_argument("names", nargs="*")
     c = sub.add_parser("cues", help="print the cue list for an episode (needs work/timing.json)")
     c.add_argument("episode")
+    pv = sub.add_parser("preview", help="HEAVY: re-assemble a short excerpt with the current mix (no subtitles)")
+    pv.add_argument("episode")
+    pv.add_argument("--ss", type=float, default=0.0, help="start (s)")
+    pv.add_argument("--t", type=float, default=60.0, help="length (s)")
+    pv.add_argument("--out", help="default EP/work/sfx-preview.mp4")
+    pv.add_argument("--no-sfx", action="store_true")
     a = ap.parse_args()
+    if a.cmd == "preview":
+        ep = episode_dir(a.episode)
+        rep = preview(ep, a.ss, a.t, Path(a.out) if a.out else ep / "work" / "sfx-preview.mp4", not a.no_sfx)
+        lv = rep["levels"]
+        for q in lv["cues"]:
+            print(f"  {q['t']:7.2f}s {q['sound']:<8} loudest 100 ms {q['loudest_100ms_dbfs']:6.1f} dBFS, "
+                  f"sample peak {q['sample_peak_dbfs']:6.1f} dBFS")
+        print(f"speech level {lv['speech_level_dbfs']} dBFS (loudest 100 ms {lv['speech_loudest_100ms_dbfs']}, "
+              f"sample peak {lv['speech_sample_peak_dbfs']}); effects vs speech {lv.get('effects_vs_speech_db')} dB; "
+              f"{rep['cues_in_window']} cues ({rep['per_minute_in_window']}/min here, {rep['episode_per_minute']}/min "
+              f"episode); clip {rep['clip_lufs']} LUFS, true peak {rep['clip_true_peak_dbtp']} dBTP -> {rep['out']}")
+        return
     if a.cmd == "make":
         for p in make_library(a.names):
             x = read_wav(p)
