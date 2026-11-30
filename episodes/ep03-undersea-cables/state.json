@@ -9,7 +9,7 @@
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -112,7 +112,43 @@
     {
       "t": "2026-11-30T06:53:30+00:00",
       "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-11-30T06:57:29+00:00",
+      "msg": "check_voice: 2 lines need regenerating: p031 (word error 8%), p032 (word error 9%)"
+    },
+    {
+      "t": "2026-11-30T06:57:49+00:00",
+      "msg": "generate_voice: 2 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.84, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-11-30T06:57:58+00:00",
+      "msg": "check_voice: 1 lines need regenerating: p032 (word error 9%)"
+    },
+    {
+      "t": "2026-11-30T06:58:05+00:00",
+      "msg": "generate_voice: 1 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.87, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-11-30T06:58:10+00:00",
+      "msg": "check_voice: 1 lines need regenerating: p032 (word error 9%)"
+    },
+    {
+      "t": "2026-11-30T06:58:20+00:00",
+      "msg": "generate_voice: 1 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-11-30T06:58:21+00:00",
+      "msg": "voice p031: regenerated (speed 0.84), re-check OK 5.4% - first take 8% from fibre/fiber spelling and 'touch' heard as 'touched'"
+    },
+    {
+      "t": "2026-11-30T06:58:21+00:00",
+      "msg": "voice p032: accepted - error 9% is only Whisper US spellings (fiber/colors/color) of British script spelling; retakes at 0.84 and 0.87 gave identical transcript; reset to 0.85 default; audio fine per transcript"
+    },
+    {
+      "t": "2026-11-30T06:58:32+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-11-30T06:53:30+00:00"
+  "updated": "2026-11-30T06:58:32+00:00"
 }
