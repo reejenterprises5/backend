@@ -25,7 +25,10 @@
       "at": "2026-11-30T06:48:33+00:00",
       "note": "Owner approved; let manager choose CHECKs: applied 1b (1858 failing, silent by October) and 2b (dims after a few dozen km)"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-11-30T07:05:58+00:00",
+      "note": "Owner: voice is good. Requested small sound effects (e.g. swish when a diagram slides in)"
+    },
     "final_watch": null
   },
   "log": [
@@ -148,7 +151,11 @@
     {
       "t": "2026-11-30T06:58:32+00:00",
       "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-11-30T07:05:58+00:00",
+      "msg": "owner approved voice_preview"
     }
   ],
-  "updated": "2026-11-30T06:58:32+00:00"
+  "updated": "2026-11-30T07:05:58+00:00"
 }
