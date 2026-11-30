@@ -202,7 +202,7 @@ s = S("p027")
 FY = 260
 s.add(path([(80, FY), (1840, FY)], "ink", 5), path([(80, FY - 16), (1840, FY - 16)], "muted", 2),
       path([(80, FY + 16), (1840, FY + 16)], "muted", 2), at=0)
-s.travel([(100, FY), (1820, FY)], 0.3, s.w("because it has", 0.8), n=14, r=26)
+s.travel([(100, FY), (1820, FY)], 0.3, s.w("because it has", 0.8), n=14, r=26, until_last=s.w("but after a few"))
 gl = s.w("the glass in")
 s.add(box(560, 560, 1700, 640, width=7), at=gl)
 s.add(path(ellipse(560, 600, 14, 40, 0, 360), "ink", 6), path(ellipse(1700, 600, 14, 40, 0, 360), "ink", 6), at=gl)

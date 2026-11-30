@@ -186,8 +186,9 @@ BRK = 1560
 s.add(path([(600, 720), (BRK, 720)], "ink", 8), path([(BRK, 720), (BRK + 20, 700), (BRK + 10, 735), (BRK + 30, 715)], "ink", 6),
       at=s.w("first they have"))
 ps = s.w("send pulses")
-s.travel([(620, 720), (BRK - 10, 720)], ps, ps + 2.2, n=10, r=30, color="ink")
-s.travel([(BRK - 10, 720), (620, 720)], ps + 2.2, s.w("the delay tells", 0.0), n=10, r=26, color="muted")
+s.travel([(620, 720), (BRK - 10, 720)], ps, ps + 2.2, n=10, r=30, color="ink", until_last=ps + 2.2)
+s.travel([(BRK - 10, 720), (620, 720)], ps + 2.2, s.w("the delay tells", 0.0), n=10, r=26, color="muted",
+         until_last=s.w("the delay tells", 0.4))
 s.add(path(ellipse(BRK - 30, 720, 30, 30, 120, 240, 8), "ink", 4), path(ellipse(BRK - 30, 720, 55, 55, 130, 230, 8), "ink", 4),
       at=s.w("bounces back"))
 s.add(stopwatch(1100, 380, 80), at=s.w("like shouting"))
@@ -200,16 +201,18 @@ for y in (330, 480, 630):
 s.add(path([(80, 780), (1840, 780)], "ink", 6), at=0.4)
 CX = 1260
 s.add(circ(CX, 762, 16, width=10), at=0.5)
-GP = [(700, 740), (850, 744), (1000, 740), (1150, 744)]
+GP = [(700 + k * 96, 740 + 4 * (k % 2)) for k in range(6)]  # drag steps, 700 -> 1180
 lw = s.w("the crew lowers")
 s.add(path([(660, 195), (700, 680)], "ink", 4, dur=1.2), grapnel(700, 720, 1.0), at=lw, until=s.w("the ship creeps"))
 s.add(label("grapnel", 900, 560, to=(730, 700)), at=s.w("a heavy hooked"), until=s.w("the ship creeps"))
 cr = s.w("the ship creeps")
-for k, (x, y) in enumerate(GP):
-    t0 = cr + 0.9 * k
-    s.add(path([(660, 195), (x, y - 40)], "ink", 4), grapnel(x, y - 20, 1.0), at=t0, until=t0 + 0.9, dur=0.15)
-    s.add(path([(x - 60, 772), (x - 20, 766)], "muted", 4), at=t0 + 0.3, until=s.w("until it catches", 0.6))
 ca = s.w("until it catches", 0.3)
+step = (ca - cr) / len(GP)  # spread the drag over the whole phrase so the hook never vanishes
+for k, (x, y) in enumerate(GP):
+    t0 = round(cr + step * k, 2)
+    t1 = round(cr + step * (k + 1), 2) if k < len(GP) - 1 else ca
+    s.add(path([(660, 195), (x, y - 40)], "ink", 4), grapnel(x, y - 20, 1.0), at=t0, until=t1, dur=0.15)
+    s.add(path([(x - 60, 772), (x - 20, 766)], "muted", 4), at=t0 + 0.3, until=ca + 0.3)
 s.add(path([(660, 195), (CX - 10, 735)], "ink", 9, sfx="thud"), grapnel(CX - 10, 750, 1.0), at=ca)
 s.add(label("grapnel", 900, 600, to=(CX - 40, 720)), at=ca)
 s.add(text("caught!", 1500, 620, 48), at=ca + 0.3)
@@ -280,8 +283,8 @@ for f in REP_F:
     x, y = point_at(CABLE, f)
     s.add(repeater(x, y, 50, 24, 5), at=0.3)
 lp = s.w("it left your phone")
-s.travel([(ME[0] + 60, SEA - 140), (STATION_L[0], SEA - 2)], lp, lp + 1.0, n=4, r=22, until_last=lp + 1.2)
-s.travel(sub_path(CABLE, 0, 0.36, 12), s.w("dove off"), s.w("it faded"), n=10, r=26)
+s.travel([(ME[0] + 60, SEA - 140), (STATION_L[0], SEA - 2)], lp, lp + 1.0, n=4, r=22, until_last=s.w("dove off"))
+s.travel(sub_path(CABLE, 0, 0.36, 12), s.w("dove off"), s.w("it faded"), n=10, r=26, until_last=s.w("it faded"))
 fa = s.w("it faded")
 seq = [(0.38, PEACH), (0.42, "spark"), (0.46, PEACH), (0.5, "spark"), (0.54, PEACH), (0.58, "spark"), (0.62, PEACH)]
 dt = (s.w("then it climbed") - fa) / len(seq)

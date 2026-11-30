@@ -223,7 +223,15 @@
     {
       "t": "2026-11-30T08:16:25+00:00",
       "msg": "final QA: automated PASS; Claude frame review FAIL - p047 grapnel invisible ~2.3 s before 'until it catches'; sent back to visual-artist"
+    },
+    {
+      "t": "2026-11-30T10:09:52+00:00",
+      "msg": "render_scenes --check: 0 layout issues"
+    },
+    {
+      "t": "2026-11-30T10:10:17+00:00",
+      "msg": "render_scenes --check: 0 layout issues"
     }
   ],
-  "updated": "2026-11-30T08:16:25+00:00"
+  "updated": "2026-11-30T10:10:17+00:00"
 }
