@@ -3,14 +3,14 @@
   "topic": "superpower showdown strength speed durability healing",
   "target_minutes": 10.0,
   "created": "2026-12-01T04:18:29+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
-    "visuals": "pending",
+    "voice_check": "done",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-01T04:44:10+00:00",
       "note": "Owner blanket approval ('I approve everything necessary', going to sleep); fact-check fixes applied, hook A kept verbatim"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-01T06:47:13+00:00",
+      "note": "Owner blanket approval while asleep; preview NOT yet heard by owner - same Kokoro af_heart 0.85 voice as ep02. Owner to listen on waking."
+    },
     "final_watch": null
   },
   "log": [
@@ -92,7 +95,43 @@
     {
       "t": "2026-12-01T06:43:56+00:00",
       "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-01T06:46:10+00:00",
+      "msg": "check_voice: 1 lines need regenerating"
+    },
+    {
+      "t": "2026-12-01T06:46:28+00:00",
+      "msg": "generate_voice: 1 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.82, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-01T06:46:33+00:00",
+      "msg": "check_voice: 1 lines need regenerating"
+    },
+    {
+      "t": "2026-12-01T06:46:41+00:00",
+      "msg": "generate_voice: 1 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.88, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-01T06:46:46+00:00",
+      "msg": "check_voice: 1 lines need regenerating"
+    },
+    {
+      "t": "2026-12-01T06:46:58+00:00",
+      "msg": "generate_voice: 1 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-01T06:47:13+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-01T06:47:13+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-01T06:47:13+00:00",
+      "msg": "step visuals -> running"
     }
   ],
-  "updated": "2026-12-01T06:43:56+00:00"
+  "updated": "2026-12-01T06:47:13+00:00"
 }
