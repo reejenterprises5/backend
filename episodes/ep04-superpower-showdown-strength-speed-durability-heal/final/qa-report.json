@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-01T07:47:09+00:00",
+  "checked": "2026-12-01T11:44:42+00:00",
   "pass": true,
   "checks": [
     {
@@ -30,22 +30,22 @@
     {
       "check": "episode.mp4: video/audio length match",
       "pass": true,
-      "detail": "video 556.13s audio 556.25s"
+      "detail": "video 556.20s audio 556.25s"
     },
     {
       "check": "episode.mp4: length matches plan",
       "pass": true,
-      "detail": "556.13s vs plan 556.25s"
+      "detail": "556.20s vs plan 556.25s"
     },
     {
       "check": "episode-no-subs.mp4: video/audio length match",
       "pass": true,
-      "detail": "video 556.13s audio 556.25s"
+      "detail": "video 556.20s audio 556.25s"
     },
     {
       "check": "episode-no-subs.mp4: length matches plan",
       "pass": true,
-      "detail": "556.13s vs plan 556.25s"
+      "detail": "556.20s vs plan 556.25s"
     },
     {
       "check": "captions end inside video",
@@ -81,6 +81,66 @@
       "check": "sfx cues mixed into final",
       "pass": true,
       "detail": "re-run assemble.py if cues changed after assembly"
+    },
+    {
+      "check": "clip c1-carlift: file decodes",
+      "pass": true,
+      "detail": "work/clips/drawn/c1-carlift.mp4"
+    },
+    {
+      "check": "clip c1-carlift: inside the video",
+      "pass": true,
+      "detail": "156.0-160.0s of 556.2s"
+    },
+    {
+      "check": "clip c3-dummy: file decodes",
+      "pass": true,
+      "detail": "work/clips/drawn/c3-dummy.mp4"
+    },
+    {
+      "check": "clip c3-dummy: inside the video",
+      "pass": true,
+      "detail": "188.7-193.2s of 556.2s"
+    },
+    {
+      "check": "clip c2-sprint: file decodes",
+      "pass": true,
+      "detail": "work/clips/drawn/c2-sprint.mp4"
+    },
+    {
+      "check": "clip c2-sprint: inside the video",
+      "pass": true,
+      "detail": "218.3-222.3s of 556.2s"
+    },
+    {
+      "check": "clip c4-race: file decodes",
+      "pass": true,
+      "detail": "work/clips/drawn/c4-race.mp4"
+    },
+    {
+      "check": "clip c4-race: inside the video",
+      "pass": true,
+      "detail": "256.0-260.8s of 556.2s"
+    },
+    {
+      "check": "clip c7-ageing: file decodes",
+      "pass": true,
+      "detail": "work/clips/drawn/c7-ageing.mp4"
+    },
+    {
+      "check": "clip c7-ageing: inside the video",
+      "pass": true,
+      "detail": "474.2-479.2s of 556.2s"
+    },
+    {
+      "check": "clip c6-regrow: file decodes",
+      "pass": true,
+      "detail": "work/clips/drawn/c6-regrow.mp4"
+    },
+    {
+      "check": "clip c6-regrow: inside the video",
+      "pass": true,
+      "detail": "506.4-510.4s of 556.2s"
     }
   ],
   "frames_reviewed_by_claude": false,

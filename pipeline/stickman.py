@@ -57,6 +57,9 @@ POSES = {
     "lift":        dict(lu=-140, ll=-168, ru=140, rl=168, lleg=-14, rleg=14),
     "cross":       dict(lu=-20, ll=80, ru=20, rl=-80, lleg=-12, rleg=12),
     "grab":        dict(lu=14, ll=38, ru=16, rl=40, lleg=-12, rleg=12),
+    # clip inserts: two running frames (alternate them), facing right
+    "run_a":       dict(lu=55, ll=115, ru=-50, rl=-70, lleg=55, rleg=-40),
+    "run_b":       dict(lu=-50, ll=-70, ru=55, rl=115, lleg=-40, rleg=55),
 }
 
 
@@ -129,29 +132,40 @@ def draw_stickman(cv: Canvas, el: dict, p: float, t: float):
     hip = (x, y - h * 0.45)
     neck = (x, y - h * 0.80)
     head_r = h * 0.1
-    cv.line([hip, neck], col, w)
-    cv.circle(x, neck[1] - head_r, head_r, col, w)
+    tilt = el.get("tilt", 0)  # degrees, whole figure leans to the right (+) around its feet
+
+    def T(px, py):
+        if not tilt:
+            return px, py
+        a, dx, dy = math.radians(tilt), px - x, py - y
+        return x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a)
+
+    cv.line([T(*hip), T(*neck)], col, w)
+    hc = T(x, neck[1] - head_r)
+    cv.circle(hc[0], hc[1], head_r, col, w)
     shoulder = (x, neck[1] + h * 0.05)
     for up, low in (("lu", "ll"), ("ru", "rl")):
         elbow = _pt(shoulder, pose[up], h * 0.2)
         hand = _pt(elbow, pose[low], h * 0.2)
-        cv.line([shoulder, elbow, hand], col, w)
+        cv.line([T(*shoulder), T(*elbow), T(*hand)], col, w)
     for leg in ("lleg", "rleg"):
         knee = _pt(hip, pose[leg], h * 0.23)
         foot = _pt(knee, pose[leg] * 0.6, h * 0.23)
-        cv.line([hip, knee, foot], col, w)
+        cv.line([T(*hip), T(*knee), T(*foot)], col, w)
     if el.get("face", True) and h > 150:
         ex = head_r * 0.35
         cy = neck[1] - head_r * 1.1
         for dx in (-ex, ex):
-            cv.circle(x + dx, cy, h * 0.006 + 1, col, w * 0.6, fill=col)
+            ec = T(x + dx, cy)
+            cv.circle(ec[0], ec[1], h * 0.006 + 1, col, w * 0.6, fill=col)
         mood = el.get("mood", "smile")
         my = neck[1] - head_r * 0.6
+        mc = T(x, my)
         if mood == "smile":
-            cv.d.arc([cv.s(x - ex), cv.s(my - ex * 0.8), cv.s(x + ex), cv.s(my + ex * 0.5)], 20, 160,
-                     fill=color(col), width=int(cv.s(w * 0.6)))
+            cv.d.arc([cv.s(mc[0] - ex), cv.s(mc[1] - ex * 0.8), cv.s(mc[0] + ex), cv.s(mc[1] + ex * 0.5)],
+                     20 + tilt, 160 + tilt, fill=color(col), width=int(cv.s(w * 0.6)))
         elif mood == "surprised":
-            cv.circle(x, my, ex * 0.4, col, w * 0.6)
+            cv.circle(mc[0], mc[1], ex * 0.4, col, w * 0.6)
 
 
 def draw_spark(cv: Canvas, el: dict, p: float, t: float):
