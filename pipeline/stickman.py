@@ -53,6 +53,10 @@ POSES = {
     "shrug":       dict(lu=-60, ll=-150, ru=60, rl=150, lleg=-12, rleg=12),
     "sit":         dict(lu=-20, ll=-40, ru=20, rl=40, lleg=-80, rleg=80),
     "walk":        dict(lu=-25, ll=-10, ru=25, rl=10, lleg=-25, rleg=25),
+    # ep04 additions: arms overhead (lift), arms folded on the chest (cross), both hands forward-down (grab)
+    "lift":        dict(lu=-140, ll=-168, ru=140, rl=168, lleg=-14, rleg=14),
+    "cross":       dict(lu=-20, ll=80, ru=20, rl=-80, lleg=-12, rleg=12),
+    "grab":        dict(lu=14, ll=38, ru=16, rl=40, lleg=-12, rleg=12),
 }
 
 
@@ -121,7 +125,7 @@ def draw_stickman(cv: Canvas, el: dict, p: float, t: float):
     scale = 0.85 + 0.15 * k
     h *= scale
     col = el.get("color", "ink")
-    w = max(6, h * 0.035)
+    w = max(6, h * 0.035) * el.get("lw", 1)  # lw = line-width multiplier (thick outline)
     hip = (x, y - h * 0.45)
     neck = (x, y - h * 0.80)
     head_r = h * 0.1
