@@ -7,7 +7,7 @@
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "running",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -21,7 +21,10 @@
       "at": "2026-12-01T04:39:32+00:00",
       "note": "Owner: approve outline, hook A, baseline abilities + unlimited training, regeneration covers illness/ageing, sound effects on everything"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-01T04:44:10+00:00",
+      "note": "Owner blanket approval ('I approve everything necessary', going to sleep); fact-check fixes applied, hook A kept verbatim"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -49,7 +52,27 @@
     {
       "t": "2026-12-01T04:41:41+00:00",
       "msg": "prep_script: 39 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-01T04:43:44+00:00",
+      "msg": "prep_script: 40 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-01T04:43:50+00:00",
+      "msg": "prep_script: 40 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-01T04:43:54+00:00",
+      "msg": "prep_script: 40 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-01T04:44:10+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-01T04:44:10+00:00",
+      "msg": "step script -> done"
     }
   ],
-  "updated": "2026-12-01T04:41:41+00:00"
+  "updated": "2026-12-01T04:44:10+00:00"
 }

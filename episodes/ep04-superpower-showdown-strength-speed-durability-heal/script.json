@@ -58,8 +58,8 @@
     {
       "id": "p007",
       "chapter": "The rules of the game",
-      "text": "Rule three. Each power does exactly what its name says, and nothing extra. No combining, and no free force field. Regeneration repairs injuries, illness and even ageing, but it needs food, air and time, like any repair. And remember, this is our own reasoning about a made-up game, not science.",
-      "tts_text": "Rule three. Each power does exactly what its name says, and nothing extra. No combining, and no free force field. Regeneration repairs injuries, illness and even ageing, but it needs food, air and time, like any repair. And remember, this is our own reasoning about a made-up game, not science.",
+      "text": "Rule three. Each power does exactly what its name says, and nothing extra. No combining, and no free force field. Durability only stops harm from outside. Regeneration repairs injuries, illness and even ageing, but it needs food, air and time, like any repair. And remember, this is our own reasoning about a made-up game, not science.",
+      "tts_text": "Rule three. Each power does exactly what its name says, and nothing extra. No combining, and no free force field. Durability only stops harm from outside. Regeneration repairs injuries, illness and even ageing, but it needs food, air and time, like any repair. And remember, this is our own reasoning about a made-up game, not science.",
       "visual": "Beat 1: four name tags, each with a single small icon. Beat 2: a crossed-out plus sign between two boxes. Beat 3: a big stamp reads \"just a game\" over a clipboard.",
       "pause_after": 0.35,
       "sound": ""
@@ -238,9 +238,9 @@
     {
       "id": "p027",
       "chapter": "The long, bad run",
-      "text": "Next, the trap. A lid slams on a box, and all three are stuck. Strength can smash out, but only by wrecking its own body. Speed has nowhere to run, and durability is still trapped.",
-      "tts_text": "Next, the trap. A lid slams on a box, and all three are stuck. Strength can smash out, but only by wrecking its own body. Speed has nowhere to run, and durability is still trapped.",
-      "visual": "Beat 1: three boxes, each with a stickman inside. Beat 2: the strength box splits open and the stickman falls out with a broken arm. Beat 3: the other two boxes stay shut, their sparks low.",
+      "text": "Next, the trap. A lid slams on a box, and all three are stuck. Strength can force its way out, but the harder it pushes, the more its body pays. Speed has nowhere to run, and durability is still trapped.",
+      "tts_text": "Next, the trap. A lid slams on a box, and all three are stuck. Strength can force its way out, but the harder it pushes, the more its body pays. Speed has nowhere to run, and durability is still trapped.",
+      "visual": "Beat 1: three boxes, each with a stickman inside. Beat 2: the strength box splits open and the stickman falls out rubbing a sore arm. Beat 3: the other two boxes stay shut, their sparks low.",
       "pause_after": 0.35,
       "sound": "metal-thud@word:6, clank@word:14 -12dB, spark@92% -16dB"
     },
@@ -274,8 +274,8 @@
     {
       "id": "p031",
       "chapter": "The reveal: regeneration wins",
-      "text": "Here is the one we nearly forgot. Regeneration, run through the five questions properly for the first time. Question one: what happens when the body really breaks?",
-      "tts_text": "Here is the one we nearly forgot. Regeneration, run through the five questions properly for the first time. Question one: what happens when the body really breaks?",
+      "text": "Here is the one we nearly forgot. Regeneration, run through the same questions properly for the first time. First, what happens when the body really breaks?",
+      "tts_text": "Here is the one we nearly forgot. Regeneration, run through the same questions properly for the first time. First, what happens when the body really breaks?",
       "visual": "Beat 1: the small grey regeneration box hops off the podium and walks to the front. Beat 2: the clipboard with five tick boxes reappears. Beat 3: the first box lights up.",
       "pause_after": 0.8,
       "sound": ""
@@ -283,8 +283,8 @@
     {
       "id": "p032",
       "chapter": "The reveal: regeneration wins",
-      "text": "Sam's arm snaps, cartoon style, with no mess. And then, slowly, the bone mends. The break line straightens as orange dots stitch it together, and the spark glows warm and bright.",
-      "tts_text": "Sam's arm snaps, cartoon style, with no mess. And then, slowly, the bone mends. The break line straightens as orange dots stitch it together, and the spark glows warm and bright.",
+      "text": "Sam's arm snaps. And then, slowly, the bone mends. The break line straightens as orange dots stitch it together, and the spark glows warm and bright.",
+      "tts_text": "Sam's arm snaps. And then, slowly, the bone mends. The break line straightens as orange dots stitch it together, and the spark glows warm and bright.",
       "visual": "Beat 1: a zig-zag break line appears across Sam's arm. Beat 2: orange dots stitch along the break and it straightens. Beat 3: the spark relights, big and warm.",
       "pause_after": 0.35,
       "sound": "bone-crack@word:5 -6dB, mend@word:12 -4dB, spark@word:21"
@@ -292,32 +292,41 @@
     {
       "id": "p033",
       "chapter": "The reveal: regeneration wins",
-      "text": "Question two: the illness. Sam sneezes, and then he sighs and relaxes. The cold is simply repaired from the inside, which is exactly where durability could not reach.",
-      "tts_text": "Question two: the illness. Sam sneezes, and then he sighs and relaxes. The cold is simply repaired from the inside, which is exactly where durability could not reach.",
+      "text": "Then the trap. Regeneration is stuck in the box too, and this is the one test it cannot simply win. It cannot smash out, but it can wait there whole, so long as it can breathe.",
+      "tts_text": "Then the trap. Regeneration is stuck in the box too, and this is the one test it cannot simply win. It cannot smash out, but it can wait there whole, so long as it can breathe.",
+      "visual": "Beat 1: a lid slams on a box with Sam inside, the spark small but steady. Beat 2: a tiny orange dot mends a scuff on his hand while he waits. Beat 3: a small note reads \"stuck, but still going\".",
+      "pause_after": 0.35,
+      "sound": "metal-thud@word:5 -9dB"
+    },
+    {
+      "id": "p034",
+      "chapter": "The reveal: regeneration wins",
+      "text": "The illness. Sam sneezes, and then he sighs and relaxes. The cold is simply repaired from the inside, which is exactly where durability could not reach.",
+      "tts_text": "The illness. Sam sneezes, and then he sighs and relaxes. The cold is simply repaired from the inside, which is exactly where durability could not reach.",
       "visual": "Beat 1: Sam sneezes in bed. Beat 2: orange dots drift through his chest, around the little germ drawings, and they vanish. Beat 3: Sam stretches, smiling.",
       "pause_after": 0.35,
       "sound": "air-rush@word:6 -15dB, mend@word:14 -12dB"
     },
     {
-      "id": "p034",
+      "id": "p035",
       "chapter": "The reveal: regeneration wins",
-      "text": "Question three: the very long run. Calendar pages flip by, a hundred years worth, and Sam doesn't change. In this game, regeneration winds the clock back as fast as it moves, so he is still going.",
-      "tts_text": "Question three: the very long run. Calendar pages flip by, a hundred years worth, and Sam doesn't change. In this game, regeneration winds the clock back as fast as it moves, so he is still going.",
+      "text": "The very long run. Calendar pages flip by, a hundred years' worth, and Sam doesn't change. In this game, regeneration winds the clock back as fast as it moves, so he is still going.",
+      "tts_text": "The very long run. Calendar pages flip by, a hundred years' worth, and Sam doesn't change. In this game, regeneration winds the clock back as fast as it moves, so he is still going.",
       "visual": "Beat 1: calendar pages flip fast beside Sam. Beat 2: a faint orange glow moves across him with each page. Beat 3: after the last page, Sam looks exactly the same.",
       "pause_after": 0.35,
       "sound": "swoosh@word:7 -15dB, mend@word:17 -15dB"
     },
     {
-      "id": "p035",
+      "id": "p036",
       "chapter": "The reveal: regeneration wins",
-      "text": "And notice the pattern. Add regeneration to strength, and the broken hand heals. Add it to speed, and the crash heals. Add it to durability, and the illness and the ageing heal. But add strength, speed or durability to regeneration, and nothing heals any faster.",
-      "tts_text": "And notice the pattern. Add regeneration to strength, and the broken hand heals. Add it to speed, and the crash heals. Add it to durability, and the illness and the ageing heal. But add strength, speed or durability to regeneration, and nothing heals any faster.",
+      "text": "Notice the pattern. Add regeneration to strength, and the broken hand heals. Add it to speed, and the crash heals. Add it to durability, and the illness and the ageing heal. But add strength, speed or durability to regeneration, and nothing heals any faster.",
+      "tts_text": "Notice the pattern. Add regeneration to strength, and the broken hand heals. Add it to speed, and the crash heals. Add it to durability, and the illness and the ageing heal. But add strength, speed or durability to regeneration, and nothing heals any faster.",
       "visual": "Beat 1: three arrows from regeneration point to the strength, speed and durability boxes, each marked with a small orange tick. Beat 2: three arrows pointing back are crossed out.",
       "pause_after": 0.35,
       "sound": ""
     },
     {
-      "id": "p036",
+      "id": "p037",
       "chapter": "The reveal: regeneration wins",
       "text": "Here is our reasoning on training. The other three wear the body down as they grow, but regeneration repairs the wear from its own training. So it can be trained furthest, safest, for the longest.",
       "tts_text": "Here is our reasoning on training. The other three wear the body down as they grow, but regeneration repairs the wear from its own training. So it can be trained furthest, safest, for the longest.",
@@ -326,7 +335,7 @@
       "sound": ""
     },
     {
-      "id": "p037",
+      "id": "p038",
       "chapter": "The reveal: regeneration wins",
       "text": "It has honest limits, though. If everything is destroyed in an instant, there is nothing left to repair and no time to do it. It also needs food, air and time, and the pain still comes first.",
       "tts_text": "It has honest limits, though. If everything is destroyed in an instant, there is nothing left to repair and no time to do it. It also needs food, air and time, and the pain still comes first.",
@@ -335,7 +344,7 @@
       "sound": "heavy-hit@word:7"
     },
     {
-      "id": "p038",
+      "id": "p039",
       "chapter": "The reveal: regeneration wins",
       "text": "So the podium flips, and regeneration climbs to first place. The best superpower isn't the one that hits hardest, runs fastest or can't be hurt. It's the one that lets you get hurt, fall ill, even grow old, and keep going.",
       "tts_text": "So the podium flips, and regeneration climbs to first place. The best superpower isn't the one that hits hardest, runs fastest or can't be hurt. It's the one that lets you get hurt, fall ill, even grow old, and keep going.",
@@ -344,7 +353,7 @@
       "sound": "swoosh@word:5 -15dB, ding@word:9, spark@word:9"
     },
     {
-      "id": "p039",
+      "id": "p040",
       "chapter": "The reveal: regeneration wins",
       "text": "Tell me in the comments which power you would pick for a whole lifetime, and keep your own spark lit until next time.",
       "tts_text": "Tell me in the comments which power you would pick for a whole lifetime, and keep your own spark lit until next time.",
@@ -353,6 +362,6 @@
       "sound": "ding@0.3 -12dB"
     }
   ],
-  "word_count": 1352,
-  "estimated_minutes": 9.0
+  "word_count": 1388,
+  "estimated_minutes": 9.3
 }

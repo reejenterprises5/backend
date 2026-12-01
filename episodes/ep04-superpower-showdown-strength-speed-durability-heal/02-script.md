@@ -27,7 +27,7 @@ Rule two. The speciality has no limit. Train it and it keeps growing, forever. T
 Visual: Beat 1: the tall bars stretch upward and off the top of the frame with an orange "no limit" arrow. Beat 2: the short bars stay exactly the same. Beat 3: Sam stands on a tiny pair of legs holding a huge balloon.
 Sound: air-rush@word:11 -12dB
 
-Rule three. Each power does exactly what its name says, and nothing extra. No combining, and no free force field. Regeneration repairs injuries, illness and even ageing, but it needs food, air and time, like any repair. And remember, this is our own reasoning about a made-up game, not science.
+Rule three. Each power does exactly what its name says, and nothing extra. No combining, and no free force field. Durability only stops harm from outside. Regeneration repairs injuries, illness and even ageing, but it needs food, air and time, like any repair. And remember, this is our own reasoning about a made-up game, not science.
 Visual: Beat 1: four name tags, each with a single small icon. Beat 2: a crossed-out plus sign between two boxes. Beat 3: a big stamp reads "just a game" over a clipboard.
 
 Every power gets the same five questions. What can it do at its best? What happens when the body around it is pushed? Can a simple trap beat it? What happens over a very long time? And what happens when you get ill?
@@ -110,8 +110,8 @@ First, the crash. Strength throws one more punch and wrecks its own hand. Speed 
 Visual: Beat 1: the strength Sam holds a broken hand and the speed Sam is flat against a wall. Beat 2: the durability Sam walks away. Beat 3: two sparks dim to tiny dots.
 Sound: heavy-hit@word:3, spark@92% -15dB
 
-Next, the trap. A lid slams on a box, and all three are stuck. Strength can smash out, but only by wrecking its own body. Speed has nowhere to run, and durability is still trapped.
-Visual: Beat 1: three boxes, each with a stickman inside. Beat 2: the strength box splits open and the stickman falls out with a broken arm. Beat 3: the other two boxes stay shut, their sparks low.
+Next, the trap. A lid slams on a box, and all three are stuck. Strength can force its way out, but the harder it pushes, the more its body pays. Speed has nowhere to run, and durability is still trapped.
+Visual: Beat 1: three boxes, each with a stickman inside. Beat 2: the strength box splits open and the stickman falls out rubbing a sore arm. Beat 3: the other two boxes stay shut, their sparks low.
 Sound: metal-thud@word:6, clank@word:14 -12dB, spark@92% -16dB
 
 Then, a cold. Sam sneezes in bed. Strength can't lift a cold. Speed can't outrun one. And durability can't be hit, but a cold starts on the inside, where nothing can reach it.
@@ -128,22 +128,26 @@ Sound: ding@88% -15dB
 Pause: 1.5
 
 ## The reveal: regeneration wins
-Here is the one we nearly forgot. Regeneration, run through the five questions properly for the first time. Question one: what happens when the body really breaks?
+Here is the one we nearly forgot. Regeneration, run through the same questions properly for the first time. First, what happens when the body really breaks?
 Visual: Beat 1: the small grey regeneration box hops off the podium and walks to the front. Beat 2: the clipboard with five tick boxes reappears. Beat 3: the first box lights up.
 
-Sam's arm snaps, cartoon style, with no mess. And then, slowly, the bone mends. The break line straightens as orange dots stitch it together, and the spark glows warm and bright.
+Sam's arm snaps. And then, slowly, the bone mends. The break line straightens as orange dots stitch it together, and the spark glows warm and bright.
 Visual: Beat 1: a zig-zag break line appears across Sam's arm. Beat 2: orange dots stitch along the break and it straightens. Beat 3: the spark relights, big and warm.
 Sound: bone-crack@word:5 -6dB, mend@word:12 -4dB, spark@word:21
 
-Question two: the illness. Sam sneezes, and then he sighs and relaxes. The cold is simply repaired from the inside, which is exactly where durability could not reach.
+Then the trap. Regeneration is stuck in the box too, and this is the one test it cannot simply win. It cannot smash out, but it can wait there whole, so long as it can breathe.
+Visual: Beat 1: a lid slams on a box with Sam inside, the spark small but steady. Beat 2: a tiny orange dot mends a scuff on his hand while he waits. Beat 3: a small note reads "stuck, but still going".
+Sound: metal-thud@word:5 -9dB
+
+The illness. Sam sneezes, and then he sighs and relaxes. The cold is simply repaired from the inside, which is exactly where durability could not reach.
 Visual: Beat 1: Sam sneezes in bed. Beat 2: orange dots drift through his chest, around the little germ drawings, and they vanish. Beat 3: Sam stretches, smiling.
 Sound: air-rush@word:6 -15dB, mend@word:14 -12dB
 
-Question three: the very long run. Calendar pages flip by, a hundred years worth, and Sam doesn't change. In this game, regeneration winds the clock back as fast as it moves, so he is still going.
+The very long run. Calendar pages flip by, a hundred years' worth, and Sam doesn't change. In this game, regeneration winds the clock back as fast as it moves, so he is still going.
 Visual: Beat 1: calendar pages flip fast beside Sam. Beat 2: a faint orange glow moves across him with each page. Beat 3: after the last page, Sam looks exactly the same.
 Sound: swoosh@word:7 -15dB, mend@word:17 -15dB
 
-And notice the pattern. Add regeneration to strength, and the broken hand heals. Add it to speed, and the crash heals. Add it to durability, and the illness and the ageing heal. But add strength, speed or durability to regeneration, and nothing heals any faster.
+Notice the pattern. Add regeneration to strength, and the broken hand heals. Add it to speed, and the crash heals. Add it to durability, and the illness and the ageing heal. But add strength, speed or durability to regeneration, and nothing heals any faster.
 Visual: Beat 1: three arrows from regeneration point to the strength, speed and durability boxes, each marked with a small orange tick. Beat 2: three arrows pointing back are crossed out.
 
 Here is our reasoning on training. The other three wear the body down as they grow, but regeneration repairs the wear from its own training. So it can be trained furthest, safest, for the longest.
