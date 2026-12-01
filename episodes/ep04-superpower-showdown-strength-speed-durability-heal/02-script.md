@@ -5,7 +5,7 @@
 ## The hook
 You've watched heroes punch through walls and outrun explosions your whole life, but have you ever wondered which power is really the best one to have? Most people think the strongest, fastest or toughest one wins, but the reality is completely different.
 Visual: Beat 1: a stickman hero punches a brick wall and it bursts apart. Beat 2: the hero sprints away from a cartoon explosion, motion lines streaming behind. Beat 3: three crossed-out trophies labelled "strongest", "fastest", "toughest" slide in, then a big orange question mark rises over them.
-Sound: wall-crack@word:6, whoosh@word:8, heavy-hit@word:9, swoosh@92% -12dB
+Sound: wall-crack@word:6, whoosh@word:8 -6dB, heavy-hit@word:9 -6dB, swoosh@92% -12dB
 
 Meet Sam. He is a stickman with one small orange spark in his chest, and that spark is the thing we're following. If it stays lit, Sam is still going. If it goes out, well, so does he.
 Visual: Beat 1: Sam waves on an empty off-white page. Beat 2: a small orange spark lights up in his chest and glows. Beat 3: an arrow points at it with the label "still going?".
@@ -93,7 +93,7 @@ Sound: metal-thud@8.2 -9dB
 
 Even so, durability takes first place on the podium. It looks like the winner. But Sam has just noticed something: a hit isn't the only danger.
 Visual: Beat 1: the durability box climbs to the top step with an orange glow. Beat 2: Sam, tiny beside the podium, stares at the box drawing with a question mark above his head.
-Sound: ding@word:6, spark@word:6
+Sound: ding@word:6 -8dB, spark@word:6 -8dB
 
 ## The slow one
 Now, the slow one. Regeneration, trained without limit. A tiny scratch appears on Sam's arm. And then, slowly, it closes. No bang, no blur, no bent lamp post. That's the whole show.
@@ -111,7 +111,7 @@ Sound: ding@word:35 -15dB, ding@word:37 -15dB, ding@word:39 -15dB, ding@word:42 
 
 First, the crash. Strength throws one more punch and wrecks its own hand. Speed slams into a wall at full speed. Durability walks away fine, but the other two are already limping, and their sparks flicker low.
 Visual: Beat 1: the strength Sam holds a broken hand and the speed Sam is flat against a wall. Beat 2: the durability Sam walks away. Beat 3: two sparks dim to tiny dots.
-Sound: heavy-hit@word:3, spark@92% -15dB, bone-crack@3.7 -8dB, heavy-hit@6.05 -8dB, footsteps-walk@8.55 -14dB
+Sound: heavy-hit@word:3 -8dB, spark@92% -15dB, bone-crack@3.7 -8dB, heavy-hit@6.05 -8dB, footsteps-walk@8.55 -14dB
 
 Next, the trap. A lid slams on a box, and all three are stuck. Strength can force its way out, but the harder it pushes, the more its body pays. Speed has nowhere to run, and durability is still trapped.
 Visual: Beat 1: three boxes, each with a stickman inside. Beat 2: the strength box splits open and the stickman falls out rubbing a sore arm. Beat 3: the other two boxes stay shut, their sparks low.
@@ -137,7 +137,7 @@ Sound: swoosh@0.8 -12dB, ding@7.37 -12dB
 
 Sam's arm snaps. And then, slowly, the bone mends. The break line straightens as orange dots stitch it together, and the spark glows warm and bright.
 Visual: Beat 1: a zig-zag break line appears across Sam's arm. Beat 2: orange dots stitch along the break and it straightens. Beat 3: the spark relights, big and warm.
-Sound: bone-crack@word:5 -6dB, mend@word:12 -4dB, spark@word:21
+Sound: bone-crack@word:5 -6dB, mend@word:12 -9dB, spark@word:21
 
 Then the trap. Regeneration is stuck in the box too, and this is the one test it cannot simply win. It cannot smash out, but it can wait there whole, so long as it can breathe.
 Visual: Beat 1: a lid slams on a box with Sam inside, the spark small but steady. Beat 2: a tiny orange dot mends a scuff on his hand while he waits. Beat 3: a small note reads "stuck, but still going".
@@ -165,7 +165,7 @@ Sound: heavy-hit@word:7, swoosh@4.97 -20dB, swoosh@8.52 -20dB, swoosh@11.72 -20d
 
 So the podium flips, and regeneration climbs to first place. The best superpower isn't the one that hits hardest, runs fastest or can't be hurt. It's the one that lets you get hurt, fall ill, even grow old, and keep going.
 Visual: Beat 1: the four boxes shuffle and regeneration rises to the top step. Beat 2: the other three boxes move down. Beat 3: the title "regeneration" appears in orange.
-Sound: swoosh@word:5 -15dB, ding@word:9, spark@word:9
+Sound: swoosh@word:5 -15dB, ding@word:9 -8dB, spark@word:9 -8dB
 
 Tell me in the comments which power you would pick for a whole lifetime, and keep your own spark lit until next time.
 Visual: Beat 1: Sam stands alone on the page with the spark glowing warm in his chest. Beat 2: he waves, the spark steady.

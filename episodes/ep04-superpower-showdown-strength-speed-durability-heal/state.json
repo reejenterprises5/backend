@@ -12,8 +12,8 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
-    "delivered": "pending",
+    "final_check": "done",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -171,7 +171,23 @@
     {
       "t": "2026-12-01T07:42:16+00:00",
       "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-01T07:44:43+00:00",
+      "msg": "prep_script: 40 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-01T07:46:46+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-01T07:47:14+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-01T07:47:14+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-12-01T07:42:16+00:00"
+  "updated": "2026-12-01T07:47:14+00:00"
 }

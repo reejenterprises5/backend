@@ -8,13 +8,13 @@
   {
     "t": 3.295,
     "name": "whoosh",
-    "gain_db": null,
+    "gain_db": -6.0,
     "src": "p001 Sound"
   },
   {
     "t": 3.694,
     "name": "heavy-hit",
-    "gain_db": null,
+    "gain_db": -6.0,
     "src": "p001 Sound"
   },
   {
@@ -356,13 +356,13 @@
   {
     "t": 304.553,
     "name": "ding",
-    "gain_db": null,
+    "gain_db": -8.0,
     "src": "p022 Sound"
   },
   {
     "t": 304.553,
     "name": "spark",
-    "gain_db": null,
+    "gain_db": -8.0,
     "src": "p022 Sound"
   },
   {
@@ -428,7 +428,7 @@
   {
     "t": 355.758,
     "name": "heavy-hit",
-    "gain_db": null,
+    "gain_db": -8.0,
     "src": "p026 Sound"
   },
   {
@@ -536,7 +536,7 @@
   {
     "t": 441.245,
     "name": "mend",
-    "gain_db": -4.0,
+    "gain_db": -9.0,
     "src": "p032 Sound"
   },
   {
@@ -692,13 +692,13 @@
   {
     "t": 534.547,
     "name": "ding",
-    "gain_db": null,
+    "gain_db": -8.0,
     "src": "p039 Sound"
   },
   {
     "t": 534.547,
     "name": "spark",
-    "gain_db": null,
+    "gain_db": -8.0,
     "src": "p039 Sound"
   },
   {

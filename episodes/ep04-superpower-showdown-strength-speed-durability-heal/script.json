@@ -8,7 +8,7 @@
       "tts_text": "You've watched heroes punch through walls and outrun explosions your whole life, but have you ever wondered which power is really the best one to have? Most people think the strongest, fastest or toughest one wins, but the reality is completely different.",
       "visual": "Beat 1: a stickman hero punches a brick wall and it bursts apart. Beat 2: the hero sprints away from a cartoon explosion, motion lines streaming behind. Beat 3: three crossed-out trophies labelled \"strongest\", \"fastest\", \"toughest\" slide in, then a big orange question mark rises over them.",
       "pause_after": 0.35,
-      "sound": "wall-crack@word:6, whoosh@word:8, heavy-hit@word:9, swoosh@92% -12dB"
+      "sound": "wall-crack@word:6, whoosh@word:8 -6dB, heavy-hit@word:9 -6dB, swoosh@92% -12dB"
     },
     {
       "id": "p002",
@@ -197,7 +197,7 @@
       "tts_text": "Even so, durability takes first place on the podium. It looks like the winner. But Sam has just noticed something: a hit isn't the only danger.",
       "visual": "Beat 1: the durability box climbs to the top step with an orange glow. Beat 2: Sam, tiny beside the podium, stares at the box drawing with a question mark above his head.",
       "pause_after": 1.4,
-      "sound": "ding@word:6, spark@word:6"
+      "sound": "ding@word:6 -8dB, spark@word:6 -8dB"
     },
     {
       "id": "p023",
@@ -233,7 +233,7 @@
       "tts_text": "First, the crash. Strength throws one more punch and wrecks its own hand. Speed slams into a wall at full speed. Durability walks away fine, but the other two are already limping, and their sparks flicker low.",
       "visual": "Beat 1: the strength Sam holds a broken hand and the speed Sam is flat against a wall. Beat 2: the durability Sam walks away. Beat 3: two sparks dim to tiny dots.",
       "pause_after": 0.35,
-      "sound": "heavy-hit@word:3, spark@92% -15dB, bone-crack@3.7 -8dB, heavy-hit@6.05 -8dB, footsteps-walk@8.55 -14dB"
+      "sound": "heavy-hit@word:3 -8dB, spark@92% -15dB, bone-crack@3.7 -8dB, heavy-hit@6.05 -8dB, footsteps-walk@8.55 -14dB"
     },
     {
       "id": "p027",
@@ -287,7 +287,7 @@
       "tts_text": "Sam's arm snaps. And then, slowly, the bone mends. The break line straightens as orange dots stitch it together, and the spark glows warm and bright.",
       "visual": "Beat 1: a zig-zag break line appears across Sam's arm. Beat 2: orange dots stitch along the break and it straightens. Beat 3: the spark relights, big and warm.",
       "pause_after": 0.35,
-      "sound": "bone-crack@word:5 -6dB, mend@word:12 -4dB, spark@word:21"
+      "sound": "bone-crack@word:5 -6dB, mend@word:12 -9dB, spark@word:21"
     },
     {
       "id": "p033",
@@ -350,7 +350,7 @@
       "tts_text": "So the podium flips, and regeneration climbs to first place. The best superpower isn't the one that hits hardest, runs fastest or can't be hurt. It's the one that lets you get hurt, fall ill, even grow old, and keep going.",
       "visual": "Beat 1: the four boxes shuffle and regeneration rises to the top step. Beat 2: the other three boxes move down. Beat 3: the title \"regeneration\" appears in orange.",
       "pause_after": 0.35,
-      "sound": "swoosh@word:5 -15dB, ding@word:9, spark@word:9"
+      "sound": "swoosh@word:5 -15dB, ding@word:9 -8dB, spark@word:9 -8dB"
     },
     {
       "id": "p040",

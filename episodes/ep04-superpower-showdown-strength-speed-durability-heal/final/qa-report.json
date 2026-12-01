@@ -1,0 +1,88 @@
+{
+  "checked": "2026-12-01T07:47:09+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 556.13s audio 556.25s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "556.13s vs plan 556.25s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 556.13s audio 556.25s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "556.13s vs plan 556.25s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 554.7s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "8 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.7 LUFS"
+    },
+    {
+      "check": "sfx cues inside video",
+      "pass": true,
+      "detail": "118 cues, 0 outside 0-556.2s: "
+    },
+    {
+      "check": "sfx effects exist",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "sfx cues mixed into final",
+      "pass": true,
+      "detail": "re-run assemble.py if cues changed after assembly"
+    }
+  ],
+  "frames_reviewed_by_claude": false,
+  "owner_watched": false
+}
