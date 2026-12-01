@@ -26,7 +26,7 @@ def lid(x0, x1, y, color="ink"):
 
 # ============================================================ p021 sealed in a box
 s = S("p021")
-tout, tno, tlid = s.w("Durability only"), s.w("So what if"), s.c("word:26")
+tout, tno, tlid = s.w("Durability only"), s.w("So what if"), 8.2
 s.add(sam(1100, 850, 380, [("stand", "smile")], at=0.2, until=tno, lw=1.5))
 s.add(sspark(1100, 850, 380, [(0.4, 1.0)], until=tno))
 for k in range(3):
@@ -36,10 +36,10 @@ s.add(label("from outside", 600, 350, size=48), at=tout + 0.2, until=tno)
 bx0, bx1, by0 = 700, 1220, 420
 s.add(box(bx0, by0, bx1, 850, width=9), at=tno)
 s.add(hatch(bx0 + 6, by0 + 6, bx1 - 6, 844), at=tlid + 0.1)
-s.add(man(960, 850, 300, "stand", "smile"), at=tno + 0.3, until=tlid + 0.9)
-s.add(spark(960, 850 - 0.62 * 300, 0.11 * 300), at=tno + 0.4, until=tlid + 0.9)
-s.snap([(tlid - 0.45, lid(bx0, bx1, 230)), (tlid - 0.3, lid(bx0, bx1, 300)), (tlid - 0.15, lid(bx0, bx1, 370)), (tlid, lid(bx0, bx1, by0 - 6))])
-tsit = tlid + 0.9
+s.add(man(960, 850, 300, "stand", "smile"), at=tno + 0.3, until=9.97)
+s.add(spark(960, 850 - 0.62 * 300, 0.11 * 300), at=tno + 0.4, until=9.97)
+s.snap([(tlid - 0.3, lid(bx0, bx1, 230)), (tlid - 0.2, lid(bx0, bx1, 300)), (tlid - 0.1, lid(bx0, bx1, 370)), (tlid, lid(bx0, bx1, by0 - 6))])
+tsit = 9.97
 s.add(man(960, 850, 290, "sit", "none"), at=tsit)
 s.add(sspark(960, 850, 290, [(tsit, 0.9), (tsit + 2.0, 0.45), (tsit + 2.4, 0.9), (tsit + 2.8, 0.35), (tsit + 3.2, 0.7), (tsit + 3.6, 0.3)]))
 

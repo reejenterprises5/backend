@@ -74,7 +74,7 @@ s.add(burst(1060, 480, 150, 215, 10, "ink", 7, 0.1), at=tb, until=tb + 0.6)
 
 # ============================================================ p013 leg problem + cold + wobble
 s = S("p013")
-tj, tcold, tpod = s.c("word:3"), s.w("And a cold"), s.w("Strength is still")
+tj, tcold, tpod = 0.88, s.w("And a cold"), s.w("Strength is still")
 tw = s.c("88%")
 SX2 = 360
 s.add(sam(SX2, 850, 380, [("stand", "smile")], at=0.2, until=tj))
@@ -82,8 +82,8 @@ s.add(sspark(SX2, 850, 380, [(0.4, 1.0)], until=tcold))
 def jump(v):
     y = 850 - 330 * math.sin(math.pi * v)
     return sam(SX2, y, 380, [("lift", "surprised")] if 0 < v < 1 else [("sit", "surprised")]) + [sp(SX2, y, 380, 1.2)]
-tl_ = tj + 1.15
-s.tween(jump, 0.001, 0.999, tj, tj + 1.1, 0.06, ease=False, hold_until=tl_)
+tl_ = 1.83
+s.tween(jump, 0.001, 0.999, tj, tl_ - 0.05, 0.06, ease=False, hold_until=tl_)
 # Sam folds on landing
 s.add(sam(SX2, 850, 380, [("sit", "surprised"), ("shrug", "none")], [tl_, s.w("hold back")], until=tcold))
 s.add(sspark(SX2, 850, 380, [(tl_, 0.6), (tl_ + 0.5, 1.0)], until=tcold))

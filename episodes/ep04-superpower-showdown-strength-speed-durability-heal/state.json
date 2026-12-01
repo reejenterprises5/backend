@@ -3,15 +3,15 @@
   "topic": "superpower showdown strength speed durability healing",
   "target_minutes": 10.0,
   "created": "2026-12-01T04:18:29+00:00",
-  "step": "visuals",
+  "step": "assembly",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
-    "assembly": "pending",
+    "visuals": "done",
+    "assembly": "running",
     "final_check": "pending",
     "delivered": "pending",
     "cleaned": "pending"
@@ -143,7 +143,23 @@
     {
       "t": "2026-12-01T07:35:48+00:00",
       "msg": "prep_script: 40 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-01T07:37:21+00:00",
+      "msg": "prep_script: 40 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-01T07:39:29+00:00",
+      "msg": "render_scenes: 3 scenes rendered"
+    },
+    {
+      "t": "2026-12-01T07:39:52+00:00",
+      "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-01T07:39:52+00:00",
+      "msg": "step assembly -> running"
     }
   ],
-  "updated": "2026-12-01T07:35:48+00:00"
+  "updated": "2026-12-01T07:39:52+00:00"
 }

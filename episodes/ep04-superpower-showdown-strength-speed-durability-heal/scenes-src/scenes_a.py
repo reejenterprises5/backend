@@ -87,7 +87,7 @@ s.add(sspark(SX, SY, SH, [(0.5, 1.0)]))
 
 # ============================================================ p004 the four powers
 s = S("p004")
-c1, c2, c3, c4 = s.c("word:5"), s.c("word:10"), s.c("word:18"), s.c("word:30")
+c1, c2, c3, c4 = 2.52, 5.04, 8.76, 13.07  # spoken names (retimed)
 CX = [330, 750, 1170, 1590]
 for i, (cx, t, name) in enumerate(zip(CX[:3], (c1, c2, c3), NAMES[:3])):
     w = 4 if name != "durability" else 15

@@ -35,7 +35,7 @@
       "tts_text": "First, the four powers. Super strength makes huge force. Super speed moves and reacts faster than anything. Super durability means nothing from outside can hurt you. And last, regeneration, which repairs your body from the inside.",
       "visual": "Beat 1: a box labelled \"strength\" pops in with a tiny fist drawing. Beat 2: a box \"speed\" pops in with motion lines. Beat 3: a box \"durability\" pops in with a thick outline. Beat 4: a small, plain box \"regeneration\" pops in last.",
       "pause_after": 0.35,
-      "sound": "ding@word:5 -15dB, ding@word:10 -15dB, ding@word:18 -15dB, metal-thud@word:30 -18dB"
+      "sound": "ding@2.52 -15dB, ding@5.04 -15dB, ding@8.76 -15dB, metal-thud@13.07 -18dB"
     },
     {
       "id": "p005",
@@ -116,7 +116,7 @@
       "tts_text": "A full-power jump has the same problem for his legs, so the bigger the strength gets, the more Sam has to hold back just to stay in one piece. And a cold? There is nothing to lift. Strength is still on top, but it's wobbling.",
       "visual": "Beat 1: Sam leaps and his legs fold under him on landing. Beat 2: a question mark over a sneezing germ drawing that Sam cannot grab. Beat 3: the strength box on the podium shakes slightly.",
       "pause_after": 1.4,
-      "sound": "heavy-hit@word:3, swoosh@88% -15dB, heavy-hit@1.83 -7dB"
+      "sound": "heavy-hit@0.88, swoosh@88% -15dB, heavy-hit@1.83 -7dB"
     },
     {
       "id": "p014",
@@ -188,7 +188,7 @@
       "tts_text": "But remember rule three. Durability only stops harm that comes from outside. So what if there's no hit at all? A lid slams shut, and Sam is sealed in a box. He's unhittable, but he is still stuck, and the spark flickers.",
       "visual": "Beat 1: a big box with Sam inside, the lid swings down. Beat 2: inside the dark box, Sam sits with arms around his knees. Beat 3: the spark dims and flickers.",
       "pause_after": 0.35,
-      "sound": "metal-thud@word:26 -9dB"
+      "sound": "metal-thud@8.2 -9dB"
     },
     {
       "id": "p022",

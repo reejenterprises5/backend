@@ -18,7 +18,7 @@ Sound: ding@2.85 -18dB, swoosh@5.9 -12dB
 ## The rules of the game
 First, the four powers. Super strength makes huge force. Super speed moves and reacts faster than anything. Super durability means nothing from outside can hurt you. And last, regeneration, which repairs your body from the inside.
 Visual: Beat 1: a box labelled "strength" pops in with a tiny fist drawing. Beat 2: a box "speed" pops in with motion lines. Beat 3: a box "durability" pops in with a thick outline. Beat 4: a small, plain box "regeneration" pops in last.
-Sound: ding@word:5 -15dB, ding@word:10 -15dB, ding@word:18 -15dB, metal-thud@word:30 -18dB
+Sound: ding@2.52 -15dB, ding@5.04 -15dB, ding@8.76 -15dB, metal-thud@13.07 -18dB
 
 Rule one. Every power also comes with a small package of general super-human ability. Strength gives a little speed and toughness, speed gives a little strength and toughness, and so on. Every package is the same modest size, above an average human, but far below the specialist.
 Visual: Beat 1: for the strength box, one tall bar and three short bars of equal height. Beat 2: the same picture repeats for the other three powers, all short bars exactly the same height. Beat 3: a bracket around the short bars reads "same for all".
@@ -55,7 +55,7 @@ Sound: bone-crack@word:37 -6dB
 
 A full-power jump has the same problem for his legs, so the bigger the strength gets, the more Sam has to hold back just to stay in one piece. And a cold? There is nothing to lift. Strength is still on top, but it's wobbling.
 Visual: Beat 1: Sam leaps and his legs fold under him on landing. Beat 2: a question mark over a sneezing germ drawing that Sam cannot grab. Beat 3: the strength box on the podium shakes slightly.
-Sound: heavy-hit@word:3, swoosh@88% -15dB, heavy-hit@1.83 -7dB
+Sound: heavy-hit@0.88, swoosh@88% -15dB, heavy-hit@1.83 -7dB
 
 ## Super speed
 Super speed, trained without limit. Sam streaks past a bus so fast that it looks like it's standing still, and the crowd on the pavement only sees a blur.
@@ -89,7 +89,7 @@ Sound: metal-thud@word:7 -9dB, metal-thud@word:10 -12dB, metal-thud@word:13 -15d
 
 But remember rule three. Durability only stops harm that comes from outside. So what if there's no hit at all? A lid slams shut, and Sam is sealed in a box. He's unhittable, but he is still stuck, and the spark flickers.
 Visual: Beat 1: a big box with Sam inside, the lid swings down. Beat 2: inside the dark box, Sam sits with arms around his knees. Beat 3: the spark dims and flickers.
-Sound: metal-thud@word:26 -9dB
+Sound: metal-thud@8.2 -9dB
 
 Even so, durability takes first place on the podium. It looks like the winner. But Sam has just noticed something: a hit isn't the only danger.
 Visual: Beat 1: the durability box climbs to the top step with an orange glow. Beat 2: Sam, tiny beside the podium, stares at the box drawing with a question mark above his head.
