@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 
+import sfx
 from PIL import Image, ImageDraw
 
 from common import episode_dir, load_json, load_script, now, run, save_json, stream_duration
@@ -63,6 +64,27 @@ def main():
     if (final / "episode.mp4").exists():
         lufs = loudness(final / "episode.mp4")
         check("loudness about -14 LUFS", lufs is not None and -16.5 <= lufs <= -12.5, f"{lufs} LUFS")
+
+    # sound effects (only when the episode has cues; episodes without any are unaffected)
+    try:
+        cues = sfx.resolve(ep, script, timing)
+    except (ValueError, KeyError) as e:
+        cues = []
+        check("sfx cues resolve", False, str(e))
+    if cues:
+        total = timing["total"]
+        bad = [c for c in cues if not (0 <= c["t"] <= total - 0.2)]
+        check("sfx cues inside video", not bad, f"{len(cues)} cues, {len(bad)} outside 0-{total:.1f}s: "
+              + ", ".join(f"{c['name']}@{c['t']}" for c in bad[:5]))
+        missing = sorted({c["name"] for c in cues if not sfx.known(c["name"])})
+        check("sfx effects exist", not missing, ", ".join(missing))
+        check("sfx cues mixed into final", (final / "sfx-cues.json").exists()
+              and len(load_json(final / "sfx-cues.json", [])) == len(cues),
+              "re-run assemble.py if cues changed after assembly")
+        dense = sum(1 for a, b in zip(cues, cues[1:]) if b["t"] - a["t"] < 0.25)
+        if dense:
+            print(f"NOTE {dense} cue pairs closer than 0.25 s - check they are meant to overlap")
+        print(f"NOTE {len(cues)} sound cues = {len(cues) / (total / 60):.1f} per minute; Claude cannot hear them - owner checks by ear")
 
     # sample frames for Claude to look at: does the picture match the words?
     by_id = {p["id"]: p for p in script["paragraphs"]}

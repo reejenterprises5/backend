@@ -8,6 +8,7 @@ Script format (written by the scriptwriter agent):
     Paragraph of narration. One paragraph = one voice file = one scene.
     Visual: what is on screen while this paragraph plays.
     Pause: 1.2            (optional, seconds of silence after this paragraph)
+    Sound: punch@0.4, whoosh@word:5 -6dB   (optional sound-effect cues, see pipeline/sfx.py)
 
 Numbers are converted to words for TTS ("1831" -> "eighteen thirty-one");
 any digits that remain are reported so the writer can fix them by hand.
@@ -16,6 +17,7 @@ import argparse
 import re
 import sys
 
+import sfx
 from common import PAUSES, episode_dir, save_json, log_event
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
@@ -123,6 +125,13 @@ def parse(md: str):
         m = re.match(r"^>?\s*\**visual\**\s*:\s*(.*)", s, re.I)
         if m:
             pending["visual"] = m.group(1).strip(); flush(); continue
+        m = re.match(r"^>?\s*\**sound\**\s*:\s*(.*)", s, re.I)
+        if m:  # normally after the Visual line (paragraph already flushed); also accepted before it
+            if buf or pending:
+                pending["sound"] = m.group(1).strip()
+            elif paras:
+                paras[-1]["sound"] = m.group(1).strip()
+            continue
         m = re.match(r"^pause\s*:\s*([\d.]+)", s, re.I)
         if m:
             if paras:
@@ -165,8 +174,15 @@ def main():
             problems.append(f"{pid}: missing Visual note")
         if len(tts.split()) <= 3:
             problems.append(f"{pid}: very short line ({tts!r}) - voice QA will watch it closely; consider merging")
+        if p.get("sound"):
+            try:
+                for c in sfx.parse_sound_line(p["sound"]):
+                    if not sfx.known(c["name"]):
+                        problems.append(f"{pid}: unknown sound effect {c['name']!r} (python3 pipeline/sfx.py list)")
+            except ValueError as e:
+                problems.append(f"{pid}: {e}")
         out.append({"id": pid, "chapter": p["chapter"], "text": p["text"], "tts_text": tts,
-                    "visual": p.get("visual", ""), "pause_after": pause})
+                    "visual": p.get("visual", ""), "pause_after": pause, "sound": p.get("sound", "")})
 
     words = sum(len(p["tts_text"].split()) for p in out)
     save_json(ep / "script.json", {"title": title, "paragraphs": out, "word_count": words,

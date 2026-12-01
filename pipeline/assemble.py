@@ -20,7 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
-from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, srt_ts, voice_path
+import sfx
+from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, save_json, srt_ts, voice_path
 
 SR = 48000
 
@@ -44,6 +45,19 @@ def build_narration(ep, timing, out: Path):
     run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", SR, "-ac", 1, "-i", raw,
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", SR, out])
     raw.unlink()
+
+
+def mix_sfx(narration: Path, cues, total: float, out: Path, track_out: Path):
+    voice = read_pcm(narration).astype(np.float64) / 32768
+    track = sfx.render_track(cues, total)
+    n = len(voice)
+    track = np.pad(track, (0, max(0, n - len(track))))[:n]
+    sfx.write_wav(track_out, np.clip(track, -1, 1))
+    mix = voice + track
+    over = int(np.sum(np.abs(mix) > 1.0))
+    if over:
+        print(f"WARN sfx: {over} samples clipped - lower gain_db on loud cues")
+    sfx.write_wav(out, np.clip(mix, -1, 1), SR)
 
 
 def cues_for(text: str, start: float, dur: float, max_chars=84):
@@ -79,6 +93,7 @@ def main():
     renders, final = ep / "work" / "renders", ep / "final"
     final.mkdir(exist_ok=True)
 
+    cues = sfx.resolve(ep, script, timing)  # [] when the episode has no Sound lines / sfx.json
     scene_files = [renders / "scenes" / f"{s['id']}.mp4" for s in timing["segments"]]
     missing = [f.name for f in scene_files if not f.exists()]
     if missing:
@@ -87,6 +102,17 @@ def main():
     # 1. narration with the pauses baked in
     narration = renders / "narration.wav"
     build_narration(ep, timing, narration)
+
+    # 1b. sound effects mixed UNDER the finished (already normalised) voice track: the voice is untouched,
+    # length and timing stay identical, so captions/chapters are unaffected. No cues -> narration used as is.
+    mixed = narration
+    if cues:
+        mixed = renders / "narration-sfx.wav"
+        mix_sfx(narration, cues, timing["total"], mixed, renders / "sfx-track.wav")
+        save_json(final / "sfx-cues.json", cues)
+        print(f"sfx: {len(cues)} cues mixed")
+    else:
+        (final / "sfx-cues.json").unlink(missing_ok=True)
 
     # 2. picture: concat scenes (all same codec/size/fps -> stream copy)
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as lst:
@@ -108,7 +134,7 @@ def main():
 
     # 4. clean version
     clean = final / "episode-no-subs.mp4"
-    run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", narration, "-map", "0:v", "-map", "1:a",
+    run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", mixed, "-map", "0:v", "-map", "1:a",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", clean])
 
     # 5. burned-in subtitles

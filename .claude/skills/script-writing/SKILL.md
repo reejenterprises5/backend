@@ -18,10 +18,29 @@ Visual: <what is on screen - concrete: who, what, where, what moves>
 <next paragraph>
 Visual: ...
 Pause: 1.2        <- optional, seconds of silence after this paragraph
+Sound: punch@word:3, whoosh@0.5 -6dB   <- optional sound effects, see below
 ```
 - `## ` lines start chapters (they become YouTube chapters - keep >= 3, each >= 10 s).
 - Every paragraph has exactly one `Visual:` line right after it.
 - `<!-- comments -->` are ignored.
+
+## Sound effects (`Sound:` line)
+Every demonstration (hit, lift, speed, break, healing, crack, score...) gets a
+sound effect. Put ONE `Sound:` line right after the paragraph's `Visual:` line
+(before `Pause:`). Items are separated by `,` or `;`; each is `name[@when][ GAINdB]`:
+- `@2.5` seconds after the paragraph's speech starts (default 0, may be negative `@-0.3`),
+  `@40%` 40% through the spoken line, `@word:9` at the 9th spoken word.
+- optional gain in dB relative to 0 dBFS, e.g. `-6dB` (default -9 dB = clearly under the voice).
+Example: `Sound: punch@word:3, bone-crack@60% -4dB`.
+Names: `python3 pipeline/sfx.py list` (punch, heavy-hit, whoosh, swoosh, car-lift, clank,
+metal-thud, bone-crack, mend, air-rush, crowd-rush, wall-crack, glass-crack, rubble,
+ding, spark, footsteps, footsteps-walk). Cues resolve to absolute times from the final
+voice timing, so they stay in sync. Check with `python3 pipeline/sfx.py resolve EP`
+after `build_timing.py`. Alternative: `EP/sfx.json` (list of
+`{"para":"p007","at":"word:4","name":"mend","gain_db":-8}` or `{"time":83.2,"name":"ding"}`).
+Don't stack more than ~1 cue per 3-4 s; skip effects on plain talking scenes. Unknown
+names or bad syntax show up as WARN in `prep_script.py`. A missing effect can be added
+in `pipeline/sfx.py` (pipeline-optimizer) - synthesized locally, never downloaded or paid.
 
 ## Rules for the voice
 - **Numbers as words**: "eighteen thirty-one", "forty-five percent",

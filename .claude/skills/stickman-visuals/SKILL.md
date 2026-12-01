@@ -46,6 +46,13 @@ the one key idea; <= 3 labels on screen; big empty space; one new visual beat
 every 5-8 s (split long paragraphs into several timed elements); keep a
 recurring stickman character across the episode for continuity.
 
+**Sound cues:** the scriptwriter's `Sound:` lines (in `script.json` -> `sound`) must
+match what you draw. When a scene's visual shows a demonstration with no sound cue,
+or a cue has no matching visual, tell the manager / fix the cue in `02-script.md`
+(a small edit, then re-run `prep_script.py`). `python3 pipeline/sfx.py resolve EP`
+prints the absolute times - the effect should land on the frame where the drawing
+appears (`at` of that element); adjust the cue offset, not the picture.
+
 ## 2. Check layout (fast) - repeat until 0 issues
 ```bash
 python3 pipeline/render_scenes.py EP --check

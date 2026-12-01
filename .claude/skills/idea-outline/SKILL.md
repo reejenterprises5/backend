@@ -39,6 +39,10 @@ Inputs: topic, target minutes, owner notes. Read first: `channel/lessons.md`,
 ## Visual ideas
 - 3-5 signature drawings that will carry the episode
 
+## Sound cues
+- every demonstration and its effect (e.g. punch -> `punch`, car lifted -> `car-lift`,
+  bone heals -> `mend`; names from `python3 pipeline/sfx.py list`)
+
 ## Risks / facts to verify
 ```
 

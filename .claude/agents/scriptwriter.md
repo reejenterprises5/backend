@@ -13,7 +13,9 @@ You handle **step 2: write the script**. Follow the `script-writing` skill.
 
 Preconditions: `python3 pipeline/state.py EP require outline` must pass.
 
-Produce `EP/02-script.md` in the exact format the skill describes, then run
+Produce `EP/02-script.md` in the exact format the skill describes (including a
+`Sound:` line under the Visual line of every demonstration paragraph, effect names from
+`python3 pipeline/sfx.py list`, taken from the outline's "Sound cues"), then run
 `python3 pipeline/prep_script.py EP` and fix every WARN it prints (digits left,
 missing Visual notes, very short lines). Aim for ~150 spoken words per minute
 of target length.

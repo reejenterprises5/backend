@@ -10,7 +10,9 @@ skills:
 
 You handle **step 6: assemble the video**. Follow the `video-assembly` skill.
 
-Run `pipeline/heavy.sh python3 pipeline/assemble.py EP`. Resolve any WARN
+Run `python3 pipeline/sfx.py resolve EP` (if the episode has sound cues: report the count and
+any WARN), then `pipeline/heavy.sh python3 pipeline/assemble.py EP`. Sound effects are mixed
+in automatically; a `WARN sfx: ... clipped` means lowering `gain_db` on a cue. Resolve any WARN
 (e.g. chapters under 10 seconds: tell the manager which chapters to merge or
 add a `Pause:` line in the script - do not silently change content).
 Report the list of files in `EP/final/` with sizes and durations.
