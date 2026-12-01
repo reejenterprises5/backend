@@ -13,6 +13,7 @@ Sound: spark@word:15
 
 Here's the plan. Sam is going to test four superpowers, ask each one the same questions, and rank them on a podium. By the end, you'll know which one you'd actually want, and why it probably isn't the one you'd guess.
 Visual: Beat 1: four empty boxes appear in a row. Beat 2: the boxes rearrange into a podium shape. Beat 3: Sam stands beside it, scratching his head, spark glowing.
+Sound: ding@2.85 -18dB, swoosh@5.9 -12dB
 
 ## The rules of the game
 First, the four powers. Super strength makes huge force. Super speed moves and reacts faster than anything. Super durability means nothing from outside can hurt you. And last, regeneration, which repairs your body from the inside.
@@ -25,13 +26,15 @@ Sound: swoosh@15% -15dB, swoosh@60% -15dB
 
 Rule two. The speciality has no limit. Train it and it keeps growing, forever. The little package around it never grows at all. So after enough training, every power is a gigantic speciality sitting on an ordinary-plus body, and that is where the trouble starts.
 Visual: Beat 1: the tall bars stretch upward and off the top of the frame with an orange "no limit" arrow. Beat 2: the short bars stay exactly the same. Beat 3: Sam stands on a tiny pair of legs holding a huge balloon.
-Sound: air-rush@word:11 -12dB
+Sound: air-rush@word:11 -12dB, air-rush@12.9 -18dB
 
 Rule three. Each power does exactly what its name says, and nothing extra. No combining, and no free force field. Durability only stops harm from outside. Regeneration repairs injuries, illness and even ageing, but it needs food, air and time, like any repair. And remember, this is our own reasoning about a made-up game, not science.
 Visual: Beat 1: four name tags, each with a single small icon. Beat 2: a crossed-out plus sign between two boxes. Beat 3: a big stamp reads "just a game" over a clipboard.
+Sound: swoosh@0.4 -18dB, clank@6.8 -12dB, clank@9.5 -13dB, clank@10.1 -15dB, mend@11.2 -18dB, metal-thud@22.7 -9dB
 
 Every power gets the same five questions. What can it do at its best? What happens when the body around it is pushed? Can a simple trap beat it? What happens over a very long time? And what happens when you get ill?
 Visual: Beat 1: a clipboard with five tick boxes appears and the questions tick on one by one. Beat 2: five tiny icons beside them: a fist, a body, a locked box, a calendar, a thermometer.
+Sound: ding@2.6 -15dB, ding@4.89 -15dB, ding@7.84 -15dB, ding@9.81 -15dB, ding@12.11 -15dB
 
 Before the tests, Sam makes his gut guess. Strength first, speed second, durability third, and regeneration last, the slow one.
 Visual: Beat 1: Sam points a finger and drops the four boxes onto the podium in that order. Beat 2: regeneration lands on the lowest step, small and grey. Beat 3: Sam crosses his arms, confident.
@@ -52,7 +55,7 @@ Sound: bone-crack@word:37 -6dB
 
 A full-power jump has the same problem for his legs, so the bigger the strength gets, the more Sam has to hold back just to stay in one piece. And a cold? There is nothing to lift. Strength is still on top, but it's wobbling.
 Visual: Beat 1: Sam leaps and his legs fold under him on landing. Beat 2: a question mark over a sneezing germ drawing that Sam cannot grab. Beat 3: the strength box on the podium shakes slightly.
-Sound: heavy-hit@word:3, swoosh@88% -15dB
+Sound: heavy-hit@word:3, swoosh@88% -15dB, heavy-hit@1.83 -7dB
 
 ## Super speed
 Super speed, trained without limit. Sam streaks past a bus so fast that it looks like it's standing still, and the crowd on the pavement only sees a blur.
@@ -65,20 +68,20 @@ Sound: heavy-hit@word:4, footsteps@word:7 -12dB
 
 But going fast is the easy part. Stopping is the body's job, and Sam's body is only ordinary-plus. So when a lamp post jumps out at him, he hits it at exactly the speed he chose. The spark flickers, and the lamp post bends in half.
 Visual: Beat 1: Sam speeds toward a tall lamp post. Beat 2: he crashes into it, the post bends like a bow, and little stars spin around him. Beat 3: the spark flickers.
-Sound: heavy-hit@word:29, metal-thud@word:33
+Sound: heavy-hit@word:29, metal-thud@word:33, footsteps@0.5 -16dB
 
 A locked door is the same for everyone, even for a blur. Sam skids up to it, and it simply stays shut. Speed is still near the top, but it slips down a step.
 Visual: Beat 1: Sam skids to a stop in front of a big locked door and bounces off it. Beat 2: the door shows a padlock. Beat 3: the speed box slides down one step on the podium.
-Sound: clank@word:19, swoosh@90% -15dB
+Sound: clank@word:19, swoosh@90% -15dB, whoosh@3.85 -15dB
 
 ## Super durability
 Super durability, trained without limit. A speeding car smashes into Sam head on. The car crumples like paper, and Sam just brushes off his shoulder.
 Visual: Beat 1: Sam, drawn with a thick outline, stands in the road as a car races in. Beat 2: the car folds against him like an accordion. Beat 3: Sam dusts his shoulder.
-Sound: heavy-hit@word:9, clank@word:14
+Sound: heavy-hit@word:9, clank@word:14, whoosh@0.5 -15dB
 
 Then he strolls away without a scratch. Fire, falls, blades, nothing from the outside can touch him, and the spark doesn't so much as flicker.
 Visual: Beat 1: Sam walks calmly out of a wrecked car and a puff of smoke. Beat 2: flames, a falling anvil and a blade all bounce off his thick outline. Beat 3: the spark glows steady.
-Sound: footsteps-walk@word:3
+Sound: footsteps-walk@word:3, air-rush@2.7 -15dB, heavy-hit@3.35 -10dB, clank@3.95 -10dB
 
 Now the hits stack up, one, two, three, and each one is a little quieter, because he doesn't care. Sam just yawns. This power looks unbeatable.
 Visual: Beat 1: three hammers swing at Sam in turn, each smaller than the last. Beat 2: Sam yawns, his outline still thick. Beat 3: the spark stays lit.
@@ -99,7 +102,7 @@ Sound: glass-crack@word:10 -18dB, mend@word:17 -15dB, spark@90% -18dB
 
 Sam shrugs. Fine for papercuts, he says. And regeneration slides down to the bottom of the podium, right where he expected it.
 Visual: Beat 1: Sam shrugs with a flat expression. Beat 2: the regeneration box slides to the lowest step, small and grey. Beat 3: Sam walks off, whistling.
-Sound: metal-thud@word:2 -18dB, swoosh@70% -15dB
+Sound: metal-thud@word:2 -18dB, swoosh@70% -15dB, footsteps-walk@82% -15dB
 
 ## The long, bad run
 But here's a different question. Not which power is best on a good day, but which power is still working after the very long, very bad run? So Sam runs the same four situations: a crash, a trap, a cold, and a hundred years.
@@ -108,7 +111,7 @@ Sound: ding@word:35 -15dB, ding@word:37 -15dB, ding@word:39 -15dB, ding@word:42 
 
 First, the crash. Strength throws one more punch and wrecks its own hand. Speed slams into a wall at full speed. Durability walks away fine, but the other two are already limping, and their sparks flicker low.
 Visual: Beat 1: the strength Sam holds a broken hand and the speed Sam is flat against a wall. Beat 2: the durability Sam walks away. Beat 3: two sparks dim to tiny dots.
-Sound: heavy-hit@word:3, spark@92% -15dB
+Sound: heavy-hit@word:3, spark@92% -15dB, bone-crack@3.7 -8dB, heavy-hit@6.05 -8dB, footsteps-walk@8.55 -14dB
 
 Next, the trap. A lid slams on a box, and all three are stuck. Strength can force its way out, but the harder it pushes, the more its body pays. Speed has nowhere to run, and durability is still trapped.
 Visual: Beat 1: three boxes, each with a stickman inside. Beat 2: the strength box splits open and the stickman falls out rubbing a sore arm. Beat 3: the other two boxes stay shut, their sparks low.
@@ -130,6 +133,7 @@ Pause: 1.5
 ## The reveal: regeneration wins
 Here is the one we nearly forgot. Regeneration, run through the same questions properly for the first time. First, what happens when the body really breaks?
 Visual: Beat 1: the small grey regeneration box hops off the podium and walks to the front. Beat 2: the clipboard with five tick boxes reappears. Beat 3: the first box lights up.
+Sound: swoosh@0.8 -12dB, ding@7.37 -12dB
 
 Sam's arm snaps. And then, slowly, the bone mends. The break line straightens as orange dots stitch it together, and the spark glows warm and bright.
 Visual: Beat 1: a zig-zag break line appears across Sam's arm. Beat 2: orange dots stitch along the break and it straightens. Beat 3: the spark relights, big and warm.
@@ -137,7 +141,7 @@ Sound: bone-crack@word:5 -6dB, mend@word:12 -4dB, spark@word:21
 
 Then the trap. Regeneration is stuck in the box too, and this is the one test it cannot simply win. It cannot smash out, but it can wait there whole, so long as it can breathe.
 Visual: Beat 1: a lid slams on a box with Sam inside, the spark small but steady. Beat 2: a tiny orange dot mends a scuff on his hand while he waits. Beat 3: a small note reads "stuck, but still going".
-Sound: metal-thud@word:5 -9dB
+Sound: metal-thud@word:5 -9dB, mend@9.42 -18dB
 
 The illness. Sam sneezes, and then he sighs and relaxes. The cold is simply repaired from the inside, which is exactly where durability could not reach.
 Visual: Beat 1: Sam sneezes in bed. Beat 2: orange dots drift through his chest, around the little germ drawings, and they vanish. Beat 3: Sam stretches, smiling.
@@ -149,13 +153,15 @@ Sound: swoosh@word:7 -15dB, mend@word:17 -15dB
 
 Notice the pattern. Add regeneration to strength, and the broken hand heals. Add it to speed, and the crash heals. Add it to durability, and the illness and the ageing heal. But add strength, speed or durability to regeneration, and nothing heals any faster.
 Visual: Beat 1: three arrows from regeneration point to the strength, speed and durability boxes, each marked with a small orange tick. Beat 2: three arrows pointing back are crossed out.
+Sound: ding@1.95 -12dB, ding@5.72 -12dB, ding@9.06 -12dB, clank@13.56 -12dB, clank@14.56 -12dB, clank@15.56 -12dB
 
 Here is our reasoning on training. The other three wear the body down as they grow, but regeneration repairs the wear from its own training. So it can be trained furthest, safest, for the longest.
 Visual: Beat 1: three bars grow tall while cracks appear in a small body beneath them. Beat 2: the regeneration bar grows tall and the body beneath it stays whole, with orange dots at the edges.
+Sound: air-rush@2.56 -12dB, glass-crack@3.46 -12dB, glass-crack@4.46 -12dB, glass-crack@5.46 -12dB, air-rush@6.22 -15dB, mend@6.8 -12dB, mend@8.4 -14dB
 
 It has honest limits, though. If everything is destroyed in an instant, there is nothing left to repair and no time to do it. It also needs food, air and time, and the pain still comes first.
 Visual: Beat 1: Sam flashes white in a burst of light with nothing left of him but the spark. Beat 2: no orange dots appear. Beat 3: three small notes slide in: "total destruction", "food, air, time", "pain first".
-Sound: heavy-hit@word:7
+Sound: heavy-hit@word:7, swoosh@4.97 -20dB, swoosh@8.52 -20dB, swoosh@11.72 -20dB
 
 So the podium flips, and regeneration climbs to first place. The best superpower isn't the one that hits hardest, runs fastest or can't be hurt. It's the one that lets you get hurt, fall ill, even grow old, and keep going.
 Visual: Beat 1: the four boxes shuffle and regeneration rises to the top step. Beat 2: the other three boxes move down. Beat 3: the title "regeneration" appears in orange.
