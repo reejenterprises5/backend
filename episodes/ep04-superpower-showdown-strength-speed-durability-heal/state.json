@@ -5,7 +5,7 @@
   "created": "2026-12-01T04:18:29+00:00",
   "step": "script",
   "steps": {
-    "setup": "pending",
+    "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "pending",
@@ -72,7 +72,11 @@
     {
       "t": "2026-12-01T04:44:10+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-01T06:41:17+00:00",
+      "msg": "step setup -> done"
     }
   ],
-  "updated": "2026-12-01T04:44:10+00:00"
+  "updated": "2026-12-01T06:41:17+00:00"
 }

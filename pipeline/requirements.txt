@@ -6,5 +6,6 @@ soundfile
 kokoro-onnx
 # Voice check (step 4) - transcribe lines back
 faster-whisper
+av<17  # av 17+ breaks faster-whisper (metadata_errors TypeError)
 # Optional cloned-voice engine (not used by default)
 # chatterbox-tts

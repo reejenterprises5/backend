@@ -7,7 +7,7 @@ if ! command -v ffmpeg >/dev/null; then
   (apt-get update -qq && apt-get install -y -qq ffmpeg) || echo "WARN: install ffmpeg manually"
 fi
 command -v git-lfs >/dev/null && git lfs install --local >/dev/null || true
-python3 -m pip install -q numpy pillow soundfile faster-whisper kokoro-onnx
+python3 -m pip install -q numpy pillow soundfile faster-whisper "av<17" kokoro-onnx
 # Kokoro model files (the channel voice: af_heart) - ~350 MB, cached outside the repo
 KDIR="$HOME/.cache/kokoro"; mkdir -p "$KDIR"
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do
