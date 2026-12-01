@@ -30,7 +30,8 @@ explainers voiced by an AI voice (Kokoro "af_heart"). The process follows the
 5. Save work after every step (commit + push the working branch). Never force-push.
 6. Delete production materials only via `pipeline/cleanup.py` (asset-cleaner).
 7. Claude cannot hear audio - say so whenever audio quality is in question.
-8. Never publish, upload, post or spend paid credits without the owner's OK.
+8. Every demonstration/action in a video has a sound effect (`Sound:` cue) - no exceptions (owner rule, 2026-12-01).
+9. Never publish, upload, post or spend paid credits without the owner's OK.
 
 ## Layout
 - `pipeline/` - the tools (python3 pipeline/<tool>.py --help)

@@ -3,6 +3,10 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## Sound effects rule (owner, 2026-12-01)
+- Every demonstration in a video gets a sound effect - no compromise, no exceptions (punch, car lift, whoosh, bone crack, mend, etc). Applies from Episode 4 on.
+- Scriptwriter: every paragraph that shows an action needs a `Sound:` line. Visual-artist/assembler/QA: a scene with an action and no cue is a failure to fix, not a note. Effects are synthesized by default (pipeline/sfx.py); real or AI-generated ones only with the owner's OK.
+
 ## Hook rule (owner, 2026-11-28)
 - Every video opens: "You've used X your whole life, but have you ever wondered...? Most people think..., but the reality is completely different." See `channel/hook-examples.md`. Applies from Episode 2 on; Episode 1 unchanged.
 
