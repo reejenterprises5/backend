@@ -53,6 +53,12 @@ or a cue has no matching visual, tell the manager / fix the cue in `02-script.md
 prints the absolute times - the effect should land on the frame where the drawing
 appears (`at` of that element); adjust the cue offset, not the picture.
 
+**Real video clips:** a paragraph may show a real/stock clip instead of (or over) a drawing: do not draw
+over it, add an entry to `EP/clips.json` (format in the `video-assembly` skill: id, file, para+at or time,
+duration, trim_start, mode inset|full, position, credit). Insets sit in the top half (never over the subtitle
+box x 420-1500, y 880-1010) so keep drawn labels out of that area while a clip is up; they are overlaid at
+assembly, so scene renders need no change.
+
 ## 2. Check layout (fast) - repeat until 0 issues
 ```bash
 python3 pipeline/render_scenes.py EP --check

@@ -16,5 +16,10 @@ tile: does the picture match its VISUAL note and the SAYS text, are subtitles
 readable and not covering the drawing, any glitches? Set
 `frames_reviewed_by_claude` to true in `final/qa-report.json` and add your notes.
 
+If `EP/clips.json` exists, `final_check.py` also verifies every clip file decodes, entries lie inside the video,
+and a `credit` exists for each clip whose `work/clips/sources.json` licence needs attribution, and writes
+`final/attribution.md` (give it to the manager to paste into the description). On the contact sheet check insets
+do not cover subtitles or drawn labels.
+
 Return PASS/FAIL with reasons. Remind the manager: you can't hear audio (including sound effects: only their timing/count are checked), so the
 owner must watch once before posting (`final_watch` gate).

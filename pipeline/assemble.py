@@ -20,8 +20,9 @@ from pathlib import Path
 
 import numpy as np
 
+import clips
 import sfx
-from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, save_json, srt_ts, voice_path
+from common import episode_dir, ffprobe_duration, fmt_ts, load_json, load_script, log_event, run, save_json, srt_ts, voice_path
 
 SR = 48000
 
@@ -121,6 +122,22 @@ def main():
     picture = renders / "picture.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst.name, "-c", "copy", picture])
     Path(lst.name).unlink()
+
+    # 2b. video clip inserts (EP/clips.json): overlaid on the picture BEFORE subtitles, clip audio dropped,
+    # length unchanged. Only the picture is re-encoded (scenes are not re-rendered). No clips.json -> skipped.
+    entries = clips.resolve(ep, script, timing)
+    if entries:
+        bad = [e["src"] for e in entries if not e["path"].exists()]
+        if bad:
+            sys.exit(f"missing clip files: {bad}")
+        with tempfile.TemporaryDirectory() as td:
+            extra, fc, label = clips.build_filter(entries, Path(td))
+            with_clips = renders / "picture-clips.mp4"
+            run(["ffmpeg", "-y", "-v", "error", "-i", picture, *extra, "-filter_complex", fc, "-map", f"[{label}]",
+                 "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p",
+                 "-t", f"{ffprobe_duration(picture):.3f}", with_clips])
+        picture = with_clips
+        print(f"clips: {len(entries)} inserts overlaid")
 
     # 3. captions
     by_id = {p["id"]: p for p in script["paragraphs"]}

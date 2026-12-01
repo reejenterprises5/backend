@@ -16,3 +16,7 @@ in automatically; a `WARN sfx: ... clipped` means lowering `gain_db` on a cue. R
 (e.g. chapters under 10 seconds: tell the manager which chapters to merge or
 add a `Pause:` line in the script - do not silently change content).
 Report the list of files in `EP/final/` with sizes and durations.
+
+If `EP/clips.json` exists (video clip inserts, format in the `video-assembly` skill) run
+`python3 pipeline/clips.py resolve EP` first and report the entries (times, modes, credits); assemble overlays them
+automatically (clip audio dropped, subtitles on top). Report the clip count and any error (missing file, bad paragraph).

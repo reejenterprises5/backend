@@ -14,6 +14,8 @@ match the timing plan (<0.5 s); last caption ends inside the video; chapters
 start at 0:00 and there are >= 3; loudness -14 LUFS (+-2). If the episode has sound
 effects: every cue resolves, lies inside the video, the effect exists and `final/sfx-cues.json`
 matches (re-run assemble if the script changed). Episodes without cues skip these.
+If `EP/clips.json` exists: each clip file decodes, lies inside the video, has `credit` text when its licence
+needs attribution; `final/attribution.md` is written for the description.
 You cannot hear the effects - the owner's watch judges them.
 
 ## Visual check (you do this)

@@ -12,11 +12,16 @@ import re
 import subprocess
 import sys
 
+import clips
 import sfx
 from PIL import Image, ImageDraw
 
-from common import episode_dir, load_json, load_script, now, run, save_json, stream_duration
+from common import episode_dir, ffprobe_duration, load_json, load_script, now, run, save_json, stream_duration
 from stickman import font
+
+
+def fmt(sec):
+    return f"{int(sec) // 60}:{int(sec) % 60:02d}"
 
 
 def loudness(path):
@@ -85,6 +90,52 @@ def main():
         if dense:
             print(f"NOTE {dense} cue pairs closer than 0.25 s - check they are meant to overlap")
         print(f"NOTE {len(cues)} sound cues = {len(cues) / (total / 60):.1f} per minute; Claude cannot hear them - owner checks by ear")
+
+    # video clip inserts (only when EP/clips.json exists)
+    (final / "attribution.md").unlink(missing_ok=True)
+    if (ep / "clips.json").exists():
+        try:
+            entries = clips.resolve(ep, script, timing)
+        except (ValueError, KeyError) as e:
+            entries = []
+            check("clips.json resolves", False, str(e))
+        sources = clips.load_sources(ep)
+        if not sources:
+            print("NOTE no work/clips/sources.json - licences not checked; attribution.md lists credits only")
+        total = timing["total"]
+        used = []
+        for e in entries:
+            ok_file = e["path"].exists()
+            dur = None
+            if ok_file:
+                r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(e["path"]), "-map", "0:v:0", "-f", "null", "-"],
+                                   capture_output=True, text=True)
+                try:
+                    dur = ffprobe_duration(e["path"]) if r.returncode == 0 and not r.stderr.strip() else None
+                except Exception:
+                    dur = None
+            check(f"clip {e['id']}: file decodes", ok_file and dur is not None, e["file"])
+            if dur is not None and e["trim_start"] + e["duration"] > dur + 0.1:
+                print(f"NOTE clip {e['id']}: wants {e['trim_start'] + e['duration']:.1f}s but file is {dur:.1f}s - last frame is held")
+            check(f"clip {e['id']}: inside the video", 0 <= e["t"] and e["end"] <= total + 0.05,
+                  f"{e['t']:.1f}-{e['end']:.1f}s of {total:.1f}s")
+            rec = clips.source_for(e, sources)
+            if sources and rec is None:
+                check(f"clip {e['id']}: listed in sources.json", False, e["file"])
+            if clips.needs_attribution(rec):
+                check(f"clip {e['id']}: credit text present", bool(e["credit"]),
+                      f"licence {rec.get('licence') or rec.get('license')!r} needs attribution; set 'credit' in clips.json")
+            used.append((e, rec))
+        if entries:
+            lines = ["# Video clip credits (paste into the video description)", ""]
+            for e, rec in used:
+                txt = (rec or {}).get("attribution_text") or e["credit"]
+                if txt:
+                    lines.append(f"- {txt}  ({fmt(e['t'])})")
+            if len(lines) == 2:
+                lines.append("- (all clips public domain / no attribution needed)")
+            (final / "attribution.md").write_text("\n".join(lines) + "\n")
+            print("attribution:", final / "attribution.md")
 
     # sample frames for Claude to look at: does the picture match the words?
     by_id = {p["id"]: p for p in script["paragraphs"]}
