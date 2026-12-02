@@ -1,0 +1,82 @@
+{
+  "checked": "2026-12-02T08:17:42+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 569.83s audio 569.90s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "569.83s vs plan 569.90s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 569.83s audio 569.90s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "569.83s vs plan 569.90s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 568.4s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "5 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Reviewed the 8-tile contact sheet (p003,p017,p020,p025,p026,p027,p032,p033) plus extra frames at 3s, 10s, 20s, 245-258s, 560s, 569s and the midpoint of each of the 5 drawn clips (c1-c5). Pictures match VISUAL notes and SAYS text in all of them; no black frames, cut-off text or frozen frames seen.",
+    "Intro: 3s shows stickman with phone and message bubble (p001 visual); 10s shows stickman waving, caption 'You might guess it was rubber...'; 20s shows Drip beside the tree with caption 'Stay with me...'. Outro: 560s shows sap -> wire with sea-wave arrows and caption 'wire, the wire keeps the sea out, and the message gets through'; 569.2s shows the final orange dot on empty off-white, matching p041 final-frame note.",
+    "Drawn clips c1-c5 (credit 'Drawn clip', mode full, 6 s each) show the right scene at the right words: OPEN SEA at p006, DOCKSIDE coil/ship at p016, DEPTH 2,147 m fish with lure at p022, HILLSIDE stumps with Drip on tree at p029, SEABED orange cable at p038. Viewfinder frame and tag labels readable.",
+    "Subtitles are readable everywhere (dark text on light, white-outlined on dark clips). In clips c1 and c2 the caption sits over wave/ship-deck lines at the bottom; it does not hide the main subject. Minor, not a fail.",
+    "Minor, not a fail: p017 stack of blocks has no visible 'ton' label in the sampled frames (1857/1865 labels are shown). p018 starts with a blank scene for the first fraction of a second while the elephants draw in (frame at 245s was blank, 246s+ is fine). p022 and p029 were capped at 6 s by clips.py (script asked for 7 s); the tool already warned about this.",
+    "Drawn clips: final_check.py has no sources.json check at all, so no 'listed in sources.json' failure occurred and no change was made to pipeline/final_check.py.",
+    "NOT VERIFIED: Claude cannot hear audio. Voice quality, sfx balance and timing against the words, and whether the sfx mix is annoying are unchecked beyond loudness (-14.1 LUFS) and length. Owner must watch once before posting (final_watch gate)."
+  ]
+}
