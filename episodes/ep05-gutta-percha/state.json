@@ -3,13 +3,13 @@
   "topic": "gutta-percha",
   "target_minutes": 11.0,
   "created": "2026-12-02T05:38:51+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "pending",
-    "voiceover": "running",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -68,7 +68,19 @@
     {
       "t": "2026-12-02T07:30:26+00:00",
       "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-02T07:32:35+00:00",
+      "msg": "generate_voice: 41 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-02T07:32:38+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-02T07:32:54+00:00",
+      "msg": "step voice_check -> running"
     }
   ],
-  "updated": "2026-12-02T07:30:26+00:00"
+  "updated": "2026-12-02T07:32:54+00:00"
 }
