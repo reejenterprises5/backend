@@ -52,9 +52,9 @@ SFX_VERSION = 3                 # bump to invalidate cached WAVs
 PEAK_DB = -1.0                  # every library file is peak-normalised to this
 REF_RMS_DB = -16.0              # "voice level" reference: active RMS of an effect is trimmed down to this
 DEFAULT_CUE_DB = -12.0
-MASTER_DB = -2.0                # global sfx offset on top of the cue levels
+MASTER_DB = 1.0                 # global sfx offset on top of the cue levels
 DUCK_ONESHOT_DB = 3.0           # extra attenuation of one-shots while the voice speaks
-DUCK_BED_DB = 5.0               # extra attenuation of beds while the voice speaks
+DUCK_BED_DB = 3.0               # extra attenuation of beds while the voice speaks
 
 # =====================================================================  DSP helpers
 
@@ -1483,23 +1483,26 @@ def mix_with_sfx(voice: np.ndarray, cues: list[dict], ep: Path, master_db=MASTER
     bed_d = bed * duck_gain(voice, duck_bed, atk=0.08, rel=0.6)
     sfx = one_d + bed_d
     out = voice.astype(np.float64) + sfx
-    # stats (dB): during speech vs. voice
+    # stats (dB): RMS of each layer over the frames where it is audible (> -60 dBFS) vs. the voice while speaking
     e_v = _envelope(voice)
-    e_s = _envelope(sfx)
-    m = min(len(e_v), len(e_s))
-    speaking = e_v[:m] > max(np.percentile(e_v, 98) * 10 ** (-32 / 20), 1e-5)
+    thr = max(np.percentile(e_v, 98) * 10 ** (-32 / 20), 1e-5)
 
-    def rms_db(e, mask):
-        return float(10 * np.log10((e[mask] ** 2).mean() + 1e-20)) if mask.any() else -120.0
+    def active_rms_db(layer):
+        e = _envelope(layer)
+        m = min(len(e), len(e_v))
+        on = e[:m] > 1e-3
+        return float(10 * np.log10((e[:m][on] ** 2).mean() + 1e-20)) if on.any() else -120.0
+    voice_rms = float(10 * np.log10((e_v[e_v > thr] ** 2).mean() + 1e-20))
+    pk = lambda x: round(float(20 * np.log10(np.abs(x).max() + 1e-12)), 1)
     stats = {
-        "voice_rms_db_speaking": round(rms_db(e_v[:m], speaking), 1),
-        "sfx_rms_db_speaking": round(rms_db(e_s[:m], speaking), 1),
-        "sfx_rms_db_pauses": round(rms_db(e_s[:m], ~speaking & (e_s[:m] > 1e-6)), 1),
-        "sfx_peak_db": round(float(20 * np.log10(np.abs(sfx).max() + 1e-12)), 1),
-        "voice_peak_db": round(float(20 * np.log10(np.abs(voice).max() + 1e-12)), 1),
-        "mix_peak_db_before_loudnorm": round(float(20 * np.log10(np.abs(out).max() + 1e-12)), 1),
+        "voice_rms_db_speaking": round(voice_rms, 1), "voice_peak_db": pk(voice),
+        "oneshot_rms_db_when_playing": round(active_rms_db(one_d), 1),
+        "bed_rms_db_when_playing": round(active_rms_db(bed_d), 1),
+        "oneshot_below_voice_db": round(voice_rms - active_rms_db(one_d), 1),
+        "bed_below_voice_db": round(voice_rms - active_rms_db(bed_d), 1),
+        "sfx_peak_db": pk(sfx), "oneshot_peak_below_voice_peak_db": round(pk(voice) - pk(one_d), 1),
+        "mix_peak_db_before_loudnorm": pk(out),
     }
-    stats["sfx_below_voice_db_speaking"] = round(stats["voice_rms_db_speaking"] - stats["sfx_rms_db_speaking"], 1)
     return out.astype(np.float32), stats
 
 

@@ -1,0 +1,37 @@
+{
+  "cues": 86,
+  "sfx_stats_db": {
+    "voice_rms_db_speaking": -13.9,
+    "voice_peak_db": -1.4,
+    "oneshot_rms_db_when_playing": -30.1,
+    "bed_rms_db_when_playing": -35.7,
+    "oneshot_below_voice_db": 16.1,
+    "bed_below_voice_db": 21.8,
+    "sfx_peak_db": -9.9,
+    "oneshot_peak_below_voice_peak_db": 8.5,
+    "mix_peak_db_before_loudnorm": -0.4
+  },
+  "narration": {
+    "lufs": -14.7,
+    "peak_dbfs": -1.44,
+    "clipped_samples": 0
+  },
+  "final_mix": {
+    "lufs": -14.1,
+    "peak_dbfs": -1.51,
+    "clipped_samples": 0
+  },
+  "loudnorm_first_pass": {
+    "input_i": "-20.72",
+    "input_tp": "-6.44",
+    "input_lra": "2.60",
+    "input_thresh": "-31.14",
+    "output_i": "-14.23",
+    "output_tp": "-1.50",
+    "output_lra": "2.60",
+    "output_thresh": "-24.65",
+    "normalization_type": "dynamic",
+    "target_offset": "0.23"
+  },
+  "master_db": 1.0
+}

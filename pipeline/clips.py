@@ -261,15 +261,12 @@ def scene_descent(cv: Canvas, t: float, u: float, spec: dict):
     for i in range(nb):
         y0 = surface_y + (floor_y + 400 - surface_y) * i / nb
         y1 = surface_y + (floor_y + 400 - surface_y) * (i + 1) / nb + 2
-        k = (i / nb) ** 0.7
-        col = blend(DEEP, BG, 1 - k) if k < 1 else DEEP
+        k = (i / nb) ** 0.5
+        col = blend(DEEP, BG, k)
         cam.poly([(-400, y0), (2400, y0), (2400, y1), (-400, y1)], col)
     cam.poly([(-400, 0), (2400, 0), (2400, surface_y), (-400, surface_y)], BG)
     sw = [(x, surface_y + 10 * math.sin(2 * math.pi * x / 300 - 2 * t)) for x in range(-400, 2400, 20)]
     cam.line(sw, INK, 6)
-    for ly in (900, 1700, 2600):                                      # faint dashed layer lines between water zones
-        for x in range(-300, 2300, 120):
-            cam.line([(x, ly), (x + 60, ly)], blend(LIGHT, DEEP, 0.22), 3)
     # marine snow
     rng = np.random.default_rng(7)
     for i in range(110):
@@ -313,7 +310,7 @@ def scene_descent(cv: Canvas, t: float, u: float, spec: dict):
 def scene_stumps(cv: Canvas, t: float, u: float, spec: dict):
     pan = smooth(u / 0.82)
     z = lerp(1.0, 1.28, smooth((u - 0.6) / 0.4))
-    cam = Cam(cv, lerp(1000, 2850, pan), 540 + 40 * smooth((u - 0.6) / 0.4), z)
+    cam = Cam(cv, lerp(1000, 2850, pan), 540 - 90 * smooth((u - 0.5) / 0.5), z)
 
     def hill(x, k):
         return [480, 560, 640][k] + [60, 80, 90][k] * math.sin(x / [520, 430, 380][k] + k) + [30, 36, 40][k] * math.sin(x / 170 + 2 * k)
@@ -343,24 +340,24 @@ def scene_stumps(cv: Canvas, t: float, u: float, spec: dict):
     # the one tree that is still standing, with a drop at a cut in the bark
     c = cam.layer(1.0)
     tx, base = 3000, hill(3000, 2) + 14
-    c.poly([(tx - 34, base), (tx - 24, base - 330), (tx + 24, base - 330), (tx + 34, base)], BG)
-    c.line([(tx - 34, base), (tx - 24, base - 330)], INK, 7)
-    c.line([(tx + 34, base), (tx + 24, base - 330)], INK, 7)
-    for (dx, dy, r) in ((0, -440, 150), (-120, -380, 100), (120, -385, 105), (-60, -500, 90), (70, -505, 95)):
-        c.ell(tx + dx + 5 * math.sin(t * 1.2 + dx), base + dy, r, r * 0.86, INK, 6, BG)
-    c.ell(tx, base - 440, 150, 129, BG, 0, BG)
-    c.ell(tx + 5 * math.sin(t * 1.2), base - 440, 148, 128, INK, 0, None)
-    # (leaf outline re-drawn over the fill so the crown reads as one cloud)
-    for (dx, dy, r) in ((0, -440, 150), (-120, -380, 100), (120, -385, 105)):
-        c.ell(tx + dx, base + dy, r, r * 0.86, INK, 6, None)
-    cut = (tx + 6, base - 210)
+    c.poly([(tx - 34, base), (tx - 24, base - 250), (tx + 24, base - 250), (tx + 34, base)], BG)
+    c.line([(tx - 34, base), (tx - 24, base - 250)], INK, 7)
+    c.line([(tx + 34, base), (tx + 24, base - 250)], INK, 7)
+    crown = [(0, -320, 118), (-95, -280, 80), (95, -285, 84), (-45, -385, 72), (55, -390, 76)]
+    sway = 4 * math.sin(t * 1.2)
+    for pad, col in ((0, INK), (6, BG)):                                  # union outline of the leafy cloud
+        for dx, dy, r in crown:
+            c.ell(tx + dx + sway, base + dy, r - pad, (r - pad) * 0.86, None, 0, col)
+    cut = (tx + 6, base - 150)
     c.line([(cut[0] - 14, cut[1] - 26), (cut[0] + 6, cut[1] + 6), (cut[0] - 6, cut[1] + 30)], INK, 5)
     wob = 1 + 0.06 * math.sin(t * 4)
     dx, dy = cut[0] + 36, cut[1] + 4
-    c.poly([(dx, dy - 52), (dx + 22 * wob, dy - 8), (dx + 20 * wob, dy + 12), (dx, dy + 24), (dx - 20 * wob, dy + 12), (dx - 22 * wob, dy - 8)], ACCENT)
-    c.dot(dx - 8, dy - 2, 3.5, INK)
-    c.dot(dx + 8, dy - 2, 3.5, INK)
-    sx, sy = c.p(dx, dy - 8)
+    K = 1.7
+    c.poly([(dx, dy - 52 * K), (dx + 22 * K * wob, dy - 8 * K), (dx + 20 * K * wob, dy + 12 * K), (dx, dy + 24 * K),
+            (dx - 20 * K * wob, dy + 12 * K), (dx - 22 * K * wob, dy - 8 * K)], ACCENT)
+    c.dot(dx - 8 * K, dy - 2 * K, 4.5, INK)
+    c.dot(dx + 8 * K, dy - 2 * K, 4.5, INK)
+    sx, sy = c.p(dx, dy - 8 * K)
     if u > 0.5:
         lock = smooth((u - 0.5) / 0.4)
         af_box(cv, sx, sy, lerp(460, 190, lock), INK, 6)
