@@ -7,6 +7,7 @@ Script format (written by the scriptwriter agent):
     ## Chapter title
     Paragraph of narration. One paragraph = one voice file = one scene.
     Visual: what is on screen while this paragraph plays.
+    Sound: name@word:N -6dB   (optional sound-effect cues, stored as-is in script.json)
     Pause: 1.2            (optional, seconds of silence after this paragraph)
 
 Numbers are converted to words for TTS ("1831" -> "eighteen thirty-one");
@@ -123,6 +124,11 @@ def parse(md: str):
         m = re.match(r"^>?\s*\**visual\**\s*:\s*(.*)", s, re.I)
         if m:
             pending["visual"] = m.group(1).strip(); flush(); continue
+        m = re.match(r"^sound\s*:\s*(.*)", s, re.I)
+        if m:
+            if paras:
+                paras[-1]["sound"] = m.group(1).strip()
+            continue
         m = re.match(r"^pause\s*:\s*([\d.]+)", s, re.I)
         if m:
             if paras:
@@ -166,7 +172,7 @@ def main():
         if len(tts.split()) <= 3:
             problems.append(f"{pid}: very short line ({tts!r}) - voice QA will watch it closely; consider merging")
         out.append({"id": pid, "chapter": p["chapter"], "text": p["text"], "tts_text": tts,
-                    "visual": p.get("visual", ""), "pause_after": pause})
+                    "visual": p.get("visual", ""), "sound": p.get("sound", ""), "pause_after": pause})
 
     words = sum(len(p["tts_text"].split()) for p in out)
     save_json(ep / "script.json", {"title": title, "paragraphs": out, "word_count": words,

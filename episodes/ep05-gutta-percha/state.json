@@ -37,7 +37,19 @@
     {
       "t": "2026-12-02T05:41:06+00:00",
       "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-02T07:24:14+00:00",
+      "msg": "prep_script: 54 paragraphs, 27 warnings"
+    },
+    {
+      "t": "2026-12-02T07:25:07+00:00",
+      "msg": "prep_script: 34 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-02T07:25:29+00:00",
+      "msg": "prep_script: 41 paragraphs, 0 warnings"
     }
   ],
-  "updated": "2026-12-02T05:41:06+00:00"
+  "updated": "2026-12-02T07:25:29+00:00"
 }
