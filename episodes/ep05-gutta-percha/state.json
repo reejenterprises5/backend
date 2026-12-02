@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-02T05:41:06+00:00",
+      "note": ""
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -30,7 +33,11 @@
     {
       "t": "2026-12-02T05:39:20+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-02T05:41:06+00:00",
+      "msg": "owner approved outline"
     }
   ],
-  "updated": "2026-12-02T05:39:20+00:00"
+  "updated": "2026-12-02T05:41:06+00:00"
 }
