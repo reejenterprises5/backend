@@ -1,0 +1,624 @@
+1
+00:00:00,500 --> 00:00:05,198
+You've sent messages across an ocean your
+whole life, but have you ever wondered
+
+2
+00:00:05,198 --> 00:00:08,219
+what the first working undersea
+cables were wrapped in?
+
+3
+00:00:08,219 --> 00:00:13,253
+You might guess it was rubber or some early
+factory-made plastic, but the reality is
+
+4
+00:00:13,253 --> 00:00:18,287
+completely different. It was sap from
+a tree on the other side of the world.
+
+5
+00:00:18,287 --> 00:00:22,985
+Stay with me, because by the end
+you will know how it actually works.
+
+6
+00:00:23,335 --> 00:00:29,875
+Meet Drip. Drip is one orange drop of sap,
+sitting on a tree in a hot, wet forest in
+
+7
+00:00:29,875 --> 00:00:35,727
+the Malay region, and Drip has no idea that
+it is about to become a very important
+
+8
+00:00:35,727 --> 00:00:36,071
+drop.
+
+9
+00:00:36,421 --> 00:00:42,260
+The air is hot, the insects are loud, and
+Drip's biggest worry today is a leaf above
+
+10
+00:00:42,260 --> 00:00:44,664
+it that keeps dripping on its head.
+
+11
+00:00:44,664 --> 00:00:50,160
+A drop of sap has small problems, and Drip
+takes every one of them very seriously.
+
+12
+00:00:50,510 --> 00:00:56,093
+This tree is called a gutta-percha tree,
+and its sap is not rubber, even though it
+
+13
+00:00:56,093 --> 00:01:00,280
+looks a little like rubber and
+flows out as a milky juice.
+
+14
+00:01:00,280 --> 00:01:05,862
+It has one strange talent, and that talent
+is about to change how the whole world
+
+15
+00:01:05,862 --> 00:01:06,211
+talks.
+
+16
+00:01:07,211 --> 00:01:09,662
+Here is the problem the world had.
+
+17
+00:01:09,662 --> 00:01:15,265
+People wanted to send messages under the
+sea, but a bare copper wire in salt water
+
+18
+00:01:15,265 --> 00:01:20,517
+is like a lightbulb in a bathtub: the
+signal leaks away and the message never
+
+19
+00:01:20,517 --> 00:01:21,568
+arrives at all.
+
+20
+00:01:21,919 --> 00:01:27,981
+So what could wrap a wire, keep the sea
+out, and survive for years in the cold and
+
+21
+00:01:27,981 --> 00:01:31,685
+the dark? Nothing in the old
+toolbox did the job well.
+
+22
+00:01:31,685 --> 00:01:36,063
+Drip's tree, as it turned out, had
+the answer hiding in its pockets.
+
+23
+00:01:36,413 --> 00:01:41,338
+Stay with Drip, because this story has
+three surprising facts, and the third one is
+
+24
+00:01:41,338 --> 00:01:43,965
+the one that stuck with me the longest.
+
+25
+00:01:45,365 --> 00:01:47,778
+Here is the first surprising fact.
+
+26
+00:01:47,778 --> 00:01:53,005
+Gutta-percha went onto the first cable across
+the English Channel in eighteen fifty,
+
+27
+00:01:53,005 --> 00:01:58,634
+and it stayed the main insulation for
+undersea cables for more than eighty years.
+
+28
+00:01:58,984 --> 00:02:01,829
+First, what does a cable actually do?
+
+29
+00:02:01,829 --> 00:02:07,519
+It carries a message as tiny pulses of
+electricity, short and long, like a
+
+30
+00:02:07,519 --> 00:02:13,210
+flashlight blinking in a code. If the
+electricity leaks out into the water, the
+
+31
+00:02:13,210 --> 00:02:14,429
+message never arrives.
+
+32
+00:02:14,779 --> 00:02:20,138
+Say the name three times, and it sounds
+like a sneeze: gutta-percha, gutta-percha,
+
+33
+00:02:20,138 --> 00:02:25,497
+gutta-percha. But do not laugh, because
+this sneeze-sounding sap was about to hold
+
+34
+00:02:25,497 --> 00:02:27,558
+up most of a century.
+
+35
+00:02:27,908 --> 00:02:31,321
+Why was it so good? Because
+gutta-percha is a shape-shifter.
+
+36
+00:02:31,321 --> 00:02:37,807
+Drop it in hot water and it goes soft like
+warm clay, but let it cool and it turns
+
+37
+00:02:37,807 --> 00:02:39,172
+firm and tough again.
+
+38
+00:02:39,522 --> 00:02:44,628
+So Drip gets warmed, kneaded, and
+squeezed round a copper wire, a bit like
+
+39
+00:02:44,628 --> 00:02:47,180
+toothpaste squeezed onto
+a very long toothbrush.
+
+40
+00:02:47,180 --> 00:02:54,110
+It comes out as a smooth, even coat, and
+when it cools, the coat holds the wire in a
+
+41
+00:02:54,110 --> 00:02:54,839
+tight hug.
+
+42
+00:02:55,189 --> 00:02:57,888
+Under the water, it does
+something even better.
+
+43
+00:02:57,888 --> 00:03:02,949
+It does not crack, it does not rot,
+and the sea cannot soak through it.
+
+44
+00:03:02,949 --> 00:03:08,010
+For a wire lying at the bottom of the
+ocean, that is the perfect raincoat.
+
+45
+00:03:08,361 --> 00:03:13,222
+Think how odd that is. The thing guarding
+the first internet was not clever
+
+46
+00:03:13,222 --> 00:03:18,431
+machinery or a secret metal. It was cooled
+tree goo, wrapped round a wire, then
+
+47
+00:03:18,431 --> 00:03:20,862
+tossed off the back of a ship.
+
+48
+00:03:21,212 --> 00:03:26,763
+And it was a very long job. Stickman crews
+fed that coated wire through the machine
+
+49
+00:03:26,763 --> 00:03:32,661
+mile after mile, and every inch needed a
+smooth layer of sap, so the sap needed to
+
+50
+00:03:32,661 --> 00:03:34,396
+keep arriving by the boatload.
+
+51
+00:03:34,746 --> 00:03:37,855
+Remember that last detail,
+because it comes back later.
+
+52
+00:03:37,855 --> 00:03:44,073
+For now, the wire is wrapped, the coil is
+ready, and the ship is waiting at the dock
+
+53
+00:03:44,073 --> 00:03:45,455
+with its engines running.
+
+54
+00:03:46,855 --> 00:03:49,378
+Now the second surprising fact.
+
+55
+00:03:49,378 --> 00:03:54,930
+Take just the big transatlantic attempts,
+in eighteen fifty-seven and eighteen
+
+56
+00:03:54,930 --> 00:03:59,472
+fifty-eight, and again in eighteen
+sixty-five and eighteen sixty-six.
+
+57
+00:03:59,472 --> 00:04:04,519
+Together, they used more than nine
+hundred tons of gutta-percha.
+
+58
+00:04:04,869 --> 00:04:10,469
+If it is hard to picture that much sap,
+imagine a very long line of elephants, all
+
+59
+00:04:10,469 --> 00:04:15,081
+made of cooled tree goo, queuing up
+politely to be wrapped round a wire.
+
+60
+00:04:15,081 --> 00:04:19,034
+Each elephant is made of drops,
+and each drop is a Drip.
+
+61
+00:04:19,385 --> 00:04:25,623
+Wrapping a wire that long takes time, and
+Drip spends it rolled up in a giant coil,
+
+62
+00:04:25,623 --> 00:04:31,494
+going round and round. Drip feels a bit
+dizzy, but a good drop always keeps its
+
+63
+00:04:31,494 --> 00:04:32,228
+professional smile.
+
+64
+00:04:32,577 --> 00:04:38,725
+Now, why so much? Because the cable had to
+be long enough to cross an entire ocean,
+
+65
+00:04:38,725 --> 00:04:43,427
+and then some extra, since the
+sea floor is not a flat table.
+
+66
+00:04:43,427 --> 00:04:48,129
+It goes up and down like a very
+large, very cold roller coaster.
+
+67
+00:04:48,479 --> 00:04:53,880
+So Drip is wrapped round the wire, packed
+into the coil, loaded onto a ship, and
+
+68
+00:04:53,880 --> 00:04:59,281
+carried out into open sea. Waves slap
+the hull, the coil whirs, and there is no
+
+69
+00:04:59,281 --> 00:04:59,956
+turning back.
+
+70
+00:05:00,307 --> 00:05:05,704
+Then, with a long splash, the cable slides
+under the waves and starts to sink.
+
+71
+00:05:05,704 --> 00:05:11,460
+Deeper and deeper it goes, until the light
+is gone, and the only neighbours are pale
+
+72
+00:05:11,460 --> 00:05:13,619
+fish with their own little flashlights.
+
+73
+00:05:13,969 --> 00:05:19,221
+And it works. Pulses of electricity run
+through the copper, and the sap keeps the
+
+74
+00:05:19,221 --> 00:05:25,173
+sea out. A material that grew on a tree is
+now holding a message together, far from
+
+75
+00:05:25,173 --> 00:05:25,873
+any land.
+
+76
+00:05:26,223 --> 00:05:31,934
+The ship moves slowly and steadily, hour
+after hour, for days, paying the cable out
+
+77
+00:05:31,934 --> 00:05:38,025
+over its back end bit by bit. Everyone
+watches the cable, because one break at the
+
+78
+00:05:38,025 --> 00:05:41,071
+wrong moment could waste
+all that careful work.
+
+79
+00:05:41,421 --> 00:05:44,547
+For a moment, everything
+feels like a happy ending.
+
+80
+00:05:44,547 --> 00:05:50,799
+A cable under the ocean, a message across
+the sea, and a very proud drop of sap at
+
+81
+00:05:50,799 --> 00:05:52,536
+the bottom of the world.
+
+82
+00:05:54,035 --> 00:05:57,690
+But a cable like that needs
+sap, and sap comes from trees.
+
+83
+00:05:57,690 --> 00:06:02,867
+So let us go back to where Drip began,
+and look at the tree it left behind.
+
+84
+00:06:03,217 --> 00:06:06,544
+Getting this sap out is
+not like milking a cow.
+
+85
+00:06:06,544 --> 00:06:12,199
+Tapping a tree gives only a little at a
+time, and many collectors found it faster to
+
+86
+00:06:12,199 --> 00:06:15,526
+chop the whole tree down
+and take everything at once.
+
+87
+00:06:15,877 --> 00:06:21,671
+Here is the twist. By eighteen fifty, the
+supply near Singapore had already begun to
+
+88
+00:06:21,671 --> 00:06:27,852
+fail. The world wanted more sap than the
+trees nearby could give, and the wire under
+
+89
+00:06:27,852 --> 00:06:30,170
+the ocean was only getting started.
+
+90
+00:06:31,670 --> 00:06:36,185
+Look at what that means. The first
+internet was not floating in the air.
+
+91
+00:06:36,185 --> 00:06:41,668
+It was wrapped in real trees, and people
+were using them up faster than a forest can
+
+92
+00:06:41,668 --> 00:06:42,635
+grow new ones.
+
+93
+00:06:42,985 --> 00:06:47,538
+Drip looks up, and the tree is still
+there, but its neighbours are not.
+
+94
+00:06:47,538 --> 00:06:52,741
+Rows of stumps stretch away on every
+side, and for the first time in this whole
+
+95
+00:06:52,741 --> 00:06:55,017
+story, Drip is not making a joke.
+
+96
+00:06:55,367 --> 00:07:00,773
+I am not going to give you a tree count
+here, because the sources disagree wildly on
+
+97
+00:07:00,773 --> 00:07:04,906
+it, and a big number is only
+worth saying if it is right.
+
+98
+00:07:04,906 --> 00:07:08,722
+What the history does show is simple:
+more cable meant more cutting.
+
+99
+00:07:09,072 --> 00:07:14,082
+And the Malay region was where suitable
+gutta-percha came from, so when the nearest
+
+100
+00:07:14,082 --> 00:07:18,019
+trees thinned, collectors had to
+search further and further for more.
+
+101
+00:07:18,019 --> 00:07:23,387
+The world had found an amazing material
+and then started to run out of it.
+
+102
+00:07:23,737 --> 00:07:28,249
+The strange part is that nobody on
+the pier could see any of this.
+
+103
+00:07:28,249 --> 00:07:34,051
+They saw a ship, a coil, and a wire sliding
+into the water, and the forest was far
+
+104
+00:07:34,051 --> 00:07:35,662
+too far away to notice.
+
+105
+00:07:36,012 --> 00:07:39,216
+That is the twist hiding inside
+a harmless-looking cable.
+
+106
+00:07:39,216 --> 00:07:45,268
+Every message that crossed the sea had a
+cost, and the bill was paid in a forest
+
+107
+00:07:45,268 --> 00:07:47,404
+that most senders would never see.
+
+108
+00:07:48,804 --> 00:07:54,105
+So how did the story end? In the late
+nineteen thirties, a man-made material called
+
+109
+00:07:54,105 --> 00:07:59,760
+polythene began to take over as the wrapping
+for undersea cables, and the age of the
+
+110
+00:07:59,760 --> 00:08:01,881
+sap slowly came to a close.
+
+111
+00:08:02,231 --> 00:08:07,782
+Think about that for a moment. Plastic did
+arrive in the end, just as you probably
+
+112
+00:08:07,782 --> 00:08:13,333
+guessed. It just came nearly ninety years
+too late to be first, and the first was
+
+113
+00:08:13,333 --> 00:08:15,415
+something that grew in a forest.
+
+114
+00:08:15,765 --> 00:08:18,207
+Let us count up the three facts.
+
+115
+00:08:18,207 --> 00:08:22,043
+First, a tree sap was a
+perfect raincoat for a wire.
+
+116
+00:08:22,043 --> 00:08:27,624
+Second, it took more than nine hundred
+tons of it to try to cross the Atlantic.
+
+117
+00:08:27,624 --> 00:08:29,717
+Third, the trees paid for it.
+
+118
+00:08:30,067 --> 00:08:33,782
+Back on the sea floor, Drip
+has long since settled in.
+
+119
+00:08:33,782 --> 00:08:37,496
+It does not need a message,
+a ship, or a flashlight.
+
+120
+00:08:37,496 --> 00:08:43,237
+It just hugs the copper wire in the dark,
+and keeps the water out, one quiet year
+
+121
+00:08:43,237 --> 00:08:43,912
+after another.
+
+122
+00:08:44,263 --> 00:08:49,678
+Meanwhile, in a warm forest on the other
+side of the world, a tree makes a new drop
+
+123
+00:08:49,678 --> 00:08:55,093
+of sap. It has no idea what is inside the
+phone you are holding, and it does not
+
+124
+00:08:55,093 --> 00:08:55,996
+need to know.
+
+125
+00:08:56,346 --> 00:08:59,183
+So here is the answer to our question.
+
+126
+00:08:59,183 --> 00:09:04,147
+Your first ocean message did not travel
+through a machine; it travelled inside a
+
+127
+00:09:04,147 --> 00:09:06,629
+tree, and the forests paid for it.
+
+128
+00:09:06,979 --> 00:09:12,581
+Next time you send a message across the
+sea, spare a thought for Drip, and for the
+
+129
+00:09:12,581 --> 00:09:18,183
+trees that stood behind it. That is how it
+actually works: a drop of sap coats the
+
+130
+00:09:18,183 --> 00:09:22,137
+wire, the wire keeps the sea out,
+and the message gets through.
+
+131
+00:09:22,137 --> 00:09:27,409
+Tell me in the comments which fact surprised
+you most, and keep your own spark lit
+
+132
+00:09:27,409 --> 00:09:28,398
+until next time.

@@ -3,7 +3,7 @@
   "topic": "gutta-percha",
   "target_minutes": 11.0,
   "created": "2026-12-02T05:38:51+00:00",
-  "step": "assembly",
+  "step": "final_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -11,8 +11,8 @@
     "voiceover": "done",
     "voice_check": "running",
     "visuals": "done",
-    "assembly": "running",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "running",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -167,7 +167,19 @@
     {
       "t": "2026-12-02T08:11:41+00:00",
       "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-02T08:16:06+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-02T08:16:51+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-02T08:17:16+00:00",
+      "msg": "step final_check -> running"
     }
   ],
-  "updated": "2026-12-02T08:11:41+00:00"
+  "updated": "2026-12-02T08:17:16+00:00"
 }
