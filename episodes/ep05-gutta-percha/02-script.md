@@ -3,7 +3,7 @@
 <!-- Running gag: the orange drop of sap is called Drip. Drip gets a tiny prop or a tiny attitude in nearly every scene, and is the only orange thing on screen. Drawn clips (silent, viewfinder-style, credit "Drawn clip"): C1 end of ch1, C2 end of ch2, C3 mid ch3, C4 right after the twist in ch4, C5 mid ch5. Each at least 25 s apart. Sound cues: name@word:N = at the Nth word of the paragraph, @seconds or @NN% = timed; levels -6 to -20 dB. -->
 
 ## A Drop on a Tree
-You've sent messages across an ocean your whole life, but have you ever wondered what the very first undersea cables were wrapped in? Most people think it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world.
+You've sent messages across an ocean your whole life, but have you ever wondered what the first working undersea cables were wrapped in? You might guess it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world.
 Visual: Stickman thumbs a phone; the message bubble turns into an orange drop that falls off screen. Cut to a faraway tree where the same orange drop wobbles at a cut in the bark. One label: "sap".
 Sound: message-whoosh@word:5 -10dB, drip@word:50 -8dB
 
@@ -20,11 +20,11 @@ Visual: Two simple trees side by side with an ink cross drawn over the label "ru
 Sound: wrong-buzz@word:10 -12dB, ding@word:14 -10dB
 Pause: 1.0
 
-Here is the problem the world had. People wanted to send messages under the sea, but a bare copper wire in salt water is like a lightbulb in a bathtub: the signal leaks away and the wire is soon ruined.
+Here is the problem the world had. People wanted to send messages under the sea, but a bare copper wire in salt water is like a lightbulb in a bathtub: the signal leaks away and the message never arrives at all.
 Visual: Stickman holds a copper wire and dips it into wavy water. Orange sparks of signal leak out in every direction. A tiny lightbulb sits in a bathtub as a joke inset. Drip watches from the corner, wincing.
 Sound: sizzle@word:25 -10dB, splash@word:28 -9dB
 
-So what could wrap a wire, keep the sea out, and survive for years in the cold and the dark? Nothing in the old toolbox could. Drip's tree, as it turned out, had the answer hiding in its pockets.
+So what could wrap a wire, keep the sea out, and survive for years in the cold and the dark? Nothing in the old toolbox did the job well. Drip's tree, as it turned out, had the answer hiding in its pockets.
 Visual: DRAWN CLIP, six seconds, silent: a viewfinder frame with corner brackets scans along rolling ocean waves, then pushes in on a single thin wire sinking into dark water. Credit "Drawn clip".
 Sound: question-chime@word:1 -12dB, underwater-hum@30% -20dB
 
@@ -41,7 +41,7 @@ First, what does a cable actually do? It carries a message as tiny pulses of ele
 Visual: A copper wire between two stickmen with orange dot-and-dash pulses travelling along it. At the middle, a few pulses leak out through a crack and fade. One label: "message".
 Sound: telegraph-click@word:18 -12dB, fizzle@word:38 -12dB
 
-Say the name three times, and it sounds like a sneeze: gutta-percha, gutta-percha, gutta-percha. But do not laugh, because this sneeze-sounding sap was about to hold up an entire century.
+Say the name three times, and it sounds like a sneeze: gutta-percha, gutta-percha, gutta-percha. But do not laugh, because this sneeze-sounding sap was about to hold up most of a century.
 Visual: Stickman winds up and sneezes; the word "gutta-percha" bursts out of him in orange letters. Drip is blown backwards, hanging on to a leaf.
 Sound: sneeze@word:8 -10dB, wind-gust@word:12 -14dB
 
@@ -49,7 +49,7 @@ Why was it so good? Because gutta-percha is a shape-shifter. Drop it in hot wate
 Visual: An orange blob in a steaming pot; stickman hands squish it like dough. Next frame: the blob sits firm with a small snowflake icon above it. Drip is red-cheeked in the hot pot, then shivering.
 Sound: bubbling@word:18 -12dB, squish@word:20 -10dB, cool-chime@word:28 -12dB
 
-So Drip gets boiled, kneaded, and squeezed round a copper wire, a bit like toothpaste squeezed onto a very long toothbrush. It comes out as a smooth, even coat, and when it cools, the coat holds the wire in a tight hug.
+So Drip gets warmed, kneaded, and squeezed round a copper wire, a bit like toothpaste squeezed onto a very long toothbrush. It comes out as a smooth, even coat, and when it cools, the coat holds the wire in a tight hug.
 Visual: A simple box machine. A copper line enters on the left and leaves on the right wrapped in an orange layer. Drip surfs along the line with arms out.
 Sound: machine-whirr@word:6 -12dB, squeeze-pop@word:22 -9dB
 
@@ -98,7 +98,7 @@ And it works. Pulses of electricity run through the copper, and the sap keeps th
 Visual: Orange pulses of signal race along the copper in the cable. Drip sits on top of the orange ring like a little security guard with a flashlight. Dot-and-dash flashes light up around it.
 Sound: telegraph-click@word:8 -12dB, ding@word:24 -10dB
 
-The ship moves slowly, at about the speed of a stroll, paying the cable out over its back end bit by bit. Everyone watches the cable, because one break at the wrong moment could waste all that careful work.
+The ship moves slowly and steadily, hour after hour, for days, paying the cable out over its back end bit by bit. Everyone watches the cable, because one break at the wrong moment could waste all that careful work.
 Visual: Stickman ship moves steadily right, with the orange cable trailing from the stern into the sea. A stickman stands at the rail with arms folded, watching the line with big wide eyes.
 Sound: cable-pay-out@0% -14dB, anxious-cello-sting@word:30 -16dB
 
@@ -133,7 +133,7 @@ I am not going to give you a tree count here, because the sources disagree wildl
 Visual: A stickman with a notepad scribbles out two different numbers and leaves a blank question box. Drip pats the notepad as if to say "honest answer".
 Sound: pencil-scribble@word:20 -10dB, eraser@word:26 -10dB
 
-And the Malay region was where suitable gutta-percha came from, so when its trees thinned, there was no easy second forest waiting round the corner. The world had found an amazing material and then started to run out of it.
+And the Malay region was where suitable gutta-percha came from, so when the nearest trees thinned, collectors had to search further and further for more. The world had found an amazing material and then started to run out of it.
 Visual: A world map with one small orange dot in the "Malay region". A big question mark floats over the rest of the map. Stickman scratches his head.
 Sound: map-unroll@word:3 -12dB, thinking-hum@word:30 -16dB
 
@@ -146,15 +146,15 @@ Visual: Stickman holds up a restaurant-style bill; the total is a blank box. A t
 Sound: cash-register@word:15 -12dB, leaf-rustle@word:26 -16dB
 
 ## The Last Message
-So how did the story end? In the nineteen thirties, a man-made material called polythene took over as the wrapping for undersea cables, and the age of the sap slowly came to a close.
+So how did the story end? In the late nineteen thirties, a man-made material called polythene began to take over as the wrapping for undersea cables, and the age of the sap slowly came to a close.
 Visual: The time strip returns: the orange drop on the left labelled "1850", the word "polythene" on the right labelled "1930s". Drip waves goodbye, wearing a tiny retirement hat.
 Sound: page-flip@word:4 -10dB, new-era-chime@word:10 -10dB
 
-Think about that for a moment. Plastic did arrive in the end, just as most people guessed. It just came about eighty years too late to be first, and the first was something that grew in a forest.
+Think about that for a moment. Plastic did arrive in the end, just as you probably guessed. It just came nearly ninety years too late to be first, and the first was something that grew in a forest.
 Visual: A stickman with a "rubber or plastic" guess bubble above his head, crossed out. Beside it, a tree grows where the bubble was. Drip gives a slow, gentle clap.
 Sound: slow-clap@word:20 -12dB, ding@word:30 -10dB
 
-Let us count up the three facts. First, a tree sap was a perfect raincoat for a wire. Second, it took more than nine hundred tons of it to reach across the Atlantic. Third, the trees paid for it.
+Let us count up the three facts. First, a tree sap was a perfect raincoat for a wire. Second, it took more than nine hundred tons of it to try to cross the Atlantic. Third, the trees paid for it.
 Visual: Three orange dots appear in a row, each with a tiny icon: a raincoat, a stack of blocks, a stump. They tick off one by one. Drip stands at the end holding a clipboard.
 Sound: tick@word:6 -10dB, tick@word:20 -10dB, tick@word:32 -10dB
 

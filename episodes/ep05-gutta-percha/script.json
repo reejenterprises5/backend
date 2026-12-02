@@ -4,8 +4,8 @@
     {
       "id": "p001",
       "chapter": "A Drop on a Tree",
-      "text": "You've sent messages across an ocean your whole life, but have you ever wondered what the very first undersea cables were wrapped in? Most people think it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world.",
-      "tts_text": "You've sent messages across an ocean your whole life, but have you ever wondered what the very first undersea cables were wrapped in? Most people think it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world.",
+      "text": "You've sent messages across an ocean your whole life, but have you ever wondered what the first working undersea cables were wrapped in? You might guess it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world.",
+      "tts_text": "You've sent messages across an ocean your whole life, but have you ever wondered what the first working undersea cables were wrapped in? You might guess it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world.",
       "visual": "Stickman thumbs a phone; the message bubble turns into an orange drop that falls off screen. Cut to a faraway tree where the same orange drop wobbles at a cut in the bark. One label: \"sap\".",
       "sound": "message-whoosh@word:5 -10dB, drip@word:50 -8dB",
       "pause_after": 0.35
@@ -40,8 +40,8 @@
     {
       "id": "p005",
       "chapter": "A Drop on a Tree",
-      "text": "Here is the problem the world had. People wanted to send messages under the sea, but a bare copper wire in salt water is like a lightbulb in a bathtub: the signal leaks away and the wire is soon ruined.",
-      "tts_text": "Here is the problem the world had. People wanted to send messages under the sea, but a bare copper wire in salt water is like a lightbulb in a bathtub: the signal leaks away and the wire is soon ruined.",
+      "text": "Here is the problem the world had. People wanted to send messages under the sea, but a bare copper wire in salt water is like a lightbulb in a bathtub: the signal leaks away and the message never arrives at all.",
+      "tts_text": "Here is the problem the world had. People wanted to send messages under the sea, but a bare copper wire in salt water is like a lightbulb in a bathtub: the signal leaks away and the message never arrives at all.",
       "visual": "Stickman holds a copper wire and dips it into wavy water. Orange sparks of signal leak out in every direction. A tiny lightbulb sits in a bathtub as a joke inset. Drip watches from the corner, wincing.",
       "sound": "sizzle@word:25 -10dB, splash@word:28 -9dB",
       "pause_after": 0.35
@@ -49,8 +49,8 @@
     {
       "id": "p006",
       "chapter": "A Drop on a Tree",
-      "text": "So what could wrap a wire, keep the sea out, and survive for years in the cold and the dark? Nothing in the old toolbox could. Drip's tree, as it turned out, had the answer hiding in its pockets.",
-      "tts_text": "So what could wrap a wire, keep the sea out, and survive for years in the cold and the dark? Nothing in the old toolbox could. Drip's tree, as it turned out, had the answer hiding in its pockets.",
+      "text": "So what could wrap a wire, keep the sea out, and survive for years in the cold and the dark? Nothing in the old toolbox did the job well. Drip's tree, as it turned out, had the answer hiding in its pockets.",
+      "tts_text": "So what could wrap a wire, keep the sea out, and survive for years in the cold and the dark? Nothing in the old toolbox did the job well. Drip's tree, as it turned out, had the answer hiding in its pockets.",
       "visual": "DRAWN CLIP, six seconds, silent: a viewfinder frame with corner brackets scans along rolling ocean waves, then pushes in on a single thin wire sinking into dark water. Credit \"Drawn clip\".",
       "sound": "question-chime@word:1 -12dB, underwater-hum@30% -20dB",
       "pause_after": 0.35
@@ -85,8 +85,8 @@
     {
       "id": "p010",
       "chapter": "Fact One: The Wire's Raincoat",
-      "text": "Say the name three times, and it sounds like a sneeze: gutta-percha, gutta-percha, gutta-percha. But do not laugh, because this sneeze-sounding sap was about to hold up an entire century.",
-      "tts_text": "Say the name three times, and it sounds like a sneeze: gutta-percha, gutta-percha, gutta-percha. But do not laugh, because this sneeze-sounding sap was about to hold up an entire century.",
+      "text": "Say the name three times, and it sounds like a sneeze: gutta-percha, gutta-percha, gutta-percha. But do not laugh, because this sneeze-sounding sap was about to hold up most of a century.",
+      "tts_text": "Say the name three times, and it sounds like a sneeze: gutta-percha, gutta-percha, gutta-percha. But do not laugh, because this sneeze-sounding sap was about to hold up most of a century.",
       "visual": "Stickman winds up and sneezes; the word \"gutta-percha\" bursts out of him in orange letters. Drip is blown backwards, hanging on to a leaf.",
       "sound": "sneeze@word:8 -10dB, wind-gust@word:12 -14dB",
       "pause_after": 0.35
@@ -103,8 +103,8 @@
     {
       "id": "p012",
       "chapter": "Fact One: The Wire's Raincoat",
-      "text": "So Drip gets boiled, kneaded, and squeezed round a copper wire, a bit like toothpaste squeezed onto a very long toothbrush. It comes out as a smooth, even coat, and when it cools, the coat holds the wire in a tight hug.",
-      "tts_text": "So Drip gets boiled, kneaded, and squeezed round a copper wire, a bit like toothpaste squeezed onto a very long toothbrush. It comes out as a smooth, even coat, and when it cools, the coat holds the wire in a tight hug.",
+      "text": "So Drip gets warmed, kneaded, and squeezed round a copper wire, a bit like toothpaste squeezed onto a very long toothbrush. It comes out as a smooth, even coat, and when it cools, the coat holds the wire in a tight hug.",
+      "tts_text": "So Drip gets warmed, kneaded, and squeezed round a copper wire, a bit like toothpaste squeezed onto a very long toothbrush. It comes out as a smooth, even coat, and when it cools, the coat holds the wire in a tight hug.",
       "visual": "A simple box machine. A copper line enters on the left and leaves on the right wrapped in an orange layer. Drip surfs along the line with arms out.",
       "sound": "machine-whirr@word:6 -12dB, squeeze-pop@word:22 -9dB",
       "pause_after": 0.35
@@ -211,8 +211,8 @@
     {
       "id": "p024",
       "chapter": "Fact Two: A Mountain of Sap",
-      "text": "The ship moves slowly, at about the speed of a stroll, paying the cable out over its back end bit by bit. Everyone watches the cable, because one break at the wrong moment could waste all that careful work.",
-      "tts_text": "The ship moves slowly, at about the speed of a stroll, paying the cable out over its back end bit by bit. Everyone watches the cable, because one break at the wrong moment could waste all that careful work.",
+      "text": "The ship moves slowly and steadily, hour after hour, for days, paying the cable out over its back end bit by bit. Everyone watches the cable, because one break at the wrong moment could waste all that careful work.",
+      "tts_text": "The ship moves slowly and steadily, hour after hour, for days, paying the cable out over its back end bit by bit. Everyone watches the cable, because one break at the wrong moment could waste all that careful work.",
       "visual": "Stickman ship moves steadily right, with the orange cable trailing from the stern into the sea. A stickman stands at the rail with arms folded, watching the line with big wide eyes.",
       "sound": "cable-pay-out@0% -14dB, anxious-cello-sting@word:30 -16dB",
       "pause_after": 0.35
@@ -283,8 +283,8 @@
     {
       "id": "p032",
       "chapter": "Fact Three: Back to the Tree",
-      "text": "And the Malay region was where suitable gutta-percha came from, so when its trees thinned, there was no easy second forest waiting round the corner. The world had found an amazing material and then started to run out of it.",
-      "tts_text": "And the Malay region was where suitable gutta-percha came from, so when its trees thinned, there was no easy second forest waiting round the corner. The world had found an amazing material and then started to run out of it.",
+      "text": "And the Malay region was where suitable gutta-percha came from, so when the nearest trees thinned, collectors had to search further and further for more. The world had found an amazing material and then started to run out of it.",
+      "tts_text": "And the Malay region was where suitable gutta-percha came from, so when the nearest trees thinned, collectors had to search further and further for more. The world had found an amazing material and then started to run out of it.",
       "visual": "A world map with one small orange dot in the \"Malay region\". A big question mark floats over the rest of the map. Stickman scratches his head.",
       "sound": "map-unroll@word:3 -12dB, thinking-hum@word:30 -16dB",
       "pause_after": 0.35
@@ -310,8 +310,8 @@
     {
       "id": "p035",
       "chapter": "The Last Message",
-      "text": "So how did the story end? In the nineteen thirties, a man-made material called polythene took over as the wrapping for undersea cables, and the age of the sap slowly came to a close.",
-      "tts_text": "So how did the story end? In the nineteen thirties, a man-made material called polythene took over as the wrapping for undersea cables, and the age of the sap slowly came to a close.",
+      "text": "So how did the story end? In the late nineteen thirties, a man-made material called polythene began to take over as the wrapping for undersea cables, and the age of the sap slowly came to a close.",
+      "tts_text": "So how did the story end? In the late nineteen thirties, a man-made material called polythene began to take over as the wrapping for undersea cables, and the age of the sap slowly came to a close.",
       "visual": "The time strip returns: the orange drop on the left labelled \"1850\", the word \"polythene\" on the right labelled \"1930s\". Drip waves goodbye, wearing a tiny retirement hat.",
       "sound": "page-flip@word:4 -10dB, new-era-chime@word:10 -10dB",
       "pause_after": 0.35
@@ -319,8 +319,8 @@
     {
       "id": "p036",
       "chapter": "The Last Message",
-      "text": "Think about that for a moment. Plastic did arrive in the end, just as most people guessed. It just came about eighty years too late to be first, and the first was something that grew in a forest.",
-      "tts_text": "Think about that for a moment. Plastic did arrive in the end, just as most people guessed. It just came about eighty years too late to be first, and the first was something that grew in a forest.",
+      "text": "Think about that for a moment. Plastic did arrive in the end, just as you probably guessed. It just came nearly ninety years too late to be first, and the first was something that grew in a forest.",
+      "tts_text": "Think about that for a moment. Plastic did arrive in the end, just as you probably guessed. It just came nearly ninety years too late to be first, and the first was something that grew in a forest.",
       "visual": "A stickman with a \"rubber or plastic\" guess bubble above his head, crossed out. Beside it, a tree grows where the bubble was. Drip gives a slow, gentle clap.",
       "sound": "slow-clap@word:20 -12dB, ding@word:30 -10dB",
       "pause_after": 0.35
@@ -328,8 +328,8 @@
     {
       "id": "p037",
       "chapter": "The Last Message",
-      "text": "Let us count up the three facts. First, a tree sap was a perfect raincoat for a wire. Second, it took more than nine hundred tons of it to reach across the Atlantic. Third, the trees paid for it.",
-      "tts_text": "Let us count up the three facts. First, a tree sap was a perfect raincoat for a wire. Second, it took more than nine hundred tons of it to reach across the Atlantic. Third, the trees paid for it.",
+      "text": "Let us count up the three facts. First, a tree sap was a perfect raincoat for a wire. Second, it took more than nine hundred tons of it to try to cross the Atlantic. Third, the trees paid for it.",
+      "tts_text": "Let us count up the three facts. First, a tree sap was a perfect raincoat for a wire. Second, it took more than nine hundred tons of it to try to cross the Atlantic. Third, the trees paid for it.",
       "visual": "Three orange dots appear in a row, each with a tiny icon: a raincoat, a stack of blocks, a stump. They tick off one by one. Drip stands at the end holding a clipboard.",
       "sound": "tick@word:6 -10dB, tick@word:20 -10dB, tick@word:32 -10dB",
       "pause_after": 0.35
@@ -371,6 +371,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 1506,
-  "estimated_minutes": 10.0
+  "word_count": 1515,
+  "estimated_minutes": 10.1
 }
