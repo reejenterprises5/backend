@@ -1,0 +1,886 @@
+{
+  "episode": "ep05-gutta-percha",
+  "sample_rate": 48000,
+  "word_model": "uniform",
+  "timing_source": "timing.json (/home/user/backend/episodes/ep05-gutta-percha/work/timing.json)",
+  "total": 554.921,
+  "cue_count": 86,
+  "warnings": [],
+  "cues": [
+    {
+      "id": "p001-1",
+      "paragraph": "p001",
+      "name": "message-whoosh",
+      "effect": "message-whoosh",
+      "kind": "oneshot",
+      "when": "word:5",
+      "at": 2.255,
+      "db": -10.0
+    },
+    {
+      "id": "p001-2",
+      "paragraph": "p001",
+      "name": "drip",
+      "effect": "drip",
+      "kind": "oneshot",
+      "when": "word:50",
+      "at": 18.05,
+      "db": -8.0
+    },
+    {
+      "id": "p002-1",
+      "paragraph": "p002",
+      "name": "jungle-ambience",
+      "effect": "jungle-ambience",
+      "kind": "bed",
+      "when": "0%",
+      "at": 19.453,
+      "db": -18.0,
+      "until": 32.539
+    },
+    {
+      "id": "p002-2",
+      "paragraph": "p002",
+      "name": "boing",
+      "effect": "boing",
+      "kind": "oneshot",
+      "when": "word:2",
+      "at": 20.141,
+      "db": -10.0
+    },
+    {
+      "id": "p003-1",
+      "paragraph": "p003",
+      "name": "insect-buzz",
+      "effect": "insect-buzz",
+      "kind": "bed",
+      "when": "0%",
+      "at": 32.539,
+      "db": -18.0,
+      "until": 46.627
+    },
+    {
+      "id": "p003-2",
+      "paragraph": "p003",
+      "name": "plink",
+      "effect": "plink",
+      "kind": "oneshot",
+      "when": "word:22",
+      "at": 40.095,
+      "db": -10.0
+    },
+    {
+      "id": "p004-1",
+      "paragraph": "p004",
+      "name": "wrong-buzz",
+      "effect": "wrong-buzz",
+      "kind": "oneshot",
+      "when": "word:10",
+      "at": 50.116,
+      "db": -12.0
+    },
+    {
+      "id": "p004-2",
+      "paragraph": "p004",
+      "name": "ding",
+      "effect": "ding",
+      "kind": "oneshot",
+      "when": "word:14",
+      "at": 51.512,
+      "db": -10.0
+    },
+    {
+      "id": "p005-1",
+      "paragraph": "p005",
+      "name": "sizzle",
+      "effect": "sizzle",
+      "kind": "oneshot",
+      "when": "word:25",
+      "at": 72.083,
+      "db": -10.0
+    },
+    {
+      "id": "p005-2",
+      "paragraph": "p005",
+      "name": "splash",
+      "effect": "splash",
+      "kind": "oneshot",
+      "when": "word:28",
+      "at": 73.134,
+      "db": -9.0
+    },
+    {
+      "id": "p006-1",
+      "paragraph": "p006",
+      "name": "question-chime",
+      "effect": "question-chime",
+      "kind": "oneshot",
+      "when": "word:1",
+      "at": 78.373,
+      "db": -12.0
+    },
+    {
+      "id": "p006-2",
+      "paragraph": "p006",
+      "name": "underwater-hum",
+      "effect": "underwater-hum",
+      "kind": "bed",
+      "when": "30%",
+      "at": 82.279,
+      "db": -20.0,
+      "until": 92.53
+    },
+    {
+      "id": "p007-1",
+      "paragraph": "p007",
+      "name": "pop",
+      "effect": "pop",
+      "kind": "oneshot",
+      "when": "word:8",
+      "at": 95.157,
+      "db": -10.0
+    },
+    {
+      "id": "p007-2",
+      "paragraph": "p007",
+      "name": "tick-tick-tick",
+      "effect": "tick-tick-tick",
+      "kind": "oneshot",
+      "when": "word:16",
+      "at": 97.784,
+      "db": -14.0
+    },
+    {
+      "id": "p008-1",
+      "paragraph": "p008",
+      "name": "ship-horn",
+      "effect": "ship-horn",
+      "kind": "oneshot",
+      "when": "word:12",
+      "at": 106.307,
+      "db": -10.0
+    },
+    {
+      "id": "p008-2",
+      "paragraph": "p008",
+      "name": "stamp",
+      "effect": "stamp",
+      "kind": "oneshot",
+      "when": "word:19",
+      "at": 109.122,
+      "db": -8.0
+    },
+    {
+      "id": "p009-1",
+      "paragraph": "p009",
+      "name": "telegraph-click",
+      "effect": "telegraph-click",
+      "kind": "oneshot",
+      "when": "word:18",
+      "at": 122.417,
+      "db": -12.0
+    },
+    {
+      "id": "p009-2",
+      "paragraph": "p009",
+      "name": "fizzle",
+      "effect": "fizzle",
+      "kind": "oneshot",
+      "when": "word:38",
+      "at": 130.546,
+      "db": -12.0
+    },
+    {
+      "id": "p010-1",
+      "paragraph": "p010",
+      "name": "sneeze",
+      "effect": "sneeze",
+      "kind": "oneshot",
+      "when": "word:8",
+      "at": 134.195,
+      "db": -10.0
+    },
+    {
+      "id": "p010-2",
+      "paragraph": "p010",
+      "name": "wind-gust",
+      "effect": "wind-gust",
+      "kind": "oneshot",
+      "when": "word:12",
+      "at": 135.844,
+      "db": -14.0
+    },
+    {
+      "id": "p011-1",
+      "paragraph": "p011",
+      "name": "bubbling",
+      "effect": "bubbling",
+      "kind": "oneshot",
+      "when": "word:18",
+      "at": 150.169,
+      "db": -12.0
+    },
+    {
+      "id": "p011-2",
+      "paragraph": "p011",
+      "name": "squish",
+      "effect": "squish",
+      "kind": "oneshot",
+      "when": "word:20",
+      "at": 150.852,
+      "db": -10.0
+    },
+    {
+      "id": "p011-3",
+      "paragraph": "p011",
+      "name": "cool-chime",
+      "effect": "cool-chime",
+      "kind": "oneshot",
+      "when": "word:28",
+      "at": 153.582,
+      "db": -12.0
+    },
+    {
+      "id": "p012-1",
+      "paragraph": "p012",
+      "name": "machine-whirr",
+      "effect": "machine-whirr",
+      "kind": "oneshot",
+      "when": "word:6",
+      "at": 157.827,
+      "db": -12.0
+    },
+    {
+      "id": "p012-2",
+      "paragraph": "p012",
+      "name": "squeeze-pop",
+      "effect": "squeeze-pop",
+      "kind": "oneshot",
+      "when": "word:22",
+      "at": 163.662,
+      "db": -9.0
+    },
+    {
+      "id": "p013-1",
+      "paragraph": "p013",
+      "name": "raindrop-ping",
+      "effect": "raindrop-ping",
+      "kind": "oneshot",
+      "when": "word:22",
+      "at": 178.73,
+      "db": -9.0
+    },
+    {
+      "id": "p013-2",
+      "paragraph": "p013",
+      "name": "boing",
+      "effect": "boing",
+      "kind": "oneshot",
+      "when": "word:30",
+      "at": 181.429,
+      "db": -10.0
+    },
+    {
+      "id": "p014-2",
+      "paragraph": "p014",
+      "name": "ship-creak",
+      "effect": "ship-creak",
+      "kind": "bed",
+      "when": "0%",
+      "at": 184.478,
+      "db": -18.0,
+      "until": 197.329
+    },
+    {
+      "id": "p014-1",
+      "paragraph": "p014",
+      "name": "splat",
+      "effect": "splat",
+      "kind": "oneshot",
+      "when": "word:20",
+      "at": 191.423,
+      "db": -10.0
+    },
+    {
+      "id": "p015-1",
+      "paragraph": "p015",
+      "name": "cart-rattle",
+      "effect": "cart-rattle",
+      "kind": "oneshot",
+      "when": "word:6",
+      "at": 199.411,
+      "db": -12.0
+    },
+    {
+      "id": "p015-2",
+      "paragraph": "p015",
+      "name": "thud",
+      "effect": "thud",
+      "kind": "oneshot",
+      "when": "word:30",
+      "at": 207.737,
+      "db": -9.0
+    },
+    {
+      "id": "p016-2",
+      "paragraph": "p016",
+      "name": "engine-rumble",
+      "effect": "engine-rumble",
+      "kind": "bed",
+      "when": "0%",
+      "at": 210.863,
+      "db": -18.0,
+      "until": 222.973
+    },
+    {
+      "id": "p016-1",
+      "paragraph": "p016",
+      "name": "ship-horn",
+      "effect": "ship-horn",
+      "kind": "oneshot",
+      "when": "word:26",
+      "at": 219.845,
+      "db": -10.0
+    },
+    {
+      "id": "p017-1",
+      "paragraph": "p017",
+      "name": "heavy-thud",
+      "effect": "heavy-thud",
+      "kind": "oneshot",
+      "when": "word:24",
+      "at": 235.085,
+      "db": -8.0
+    },
+    {
+      "id": "p017-2",
+      "paragraph": "p017",
+      "name": "stack-clank",
+      "effect": "stack-clank",
+      "kind": "oneshot",
+      "when": "word:32",
+      "at": 239.123,
+      "db": -10.0
+    },
+    {
+      "id": "p018-1",
+      "paragraph": "p018",
+      "name": "elephant-trumpet",
+      "effect": "elephant-trumpet",
+      "kind": "oneshot",
+      "when": "word:16",
+      "at": 246.258,
+      "db": -9.0
+    },
+    {
+      "id": "p018-2",
+      "paragraph": "p018",
+      "name": "cartoon-pop",
+      "effect": "cartoon-pop",
+      "kind": "oneshot",
+      "when": "word:34",
+      "at": 252.187,
+      "db": -10.0
+    },
+    {
+      "id": "p019-1",
+      "paragraph": "p019",
+      "name": "spiral-whirr",
+      "effect": "spiral-whirr",
+      "kind": "oneshot",
+      "when": "word:10",
+      "at": 259.171,
+      "db": -12.0
+    },
+    {
+      "id": "p019-2",
+      "paragraph": "p019",
+      "name": "dizzy-wobble",
+      "effect": "dizzy-wobble",
+      "kind": "oneshot",
+      "when": "word:24",
+      "at": 264.309,
+      "db": -12.0
+    },
+    {
+      "id": "p020-1",
+      "paragraph": "p020",
+      "name": "rollercoaster-clack",
+      "effect": "rollercoaster-clack",
+      "kind": "oneshot",
+      "when": "word:30",
+      "at": 279.545,
+      "db": -12.0
+    },
+    {
+      "id": "p020-2",
+      "paragraph": "p020",
+      "name": "whee",
+      "effect": "whee",
+      "kind": "oneshot",
+      "when": "word:36",
+      "at": 281.715,
+      "db": -12.0
+    },
+    {
+      "id": "p021-1",
+      "paragraph": "p021",
+      "name": "wave-slap",
+      "effect": "wave-slap",
+      "kind": "oneshot",
+      "when": "word:14",
+      "at": 289.323,
+      "db": -10.0
+    },
+    {
+      "id": "p021-2",
+      "paragraph": "p021",
+      "name": "ship-bell",
+      "effect": "ship-bell",
+      "kind": "oneshot",
+      "when": "word:28",
+      "at": 294.049,
+      "db": -12.0
+    },
+    {
+      "id": "p022-1",
+      "paragraph": "p022",
+      "name": "splash",
+      "effect": "splash",
+      "kind": "oneshot",
+      "when": "word:5",
+      "at": 298.223,
+      "db": -8.0
+    },
+    {
+      "id": "p022-2",
+      "paragraph": "p022",
+      "name": "deep-rumble",
+      "effect": "deep-rumble",
+      "kind": "bed",
+      "when": "40%",
+      "at": 301.749,
+      "db": -16.0,
+      "until": 310.086
+    },
+    {
+      "id": "p022-3",
+      "paragraph": "p022",
+      "name": "sonar-ping",
+      "effect": "sonar-ping",
+      "kind": "oneshot",
+      "when": "word:30",
+      "at": 307.218,
+      "db": -12.0
+    },
+    {
+      "id": "p023-1",
+      "paragraph": "p023",
+      "name": "telegraph-click",
+      "effect": "telegraph-click",
+      "kind": "oneshot",
+      "when": "word:8",
+      "at": 312.887,
+      "db": -12.0
+    },
+    {
+      "id": "p023-2",
+      "paragraph": "p023",
+      "name": "ding",
+      "effect": "ding",
+      "kind": "oneshot",
+      "when": "word:24",
+      "at": 318.489,
+      "db": -10.0
+    },
+    {
+      "id": "p024-1",
+      "paragraph": "p024",
+      "name": "cable-pay-out",
+      "effect": "cable-pay-out",
+      "kind": "bed",
+      "when": "0%",
+      "at": 322.34,
+      "db": -14.0,
+      "until": 337.538
+    },
+    {
+      "id": "p024-2",
+      "paragraph": "p024",
+      "name": "anxious-cello-sting",
+      "effect": "anxious-cello-sting",
+      "kind": "oneshot",
+      "when": "word:30",
+      "at": 333.762,
+      "db": -16.0
+    },
+    {
+      "id": "p025-1",
+      "paragraph": "p025",
+      "name": "crowd-cheer",
+      "effect": "crowd-cheer",
+      "kind": "oneshot",
+      "when": "word:20",
+      "at": 344.485,
+      "db": -14.0
+    },
+    {
+      "id": "p025-2",
+      "paragraph": "p025",
+      "name": "soft-chime",
+      "effect": "soft-chime",
+      "kind": "oneshot",
+      "when": "word:28",
+      "at": 347.264,
+      "db": -12.0
+    },
+    {
+      "id": "p026-1",
+      "paragraph": "p026",
+      "name": "whoosh-up",
+      "effect": "whoosh-up",
+      "kind": "oneshot",
+      "when": "word:1",
+      "at": 350.458,
+      "db": -10.0
+    },
+    {
+      "id": "p026-2",
+      "paragraph": "p026",
+      "name": "jungle-ambience",
+      "effect": "jungle-ambience",
+      "kind": "bed",
+      "when": "20%",
+      "at": 351.919,
+      "db": -18.0,
+      "until": 359.335
+    },
+    {
+      "id": "p027-1",
+      "paragraph": "p027",
+      "name": "axe-chop",
+      "effect": "axe-chop",
+      "kind": "oneshot",
+      "when": "word:26",
+      "at": 367.985,
+      "db": -8.0
+    },
+    {
+      "id": "p027-2",
+      "paragraph": "p027",
+      "name": "tree-fall",
+      "effect": "tree-fall",
+      "kind": "oneshot",
+      "when": "word:32",
+      "at": 369.981,
+      "db": -9.0
+    },
+    {
+      "id": "p028-1",
+      "paragraph": "p028",
+      "name": "tree-fall",
+      "effect": "tree-fall",
+      "kind": "oneshot",
+      "when": "word:10",
+      "at": 375.857,
+      "db": -9.0
+    },
+    {
+      "id": "p028-2",
+      "paragraph": "p028",
+      "name": "record-scratch",
+      "effect": "record-scratch",
+      "kind": "oneshot",
+      "when": "word:12",
+      "at": 376.63,
+      "db": -10.0
+    },
+    {
+      "id": "p028-3",
+      "paragraph": "p028",
+      "name": "low-drone",
+      "effect": "low-drone",
+      "kind": "bed",
+      "when": "40%",
+      "at": 377.711,
+      "db": -18.0,
+      "until": 387.787
+    },
+    {
+      "id": "p029-1",
+      "paragraph": "p029",
+      "name": "wind",
+      "effect": "wind",
+      "kind": "bed",
+      "when": "0%",
+      "at": 387.787,
+      "db": -18.0,
+      "until": 399.103
+    },
+    {
+      "id": "p029-2",
+      "paragraph": "p029",
+      "name": "owl",
+      "effect": "owl",
+      "kind": "oneshot",
+      "when": "word:22",
+      "at": 394.882,
+      "db": -14.0
+    },
+    {
+      "id": "p030-2",
+      "paragraph": "p030",
+      "name": "wind",
+      "effect": "wind",
+      "kind": "bed",
+      "when": "0%",
+      "at": 399.103,
+      "db": -16.0,
+      "until": 411.485
+    },
+    {
+      "id": "p030-1",
+      "paragraph": "p030",
+      "name": "sad-trombone",
+      "effect": "sad-trombone",
+      "kind": "oneshot",
+      "when": "word:30",
+      "at": 408.859,
+      "db": -12.0
+    },
+    {
+      "id": "p031-1",
+      "paragraph": "p031",
+      "name": "pencil-scribble",
+      "effect": "pencil-scribble",
+      "kind": "oneshot",
+      "when": "word:20",
+      "at": 417.845,
+      "db": -10.0
+    },
+    {
+      "id": "p031-2",
+      "paragraph": "p031",
+      "name": "eraser",
+      "effect": "eraser",
+      "kind": "oneshot",
+      "when": "word:26",
+      "at": 419.752,
+      "db": -10.0
+    },
+    {
+      "id": "p032-1",
+      "paragraph": "p032",
+      "name": "map-unroll",
+      "effect": "map-unroll",
+      "kind": "oneshot",
+      "when": "word:3",
+      "at": 426.263,
+      "db": -12.0
+    },
+    {
+      "id": "p032-2",
+      "paragraph": "p032",
+      "name": "thinking-hum",
+      "effect": "thinking-hum",
+      "kind": "oneshot",
+      "when": "word:30",
+      "at": 435.925,
+      "db": -16.0
+    },
+    {
+      "id": "p033-1",
+      "paragraph": "p033",
+      "name": "crowd-murmur",
+      "effect": "crowd-murmur",
+      "kind": "bed",
+      "when": "0%",
+      "at": 439.854,
+      "db": -18.0,
+      "until": 452.129
+    },
+    {
+      "id": "p033-2",
+      "paragraph": "p033",
+      "name": "tiny-bell",
+      "effect": "tiny-bell",
+      "kind": "oneshot",
+      "when": "word:28",
+      "at": 448.878,
+      "db": -14.0
+    },
+    {
+      "id": "p034-1",
+      "paragraph": "p034",
+      "name": "cash-register",
+      "effect": "cash-register",
+      "kind": "oneshot",
+      "when": "word:15",
+      "at": 457.469,
+      "db": -12.0
+    },
+    {
+      "id": "p034-2",
+      "paragraph": "p034",
+      "name": "leaf-rustle",
+      "effect": "leaf-rustle",
+      "kind": "oneshot",
+      "when": "word:26",
+      "at": 461.385,
+      "db": -16.0
+    },
+    {
+      "id": "p035-1",
+      "paragraph": "p035",
+      "name": "page-flip",
+      "effect": "page-flip",
+      "kind": "oneshot",
+      "when": "word:4",
+      "at": 466.335,
+      "db": -10.0
+    },
+    {
+      "id": "p035-2",
+      "paragraph": "p035",
+      "name": "new-era-chime",
+      "effect": "new-era-chime",
+      "kind": "oneshot",
+      "when": "word:10",
+      "at": 468.455,
+      "db": -10.0
+    },
+    {
+      "id": "p036-1",
+      "paragraph": "p036",
+      "name": "slow-clap",
+      "effect": "slow-clap",
+      "kind": "oneshot",
+      "when": "word:20",
+      "at": 485.288,
+      "db": -12.0
+    },
+    {
+      "id": "p036-2",
+      "paragraph": "p036",
+      "name": "ding",
+      "effect": "ding",
+      "kind": "oneshot",
+      "when": "word:30",
+      "at": 488.757,
+      "db": -10.0
+    },
+    {
+      "id": "p037-1",
+      "paragraph": "p037",
+      "name": "tick",
+      "effect": "tick",
+      "kind": "oneshot",
+      "when": "word:6",
+      "at": 493.976,
+      "db": -10.0
+    },
+    {
+      "id": "p037-2",
+      "paragraph": "p037",
+      "name": "tick",
+      "effect": "tick",
+      "kind": "oneshot",
+      "when": "word:20",
+      "at": 498.859,
+      "db": -10.0
+    },
+    {
+      "id": "p037-3",
+      "paragraph": "p037",
+      "name": "tick",
+      "effect": "tick",
+      "kind": "oneshot",
+      "when": "word:32",
+      "at": 503.045,
+      "db": -10.0
+    },
+    {
+      "id": "p038-1",
+      "paragraph": "p038",
+      "name": "underwater-hum",
+      "effect": "underwater-hum",
+      "kind": "bed",
+      "when": "0%",
+      "at": 506.185,
+      "db": -18.0,
+      "until": 520.38
+    },
+    {
+      "id": "p038-2",
+      "paragraph": "p038",
+      "name": "sonar-ping",
+      "effect": "sonar-ping",
+      "kind": "oneshot",
+      "when": "word:30",
+      "at": 516.315,
+      "db": -14.0
+    },
+    {
+      "id": "p039-2",
+      "paragraph": "p039",
+      "name": "jungle-ambience",
+      "effect": "jungle-ambience",
+      "kind": "bed",
+      "when": "0%",
+      "at": 520.38,
+      "db": -18.0,
+      "until": 532.463
+    },
+    {
+      "id": "p039-1",
+      "paragraph": "p039",
+      "name": "drip",
+      "effect": "drip",
+      "kind": "oneshot",
+      "when": "word:20",
+      "at": 526.397,
+      "db": -9.0
+    },
+    {
+      "id": "p040-1",
+      "paragraph": "p040",
+      "name": "message-whoosh",
+      "effect": "message-whoosh",
+      "kind": "oneshot",
+      "when": "word:20",
+      "at": 539.555,
+      "db": -10.0
+    },
+    {
+      "id": "p040-2",
+      "paragraph": "p040",
+      "name": "soft-chime",
+      "effect": "soft-chime",
+      "kind": "oneshot",
+      "when": "word:28",
+      "at": 542.391,
+      "db": -12.0
+    },
+    {
+      "id": "p041-1",
+      "paragraph": "p041",
+      "name": "wind",
+      "effect": "wind",
+      "kind": "bed",
+      "when": "0%",
+      "at": 543.096,
+      "db": -20.0,
+      "until": 554.921
+    },
+    {
+      "id": "p041-2",
+      "paragraph": "p041",
+      "name": "drip",
+      "effect": "drip",
+      "kind": "oneshot",
+      "when": "word:30",
+      "at": 552.482,
+      "db": -10.0
+    }
+  ]
+}

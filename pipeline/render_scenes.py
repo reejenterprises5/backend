@@ -48,9 +48,14 @@ def resolve_time(v, seg, words: int) -> float:
     v = str(v).strip()
     if v.endswith("%"):
         return off + seg["speech"] * float(v[:-1]) / 100
-    if v.startswith("word:"):
-        n = int(v.split(":")[1])
-        return off + seg["speech"] * min(n, words) / max(words, 1)
+    if v.startswith("word:"):          # "word:N" or "word:N+0.5" / "word:N-0.5" (seconds)
+        body, extra = v.split(":")[1], 0.0
+        for sgn in "+-":
+            if sgn in body[1:]:
+                body, e = body.split(sgn, 1)
+                extra = float(e) * (1 if sgn == "+" else -1)
+        n = int(body)
+        return off + seg["speech"] * min(n, words) / max(words, 1) + extra
     return off + float(v)
 
 
@@ -68,6 +73,17 @@ def element_bbox(el):
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
     if t == "circle":
         return (el["x"] - el["r"], el["y"] - el["r"], el["x"] + el["r"], el["y"] + el["r"])
+    if t == "drip":
+        r = el.get("r", 50)
+        side = 1.05 if el.get("arms", 1) in (None, "none") else 1.9
+        return (el["x"] - r * side, el["y"] - r * 1.9, el["x"] + r * side, el["y"] + r)
+    if t == "oval":
+        rx, ry = el.get("rx", el.get("r", 20)), el.get("ry", el.get("r", 20))
+        return (el["x"] - rx, el["y"] - ry, el["x"] + rx, el["y"] + ry)
+    if t == "poly" and el.get("bbox", False):
+        xs = [q[0] for q in el["points"]]
+        ys = [q[1] for q in el["points"]]
+        return (min(xs), min(ys), max(xs), max(ys))
     return None
 
 
@@ -111,6 +127,49 @@ def inside(a, b):
     return a[0] >= b[0] and a[1] >= b[1] and a[2] <= b[2] and a[3] <= b[3]
 
 
+def shift_el(el, dx, dy):
+    """Copy of el translated by (dx, dy) - handles x/y, xy, points, from/to."""
+    e = dict(el)
+    if "x" in e:
+        e["x"] += dx
+    if "y" in e:
+        e["y"] += dy
+    for k in ("points",):
+        if k in e:
+            e[k] = [[a + dx, b + dy] for a, b in e[k]]
+    for k in ("from", "to"):
+        if k in e:
+            e[k] = [e[k][0] + dx, e[k][1] + dy]
+    if "xy" in e:
+        x0, y0, x1, y1 = e["xy"]
+        e["xy"] = [x0 + dx, y0 + dy, x1 + dx, y1 + dy]
+    e.pop("move", None)
+    return e
+
+
+_FINAL = {}
+
+
+def moved(el, t, a0, seg, words):
+    """Apply el["move"] = {"dx","dy","delay","dur","loop"} -> (element, still_animating)."""
+    m = el["move"]
+    delay = m.get("delay", 0.0)
+    mdur = max(0.05, m.get("dur", 1.0))
+    u = (t - a0 - delay) / mdur
+    if m.get("loop"):
+        f = max(0.0, u) % 1.0 if u >= 0 else 0.0
+        return shift_el(el, m["dx"] * f, m["dy"] * f), True
+    if u >= 1:
+        key = id(el)
+        if key not in _FINAL:
+            _FINAL[key] = shift_el(el, m["dx"], m["dy"])
+        return _FINAL[key], False
+    f = max(0.0, u)
+    if not m.get("lin"):
+        f = f * f * (3 - 2 * f)  # smoothstep
+    return shift_el(el, m["dx"] * f, m["dy"] * f), True
+
+
 def frame_state(els, t, seg, words):
     state = []
     anim = False
@@ -121,8 +180,13 @@ def frame_state(els, t, seg, words):
         if "until" in el and t >= resolve_time(el["until"], seg, words):
             continue
         p = min(1.0, (t - a0) / el.get("dur", 0.5))
+        if el.get("linear"):            # draw-in at constant speed (e.g. a cable paid out behind a ship)
+            p = 1 - (1 - p) ** (1 / 3)
         if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk":
             anim = True
+        if "move" in el:
+            el, moving = moved(el, t, a0, seg, words)
+            anim = anim or moving
         state.append((el, p))
     return state, anim
 

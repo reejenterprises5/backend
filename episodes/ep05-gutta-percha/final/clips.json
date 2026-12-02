@@ -1,0 +1,93 @@
+{
+  "episode": "ep05-gutta-percha",
+  "timing_source": "timing.json (/home/user/backend/episodes/ep05-gutta-percha/work/timing.json)",
+  "total": 554.921,
+  "min_gap_s": 25.0,
+  "gaps_s": [
+    127.13,
+    79.16,
+    85.46,
+    112.4
+  ],
+  "warnings": [
+    "p022: script asks for 7 s, clip capped at 6 s (owner brief: 4-6 s)",
+    "p029: script asks for 7 s, clip capped at 6 s (owner brief: 4-6 s)"
+  ],
+  "clips": [
+    {
+      "id": "c1",
+      "paragraph": "p006",
+      "scene": "ocean-wire",
+      "tag": "OPEN SEA",
+      "at": 78.336,
+      "duration": 6.0,
+      "end": 84.336,
+      "mode": "full",
+      "position": null,
+      "scale": null,
+      "credit": "Drawn clip",
+      "script_duration": 6.0,
+      "file": "work/renders/clips/c1.mp4"
+    },
+    {
+      "id": "c2",
+      "paragraph": "p016",
+      "scene": "coil-ship",
+      "tag": "DOCKSIDE",
+      "at": 211.463,
+      "duration": 6.0,
+      "end": 217.463,
+      "mode": "full",
+      "position": null,
+      "scale": null,
+      "credit": "Drawn clip",
+      "script_duration": 6.0,
+      "file": "work/renders/clips/c2.mp4"
+    },
+    {
+      "id": "c3",
+      "paragraph": "p022",
+      "scene": "descent",
+      "tag": "DEPTH",
+      "at": 296.624,
+      "duration": 6.0,
+      "end": 302.624,
+      "mode": "full",
+      "position": null,
+      "scale": null,
+      "credit": "Drawn clip",
+      "script_duration": 7.0,
+      "file": "work/renders/clips/c3.mp4"
+    },
+    {
+      "id": "c4",
+      "paragraph": "p029",
+      "scene": "stumps",
+      "tag": "HILLSIDE",
+      "at": 388.087,
+      "duration": 6.0,
+      "end": 394.087,
+      "mode": "full",
+      "position": null,
+      "scale": null,
+      "credit": "Drawn clip",
+      "script_duration": 7.0,
+      "file": "work/renders/clips/c4.mp4"
+    },
+    {
+      "id": "c5",
+      "paragraph": "p038",
+      "scene": "seabed",
+      "tag": "SEABED",
+      "at": 506.485,
+      "duration": 6.0,
+      "end": 512.485,
+      "mode": "full",
+      "position": null,
+      "scale": null,
+      "credit": "Drawn clip",
+      "script_duration": 6.0,
+      "file": "work/renders/clips/c5.mp4"
+    }
+  ]
+}
