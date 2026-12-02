@@ -4,8 +4,8 @@
     {
       "id": "p001",
       "chapter": "A Drop on a Tree",
-      "text": "You've sent messages across an ocean your whole life, but have you ever wondered what the first working undersea cables were wrapped in? You might guess it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world.",
-      "tts_text": "You've sent messages across an ocean your whole life, but have you ever wondered what the first working undersea cables were wrapped in? You might guess it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world.",
+      "text": "You've sent messages across an ocean your whole life, but have you ever wondered what the first working undersea cables were wrapped in? You might guess it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world. Stay with me, because by the end you will know how it actually works.",
+      "tts_text": "You've sent messages across an ocean your whole life, but have you ever wondered what the first working undersea cables were wrapped in? You might guess it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world. Stay with me, because by the end you will know how it actually works.",
       "visual": "Stickman thumbs a phone; the message bubble turns into an orange drop that falls off screen. Cut to a faraway tree where the same orange drop wobbles at a cut in the bark. One label: \"sap\".",
       "sound": "message-whoosh@word:5 -10dB, drip@word:50 -8dB",
       "pause_after": 0.35
@@ -364,13 +364,13 @@
     {
       "id": "p041",
       "chapter": "The Last Message",
-      "text": "Next time you send a message across the sea, spare a thought for Drip, and for the trees that stood behind it. Maybe say thank you to the next one you walk past.",
-      "tts_text": "Next time you send a message across the sea, spare a thought for Drip, and for the trees that stood behind it. Maybe say thank you to the next one you walk past.",
+      "text": "Next time you send a message across the sea, spare a thought for Drip, and for the trees that stood behind it. That is how it actually works: a drop of sap coats the wire, the wire keeps the sea out, and the message gets through. Tell me in the comments which fact surprised you most, and keep your own spark lit until next time.",
+      "tts_text": "Next time you send a message across the sea, spare a thought for Drip, and for the trees that stood behind it. That is how it actually works: a drop of sap coats the wire, the wire keeps the sea out, and the message gets through. Tell me in the comments which fact surprised you most, and keep your own spark lit until next time.",
       "visual": "Final frame: empty off-white space with one orange drop in the middle. Drip winks and fades to a dot.",
       "sound": "wind@0% -20dB, drip@word:30 -10dB",
       "pause_after": 1.5
     }
   ],
-  "word_count": 1515,
-  "estimated_minutes": 10.1
+  "word_count": 1561,
+  "estimated_minutes": 10.4
 }

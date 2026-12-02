@@ -3,7 +3,7 @@
 <!-- Running gag: the orange drop of sap is called Drip. Drip gets a tiny prop or a tiny attitude in nearly every scene, and is the only orange thing on screen. Drawn clips (silent, viewfinder-style, credit "Drawn clip"): C1 end of ch1, C2 end of ch2, C3 mid ch3, C4 right after the twist in ch4, C5 mid ch5. Each at least 25 s apart. Sound cues: name@word:N = at the Nth word of the paragraph, @seconds or @NN% = timed; levels -6 to -20 dB. -->
 
 ## A Drop on a Tree
-You've sent messages across an ocean your whole life, but have you ever wondered what the first working undersea cables were wrapped in? You might guess it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world.
+You've sent messages across an ocean your whole life, but have you ever wondered what the first working undersea cables were wrapped in? You might guess it was rubber or some early factory-made plastic, but the reality is completely different. It was sap from a tree on the other side of the world. Stay with me, because by the end you will know how it actually works.
 Visual: Stickman thumbs a phone; the message bubble turns into an orange drop that falls off screen. Cut to a faraway tree where the same orange drop wobbles at a cut in the bark. One label: "sap".
 Sound: message-whoosh@word:5 -10dB, drip@word:50 -8dB
 
@@ -170,6 +170,6 @@ So here is the answer to our question. Your first ocean message did not travel t
 Visual: The stickman on the pier sends a message from his phone; it flies off across the sea as an orange drop and lands on a single tree. Drip bows.
 Sound: message-whoosh@word:20 -10dB, soft-chime@word:28 -12dB
 
-Next time you send a message across the sea, spare a thought for Drip, and for the trees that stood behind it. Maybe say thank you to the next one you walk past.
+Next time you send a message across the sea, spare a thought for Drip, and for the trees that stood behind it. That is how it actually works: a drop of sap coats the wire, the wire keeps the sea out, and the message gets through. Tell me in the comments which fact surprised you most, and keep your own spark lit until next time.
 Visual: Final frame: empty off-white space with one orange drop in the middle. Drip winks and fades to a dot.
 Sound: wind@0% -20dB, drip@word:30 -10dB
