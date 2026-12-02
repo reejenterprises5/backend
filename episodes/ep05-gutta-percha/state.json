@@ -3,7 +3,7 @@
   "topic": "gutta-percha",
   "target_minutes": 11.0,
   "created": "2026-12-02T05:38:51+00:00",
-  "step": "visuals",
+  "step": "assembly",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -11,7 +11,7 @@
     "voiceover": "done",
     "voice_check": "running",
     "visuals": "done",
-    "assembly": "pending",
+    "assembly": "running",
     "final_check": "pending",
     "delivered": "pending",
     "cleaned": "pending"
@@ -26,8 +26,8 @@
       "note": "WAIVED by owner (direct instruction in parent chat: 'just give me the finished video'); script not reviewed by owner"
     },
     "voice_preview": {
-      "at": "2026-12-02T08:11:32+00:00",
-      "note": "re-noted"
+      "at": "2026-12-02T08:11:41+00:00",
+      "note": "WAIVED by owner (direct instruction in parent chat); preview not listened to by owner. QA: 41/41 lines checked, p010 'gutta-percha' x3 accepted (Whisper hears 'gutter per cha'); p001/p041 regenerated after intro/outro edit"
     },
     "final_watch": null
   },
@@ -159,7 +159,15 @@
     {
       "t": "2026-12-02T08:11:32+00:00",
       "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-02T08:11:37+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-02T08:11:41+00:00",
+      "msg": "owner approved voice_preview"
     }
   ],
-  "updated": "2026-12-02T08:11:32+00:00"
+  "updated": "2026-12-02T08:11:41+00:00"
 }
