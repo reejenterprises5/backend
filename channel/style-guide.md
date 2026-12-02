@@ -24,3 +24,12 @@ show something better.
 
 ## Deliverables
 - episode.mp4 (burned subtitles), episode-no-subs.mp4, captions.srt, chapters.txt.
+
+## Owner format preferences (set 2026-12-02, from Ep4 "New video type" and Ep5 planning)
+- **One theme, exactly 3 surprising facts**, 10-12 min. Topic should be one few/no YouTube explainers cover (trend-scout checks; "not found" is never proof).
+- **Fun and unique**: playful narration, surprises and a running visual gag, not a dry lecture.
+- **Sound effects on as many beats as fit**: every paragraph gets a `Sound:` line (`name@word:N -6dB`, `@seconds` or `@NN%`, levels -6 to -20 dB, occasional `Pause: 1.5`). Sound effects only, no music unless the owner asks. Keep effects under the voice so narration stays clear.
+- **Drawn clips** (silent 16:9 viewfinder-style clips, full or inset, >=25 s apart, credit "Drawn clip"): plan a few per episode.
+- Chapter titles never spoil the twist.
+- Pipeline tools for sfx/clips live with the Ep4 work; check they exist on the branch before starting voice/visuals.
+- Never use paid credits (ElevenLabs video, vidIQ generation) without the owner's OK.
