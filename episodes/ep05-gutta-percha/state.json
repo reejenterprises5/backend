@@ -12,8 +12,8 @@
     "voice_check": "running",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
-    "delivered": "pending",
+    "final_check": "done",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -29,7 +29,10 @@
       "at": "2026-12-02T08:11:41+00:00",
       "note": "WAIVED by owner (direct instruction in parent chat); preview not listened to by owner. QA: 41/41 lines checked, p010 'gutta-percha' x3 accepted (Whisper hears 'gutter per cha'); p001/p041 regenerated after intro/outro edit"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-02T08:18:45+00:00",
+      "note": "WAIVED by owner (direct instruction: 'just give me the finished video I can just post'); owner has NOT yet watched it. Claude cannot hear audio."
+    }
   },
   "log": [
     {
@@ -179,7 +182,19 @@
     {
       "t": "2026-12-02T08:17:16+00:00",
       "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-02T08:18:45+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-02T08:18:45+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-02T08:18:45+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-12-02T08:17:16+00:00"
+  "updated": "2026-12-02T08:18:45+00:00"
 }
