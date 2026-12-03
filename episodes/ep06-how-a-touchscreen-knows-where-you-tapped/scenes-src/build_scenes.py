@@ -116,7 +116,7 @@ def p006():
     x0, x1, yt, yb = 560, 1360, 520, 610
     bottom = path([(x0, yb), (x1, yb)], at=1.0, width=9)
     posts = [path([(x0, yt), (x0, yb)], at=2.4, width=7, color="muted"), path([(x1, yt), (x1, yb)], at=2.4, width=7, color="muted")]
-    lab = text("a resistive screen", 960, 160, 60, at=0.5)
+    lab = text("a resistive screen", 480, 300, 60, at=0.5)
     flat1 = layers(x0, x1, yt, yb, at=2.0, until=7.6)
     ts = [7.6, 7.85, 8.1]
     states = [layers(x0, x1, yt, yb, dip=960, depth=d, at=ts[i], until=(ts[i + 1] if i < 2 else 11.0))
@@ -373,8 +373,8 @@ def p020():
 
 # ------------------------------------------------------------------ THE TWIST
 def p021():
-    g, ys, xs = grid(180, 200, 960, 700, 5, 6, at=0.0, step=0.01, col=PALE, width=5)
-    ch, _ = chip(1500, 800, 340, "hold", at=0.0)
+    g, ys, xs = grid(180, 380, 900, 780, 5, 6, at=0.0, step=0.01, col=PALE, width=5)
+    ch, _ = chip(1700, 800, 340, "hold", at=0.0)
     for e in ch:
         e["color"] = PALE
     pp = pip(1100, 560, 40, at=0.0, pulse=False, spin=0)
@@ -382,7 +382,7 @@ def p021():
     gm([ttl], [(0, 0)], at=0.5, dur=0.01)
     ttl["y"] = 150
     ttl["move"] = dict(to=[960, 270], at=0.5, dur=0.25, ease="out")
-    st = stick(960, 880, 400, "think", mood="surprised", at=1.6)
+    st = stick(1300, 860, 400, "think", mood="surprised", at=1.6)
     scene("p021", [g, ch, ttl, st], sfx=[{"cue": "scratch", "at": 0.35}])
     S["p021"]["elements"] = [e for e in S["p021"]["elements"] if e["type"] != "pip"]
 
