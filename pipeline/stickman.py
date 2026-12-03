@@ -53,6 +53,7 @@ POSES = {
     "shrug":       dict(lu=-60, ll=-150, ru=60, rl=150, lleg=-12, rleg=12),
     "sit":         dict(lu=-20, ll=-40, ru=20, rl=40, lleg=-80, rleg=80),
     "walk":        dict(lu=-25, ll=-10, ru=25, rl=10, lleg=-25, rleg=25),
+    "hold":        dict(lu=-28, ll=-10, ru=30, rl=100, lleg=-12, rleg=12),   # right hand out to the side (clipboard)
 }
 
 
@@ -164,6 +165,38 @@ def draw_spark(cv: Canvas, el: dict, p: float, t: float):
     cv.circle(x, y, rr * 0.22, "accent", 2, fill="accent")
 
 
+def draw_pip(cv: Canvas, el: dict, p: float, t: float):
+    """Pip, the little traveller: an orange spark with a round face and a tiny ink backpack.
+    Keys like spark: x, y, r, pulse, spin; plus mood ('smile'|'surprised'|'none'), flip (backpack side)."""
+    x, y, r = el["x"], el["y"], el.get("r", 40)
+    k = ease(p)
+    pulse = 1 + 0.08 * math.sin(t * 5) if el.get("pulse", True) else 1
+    rr = r * k * pulse
+    sgn = -1 if el.get("flip") else 1
+    n = el.get("rays", 8)
+    for i in range(n):
+        a = i * 2 * math.pi / n + t * 0.5 * el.get("spin", 1)
+        inner, outer = rr * 0.62, rr * (1.0 if i % 2 == 0 else 0.82)
+        cv.line([(x + math.cos(a) * inner, y + math.sin(a) * inner), (x + math.cos(a) * outer, y + math.sin(a) * outer)],
+                "accent", max(4, r * 0.13))
+    cv.circle(x, y, rr * 0.55, "accent", 2, fill="accent")
+    # backpack
+    bw, bh = rr * 0.4, rr * 0.62
+    bx = x - sgn * rr * 0.66
+    cv.d.rounded_rectangle([cv.s(bx - bw / 2), cv.s(y - bh * 0.4), cv.s(bx + bw / 2), cv.s(y + bh * 0.7)],
+                           radius=cv.s(bw * 0.3), outline=color("ink"), width=int(cv.s(max(3, r * 0.07))),
+                           fill=color("bg"))
+    ew = max(2.5, rr * 0.065)
+    for dx in (-0.2, 0.2):
+        cv.circle(x + dx * rr + sgn * rr * 0.06, y - rr * 0.1, rr * 0.075, "ink", 1, fill="ink")
+    mood = el.get("mood", "smile")
+    if mood == "smile":
+        cv.d.arc([cv.s(x - rr * 0.16 + sgn * rr * 0.06), cv.s(y - rr * 0.02), cv.s(x + rr * 0.16 + sgn * rr * 0.06),
+                  cv.s(y + rr * 0.22)], 15, 165, fill=color("ink"), width=int(cv.s(ew)))
+    elif mood == "surprised":
+        cv.circle(x + sgn * rr * 0.06, y + rr * 0.15, rr * 0.06, "ink", ew)
+
+
 def draw_text(cv: Canvas, el: dict, p: float, t: float):
     size = el.get("size", 64 if el["type"] == "text" else 44)
     cv.text(el["text"], el["x"], el["y"], size, el.get("color", "ink"), alpha=ease(p * 1.5))
@@ -218,6 +251,8 @@ def draw_circle(cv: Canvas, el: dict, p: float, t: float):
         return
     x, y, r = el["x"], el["y"], el["r"]
     col, w = el.get("color", "ink"), el.get("width", 8)
+    if el.get("fill"):  # optional solid fill (e.g. eyes, drops); fades in with the draw-in
+        cv.circle(x, y, r * k, col, 1, fill=el["fill"])
     cv.d.arc([cv.s(x - r), cv.s(y - r), cv.s(x + r), cv.s(y + r)], -90, -90 + 360 * k, fill=color(col),
              width=int(cv.s(w)))
     if el.get("label"):
@@ -226,7 +261,11 @@ def draw_circle(cv: Canvas, el: dict, p: float, t: float):
 
 def draw_path(cv: Canvas, el: dict, p: float, t: float):
     pts = el["points"]
+    if el.get("closed") and pts[0] != pts[-1]:
+        pts = list(pts) + [pts[0]]
     n = max(2, int(round(1 + (len(pts) - 1) * ease(p))))
+    if el.get("fill") and n >= 3:  # optional solid fill of the drawn part (hides lines behind a shape)
+        cv.d.polygon([(cv.s(x), cv.s(y)) for x, y in pts[:n]], fill=color(el["fill"]))
     cv.line(pts[:n], el.get("color", "ink"), el.get("width", 8))
 
 
@@ -240,8 +279,8 @@ def draw_image(cv: Canvas, el: dict, p: float, t: float):
 
 
 DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
-        "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image}
-CONTINUOUS = {"spark"}  # always animating
+        "pip": draw_pip, "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image}
+CONTINUOUS = {"spark", "pip"}  # always animating
 
 
 # ---------- move tween (optional "move" key on any element) ----------
@@ -318,7 +357,7 @@ def moved(el: dict, u: float) -> dict:
     px, py = move_position(el, u)
     e = shifted(el, px - ax, py - ay)
     r_to = el["move"].get("r_to")
-    if r_to is not None and e.get("type") in ("spark", "circle"):
+    if r_to is not None and e.get("type") in ("spark", "circle", "pip"):
         r0 = el.get("r", 40)
         e["r"] = r0 + (r_to - r0) * _eased(el["move"], u)
     return e

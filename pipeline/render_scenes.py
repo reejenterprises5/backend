@@ -69,7 +69,7 @@ def element_bbox(el):
         boxes = []
         for wx, wy in move_waypoints(el):
             e = shifted(el, wx - ax, wy - ay)
-            e["r"] = max(el.get("r", 40), el["move"].get("r_to") or 0) if e["type"] in ("spark", "circle") else e.get("r")
+            e["r"] = max(el.get("r", 40), el["move"].get("r_to") or 0) if e["type"] in ("spark", "circle", "pip") else e.get("r")
             if e.get("r") is None:
                 e.pop("r", None)
             boxes.append(_bbox(e))
@@ -98,7 +98,7 @@ def _bbox(el):
     if t == "stickman":
         h = el.get("h", 320)
         return (el["x"] - h * 0.3, el["y"] - h, el["x"] + h * 0.3, el["y"])
-    if t == "spark":
+    if t in ("spark", "pip"):
         r = el.get("r", 40)
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
     if t == "circle":
