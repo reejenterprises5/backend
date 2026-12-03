@@ -3,12 +3,12 @@
   "topic": "how a touchscreen knows where you tapped",
   "target_minutes": 10.0,
   "created": "2026-12-03T13:13:53+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "running",
-    "voiceover": "pending",
+    "script": "done",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -21,7 +21,10 @@
       "at": "2026-12-03T13:27:25+00:00",
       "note": "Owner: 'Alright let's get to work' after revised outline; fun tone + animated clips + sound effects + intro + outro requested. Title: recommended option 1 (not explicitly chosen); move tween assumed."
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-03T13:31:57+00:00",
+      "note": "Owner: 'Go ahead' - recommended defaults (keep Pip/crowd/stylus wording); SFX trim and real next-episode teaser still open"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -57,7 +60,19 @@
     {
       "t": "2026-12-03T13:30:19+00:00",
       "msg": "prep_script: 36 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-03T13:31:57+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-03T13:31:57+00:00",
+      "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-03T13:31:57+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-12-03T13:30:19+00:00"
+  "updated": "2026-12-03T13:31:57+00:00"
 }
