@@ -72,7 +72,15 @@
     {
       "t": "2026-12-03T13:31:57+00:00",
       "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-03T13:32:05+00:00",
+      "msg": "prep_script: 36 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-03T13:32:08+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-12-03T13:31:57+00:00"
+  "updated": "2026-12-03T13:32:08+00:00"
 }
