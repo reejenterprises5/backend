@@ -3,7 +3,7 @@
   "topic": "Beyond Dimensions short: what a fourth dimension actually is",
   "target_minutes": 1.0,
   "created": "2026-12-03T13:40:35+00:00",
-  "step": "assembly",
+  "step": "final_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -11,8 +11,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "running",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "running",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -119,7 +119,19 @@
     {
       "t": "2026-12-03T14:23:29+00:00",
       "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-03T14:23:59+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-03T14:24:10+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-03T14:24:26+00:00",
+      "msg": "step final_check -> running"
     }
   ],
-  "updated": "2026-12-03T14:23:29+00:00"
+  "updated": "2026-12-03T14:24:26+00:00"
 }
