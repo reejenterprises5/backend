@@ -3,14 +3,14 @@
   "topic": "Beyond Dimensions short: what a fourth dimension actually is",
   "target_minutes": 1.0,
   "created": "2026-12-03T13:40:35+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
-    "visuals": "pending",
+    "voice_check": "done",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-03T13:43:54+00:00",
       "note": "owner approved; hook unchanged; voice am_adam"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-03T14:11:16+00:00",
+      "note": "owner approved Adam voice"
+    },
     "final_watch": null
   },
   "log": [
@@ -88,7 +91,19 @@
     {
       "t": "2026-12-03T13:45:22+00:00",
       "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-03T14:11:16+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-03T14:11:16+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-03T14:11:16+00:00",
+      "msg": "step visuals -> running"
     }
   ],
-  "updated": "2026-12-03T13:45:22+00:00"
+  "updated": "2026-12-03T14:11:16+00:00"
 }
