@@ -3,11 +3,11 @@
   "topic": "how a touchscreen knows where you tapped",
   "target_minutes": 10.0,
   "created": "2026-12-03T13:13:53+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-03T13:27:25+00:00",
+      "note": "Owner: 'Alright let's get to work' after revised outline; fun tone + animated clips + sound effects + intro + outro requested. Title: recommended option 1 (not explicitly chosen); move tween assumed."
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -30,7 +33,15 @@
     {
       "t": "2026-12-03T13:14:45+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-03T13:27:25+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-03T13:27:25+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-03T13:14:45+00:00"
+  "updated": "2026-12-03T13:27:25+00:00"
 }
