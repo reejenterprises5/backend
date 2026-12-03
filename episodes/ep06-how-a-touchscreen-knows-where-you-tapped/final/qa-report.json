@@ -1,0 +1,81 @@
+{
+  "checked": "2026-12-03T21:23:37+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 504.90s audio 504.90s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "504.90s vs plan 505.00s (incl. intro 0.0s, outro 12.0s)"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 504.90s audio 504.90s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "504.90s vs plan 505.00s (incl. intro 0.0s, outro 12.0s)"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 491.5s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "8 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-15.8 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Contact sheet (8 tiles @22.9,168.1,224.2,329.5,345.5,360.8,401.2,430.8s): picture and subtitle match the SAYS text and scene in every tile; subtitles readable, below the drawing, not covering it; no black/cut-off/frozen frames seen.",
+    "Twist (spoken 267.0-271.6s): at 268s grid/Pip/Chip are faded grey mid-transition with caption 'Because here's the twist...'; at 270.5s 'THE TWIST' title slams in with the surprised stickman. Matches VISUAL note.",
+    "Loudness -15.8 LUFS: inside the +-2 tolerance and 1.8 below the -14 target. Minor: YouTube only turns loud videos down and does not boost quiet ones, so it will play about 2 dB quieter than louder channels. Not a blocker; owner can judge volume by ear.",
+    "Outro audio: narration ends 491.4s, then silence to 493.3s, then about 1.4s of sound (493.3-494.7, max -18.6 dB; the jingle/pop), then digital silence (-91 dB) from 494.7s to the end 504.9s (10.2s). So the -37 dB mean is a short jingle plus 10 s of dead silence. Matches 'near-silence with a short jingle' except the silence is total. Owner should listen: is a ~1.4s jingle and 10s silence intended (end-screen time)?",
+    "Outro picture (494-504.5s): 'Thanks for watching!' with one waving stickman, an empty circle and an empty rectangle (YouTube end-screen placeholder slots) and a small orange spark. It does NOT match the script VISUAL note (Pip, Gerald, sausage and Chip waving, subscribe button tapping itself, thumbs-up pop, phone-tilt teaser). Static for the whole 10 s. Likely a generic end-screen template; the owner should decide if acceptable. Fix owner: visual-artist/video-assembler.",
+    "Claude cannot hear audio: nothing about voice, SFX or jingle quality was judged. Owner must watch once (final_watch gate)."
+  ]
+}
