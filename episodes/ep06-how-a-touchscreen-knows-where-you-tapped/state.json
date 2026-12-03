@@ -3,13 +3,13 @@
   "topic": "how a touchscreen knows where you tapped",
   "target_minutes": 10.0,
   "created": "2026-12-03T13:13:53+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -88,7 +88,19 @@
     {
       "t": "2026-12-03T13:41:27+00:00",
       "msg": "generate_voice: 36 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.9, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-03T13:43:11+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-03T13:43:11+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-03T13:43:16+00:00",
+      "msg": "step voice_check -> running"
     }
   ],
-  "updated": "2026-12-03T13:41:27+00:00"
+  "updated": "2026-12-03T13:43:16+00:00"
 }
