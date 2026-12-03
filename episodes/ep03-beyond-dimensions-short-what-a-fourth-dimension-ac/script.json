@@ -28,8 +28,8 @@
     {
       "id": "p004",
       "chapter": "Spacetime",
-      "text": "Time is the fourth number. Even standing still, you keep moving through it, and moving fast slows your clock slightly. GPS satellite clocks are corrected for that.",
-      "tts_text": "Time is the fourth number. Even standing still, you keep moving through it, and moving fast slows your clock slightly. GPS satellite clocks are corrected for that.",
+      "text": "Time is the fourth number. Even standing still, you keep moving through it, and speed slows your clock slightly. GPS clocks are corrected for speed and for gravity.",
+      "tts_text": "Time is the fourth number. Even standing still, you keep moving through it, and speed slows your clock slightly. GPS clocks are corrected for speed and for gravity.",
       "visual": "A glowing clock face slides in and fuses onto the three axes as a fourth axis, counter \"four\" lighting up. A small satellite icon orbits with a tiny clock ticking, then a soft pulse labelled \"spacetime\". Bottom area clear.",
       "pause_after": 1.4
     },
@@ -42,6 +42,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 129,
+  "word_count": 130,
   "estimated_minutes": 0.9
 }

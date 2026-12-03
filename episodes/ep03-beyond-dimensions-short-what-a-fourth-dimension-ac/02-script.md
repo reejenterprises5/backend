@@ -1,7 +1,7 @@
 # The 4th Dimension Isn't What You Think
 
 ## The Hook
-You've used a map your whole life, but what is a fourth dimension? Most people think it's a hidden parallel world, but it's not.
+You've used a map your whole life, but have you ever wondered what a fourth dimension really is? Most people think it's some hidden parallel world, but the reality is completely different.
 Visual: Dark starfield with a faint grid. A glowing dot fades in at the centre with large text "4th dimension?" in the first three seconds, then the words "hidden parallel world?" flicker and crack. Bottom area clear for captions.
 
 ## Numbers Place a Dot
@@ -13,7 +13,7 @@ Tell a friend, meet me at fifth and Main, third floor, and they arrive to find n
 Visual: A glowing marker pins the dot at a spot on the 3D axes, then blinks out and in, flickering empty. A large question mark pulses where the missing number should be. Bottom area clear.
 
 ## Spacetime
-Time is the fourth number. Even standing still, you keep moving through it, and speed slows your clock slightly. GPS clocks lose a little to speed, gain more from weaker gravity, and are corrected for both.
+Time is the fourth number. Even standing still, you keep moving through it, and speed slows your clock slightly. GPS clocks are corrected for speed and for gravity.
 Visual: A glowing clock face slides in and fuses onto the three axes as a fourth axis, counter "four" lighting up. A small satellite icon orbits with a tiny clock ticking, then a soft pulse labelled "spacetime". Bottom area clear.
 
 ## The Payoff
