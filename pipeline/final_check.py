@@ -34,6 +34,9 @@ def main():
     final = ep / "final"
     timing = load_json(ep / "work" / "timing.json")
     script = load_script(ep)
+    asm = load_json(ep / "work" / "assembly.json", {})  # intro/outro lengths written by assemble.py
+    intro, outro = asm.get("intro", 0.0), asm.get("outro", 0.0)
+    expect = timing["total"] + intro + outro
     checks, ok = [], True
 
     def check(name, passed, detail=""):
@@ -50,13 +53,14 @@ def main():
             continue
         v, au = stream_duration(p, "v"), stream_duration(p, "a")
         check(f"{f}: video/audio length match", v and au and abs(v - au) < 0.15, f"video {v:.2f}s audio {au:.2f}s")
-        check(f"{f}: length matches plan", v and abs(v - timing["total"]) < 0.5, f"{v:.2f}s vs plan {timing['total']:.2f}s")
+        check(f"{f}: length matches plan", v and abs(v - expect) < 0.5,
+              f"{v:.2f}s vs plan {expect:.2f}s" + (f" (incl. intro {intro:.1f}s, outro {outro:.1f}s)" if intro or outro else ""))
     srt = (final / "captions.srt").read_text() if (final / "captions.srt").exists() else ""
     ends = re.findall(r"--> (\d+):(\d+):(\d+),(\d+)", srt)
     if ends:
         h, m, s, ms = map(int, ends[-1])
         last = h * 3600 + m * 60 + s + ms / 1000
-        check("captions end inside video", last <= timing["total"] + 0.1, f"last cue {last:.1f}s")
+        check("captions end inside video", last <= timing["total"] + intro + 0.1, f"last cue {last:.1f}s")
     chap = (final / "chapters.txt").read_text().splitlines() if (final / "chapters.txt").exists() else []
     check("chapters start at 0:00", bool(chap) and chap[0].startswith("0:00"))
     check("at least 3 chapters", len(chap) >= 3, f"{len(chap)} chapters")
@@ -74,7 +78,7 @@ def main():
     tiles = []
     for i in picks:
         seg = segs[i]
-        t = seg["speech_start"] + seg["speech"] * 0.6
+        t = intro + seg["speech_start"] + seg["speech"] * 0.6
         png = out / f"{seg['id']}.png"
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", final / "episode.mp4", "-frames:v", "1", png])
         im = Image.open(png).resize((960, 540))

@@ -161,6 +161,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--skip-burn", action="store_true")
+    ap.add_argument("--intro", nargs="?", const=str(CHANNEL / "intro.mp4"), help="intro clip (default channel/intro.mp4)")
+    ap.add_argument("--outro", nargs="?", const=str(CHANNEL / "outro.mp4"), help="outro clip (default channel/outro.mp4)")
+    ap.add_argument("--no-sfx", action="store_true", help="ignore sfx cues in scenes.json")
     a = ap.parse_args()
     ep = episode_dir(a.episode)
     script = load_script(ep)
@@ -172,25 +175,53 @@ def main():
     missing = [f.name for f in scene_files if not f.exists()]
     if missing:
         sys.exit(f"missing scene renders: {missing[:10]}")
+    for opt, path in (("--intro", a.intro), ("--outro", a.outro)):
+        if path and not Path(path).exists():
+            sys.exit(f"{opt}: {path} not found (make it with pipeline/make_intro_outro.py)")
 
-    # 1. narration with the pauses baked in
+    # 1. narration with the pauses baked in (+ sound effects ducked under the voice)
+    cues, skipped = ([], []) if a.no_sfx else collect_sfx(ep, script, timing, load_json(ep / "scenes.json", {}))
+    for m in skipped:
+        print("WARN sfx skipped:", m)
+    if cues:
+        print(f"mixing {len(cues)} sound effects")
     narration = renders / "narration.wav"
-    build_narration(ep, timing, narration)
+    build_narration(ep, timing, narration, cues)
+
+    # 1b. optional intro / outro: picture re-encoded to the scenes' format, audio laid around the narration
+    intro = outro = None
+    pics_before, pics_after = [], []
+    audio = [None, None]
+    if a.intro:
+        pic, d_in, audio[0] = prepare_clip(Path(a.intro), MAX_INTRO, renders, "intro")
+        pics_before, intro = [pic], d_in
+    if a.outro:
+        pic, d_out, audio[1] = prepare_clip(Path(a.outro), MAX_OUTRO, renders, "outro")
+        pics_after, outro = [pic], d_out
+    off = intro or 0.0
+    if intro or outro:
+        full = renders / "narration-full.wav"
+        nar = read_pcm(narration)
+        parts = [x for x in (audio[0], nar, audio[1]) if x is not None]
+        write_wav(full, np.concatenate(parts))
+        narration = full
 
     # 2. picture: concat scenes (all same codec/size/fps -> stream copy)
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as lst:
-        for f in scene_files:
+        for f in [*pics_before, *scene_files, *pics_after]:
             lst.write(f"file '{f}'\n")
     picture = renders / "picture.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst.name, "-c", "copy", picture])
     Path(lst.name).unlink()
+    save_json(ep / "work" / "assembly.json", {"intro": intro or 0.0, "outro": outro or 0.0, "sfx_cues": len(cues),
+                                              "sfx_skipped": skipped})
 
-    # 3. captions
+    # 3. captions (shifted by the intro length)
     by_id = {p["id"]: p for p in script["paragraphs"]}
     n, lines = 1, []
     for seg in timing["segments"]:
         for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"]):
-            lines += [str(n), f"{srt_ts(s)} --> {srt_ts(e)}", txt, ""]
+            lines += [str(n), f"{srt_ts(s + off)} --> {srt_ts(e + off)}", txt, ""]
             n += 1
     srt = final / "captions.srt"
     srt.write_text("\n".join(lines))
@@ -217,7 +248,7 @@ def main():
     for c1, c2 in zip(ch, ch[1:]):
         if c2["start"] - c1["start"] < 10:
             warn.append(f"chapter '{c1['title']}' is shorter than 10 s (YouTube minimum)")
-    (final / "chapters.txt").write_text("\n".join(f"{fmt_ts(0 if i == 0 else c['start'])} {c['title']}"
+    (final / "chapters.txt").write_text("\n".join(f"{fmt_ts(0 if i == 0 else c['start'] + off)} {c['title']}"
                                                   for i, c in enumerate(ch)) + "\n")
     shutil.copy(ep / "02-script.md", final / "script.md")
     for w in warn:
