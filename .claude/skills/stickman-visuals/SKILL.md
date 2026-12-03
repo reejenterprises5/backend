@@ -41,6 +41,27 @@ said.
 | path | points [[x,y],...] drawn progressively (wires, paths, graphs) |
 | image | path, x, y, w (use sparingly; must match the style) |
 
+### Motion: the `move` tween (any element)
+Add `"move"` to make an element travel from where it is drawn to other positions:
+`{"to": [x,y]}` or `{"via": [[x,y],...]}` (waypoints, absolute positions of the element's
+anchor: x,y; box = top-left; arrow = `from`; path = first point), `"at"` (when it starts; same
+time formats as `at`; default = right after the draw-in), `"dur"` (seconds, default 1.0),
+`"ease"` (`inout` default, `linear`, `out`), `"smooth": true` (round the corners, good for
+hops/arcs), `"r_to"` (spark/circle radius at the end, e.g. Pip shrinking).
+```json
+{"type": "spark", "x": 200, "y": 460, "r": 60, "at": 0.2,
+ "move": {"via": [[900,460],[1000,380],[1100,460],[1700,460]], "at": "word:3", "dur": 3, "smooth": true, "r_to": 30}}
+```
+The element keeps its look and shifts as a whole. `--check` tests the whole path (union of the boxes at the
+start and every waypoint) against the frame edge and subtitle box, and flags a move that ends after the scene;
+use `allow_overlap` on a moving label/text if the union box makes a false overlap warning. Moving scenes render
+every frame (slower), so only move what matters. Keep a still moment so the narration lines up.
+Elements without `move` render exactly as before.
+
+### Sound effects (scene key `sfx`, not an element)
+`"sfx": ["pop", {"cue": "boop", "at": "word:9", "gain": -3}]` next to `"elements"`; mixed by `assemble.py`.
+Names, levels and ducking: `channel/sfx/README.md`. Unknown names are skipped. Claude cannot hear them.
+
 **Style rules:** off-white background, black ink, orange ONLY for the spark /
 the one key idea; <= 3 labels on screen; big empty space; one new visual beat
 every 5-8 s (split long paragraphs into several timed elements); keep a

@@ -20,6 +20,17 @@ What it does:
 4. `final/episode-no-subs.mp4` (clean version) and `final/episode.mp4` (subtitles burned in).
 5. `final/chapters.txt` (starts at 0:00) and `final/script.md`.
 
+Options (all off by default; existing behaviour is unchanged without them):
+- Sound effects: `sfx` cues in `scenes.json` are mixed automatically (ducked under the voice, loudness
+  still -14 LUFS). Skipped cues are printed as `WARN sfx skipped`. `--no-sfx` turns them off.
+  Library and format: `channel/sfx/README.md` (`python3 pipeline/make_sfx.py` regenerates it).
+- Intro/outro: `assemble.py EP --intro --outro` (defaults `channel/intro.mp4` <= 6 s and `channel/outro.mp4`
+  <= 15 s with end-screen space; or `--intro PATH`). Make/replace them with
+  `pipeline/heavy.sh python3 pipeline/make_intro_outro.py [--name ... --tagline ...]` (name in
+  `channel/brand.json`). Captions and chapters are shifted by the intro length (first chapter stays 0:00),
+  the no-subs file has the same intro/outro, and `work/assembly.json` tells `final_check.py` the new length.
+  The owner decides whether an intro is used (it costs retention); the outro end screen is set up in YouTube Studio.
+
 Warnings to act on:
 - "chapter shorter than 10 s" -> YouTube ignores chapters; tell the manager
   (merge chapters in the script, or drop that chapter heading).

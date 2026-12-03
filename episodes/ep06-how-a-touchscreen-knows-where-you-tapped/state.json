@@ -84,7 +84,11 @@
     {
       "t": "2026-12-03T13:36:05+00:00",
       "msg": "Owner chose Kokoro am_adam for Ep6 only (speed 0.9). Retakes MUST use: --voice am_adam --speed 0.9. Channel default stays af_heart 0.85. Earlier af_heart lines discarded."
+    },
+    {
+      "t": "2026-12-03T13:41:27+00:00",
+      "msg": "generate_voice: 36 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.9, 'lang': 'en-us'}"
     }
   ],
-  "updated": "2026-12-03T13:36:05+00:00"
+  "updated": "2026-12-03T13:41:27+00:00"
 }
