@@ -44,8 +44,8 @@
     {
       "id": "p006",
       "chapter": "The old way: pressing",
-      "text": "Let's start with the screen you might expect. Old touchscreens, called resistive screens, were basically a sandwich. Two flexible layers sat a hair apart, and when you pressed hard enough, they touched, and the screen knew where.",
-      "tts_text": "Let's start with the screen you might expect. Old touchscreens, called resistive screens, were basically a sandwich. Two flexible layers sat a hair apart, and when you pressed hard enough, they touched, and the screen knew where.",
+      "text": "Let's start with the screen you might expect. Old touchscreens, called resistive screens, were basically a sandwich. Two thin layers sat a hair apart, and when you pressed hard enough, they touched, and the screen knew where.",
+      "tts_text": "Let's start with the screen you might expect. Old touchscreens, called resistive screens, were basically a sandwich. Two thin layers sat a hair apart, and when you pressed hard enough, they touched, and the screen knew where.",
       "visual": "Beat 1: a side view of two thin layers with a gap, drawn like a sandwich. Beat 2: a stickman finger presses down and the top layer dips until it touches the bottom one. Beat 3: an orange dot lights at the contact point. ANIMATE: the top layer visibly squishes down under the finger and springs back. SFX: a soft squelch as the layers press together.",
       "pause_after": 0.35
     },
@@ -68,8 +68,8 @@
     {
       "id": "p009",
       "chapter": "The old way: pressing",
-      "text": "So that's what your phone does now, right? Pressing layers together? No. Your phone feels nothing like that. In fact, your phone has no idea how hard you pressed at all.",
-      "tts_text": "So that's what your phone does now, right? Pressing layers together? No. Your phone feels nothing like that. In fact, your phone has no idea how hard you pressed at all.",
+      "text": "So that's what your phone does now, right? Pressing layers together? No. Your phone feels nothing like that. In fact, for finding your finger, your phone has no idea how hard you pressed at all.",
+      "tts_text": "So that's what your phone does now, right? Pressing layers together? No. Your phone feels nothing like that. In fact, for finding your finger, your phone has no idea how hard you pressed at all.",
       "visual": "Beat 1: the sandwich is drawn on a modern phone, then a big black cross strikes through it. Beat 2: the phone screen shows a tiny \"nope\" speech bubble. Beat 3: a stickman presses harder, then softer, and the dot under his finger stays exactly the same size. SFX: a short record-style scratch as the cross lands.",
       "pause_after": 1.4
     },
@@ -290,6 +290,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 1457,
+  "word_count": 1461,
   "estimated_minutes": 9.7
 }

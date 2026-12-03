@@ -21,7 +21,7 @@ Here's the plan. First, we'll look at how old screens really did use pressure. T
 Visual: Beat 1: a three-stop signpost drawn in ink: "old", "glass", "finger". Beat 2: Pip hops from sign to sign with its backpack. Beat 3: the Chip peeks in from the edge of the frame with his clipboard. SFX: a light footstep patter as Pip hops.
 
 ## The old way: pressing
-Let's start with the screen you might expect. Old touchscreens, called resistive screens, were basically a sandwich. Two flexible layers sat a hair apart, and when you pressed hard enough, they touched, and the screen knew where.
+Let's start with the screen you might expect. Old touchscreens, called resistive screens, were basically a sandwich. Two thin layers sat a hair apart, and when you pressed hard enough, they touched, and the screen knew where.
 Visual: Beat 1: a side view of two thin layers with a gap, drawn like a sandwich. Beat 2: a stickman finger presses down and the top layer dips until it touches the bottom one. Beat 3: an orange dot lights at the contact point. ANIMATE: the top layer visibly squishes down under the finger and springs back. SFX: a soft squelch as the layers press together.
 
 That kind of screen really does work with gloves, and with pens, and with a sausage too. But you have to press firmly, the picture looks a little dull, and it feels a bit like poking a wet sponge. The screen wobbles politely, and you wonder if you've broken it.
@@ -30,7 +30,7 @@ Visual: Beat 1: a stickman in thick gloves presses and the old screen works, wit
 Those extra layers also sit between you and the picture, so the screen looks a little dimmer and softer than bare glass. That's one big reason phones moved on. Resistive touch hasn't vanished, though. You can still find it in some older devices, and in cheap kiosks and machines.
 Visual: Beat 1: the sandwich layers drawn over a bright picture, which dims behind them. Beat 2: a dusty old kiosk and an old handheld device sketched side by side. Beat 3: a small label "still around, just older". SFX: a soft dull thud when the picture dims.
 
-So that's what your phone does now, right? Pressing layers together? No. Your phone feels nothing like that. In fact, your phone has no idea how hard you pressed at all.
+So that's what your phone does now, right? Pressing layers together? No. Your phone feels nothing like that. In fact, for finding your finger, your phone has no idea how hard you pressed at all.
 Visual: Beat 1: the sandwich is drawn on a modern phone, then a big black cross strikes through it. Beat 2: the phone screen shows a tiny "nope" speech bubble. Beat 3: a stickman presses harder, then softer, and the dot under his finger stays exactly the same size. SFX: a short record-style scratch as the cross lands.
 
 ## Glass with a secret grid

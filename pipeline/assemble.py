@@ -8,6 +8,12 @@ Outputs in final/:
     chapters.txt          chapter timestamps for the description
     script.md             the approved script (kept with the final version)
 
+Optional (all off unless asked for / present):
+    --intro [PATH]   prepend an intro clip (default channel/intro.mp4, <= 6 s)
+    --outro [PATH]   append an outro clip (default channel/outro.mp4, <= 15 s)
+    --no-sfx         ignore the "sfx" cues in scenes.json (see channel/sfx/README.md)
+Captions and chapters are shifted by the intro length; the no-subs file has the same intro/outro.
+
 HEAVY JOB: run through pipeline/heavy.sh.
 """
 import argparse
@@ -20,9 +26,15 @@ from pathlib import Path
 
 import numpy as np
 
-from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, srt_ts, voice_path
+from common import (CHANNEL, VIDEO, episode_dir, fmt_ts, load_json, load_script, log_event, run, save_json, srt_ts,
+                    stream_duration, voice_path)
+from render_scenes import resolve_time
 
 SR = 48000
+SFX_DIR = CHANNEL / "sfx"
+SFX_LEVEL_DB = -9.0    # SFX loudness (RMS) relative to the voice's speaking level
+DUCK_DEPTH = 0.5       # while the voice speaks, SFX are turned down by this fraction (0.5 = -6 dB)
+MAX_INTRO, MAX_OUTRO = 6.0, 15.0
 
 
 def read_pcm(path: Path) -> np.ndarray:
@@ -31,7 +43,64 @@ def read_pcm(path: Path) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.int16)
 
 
-def build_narration(ep, timing, out: Path):
+def write_wav(path: Path, pcm: np.ndarray):
+    import wave
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.astype(np.int16).tobytes())
+
+
+def collect_sfx(ep, script, timing, scenes):
+    """Resolve scenes.json "sfx" cues to (absolute seconds, file, gain_db, duck). Missing files are skipped."""
+    words = {p["id"]: len(p["tts_text"].split()) for p in script["paragraphs"]}
+    cues, skipped = [], []
+    for seg in timing["segments"]:
+        for c in (scenes.get(seg["id"]) or {}).get("sfx", []):
+            c = {"cue": c} if isinstance(c, str) else dict(c)
+            name = c.get("cue") or c.get("name") or ""
+            f = SFX_DIR / (name if name.endswith(".wav") else f"{name}.wav")
+            try:
+                t = seg["start"] + resolve_time(c.get("at"), seg, words[seg["id"]])
+            except (ValueError, TypeError):
+                skipped.append(f"{seg['id']}: bad time {c.get('at')!r} for {name!r}")
+                continue
+            if not name or not f.exists():
+                skipped.append(f"{seg['id']}: unknown sound {name!r} (not in {SFX_DIR})")
+            elif t >= timing["total"]:
+                skipped.append(f"{seg['id']}: {name!r} at {t:.1f}s is after the end")
+            else:
+                cues.append((t, f, float(c.get("gain", 0)), bool(c.get("duck", True))))
+    return cues, skipped
+
+
+def mix_sfx(voice: np.ndarray, cues) -> np.ndarray:
+    """Add SFX under the voice: level set relative to the speech, turned down while the voice speaks."""
+    v = voice.astype(np.float64) / 32768
+    win = int(0.02 * SR)
+    env = np.sqrt(np.convolve(v ** 2, np.ones(win) / win, "same"))
+    ref = np.percentile(env, 90)
+    active = env > 0.15 * ref if ref > 0 else np.zeros(len(v), bool)
+    v_rms = float(np.sqrt(np.mean(v[active] ** 2))) if active.any() else 0.1
+    v_peak = float(np.percentile(np.abs(v), 99.9)) or 0.3
+    k = int(0.25 * SR)  # duck: ~0.25 s smoothing so the effects fade under the voice instead of chopping
+    duck = 1 - DUCK_DEPTH * np.clip(np.convolve(active.astype(float), np.hanning(k) / np.hanning(k).sum(), "same"), 0, 1)
+    wet, dry = np.zeros(len(v)), np.zeros(len(v))
+    for t, f, gain, do_duck in cues:
+        x = read_pcm(f).astype(np.float64) / 32768
+        loud = np.abs(x) > 0.1 * np.abs(x).max()
+        rms = float(np.sqrt(np.mean(x[loud] ** 2))) or 1.0
+        scale = v_rms * 10 ** ((SFX_LEVEL_DB + gain) / 20) / rms
+        scale = min(scale, v_peak * 0.8 / np.abs(x).max())  # never louder than the voice's peaks
+        s0 = int(round(t * SR))
+        seg = (x * scale)[: max(0, len(v) - s0)]
+        (wet if do_duck else dry)[s0:s0 + len(seg)] += seg
+    out = v + wet * duck + dry
+    return np.clip(out * 32768, -32768, 32767).astype(np.int16)
+
+
+def build_narration(ep, timing, out: Path, cues=()):
     total = int(round(timing["total"] * SR)) + SR
     track = np.zeros(total, dtype=np.int32)
     for seg in timing["segments"]:
@@ -39,11 +108,31 @@ def build_narration(ep, timing, out: Path):
         s = int(round(seg["speech_start"] * SR))
         track[s:s + len(pcm)] += pcm[: max(0, total - s)]
     track = np.clip(track, -32768, 32767).astype(np.int16)[: int(round(timing["total"] * SR))]
+    if cues:
+        track = mix_sfx(track, cues)
     raw = out.with_suffix(".raw")
     raw.write_bytes(track.tobytes())
     run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", SR, "-ac", 1, "-i", raw,
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", SR, out])
     raw.unlink()
+
+
+def prepare_clip(path: Path, limit: float, renders: Path, tag: str):
+    """Check an intro/outro clip and re-encode its picture to the scenes' exact format (stream-copy concat).
+    Returns (picture_path, duration_s, audio_pcm_int16 of the same length)."""
+    d = stream_duration(path, "v")
+    if not d:
+        sys.exit(f"{tag}: {path} has no video stream")
+    if d > limit + 0.05:
+        sys.exit(f"{tag}: {path.name} is {d:.1f}s, limit is {limit:.0f}s")
+    n = max(1, round(d * VIDEO["fps"]))
+    pic = renders / f"{tag}.mp4"
+    run(["ffmpeg", "-y", "-v", "error", "-i", path, "-an", "-vf", f"scale={VIDEO['width']}:{VIDEO['height']},fps={VIDEO['fps']}",
+         "-frames:v", n, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "4", pic])
+    length = int(round(n / VIDEO["fps"] * SR))
+    pcm = read_pcm(path) if stream_duration(path, "a") else np.zeros(0, np.int16)
+    pcm = np.pad(pcm[:length], (0, max(0, length - len(pcm))))
+    return pic, n / VIDEO["fps"], pcm
 
 
 def cues_for(text: str, start: float, dur: float, max_chars=84):
