@@ -242,3 +242,101 @@ def draw_image(cv: Canvas, el: dict, p: float, t: float):
 DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
         "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image}
 CONTINUOUS = {"spark"}  # always animating
+
+
+# ---------- move tween (optional "move" key on any element) ----------
+# "move": {"via": [[x,y],...] | "to": [x,y], "at": <time>, "dur": 1.0, "ease": "inout"|"linear"|"out",
+#          "smooth": false, "r_to": <spark/circle radius at the end>}
+# Waypoints are ABSOLUTE positions for the element's anchor (x,y; box: top-left; arrow: "from";
+# path: first point). The anchor starts at its own position and visits each waypoint at constant speed
+# (eased overall); the rest of the element is shifted by the same offset. "smooth" rounds the corners
+# (Catmull-Rom), handy for hops.
+def move_waypoints(el: dict) -> list[tuple[float, float]]:
+    m = el["move"]
+    wps = [tuple(w) for w in (m.get("via") or [m["to"]])]
+    return [anchor(el)] + wps
+
+
+def anchor(el: dict) -> tuple[float, float]:
+    if "x" in el:
+        return float(el["x"]), float(el["y"])
+    if "xy" in el:
+        return float(el["xy"][0]), float(el["xy"][1])
+    if "from" in el:
+        return float(el["from"][0]), float(el["from"][1])
+    if "points" in el:
+        return float(el["points"][0][0]), float(el["points"][0][1])
+    raise ValueError(f"element type {el.get('type')!r} cannot move")
+
+
+def _catmull(pts, u):
+    """Point at fraction u (0-1, by segment index) along a Catmull-Rom spline through pts."""
+    n = len(pts) - 1
+    s = min(u * n, n - 1e-9)
+    i = int(s)
+    f = s - i
+    p0, p1, p2, p3 = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, n)]
+    return tuple(0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * f + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * f * f
+                        + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * f ** 3) for k in (0, 1))
+
+
+def _eased(m: dict, u: float) -> float:
+    u = max(0.0, min(1.0, u))
+    mode = m.get("ease", "inout")
+    if mode == "inout":
+        return u * u * (3 - 2 * u)
+    if mode == "out":
+        return ease(u)
+    return u
+
+
+def move_position(el: dict, u: float) -> tuple[float, float]:
+    """Anchor position at raw progress u (0-1)."""
+    m = el["move"]
+    u = _eased(m, u)
+    pts = move_waypoints(el)
+    if m.get("smooth"):
+        return _catmull(pts, u)
+    lens = [math.dist(a, b) for a, b in zip(pts, pts[1:])]
+    total = sum(lens)
+    if total == 0:
+        return pts[0]
+    left = u * total
+    for (a, b), L in zip(zip(pts, pts[1:]), lens):
+        if left <= L or (a, b) == (pts[-2], pts[-1]):
+            f = left / L if L else 1.0
+            return a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+        left -= L
+    return pts[-1]
+
+
+def moved(el: dict, u: float) -> dict:
+    """Copy of el at move progress u, shifted and (for spark/circle) resized. Without "move": el itself."""
+    if "move" not in el:
+        return el
+    ax, ay = anchor(el)
+    px, py = move_position(el, u)
+    e = shifted(el, px - ax, py - ay)
+    r_to = el["move"].get("r_to")
+    if r_to is not None and e.get("type") in ("spark", "circle"):
+        r0 = el.get("r", 40)
+        e["r"] = r0 + (r_to - r0) * _eased(el["move"], u)
+    return e
+
+
+def shifted(el: dict, dx: float, dy: float) -> dict:
+    """Copy of el with all its coordinates shifted."""
+    e = dict(el)
+    if "x" in e:
+        e["x"], e["y"] = e["x"] + dx, e["y"] + dy
+    if "xy" in e:
+        x0, y0, x1, y1 = e["xy"]
+        e["xy"] = [x0 + dx, y0 + dy, x1 + dx, y1 + dy]
+    if "from" in e:
+        e["from"] = [e["from"][0] + dx, e["from"][1] + dy]
+        e["to"] = [e["to"][0] + dx, e["to"][1] + dy]
+    elif "to" in e and e.get("type") == "label":
+        e["to"] = [e["to"][0] + dx, e["to"][1] + dy]
+    if "points" in e:
+        e["points"] = [[x + dx, y + dy] for x, y in e["points"]]
+    return e

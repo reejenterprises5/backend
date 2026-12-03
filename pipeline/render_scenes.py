@@ -30,7 +30,7 @@ import sys
 from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
-from stickman import CONTINUOUS, DRAW, H, W, Canvas, text_bbox
+from stickman import CONTINUOUS, DRAW, H, W, Canvas, anchor, move_waypoints, moved, shifted, text_bbox
 
 FPS = VIDEO["fps"]
 # Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
@@ -54,7 +54,42 @@ def resolve_time(v, seg, words: int) -> float:
     return off + float(v)
 
 
+def move_times(el, seg, words):
+    """(start, end) seconds from segment start of an element's move tween."""
+    m = el["move"]
+    a0 = resolve_time(el.get("at"), seg, words)
+    start = resolve_time(m["at"], seg, words) if m.get("at") is not None else a0 + el.get("dur", 0.5)
+    return start, start + m.get("dur", 1.0)
+
+
 def element_bbox(el):
+    """Bounding box; for a moving element the union of the boxes along its waypoints."""
+    if "move" in el:
+        ax, ay = anchor(el)
+        boxes = []
+        for wx, wy in move_waypoints(el):
+            e = shifted(el, wx - ax, wy - ay)
+            e["r"] = max(el.get("r", 40), el["move"].get("r_to") or 0) if e["type"] in ("spark", "circle") else e.get("r")
+            if e.get("r") is None:
+                e.pop("r", None)
+            boxes.append(_bbox(e))
+        boxes = [b for b in boxes if b]
+        if not boxes:
+            return None
+        u = _union(boxes)
+        return _grow(u, 30) if el["move"].get("smooth") else u  # a spline can overshoot its waypoints
+    return _bbox(el)
+
+
+def _union(bs):
+    return (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs))
+
+
+def _grow(b, g):
+    return (b[0] - g, b[1] - g, b[2] + g, b[3] + g)
+
+
+def _bbox(el):
     t = el["type"]
     if t in ("text", "label"):
         return text_bbox(el["text"], el["x"], el["y"], el.get("size", 64 if t == "text" else 44))
@@ -91,6 +126,14 @@ def check_scene(pid, els, seg, words):
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} reaches into the subtitle area {tuple(round(v) for v in bb)}")
         if a0 >= seg["duration"]:
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} appears after the scene ends")
+        if "move" in el:
+            try:
+                ms, me = move_times(el, seg, words)
+                if me > seg["duration"] + 0.05:
+                    issues.append(f"{pid}: move of {el['type']} {el.get('text', '')!r} ends after the scene ends "
+                                  f"({me:.1f}s > {seg['duration']:.1f}s)")
+            except (KeyError, ValueError, TypeError) as e:
+                issues.append(f"{pid}: bad move on {el['type']}: {e!r}")
     for (e1, b1, s1, t1), (e2, b2, s2, t2) in itertools.combinations(timed, 2):
         if s1 >= t2 or s2 >= t1:
             continue  # never on screen together
@@ -111,6 +154,9 @@ def inside(a, b):
     return a[0] >= b[0] and a[1] >= b[1] and a[2] <= b[2] and a[3] <= b[3]
 
 
+_FINISHED = {}  # id(original element) -> (original, element at end of its move); keeps the original alive
+
+
 def frame_state(els, t, seg, words):
     state = []
     anim = False
@@ -123,6 +169,15 @@ def frame_state(els, t, seg, words):
         p = min(1.0, (t - a0) / el.get("dur", 0.5))
         if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk":
             anim = True
+        if "move" in el:
+            ms, me = move_times(el, seg, words)
+            if t <= ms:
+                pass                       # not started: the element itself (stable identity -> frame cache)
+            elif t >= me:
+                el = _FINISHED.setdefault(id(el), (el, moved(el, 1.0)))[1]
+            else:
+                anim = True
+                el = moved(el, (t - ms) / (me - ms))
         state.append((el, p))
     return state, anim
 
