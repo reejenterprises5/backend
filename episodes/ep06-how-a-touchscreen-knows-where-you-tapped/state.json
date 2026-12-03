@@ -3,14 +3,14 @@
   "topic": "how a touchscreen knows where you tapped",
   "target_minutes": 10.0,
   "created": "2026-12-03T13:13:53+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-03T13:31:57+00:00",
       "note": "Owner: 'Go ahead' - recommended defaults (keep Pip/crowd/stylus wording); SFX trim and real next-episode teaser still open"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-03T20:46:18+00:00",
+      "note": "Owner: Approved (am_adam 0.9, Ep6 only)"
+    },
     "final_watch": null
   },
   "log": [
@@ -108,7 +111,15 @@
     {
       "t": "2026-12-03T13:46:13+00:00",
       "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-03T20:46:18+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-03T20:46:18+00:00",
+      "msg": "step visuals -> running"
     }
   ],
-  "updated": "2026-12-03T13:46:13+00:00"
+  "updated": "2026-12-03T20:46:18+00:00"
 }
