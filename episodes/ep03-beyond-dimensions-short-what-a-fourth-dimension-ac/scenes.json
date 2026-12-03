@@ -1,0 +1,23 @@
+{
+ "_renderer": "pipeline/cosmic_short.py (1080x1920 cosmic; scenes are coded per paragraph id; not used by render_scenes.py)",
+ "p001": {
+  "renderer": "cosmic_short",
+  "visual": "Dark starfield with a faint grid. A glowing dot fades in at the centre with large text \"4th dimension?\" in the first three seconds, then the words \"hidden parallel world?\" flicker and crack. Bottom area clear for captions."
+ },
+ "p002": {
+  "renderer": "cosmic_short",
+  "visual": "The dot sits on a glowing line, then a second neon axis grows and a flat map grid appears, then a third axis rises into depth. Large counters \"one\", \"two\", \"three\" light up beside each new axis. Bottom area clear."
+ },
+ "p003": {
+  "renderer": "cosmic_short",
+  "visual": "A glowing marker pins the dot at a spot on the 3D axes, then blinks out and in, flickering empty. A large question mark pulses where the missing number should be. Bottom area clear."
+ },
+ "p004": {
+  "renderer": "cosmic_short",
+  "visual": "A glowing clock face slides in and fuses onto the three axes as a fourth axis, counter \"four\" lighting up. A small satellite icon orbits with a tiny clock ticking, then a soft pulse labelled \"spacetime\". Bottom area clear."
+ },
+ "p005": {
+  "renderer": "cosmic_short",
+  "visual": "Four glowing numbers line up above the dot, which pulses softly in the centre of the starfield. The final line holds on screen as the pulse repeats. Bottom area clear."
+ }
+}

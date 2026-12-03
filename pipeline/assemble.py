@@ -46,7 +46,7 @@ def build_narration(ep, timing, out: Path):
     raw.unlink()
 
 
-def cues_for(text: str, start: float, dur: float, max_chars=84):
+def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42):
     words = text.split()
     chunks, cur = [], []
     for w in words:
@@ -60,7 +60,7 @@ def cues_for(text: str, start: float, dur: float, max_chars=84):
     for c in chunks:
         d = dur * len(c) / total
         line = " ".join(c)
-        if len(line) > 42:  # break into two balanced lines
+        if len(line) > line_chars:  # break into two balanced lines
             mid = len(line) // 2
             cut = min((i for i, ch in enumerate(line) if ch == " "), key=lambda i: abs(i - mid))
             line = line[:cut] + "\n" + line[cut + 1:]
@@ -72,6 +72,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--skip-burn", action="store_true")
+    ap.add_argument("--vertical", action="store_true",
+                    help="9:16 short on a dark background: white captions in the lower third, shorter lines")
     a = ap.parse_args()
     ep = episode_dir(a.episode)
     script = load_script(ep)
@@ -100,7 +102,8 @@ def main():
     by_id = {p["id"]: p for p in script["paragraphs"]}
     n, lines = 1, []
     for seg in timing["segments"]:
-        for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"]):
+        for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"],
+                                       *((40, 22) if a.vertical else ())):
             lines += [str(n), f"{srt_ts(s)} --> {srt_ts(e)}", txt, ""]
             n += 1
     srt = final / "captions.srt"
@@ -115,6 +118,9 @@ def main():
     if not a.skip_burn:
         style = ("FontName=Inter,FontSize=13,Bold=1,PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7,"
                  "BorderStyle=1,Outline=2,Shadow=0,MarginV=22,Alignment=2")
+        if a.vertical:
+            style = ("FontName=Inter,FontSize=9,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00200A14,"
+                     "BorderStyle=1,Outline=2,Shadow=0,MarginV=45,Alignment=2")
         srt_esc = str(srt).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
         run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-vf", f"subtitles='{srt_esc}':force_style='{style}'",
              "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-threads", "4", "-c:a", "copy",
