@@ -1,0 +1,83 @@
+{
+  "checked": "2026-12-03T14:24:33+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 50.87s audio 50.97s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "50.87s vs plan 50.97s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 50.87s audio 50.97s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "50.87s vs plan 50.97s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 49.5s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "5 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-15.9 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Format verified manually: 1080x1920 vertical, 50.87 s (<=60 s, qualifies as Short). Audio 50.97 s, 0.10 s longer than video (AAC padding, harmless).",
+    "Loudness -15.9 LUFS (tool tolerance -16.5..-12.5 passes; ~2 dB under -14 target, acceptable; YouTube will not boost). True peak -1.2 dBFS (<= -1.0 OK).",
+    "captions.srt: 20 cues, 0.5-49.5 s, continuous across all 5 paragraphs, ends inside video; cue text matches script.",
+    "chapters.txt has 5 chapters, first at 0:00; some under 10 s, expected for a Short.",
+    "Frames p001-p005 (one per paragraph, at 60% of speech) match VISUAL notes and SAYS text: 4th dimension title+dot; line/map axes with one/two/three; 3D axes with fifth/Main/floor marker; clock fused as fourth axis with 'four'; four numbers 5/12/3/9:41 above dot.",
+    "Subtitles white with dark outline, readable, in lower third, not covering the drawing. p005 shows big glow caption plus small subtitle, no overlap.",
+    "Contact sheet tiles are squashed (vertical frames resized to 960x540 by final_check.py); individual p00N.png frames are correct. Tooling quirk only.",
+    "Claude cannot hear audio: voice quality/pronunciation and sync by ear not verified. Owner must watch once (final_watch gate)."
+  ]
+}
