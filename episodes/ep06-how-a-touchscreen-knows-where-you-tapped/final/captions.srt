@@ -1,0 +1,630 @@
+1
+00:00:00,500 --> 00:00:05,752
+Today on the channel, the strange case of
+a phone that obeys a sausage, and ignores
+
+2
+00:00:05,752 --> 00:00:06,409
+your gloves.
+
+3
+00:00:06,759 --> 00:00:11,568
+You've tapped a touchscreen your whole life,
+but have you ever wondered how it knows
+
+4
+00:00:11,568 --> 00:00:16,055
+exactly where your finger is? Most people
+think the screen feels the pressure of
+
+5
+00:00:16,055 --> 00:00:18,620
+your press, but the reality
+is completely different.
+
+6
+00:00:18,971 --> 00:00:22,377
+Here's a clue. Put on thick
+gloves and the phone ignores you.
+
+7
+00:00:22,377 --> 00:00:24,648
+Tap it with a sausage and it works.
+
+8
+00:00:24,648 --> 00:00:25,499
+Yes, a sausage.
+
+9
+00:00:25,849 --> 00:00:30,386
+Your phone has been ignoring Gerald the
+Glove for years, and Gerald takes it
+
+10
+00:00:30,386 --> 00:00:35,247
+personally. To find out why, we're going
+to follow one tiny packet of charge, a
+
+11
+00:00:35,247 --> 00:00:39,460
+little traveller named Pip, from one
+side of your screen to the other.
+
+12
+00:00:39,809 --> 00:00:44,581
+Here's the plan. First, we'll look at
+how old screens really did use pressure.
+
+13
+00:00:44,581 --> 00:00:50,035
+Then we'll slide under the glass of a modern
+phone, watch Pip make its journey, and
+
+14
+00:00:50,035 --> 00:00:52,421
+catch the moment your
+finger changes everything.
+
+15
+00:00:52,421 --> 00:00:55,148
+Along the way, we'll meet
+some suspicious characters.
+
+16
+00:00:56,548 --> 00:00:59,214
+Let's start with the
+screen you might expect.
+
+17
+00:00:59,214 --> 00:01:02,214
+Old touchscreens, called resistive
+screens, were basically a sandwich.
+
+18
+00:01:02,214 --> 00:01:07,213
+Two thin layers sat a hair apart, and when
+you pressed hard enough, they touched,
+
+19
+00:01:07,213 --> 00:01:08,879
+and the screen knew where.
+
+20
+00:01:09,229 --> 00:01:13,905
+That kind of screen really does work with
+gloves, and with pens, and with a sausage
+
+21
+00:01:13,905 --> 00:01:18,874
+too. But you have to press firmly, the
+picture looks a little dull, and it feels a
+
+22
+00:01:18,874 --> 00:01:23,257
+bit like poking a wet sponge. The screen
+wobbles politely, and you wonder if you've
+
+23
+00:01:23,257 --> 00:01:23,842
+broken it.
+
+24
+00:01:24,192 --> 00:01:29,312
+Those extra layers also sit between you
+and the picture, so the screen looks a
+
+25
+00:01:29,312 --> 00:01:31,701
+little dimmer and softer than bare glass.
+
+26
+00:01:31,701 --> 00:01:34,090
+That's one big reason phones moved on.
+
+27
+00:01:34,090 --> 00:01:35,797
+Resistive touch hasn't vanished, though.
+
+28
+00:01:35,797 --> 00:01:40,917
+You can still find it in some older
+devices, and in cheap kiosks and machines.
+
+29
+00:01:41,267 --> 00:01:43,822
+So that's what your phone does now, right?
+
+30
+00:01:43,822 --> 00:01:47,016
+Pressing layers together? No. Your
+phone feels nothing like that.
+
+31
+00:01:47,016 --> 00:01:52,127
+In fact, for finding your finger, your
+phone has no idea how hard you pressed at
+
+32
+00:01:52,127 --> 00:01:52,446
+all.
+
+33
+00:01:53,846 --> 00:01:55,772
+Here's what's really under your glass.
+
+34
+00:01:55,772 --> 00:02:00,586
+Thin, see-through wires, so fine you can't
+spot them, laid out in rows and columns,
+
+35
+00:02:00,586 --> 00:02:05,721
+like a net. Rows run one way, columns run
+the other, and they never quite touch.
+
+36
+00:02:05,721 --> 00:02:08,289
+Where they cross, there is a tiny gap.
+
+37
+00:02:08,639 --> 00:02:14,050
+Now meet our traveller. Think of Pip as a
+little packet of charge, the same kind of
+
+38
+00:02:14,050 --> 00:02:17,232
+stuff that moves inside a
+battery, only far, far smaller.
+
+39
+00:02:17,232 --> 00:02:21,370
+The screen sends Pip down a row
+wire, and Pip does something clever.
+
+40
+00:02:21,370 --> 00:02:24,234
+It hops across the gap to the column wire.
+
+41
+00:02:24,583 --> 00:02:28,877
+A gap too small to see, and Pip
+clears it without even a run-up.
+
+42
+00:02:28,877 --> 00:02:33,478
+That works because charge on one wire sets
+up an electric field that reaches across
+
+43
+00:02:33,478 --> 00:02:38,386
+to the next wire, so a little of the
+signal always arrives on the other side.
+
+44
+00:02:38,736 --> 00:02:43,344
+This is called projected capacitive touch,
+and it's what almost every modern phone
+
+45
+00:02:43,344 --> 00:02:49,369
+and tablet uses. The screen sends Pip down
+one row at a time, and checks the columns
+
+46
+00:02:49,369 --> 00:02:51,850
+each time. Row, check. Next row, check.
+
+47
+00:02:51,850 --> 00:02:54,331
+It's a very patient game of catch.
+
+48
+00:02:54,681 --> 00:02:58,319
+On the column wire waits a bored
+little accountant with a clipboard.
+
+49
+00:02:58,319 --> 00:03:02,866
+We'll call him the Chip, because that's
+the real name for the controller chip that
+
+50
+00:03:02,866 --> 00:03:07,716
+does this job. His whole job is to
+count how big Pip is when it arrives.
+
+51
+00:03:09,115 --> 00:03:11,195
+So what happens when your finger lands?
+
+52
+00:03:11,195 --> 00:03:15,356
+Your finger is a conductor, and the field
+around the crossing reaches into it.
+
+53
+00:03:15,356 --> 00:03:20,111
+Some of the field that would have reached
+the column now gets pulled away, into you.
+
+54
+00:03:20,111 --> 00:03:21,894
+So Pip arrives a little short.
+
+55
+00:03:22,244 --> 00:03:26,989
+Here's the neat part. The Chip doesn't
+need you to press, or even to be heavy.
+
+56
+00:03:26,989 --> 00:03:30,251
+He only needs Pip to arrive
+a little smaller than usual.
+
+57
+00:03:30,251 --> 00:03:34,995
+A feather-light tap and a big thump look
+identical to him, as long as your finger
+
+58
+00:03:34,995 --> 00:03:37,071
+gets close enough to disturb the field.
+
+59
+00:03:37,421 --> 00:03:39,416
+The Chip looks at his clipboard.
+
+60
+00:03:39,416 --> 00:03:41,079
+Ten. Ten. Ten. Nine. Interesting.
+
+61
+00:03:41,079 --> 00:03:45,070
+A dip at exactly one spot,
+and that spot is your finger.
+
+62
+00:03:45,070 --> 00:03:48,728
+He has just found you, and
+nobody pressed anything at all.
+
+63
+00:03:49,077 --> 00:03:53,941
+And the Chip never gets tired. He checks
+every crossing, row by row, again and
+
+64
+00:03:53,941 --> 00:03:56,211
+again, many times a second. Row one.
+
+65
+00:03:56,211 --> 00:04:01,724
+Row two. Row three. He has never taken a
+single coffee break, and he's not about to
+
+66
+00:04:01,724 --> 00:04:02,048
+start.
+
+67
+00:04:02,398 --> 00:04:07,198
+Your finger is bigger than a single crossing,
+so it makes dips at several crossings
+
+68
+00:04:07,198 --> 00:04:09,118
+nearby, some deep and some shallow.
+
+69
+00:04:09,118 --> 00:04:13,598
+By comparing them, the Chip can work
+out where you are between the wires.
+
+70
+00:04:13,598 --> 00:04:14,558
+Right, about, here.
+
+71
+00:04:14,908 --> 00:04:18,166
+Use three fingers, and you
+get three dips at once.
+
+72
+00:04:18,166 --> 00:04:21,423
+The Chip gets flustered for
+exactly one second, then copes.
+
+73
+00:04:21,423 --> 00:04:25,984
+That's why you can pinch to zoom, because
+the screen isn't feeling your fingers,
+
+74
+00:04:25,984 --> 00:04:26,961
+it's counting dips.
+
+75
+00:04:27,961 --> 00:04:31,566
+Because here's the twist. The screen
+never felt your touch at all.
+
+76
+00:04:32,567 --> 00:04:37,931
+It measures a tiny change in an electric
+field, and your finger only counts because
+
+77
+00:04:37,931 --> 00:04:40,792
+you're a conductor of
+electricity, mostly salty water.
+
+78
+00:04:40,792 --> 00:04:45,798
+Pressure doesn't matter. All the screen
+needs is something that can pull the field
+
+79
+00:04:45,798 --> 00:04:46,156
+away.
+
+80
+00:04:46,506 --> 00:04:51,586
+Now Gerald's moment. A thick glove is an
+insulator, and your finger sits too far
+
+81
+00:04:51,586 --> 00:04:53,957
+from the field to pull anything away.
+
+82
+00:04:53,957 --> 00:04:58,698
+Gerald can push with all his might, and
+nothing changes, because pushing was never
+
+83
+00:04:58,698 --> 00:05:00,730
+the point. Gerald pushed so hard.
+
+84
+00:05:00,730 --> 00:05:02,762
+It wasn't the screen being stubborn.
+
+85
+00:05:03,112 --> 00:05:06,604
+The field only reaches a
+short way out of the glass.
+
+86
+00:05:06,604 --> 00:05:11,684
+A thick glove keeps your finger too far away
+and, being an insulator, it doesn't let
+
+87
+00:05:11,684 --> 00:05:13,589
+the field flow into you anyway.
+
+88
+00:05:13,589 --> 00:05:16,764
+Thin gloves are a different
+story, and some can work.
+
+89
+00:05:16,764 --> 00:05:19,304
+It's only the thick,
+insulating ones that fail.
+
+90
+00:05:19,654 --> 00:05:22,433
+Now the sausage steps up, in his tiny hat.
+
+91
+00:05:22,433 --> 00:05:28,299
+A sausage is wet and salty, and it's held
+by a hand, so it can pull the field away
+
+92
+00:05:28,299 --> 00:05:32,621
+just like a finger can. That doesn't
+mean every food works on every phone.
+
+93
+00:05:32,621 --> 00:05:36,017
+It means the screen can't tell
+a finger from something similar.
+
+94
+00:05:36,367 --> 00:05:41,451
+That's also why a proper stylus has a
+conductive tip, and an ordinary pen does
+
+95
+00:05:41,451 --> 00:05:46,536
+nothing. And on some phones, a finger
+hovering a hair above the glass can still
+
+96
+00:05:46,536 --> 00:05:49,586
+register, because the field
+reaches a little way out.
+
+97
+00:05:49,586 --> 00:05:51,620
+The Chip whispers: I felt that.
+
+98
+00:05:51,970 --> 00:05:57,599
+Some phones also have a glove mode that
+listens more carefully, so thin gloves can
+
+99
+00:05:57,599 --> 00:06:02,477
+sometimes work. And there are gloves woven
+with conductive thread, so Gerald finally
+
+100
+00:06:02,477 --> 00:06:04,729
+gets a makeover. He grumbles. Fine.
+
+101
+00:06:04,729 --> 00:06:06,605
+I'll wear the sparkly thread.
+
+102
+00:06:08,005 --> 00:06:12,652
+There's one catch. Because the screen only
+senses disturbances in its field, it can
+
+103
+00:06:12,652 --> 00:06:16,635
+be fooled by anything that
+disturbs the field the way you do.
+
+104
+00:06:16,635 --> 00:06:19,290
+And the best fooler of all is water.
+
+105
+00:06:19,640 --> 00:06:23,242
+A drop lands, the Chip sees
+a dip, and shouts: a touch!
+
+106
+00:06:23,242 --> 00:06:25,344
+Then he squints. No, it's a drop.
+
+107
+00:06:25,344 --> 00:06:28,346
+A few more drops, and
+the Chip starts to panic.
+
+108
+00:06:28,346 --> 00:06:32,248
+The screen has a moment, jumping around
+and tapping things you never touched.
+
+109
+00:06:32,598 --> 00:06:37,904
+A wet finger can confuse things too, and
+so can a screen that's covered in a smear
+
+110
+00:06:37,904 --> 00:06:42,273
+of water. The signals spread across several
+crossings at once, so the Chip can't
+
+111
+00:06:42,273 --> 00:06:44,458
+quite tell where the real finger is.
+
+112
+00:06:44,458 --> 00:06:46,955
+Dry your hands, and he calms right down.
+
+113
+00:06:47,305 --> 00:06:52,357
+Phones fight back by scanning in different
+ways, so they can tell a fingertip from a
+
+114
+00:06:52,357 --> 00:06:55,830
+puddle. And sometimes they just
+give up and lock the screen.
+
+115
+00:06:55,830 --> 00:06:59,934
+Same rule, different trouble. The screen
+sees what disturbs the field, and water
+
+116
+00:06:59,934 --> 00:07:01,513
+looks a lot like you.
+
+117
+00:07:02,913 --> 00:07:08,397
+One last time, follow Pip. Far from your
+finger, Pip hops the gap at full size and
+
+118
+00:07:08,397 --> 00:07:13,237
+the Chip writes ten. Close to your finger,
+Pip arrives short, and the Chip writes
+
+119
+00:07:13,237 --> 00:07:16,140
+nine. That one small difference
+is the entire touchscreen.
+
+120
+00:07:16,490 --> 00:07:17,836
+Remember the batteries episode?
+
+121
+00:07:17,836 --> 00:07:23,555
+Charge is the same stuff here. A battery
+moves a huge crowd of charge to power your
+
+122
+00:07:23,555 --> 00:07:28,937
+phone for hours. Your screen uses a single
+tiny hop, over and over, just to find
+
+123
+00:07:28,937 --> 00:07:29,610
+your finger.
+
+124
+00:07:29,960 --> 00:07:32,526
+So your screen doesn't feel your touch.
+
+125
+00:07:32,526 --> 00:07:35,092
+It feels you disturbing
+its electric field.
+
+126
+00:07:35,092 --> 00:07:40,223
+The same charge that powers a battery,
+in tiny amounts, is also reading your
+
+127
+00:07:40,223 --> 00:07:42,056
+fingertips, many times a second.
+
+128
+00:07:42,406 --> 00:07:45,031
+Gerald presses with all
+his might, and nothing.
+
+129
+00:07:45,031 --> 00:07:47,328
+The sausage taps once, and it works.
+
+130
+00:07:47,328 --> 00:07:49,625
+The Chip shrugs. Not
+pressure. Never pressure.
+
+131
+00:07:49,625 --> 00:07:53,563
+And the sausage has the last
+word, which is just: told you.
+
+132
+00:07:54,963 --> 00:07:59,604
+So that's the whole trick: your screen
+counts how much of its field you pull away,
+
+133
+00:07:59,604 --> 00:08:03,665
+and pressure never mattered. If you enjoyed
+this, hit subscribe and like, and tell
+
+134
+00:08:03,665 --> 00:08:07,725
+us in the comments what you'd
+tap a phone with if you had to.
+
+135
+00:08:07,725 --> 00:08:11,496
+Next time, we're finding out how
+your phone knows which way is up.

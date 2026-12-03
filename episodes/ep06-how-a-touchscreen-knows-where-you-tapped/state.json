@@ -3,7 +3,7 @@
   "topic": "how a touchscreen knows where you tapped",
   "target_minutes": 10.0,
   "created": "2026-12-03T13:13:53+00:00",
-  "step": "assembly",
+  "step": "final_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -11,8 +11,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "running",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "running",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -147,7 +147,23 @@
     {
       "t": "2026-12-03T21:19:09+00:00",
       "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-03T21:22:03+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-03T21:22:24+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-03T21:22:47+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-03T21:23:08+00:00",
+      "msg": "step final_check -> running"
     }
   ],
-  "updated": "2026-12-03T21:19:09+00:00"
+  "updated": "2026-12-03T21:23:08+00:00"
 }
