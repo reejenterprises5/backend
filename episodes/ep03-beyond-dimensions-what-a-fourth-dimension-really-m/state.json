@@ -3,11 +3,11 @@
   "topic": "beyond dimensions: what a fourth dimension really means (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-03T20:51:31+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-04T08:38:56+00:00",
+      "note": "Owner said 'already done' then 'try a new script' - treated as approval of recommended outline/title 1"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -30,7 +33,15 @@
     {
       "t": "2026-12-03T20:52:17+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-04T08:38:56+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-04T08:38:56+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-03T20:52:17+00:00"
+  "updated": "2026-12-04T08:38:56+00:00"
 }
