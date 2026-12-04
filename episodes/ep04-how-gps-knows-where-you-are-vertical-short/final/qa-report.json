@@ -1,0 +1,83 @@
+{
+  "checked": "2026-12-04T11:41:48+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 49.20s audio 49.20s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "49.20s vs plan 49.20s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 49.20s audio 49.20s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "49.20s vs plan 49.20s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 47.7s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "5 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-16.1 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Voice: work/voice/settings.json = kokoro am_adam, speed 0.85 for p001-p005. Cannot hear audio; owner must watch (final_watch).",
+    "Video 1080x1920, 49.20 s; audio 49.20 s; matches plan. Captions valid, last cue ends 47.7 s.",
+    "Loudness -16.1 LUFS: final_check.py tolerance is +-2.5 so it passes, but it is 0.1 outside the requested -14 +-2. Borderline; owner/manager decision (re-normalise in video-assembler if strict).",
+    "Contact sheet is 16:9-style tiles (2160x960), tile images are downscaled; judged p001-p005 plus extra frames at 38.2/39.0/39.8/40.6 s at full size.",
+    "Subtitles sit in the bottom band (~y 1810-1890 of 1920), readable, dark on off-white, do not cover drawings. No black/cut-off/frozen frames seen.",
+    "p001 7.2s, p002 17.4s, p003 27.1s, p004 36.9s, p005 45.3s: pictures match VISUAL and SAYS (phone, satellite rings + time stamp, delay=distance with 'short gap' clock, 1 millionth = 300 m clock, final 4 satellites).",
+    "Clock scene 38.2-40.6s with caption 'hundred metres. A fourth satellite fixes the clock': circles draw in at 38.2, three circles visibly not meeting at one point at 39.0 (slipped apart), fourth satellite/circle present by 39.8 and all four converge at 40.6. Matches words approximately; precise 'fourth' onset (~39.3-39.8) plausible, not frame-exact.",
+    "Chapter count/spacing: 5 chapters, expected for a Short."
+  ]
+}
