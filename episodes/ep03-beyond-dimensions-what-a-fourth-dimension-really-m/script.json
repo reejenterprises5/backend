@@ -1,0 +1,47 @@
+{
+  "title": "Beyond Dimensions: The Fourth One",
+  "paragraphs": [
+    {
+      "id": "p001",
+      "chapter": "Hook",
+      "text": "You've lived in three dimensions all your life, but have you ever wondered what a fourth is? Most people think it's a secret world, but the reality is completely different.",
+      "tts_text": "You've lived in three dimensions all your life, but have you ever wondered what a fourth is? Most people think it's a secret world, but the reality is completely different.",
+      "visual": "Beat 1: a stickman stands inside an empty ink-drawn box, a big orange question mark floats over \"4D\". Beat 2: a small door labelled \"secret world\" slides in and gets crossed out in orange.",
+      "pause_after": 1.4
+    },
+    {
+      "id": "p002",
+      "chapter": "The flat stickman",
+      "text": "Picture a tiny stickman on a sheet of paper. He knows left, right, forward and back, but up means nothing to him.",
+      "tts_text": "Picture a tiny stickman on a sheet of paper. He knows left, right, forward and back, but up means nothing to him.",
+      "visual": "Beat 1: zoom into a sheet of paper, a small orange stickman with two arrows, left-right and forward-back. Beat 2: a finger lifts him off the page and the paper is left empty.",
+      "pause_after": 1.4
+    },
+    {
+      "id": "p003",
+      "chapter": "Our turn",
+      "text": "We are the same. We can point three ways, but a fourth direction of space is one we cannot point to.",
+      "tts_text": "We are the same. We can point three ways, but a fourth direction of space is one we cannot point to.",
+      "visual": "Beat 1: our black stickman in a simple 3D box with three ink arrows. Beat 2: a fourth dashed arrow with an orange \"?\" points off into empty space.",
+      "pause_after": 1.4
+    },
+    {
+      "id": "p004",
+      "chapter": "A direction, not a place",
+      "text": "A dimension is just one more number to say where something is: two for him, three for us, four for a four D cube. Here is its shadow.",
+      "tts_text": "A dimension is just one more number to say where something is: two for him, three for us, four for a four D cube. Here is its shadow.",
+      "visual": "Beat 1: a counter shows two numbers, then three, then four, appearing one at a time. Beat 2: a tesseract wireframe, one edge in orange, labelled \"3D shadow of a 4D cube\".",
+      "pause_after": 1.4
+    },
+    {
+      "id": "p005",
+      "chapter": "Payoff",
+      "text": "So a fourth dimension isn't a secret world, it's one more direction. Follow for more.",
+      "tts_text": "So a fourth dimension isn't a secret world, it's one more direction. Follow for more.",
+      "visual": "Beat 1: the secret-world door fades and a single orange arrow grows beside the tesseract. Beat 2: the orange stickman waves from the corner of the paper.",
+      "pause_after": 1.5
+    }
+  ],
+  "word_count": 116,
+  "estimated_minutes": 0.8
+}
