@@ -59,6 +59,36 @@ def voice_config() -> dict:
                                          if k not in cfg["kokoro"]})
     cfg.setdefault("chatterbox", {"exaggeration": 0.8, "cfg_weight": 0.5, "temperature": 0.8})
     return cfg
+
+
+def episode_voice(ep: Path, voice: str | None = None, speed: float | None = None) -> dict:
+    """Active Kokoro voice for an episode: channel default < episodes/EP/voice.json < explicit arguments.
+
+    voice.json: {"voice": "am_adam", "speed": 0.9}  (written by generate_voice.py --save-voice)
+    Returns {"voice", "speed", "source"} where source says where the choice came from."""
+    k = voice_config()["kokoro"]
+    out, source = {"voice": k["voice"], "speed": k["speed"]}, "channel default"
+    ov = load_json(ep / "voice.json", {}) or {}
+    if ov.get("voice") or ov.get("speed"):
+        out["voice"], out["speed"] = ov.get("voice", out["voice"]), ov.get("speed", out["speed"])
+        source = "episode voice.json"
+    if voice or speed:
+        out["voice"], out["speed"] = voice or out["voice"], speed or out["speed"]
+        source = "command line"
+    out["source"] = source
+    return out
+
+
+def voice_label(v: dict) -> str:
+    return f"{v['voice']} @ {v['speed']} ({v['source']})"
+
+
+def voices_in_folder(ep: Path) -> dict[str, str]:
+    """{paragraph id: voice name} of the clips recorded in work/voice/settings.json (existing wav files only)."""
+    meta = load_json(ep / "work" / "voice" / "settings.json", {}) or {}
+    return {pid: (m.get("voice") or m.get("engine", "?")) for pid, m in meta.items() if voice_path(ep, pid).exists()}
+
+
 PAUSES = {"default": 0.35, "question": 0.8, "chapter_end": 1.4, "final": 1.5}
 VIDEO = {"width": 1920, "height": 1080, "fps": 30}
 STYLE = {"bg": "#F7F4EC", "ink": "#222222", "accent": "#FF7A1A", "muted": "#8A8A8A"}

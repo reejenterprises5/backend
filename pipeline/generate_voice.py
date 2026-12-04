@@ -18,7 +18,8 @@ import os
 import sys
 import time
 
-from common import episode_dir, find_voice_sample, load_script, log_event, voice_config, voice_path
+from common import (episode_dir, episode_voice, find_voice_sample, load_script, log_event, save_json, voice_config,
+                    voice_label, voice_path, voices_in_folder)
 
 
 class KokoroEngine:
@@ -30,8 +31,8 @@ class KokoroEngine:
         if not (os.path.exists(model) and os.path.exists(voices)):
             sys.exit(f"Kokoro model files missing in {d} - run pipeline/setup_env.sh")
         self.k = Kokoro(model, voices)
-        self.voice = a.voice or cfg["voice"]
-        self.speed = a.speed or cfg["speed"]
+        self.voice = a.active["voice"]   # channel default < episodes/EP/voice.json < --voice/--speed
+        self.speed = a.active["speed"]
         self.lang = cfg.get("lang", "en-us")
         self.settings = {"engine": "kokoro", "voice": self.voice, "speed": self.speed, "lang": self.lang}
 
@@ -73,6 +74,10 @@ def main():
     ap.add_argument("--engine", choices=["kokoro", "chatterbox"])
     ap.add_argument("--voice", help="kokoro voice id (default from config: af_heart)")
     ap.add_argument("--speed", type=float, help="kokoro speed (default from config: 0.85)")
+    ap.add_argument("--save-voice", action="store_true",
+                    help="write --voice/--speed to episodes/EP/voice.json so every later step uses them")
+    ap.add_argument("--clear-old", action="store_true",
+                    help="delete clips of a different voice in work/voice (needed after a voice change)")
     ap.add_argument("--seed", type=int, help="chatterbox only")
     ap.add_argument("--exaggeration", type=float, help="chatterbox only")
     ap.add_argument("--sample", help="chatterbox only: voice sample path")
@@ -82,12 +87,36 @@ def main():
     script = load_script(ep)
     cfg = voice_config()
     engine_name = a.engine or cfg["engine"]
+    if a.save_voice:
+        if not (a.voice or a.speed):
+            sys.exit("--save-voice needs --voice and/or --speed")
+        old = episode_voice(ep)
+        save_json(ep / "voice.json", {"voice": a.voice or old["voice"], "speed": a.speed or old["speed"]})
+    a.active = episode_voice(ep, a.voice, a.speed)
+    print("voice:", voice_label(a.active) if engine_name == "kokoro" else engine_name, flush=True)
 
     todo = [p for p in script["paragraphs"]
             if (a.only is None or p["id"] in a.only)
             and (a.force or a.only or not voice_path(ep, p["id"]).exists())]
     if not todo:
         print("nothing to do"); return
+
+    # Guard: never mix two voices in one episode (Ep6: a retake without flags silently made af_heart lines).
+    new_voice = a.active["voice"] if engine_name == "kokoro" else "chatterbox"
+    redo = {p["id"] for p in todo}
+    foreign = {pid: v for pid, v in voices_in_folder(ep).items() if v != new_voice}
+    stale = {pid: v for pid, v in foreign.items() if pid not in redo}
+    if stale and a.clear_old:
+        for pid in stale:
+            voice_path(ep, pid).unlink()
+        print(f"cleared {len(stale)} clips of other voices; regenerating them too")
+        stale_ids = set(stale)
+        todo = [p for p in script["paragraphs"] if p["id"] in redo | stale_ids]
+    elif stale:
+        names = sorted(set(stale.values()))
+        sys.exit(f"REFUSED: work/voice has {len(stale)} clips in voice {names} but this run uses '{new_voice}'. "
+                 f"Mixing voices in one episode is not allowed. Use the same voice (see episodes/EP/voice.json), "
+                 f"or switch the whole episode with --clear-old (regenerates every line).")
 
     engine = (KokoroEngine if engine_name == "kokoro" else ChatterboxEngine)(cfg[engine_name], a)
     meta_path = ep / "work" / "voice" / "settings.json"
@@ -100,7 +129,7 @@ def main():
         meta[p["id"]] = engine.settings
         meta_path.write_text(json.dumps(meta, indent=2))
         el = time.time() - t0
-        print(f"[{i}/{len(todo)}] {p['id']} done  ({el / i:.1f}s/line, ~{el / i * (len(todo) - i) / 60:.0f} min left)", flush=True)
+        print(f"[{i}/{len(todo)}] {p['id']} done [{engine.settings.get('voice', engine_name)}@{engine.settings.get('speed', '-')}] ({el / i:.1f}s/line, ~{el / i * (len(todo) - i) / 60:.0f} min left)", flush=True)
     log_event(ep, f"generate_voice: {len(todo)} lines, {engine.settings}")
 
 
