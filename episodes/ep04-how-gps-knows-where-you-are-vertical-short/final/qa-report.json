@@ -1,0 +1,80 @@
+{
+  "checked": "2026-12-04T09:32:32+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 51.27s audio 51.31s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "51.27s vs plan 51.31s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 51.27s audio 51.31s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "51.27s vs plan 51.31s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 49.8s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "5 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.9 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Frames p001-p005 plus extra 34/36/40/42s checked at full 1080x1920. Subtitles sit in the bottom band (~y 1810-1890), readable, never overlapping drawings; nothing cut off; no black/frozen frames.",
+    "p001 (7.5s) hook stickman+phone matches 'Most people think...'. p002 (18.2s) satellite rings + 'time stamp' matches 'They broadcast the time'. p003 (28.2s) clock 'short gap' + 'delay x speed of light = distance' matches. p005 (47.3s) four satellites, stickman on dot matches.",
+    "Minor sync note p004 (38.6s): trilateration circles appear while caption still says 'error is three' (words 'three hundred metres' at ~39-41s); 4th circle by ~42s as 'fourth satellite' is said. Acceptable, slightly early; owner may judge.",
+    "Expected-for-Short warnings: 5 chapters (>=3 passes), chapters not needed. final_check.py contact sheet tiles are 16:9-sized (1920 wide sheet, 960x540 tiles) so vertical frames are cropped/stretched in the sheet; I reviewed the raw p00N.png frames instead. Size 1080x1920 verified with ffprobe (check does not test size).",
+    "Audio not heard by Claude; owner must watch once (final_watch)."
+  ]
+}
