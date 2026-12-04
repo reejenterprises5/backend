@@ -16,7 +16,7 @@ import argparse
 import re
 import sys
 
-from common import PAUSES, episode_dir, save_json, log_event
+from common import PAUSES, episode_dir, episode_voice, known_wpm, load_state, save_json, log_event, voice_label, wpm_key
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -169,9 +169,22 @@ def main():
                     "visual": p.get("visual", ""), "pause_after": pause})
 
     words = sum(len(p["tts_text"].split()) for p in out)
+    voice = episode_voice(ep)
+    wpm, measured = known_wpm(voice)
+    pauses = sum(p["pause_after"] for p in out) + 0.5   # + lead-in
+    est_min = (words / wpm * 60 + pauses) / 60          # narration incl. pauses, without intro/outro
     save_json(ep / "script.json", {"title": title, "paragraphs": out, "word_count": words,
-                                   "estimated_minutes": round(words / 150, 1)})
-    print(f"{len(out)} paragraphs, {words} words, ~{words / 150:.1f} min at 150 wpm")
+                                   "estimated_minutes": round(est_min, 1), "wpm_used": wpm, "wpm_measured": measured,
+                                   "voice": wpm_key(voice)})
+    print(f"{len(out)} paragraphs, {words} words, ~{est_min:.1f} min narration at {wpm:.0f} words/min "
+          f"({'measured for' if measured else 'NOT measured for, default 150 wpm;'} {voice_label(voice)})")
+    target = load_state(ep).get("target_minutes")
+    if target:
+        diff = (est_min - target) / target
+        if abs(diff) > 0.10:
+            need = int(round((target * 60 - pauses) / 60 * wpm))
+            problems.append(f"length: estimated {est_min:.1f} min is {diff:+.0%} vs target {target:g} min "
+                            f"(~{need} words would fit the target at {wpm:.0f} wpm; script has {words})")
     for pr in problems:
         print("WARN", pr)
     log_event(ep, f"prep_script: {len(out)} paragraphs, {len(problems)} warnings")

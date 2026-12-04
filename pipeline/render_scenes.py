@@ -23,9 +23,12 @@ or a percentage of the spoken line ("40%"), or "word:N" (approx time of word N).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import itertools
+import json
 import subprocess
 import sys
+import time
 
 from PIL import Image
 
@@ -98,6 +101,10 @@ def _bbox(el):
     if t == "stickman":
         h = el.get("h", 320)
         return (el["x"] - h * 0.3, el["y"] - h, el["x"] + h * 0.3, el["y"])
+    if t == "path":
+        pts = el["points"]
+        g = el.get("width", 8) / 2
+        return (min(x for x, _ in pts) - g, min(y for _, y in pts) - g, max(x for x, _ in pts) + g, max(y for _, y in pts) + g)
     if t in ("spark", "pip"):
         r = el.get("r", 40)
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
@@ -110,15 +117,48 @@ def overlap(a, b, pad=12):
     return not (a[2] + pad <= b[0] or b[2] + pad <= a[0] or a[3] + pad <= b[1] or b[3] + pad <= a[1])
 
 
+def _seg_hits_box(p, q, box):
+    """Does the segment p-q touch the rectangle box (x0, y0, x1, y1)? (Liang-Barsky clipping)"""
+    (x0, y0), (x1, y1) = p, q
+    t0, t1 = 0.0, 1.0
+    for d, lo, hi, a in ((x1 - x0, box[0], box[2], x0), (y1 - y0, box[1], box[3], y0)):
+        if abs(d) < 1e-9:
+            if a < lo or a > hi:
+                return False
+            continue
+        ta, tb = (lo - a) / d, (hi - a) / d
+        t0, t1 = max(t0, min(ta, tb)), min(t1, max(ta, tb))
+        if t0 > t1:
+            return False
+    return True
+
+
+def path_hits_box(el, box, pad=12, samples=9):
+    """Does a drawn path (anywhere along its move, if it has one) cross the text box? Tests the real line segments,
+    not the path's bounding box, so a text inside a shape or beside an L-shaped line is not a false alarm."""
+    grown = _grow(box, pad + el.get("width", 8) / 2)
+    variants = [moved(el, i / (samples - 1)) for i in range(samples)] if "move" in el else [el]
+    for v in variants:
+        pts = [tuple(pt) for pt in v["points"]]
+        if v.get("closed") and pts[0] != pts[-1]:
+            pts.append(pts[0])
+        if any(_seg_hits_box(a, b, grown) for a, b in zip(pts, pts[1:])):
+            return True
+    return False
+
+
 def check_scene(pid, els, seg, words):
     issues = []
     timed = []
     for el in els:
         bb = element_bbox(el)
-        if bb is None:
-            continue
         a0 = resolve_time(el.get("at"), seg, words)
         a1 = resolve_time(el["until"], seg, words) if "until" in el else seg["duration"]
+        if el["type"] == "path":   # only judged against text/labels below (paths often run off the frame on purpose)
+            timed.append((el, None, a0, a1))
+            continue
+        if bb is None:
+            continue
         timed.append((el, bb, a0, a1))
         if bb[0] < 40 or bb[1] < 40 or bb[2] > W - 40 or bb[3] > H - 40:
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} touches the frame edge {tuple(round(v) for v in bb)}")
@@ -138,6 +178,16 @@ def check_scene(pid, els, seg, words):
         if s1 >= t2 or s2 >= t1:
             continue  # never on screen together
         texty = {"text", "label", "box"}
+        words_ = {"text", "label"}
+        # a path is judged by its real line segments against every text/label (any element, also while moving)
+        for pa, pb, bb_ in ((e1, e2, b2), (e2, e1, b1)):
+            if pa["type"] == "path" and pb["type"] in words_ and bb_ is not None and not (pa.get("allow_overlap") or pb.get("allow_overlap")) \
+                    and path_hits_box(pa, bb_):
+                issues.append(f"{pid}: path crosses {pb['type']} {pb.get('text', '')!r}"
+                              f"{' (moving)' if 'move' in pa else ''} at {tuple(round(v) for v in bb_)}"
+                              f" - move the text or add allow_overlap if intended")
+        if "path" in (e1["type"], e2["type"]):
+            continue
         if (e1["type"] in texty or e2["type"] in texty) and overlap(b1, b2):
             if {e1["type"], e2["type"]} == {"box"} or e1.get("allow_overlap") or e2.get("allow_overlap"):
                 continue
@@ -147,7 +197,7 @@ def check_scene(pid, els, seg, words):
                 continue
             issues.append(f"{pid}: overlap {e1['type']} {e1.get('text', e1.get('label', ''))!r} x "
                           f"{e2['type']} {e2.get('text', e2.get('label', ''))!r}")
-    return issues
+    return list(dict.fromkeys(issues))   # many strokes of one drawing hit the same label: report it once
 
 
 def inside(a, b):
@@ -210,6 +260,12 @@ def render_scene(ep, pid, els, seg, words, ss, out):
         sys.exit(f"ffmpeg failed on {pid}")
 
 
+def scene_hash(els, seg, words, ss) -> str:
+    """Cache key of one rendered scene: its elements + timing + quality. Any change re-renders just that scene."""
+    blob = json.dumps({"els": els, "seg": seg, "words": words, "ss": ss, "fps": FPS, "v": 1}, sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
@@ -269,18 +325,35 @@ def main():
         sys.exit("fix layout issues first (run with --check)")
 
     out_dir = ep / "work" / "renders" / "scenes"
-    done = 0
+    cache_path = ep / "work" / "renders" / "scene-cache.json"   # {pid: {"hash", "seconds", "ss"}}
+    cache = load_json(cache_path, {}) or {}
+    done, kept, t_all = 0, 0, time.time()
     for seg in timing["segments"]:
         pid = seg["id"]
         if a.only and pid not in a.only:
             continue
         out = out_dir / f"{pid}.mp4"
+        h = scene_hash(scenes[pid]["elements"], seg, words[pid], a.ss)
         if out.exists() and not a.force:
-            continue
+            known = cache.get(pid)
+            if known is None:        # render from before the cache existed: keep it (use --force to redo)
+                kept += 1
+                continue
+            if known["hash"] == h:
+                kept += 1
+                continue
+            print(f"{pid}: scene changed since last render -> re-rendering", flush=True)
+        t0 = time.time()
         render_scene(ep, pid, scenes[pid]["elements"], seg, words[pid], a.ss, out)
+        sec = time.time() - t0
+        cache[pid] = {"hash": h, "seconds": round(sec, 1), "ss": a.ss}
+        save_json(cache_path, cache)
         done += 1
-        print(f"rendered {pid} ({seg['duration']:.1f}s)", flush=True)
-    log_event(ep, f"render_scenes: {done} scenes rendered")
+        print(f"rendered {pid} ({seg['duration']:.1f}s of video) in {sec:.1f}s render time", flush=True)
+    slow = sorted(((v["seconds"], k) for k, v in cache.items()), reverse=True)[:3]
+    print(f"{done} rendered, {kept} up to date (cache), {time.time() - t_all:.0f}s total; slowest: "
+          + ", ".join(f"{k} {s:.0f}s" for s, k in slow))
+    log_event(ep, f"render_scenes: {done} scenes rendered, {kept} cached, {time.time() - t_all:.0f}s")
 
 
 if __name__ == "__main__":

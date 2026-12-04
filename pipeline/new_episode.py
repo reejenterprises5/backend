@@ -5,23 +5,46 @@
 """
 import argparse
 import re
+import sys
 
-from common import EPISODES, STEPS, now, save_state
+from common import CHANNEL, EPISODES, STEPS, now, save_state
 
 
 def slugify(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:50]
 
 
+def history_files():
+    """Files that record episodes already made. channel/ideas.md is NOT included: it names future episodes
+    ("a good Ep 8"), which would push the number up."""
+    return [CHANNEL / "lessons.md", CHANNEL / "improvement-log.md", *sorted((CHANNEL / "analytics").glob("*"))]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("topic")
     ap.add_argument("--minutes", type=float, default=10)
+    ap.add_argument("--number", type=int, help="episode number to use (default: highest of the episode folders "
+                                               "and the episode numbers mentioned in channel/ files, plus 1)")
     a = ap.parse_args()
 
     existing = sorted(p.name for p in EPISODES.glob("ep*") if p.is_dir())
     nums = [int(m.group(1)) for n in existing if (m := re.match(r"ep(\d+)", n))]
-    num = max(nums, default=1) + 1  # Episode 1 was made before this system existed
+    # Episode 1 was made before this system existed. Folders can be cleaned away, so also look at the
+    # numbers the channel history files mention ("Episode 6", "Ep06"): Ep6 was once numbered 03 because only ep02 existed.
+    mentioned = [int(m.group(1)) for f in history_files() if f.is_file()
+                 for m in re.finditer(r"\bEp(?:isode)?[ _-]?0*(\d{1,3})\b", f.read_text(errors="ignore"), re.I)]
+    highest = max(nums + mentioned, default=1)
+    num = a.number or highest + 1
+    if a.number is None:
+        print(f"episode number {num}: highest folder {max(nums, default=1)}, highest mentioned in channel history "
+              f"{max(mentioned, default=1)}", file=sys.stderr)
+    gaps = [n for n in range(2, num) if n not in nums]
+    if gaps:
+        print(f"WARN no folder for episode(s) {gaps[:8]}{'...' if len(gaps) > 8 else ''} (cleaned or never made); check the number is right "
+              f"(override with --number N)", file=sys.stderr)
+    if any(n == num for n in nums):
+        sys.exit(f"episode {num} already exists in episodes/")
     ep = EPISODES / f"ep{num:02d}-{slugify(a.topic)}"
     for sub in ("work/voice", "work/scenes", "work/frames", "work/renders", "final"):
         (ep / sub).mkdir(parents=True, exist_ok=True)

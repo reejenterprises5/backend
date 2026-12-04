@@ -17,6 +17,7 @@ Captions and chapters are shifted by the intro length; the no-subs file has the 
 HEAVY JOB: run through pipeline/heavy.sh.
 """
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -112,9 +113,59 @@ def build_narration(ep, timing, out: Path, cues=()):
         track = mix_sfx(track, cues)
     raw = out.with_suffix(".raw")
     raw.write_bytes(track.tobytes())
-    run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", SR, "-ac", 1, "-i", raw,
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", SR, out])
+    loudnorm_two_pass(raw, out)
     raw.unlink()
+
+
+TARGET_I, TARGET_TP, TARGET_LRA = -14.0, -1.5, 11.0
+
+
+def measure_lufs(path: Path):
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
+    return float(m[-1]) if m else None
+
+
+def loudnorm_two_pass(raw: Path, out: Path):
+    """Two-pass loudnorm. Pass 1 measures the narration + SFX track only (intro/outro audio and the silent
+    outro are added later, so they cannot pull the measurement down); pass 2 applies the measured values as one
+    linear gain with a true-peak limit. Ep6: single pass gave -15.8 LUFS instead of -14."""
+    src = ["-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", str(raw)]
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *src, "-af",
+                        f"loudnorm=I={TARGET_I}:TP={TARGET_TP}:LRA={TARGET_LRA}:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S)
+    try:
+        j = json.loads(m.group(0))
+        meas = {k: float(j[k]) for k in ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")}
+        if meas["input_i"] < -69:
+            raise ValueError("track is silent")
+    except (AttributeError, ValueError, KeyError) as e:
+        print(f"WARN loudnorm measurement failed ({e}); using single pass")
+        run(["ffmpeg", "-y", "-v", "error", *src, "-af", f"loudnorm=I={TARGET_I}:TP={TARGET_TP}:LRA={TARGET_LRA}",
+             "-ar", SR, out])
+        return
+    gain = TARGET_I - meas["input_i"]
+    if meas["input_tp"] + gain <= TARGET_TP:
+        # headroom is enough: loudnorm's exact linear mode (one constant gain)
+        af = (f"loudnorm=I={TARGET_I}:TP={TARGET_TP}:LRA={TARGET_LRA}:measured_I={meas['input_i']}:measured_TP={meas['input_tp']}"
+              f":measured_LRA={meas['input_lra']}:measured_thresh={meas['input_thresh']}:offset={meas['target_offset']}:linear=true")
+    else:
+        # peaks would pass the true-peak limit (peaky TTS/SFX): loudnorm then gives up and undershoots, so apply
+        # the gain ourselves and catch only the peaks with a limiter
+        ceil = 10 ** (TARGET_TP / 20)
+        for _ in range(4):   # the limiter takes some loudness back: add it again until within 0.3 LU of the target
+            af = f"volume={gain:.2f}dB,alimiter=limit={ceil:.3f}:attack=3:release=60:level=disabled"
+            run(["ffmpeg", "-y", "-v", "error", *src, "-af", af, "-ar", SR, out])
+            got = measure_lufs(out)
+            if got is None or abs(got - TARGET_I) <= 0.3 or gain > 12:
+                break
+            gain += TARGET_I - got
+        print(f"loudnorm limiter path: result {got} LUFS")
+        return
+    run(["ffmpeg", "-y", "-v", "error", *src, "-af", af, "-ar", SR, out])
+    print(f"loudnorm two-pass: measured {meas['input_i']:.1f} LUFS (TP {meas['input_tp']:.1f}) -> target {TARGET_I} (gain {gain:+.1f} dB)")
 
 
 def prepare_clip(path: Path, limit: float, renders: Path, tag: str):

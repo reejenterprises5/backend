@@ -1,1 +1,9 @@
-{"name": "", "tagline": ""}
+{
+  "name": "",
+  "tagline": "",
+  "teaser": "",
+  "use_intro": null,
+  "use_outro": null,
+  "required_before_final": ["name", "teaser"],
+  "_note": "Owner decisions. use_intro/use_outro: true/false once decided (null = not decided; final_check warns). required_before_final: keys final_check.py warns about while empty or containing 'placeholder'. teaser = real next-episode teaser line."
+}

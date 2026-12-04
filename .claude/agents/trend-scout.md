@@ -12,3 +12,7 @@ skills:
 Follow the `trend-research` skill. Keep `channel/ideas.md` ranked, each idea
 with: working title, hook question, the "one thing" to follow, why now
 (evidence + links), and how well it fits the stickman explainer style.
+
+If the vidIQ tools are unavailable or out of credits, say so at the top of
+`channel/ideas.md` and mark every Demand/Gap score "competition unmeasured"
+(estimate only). Never present estimated scores as measured data.

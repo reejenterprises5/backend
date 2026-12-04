@@ -8,7 +8,7 @@ the preview. Every scene is then rendered to exactly its segment length.
 import argparse
 import sys
 
-from common import episode_dir, ffprobe_duration, fmt_ts, load_script, log_event, save_json, voice_path
+from common import episode_dir, record_wpm, ffprobe_duration, fmt_ts, load_script, log_event, save_json, voice_path
 
 
 def main():
@@ -37,6 +37,9 @@ def main():
     save_json(ep / "work" / "timing.json", {"total": round(t, 3), "lead_in": a.lead_in,
                                             "segments": segs, "chapters": chapters})
     print(f"{len(segs)} segments, total {fmt_ts(t)} ({t:.1f}s), {len(chapters)} chapters")
+    wpm = record_wpm(ep)
+    if wpm:
+        print(f"measured speech rate: {wpm} words/min (saved in channel/voice/wpm.json for length planning)")
     log_event(ep, f"timing built: {t:.1f}s")
 
 

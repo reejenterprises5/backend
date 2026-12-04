@@ -98,8 +98,6 @@ def main():
     todo = [p for p in script["paragraphs"]
             if (a.only is None or p["id"] in a.only)
             and (a.force or a.only or not voice_path(ep, p["id"]).exists())]
-    if not todo:
-        print("nothing to do"); return
 
     # Guard: never mix two voices in one episode (Ep6: a retake without flags silently made af_heart lines).
     new_voice = a.active["voice"] if engine_name == "kokoro" else "chatterbox"
@@ -117,6 +115,9 @@ def main():
         sys.exit(f"REFUSED: work/voice has {len(stale)} clips in voice {names} but this run uses '{new_voice}'. "
                  f"Mixing voices in one episode is not allowed. Use the same voice (see episodes/EP/voice.json), "
                  f"or switch the whole episode with --clear-old (regenerates every line).")
+
+    if not todo:
+        print("nothing to do"); return
 
     engine = (KokoroEngine if engine_name == "kokoro" else ChatterboxEngine)(cfg[engine_name], a)
     meta_path = ep / "work" / "voice" / "settings.json"

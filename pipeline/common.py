@@ -89,6 +89,38 @@ def voices_in_folder(ep: Path) -> dict[str, str]:
     return {pid: (m.get("voice") or m.get("engine", "?")) for pid, m in meta.items() if voice_path(ep, pid).exists()}
 
 
+WPM_FILE = CHANNEL / "voice" / "wpm.json"
+DEFAULT_WPM = 150.0
+
+
+def wpm_key(v: dict) -> str:
+    return f"{v['voice']}@{v['speed']}"
+
+
+def known_wpm(v: dict) -> tuple[float, bool]:
+    """(spoken words per minute, measured?) for the voice+speed; falls back to 150 wpm (not measured)."""
+    hit = (load_json(WPM_FILE, {}) or {}).get(wpm_key(v))
+    return (float(hit["wpm"]), True) if hit else (DEFAULT_WPM, False)
+
+
+def record_wpm(ep: Path, v: dict | None = None) -> float | None:
+    """Measure words per minute of speech (no pauses) from script.json + timing.json and store it by voice."""
+    script, timing = load_json(ep / "script.json"), load_json(ep / "work" / "timing.json")
+    if not script or not timing:
+        return None
+    words = sum(len(p["tts_text"].split()) for p in script["paragraphs"])
+    secs = sum(s["speech"] for s in timing["segments"])
+    if not secs:
+        return None
+    wpm = round(words / secs * 60, 1)
+    v = v or episode_voice(ep)
+    data = load_json(WPM_FILE, {}) or {}
+    data[wpm_key(v)] = {"wpm": wpm, "words": words, "speech_seconds": round(secs, 1), "episode": ep.name,
+                        "measured": now()[:10]}
+    save_json(WPM_FILE, data)
+    return wpm
+
+
 PAUSES = {"default": 0.35, "question": 0.8, "chapter_end": 1.4, "final": 1.5}
 VIDEO = {"width": 1920, "height": 1080, "fps": 30}
 STYLE = {"bg": "#F7F4EC", "ink": "#222222", "accent": "#FF7A1A", "muted": "#8A8A8A"}

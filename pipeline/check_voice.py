@@ -13,7 +13,8 @@ import sys
 import wave
 
 from prep_script import tts_text
-from common import episode_dir, load_script, log_event, save_json, voice_path
+from common import (episode_dir, episode_voice, load_json, load_script, log_event, save_json, voice_label, voice_path,
+                    voices_in_folder)
 
 
 def norm(s: str) -> list[str]:
@@ -46,12 +47,20 @@ def main():
 
     ep = episode_dir(a.episode)
     script = load_script(ep)
+    active = episode_voice(ep)
+    print("expected voice:", voice_label(active))
+    wrong = {pid: v for pid, v in voices_in_folder(ep).items() if v not in (active["voice"], "chatterbox")
+             and (not a.only or pid in a.only)}
+    if wrong:
+        print(f"FAIL voice mismatch: {len(wrong)} clips are not '{active['voice']}': "
+              + ", ".join(f"{k}={v}" for k, v in sorted(wrong.items())[:12]))
+        print("REGENERATE:", " ".join(sorted(wrong)))
+        sys.exit(2)
     from faster_whisper import WhisperModel
     model = WhisperModel(a.model, device="cpu", compute_type="int8", cpu_threads=4)
 
     qa_path = ep / "work" / "voice" / "qa.json"
-    import json
-    results = json.loads(qa_path.read_text()) if qa_path.exists() else {}
+    results = load_json(qa_path, {})
     bad = []
     for p in script["paragraphs"]:
         if a.only and p["id"] not in a.only:
