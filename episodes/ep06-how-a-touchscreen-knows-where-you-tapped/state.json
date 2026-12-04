@@ -13,7 +13,7 @@
     "visuals": "done",
     "assembly": "done",
     "final_check": "done",
-    "delivered": "pending",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -178,7 +178,11 @@
     {
       "t": "2026-12-04T08:38:12+00:00",
       "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-04T08:38:47+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-12-04T08:38:12+00:00"
+  "updated": "2026-12-04T08:38:47+00:00"
 }
