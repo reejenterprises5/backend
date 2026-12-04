@@ -3,7 +3,7 @@
   "topic": "how GPS knows where you are (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-04T08:59:42+00:00",
-  "step": "visuals",
+  "step": "assembly",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -11,7 +11,7 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "pending",
+    "assembly": "running",
     "final_check": "pending",
     "delivered": "pending",
     "cleaned": "pending"
@@ -111,7 +111,11 @@
     {
       "t": "2026-12-04T09:30:59+00:00",
       "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-04T09:31:36+00:00",
+      "msg": "step assembly -> running"
     }
   ],
-  "updated": "2026-12-04T09:30:59+00:00"
+  "updated": "2026-12-04T09:31:36+00:00"
 }
