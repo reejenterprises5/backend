@@ -3,14 +3,14 @@
   "topic": "how GPS knows where you are (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-04T08:59:42+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-04T09:03:30+00:00",
       "note": "Owner: 'Ys' - approved as is, no rewordings"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-04T09:18:44+00:00",
+      "note": "Owner: Yes (listened to full 43.8 s voiceover)"
+    },
     "final_watch": null
   },
   "log": [
@@ -84,7 +87,15 @@
     {
       "t": "2026-12-04T09:05:10+00:00",
       "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-04T09:18:44+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-04T09:18:44+00:00",
+      "msg": "step visuals -> running"
     }
   ],
-  "updated": "2026-12-04T09:05:10+00:00"
+  "updated": "2026-12-04T09:18:44+00:00"
 }
