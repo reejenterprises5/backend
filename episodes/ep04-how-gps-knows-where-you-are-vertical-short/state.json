@@ -3,11 +3,11 @@
   "topic": "how GPS knows where you are (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-04T08:59:42+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-04T09:01:46+00:00",
+      "note": "Owner approved; title 2 'How GPS Really Finds You'; hook as written, no relativity"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -26,7 +29,15 @@
     {
       "t": "2026-12-04T09:00:31+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-04T09:01:46+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-04T09:01:46+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-04T09:00:31+00:00"
+  "updated": "2026-12-04T09:01:46+00:00"
 }
