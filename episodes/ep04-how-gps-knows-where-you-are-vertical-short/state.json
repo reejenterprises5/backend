@@ -9,7 +9,7 @@
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
+    "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
     "final_check": "done",
@@ -163,7 +163,15 @@
     {
       "t": "2026-12-04T09:54:05+00:00",
       "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-04T09:54:40+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-04T09:54:54+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-04T09:54:05+00:00"
+  "updated": "2026-12-04T09:54:54+00:00"
 }
