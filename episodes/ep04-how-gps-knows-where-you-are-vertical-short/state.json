@@ -3,7 +3,7 @@
   "topic": "how GPS knows where you are (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-04T08:59:42+00:00",
-  "step": "final_check",
+  "step": "delivered",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -13,7 +13,7 @@
     "visuals": "done",
     "assembly": "done",
     "final_check": "done",
-    "delivered": "pending",
+    "delivered": "running",
     "cleaned": "pending"
   },
   "approvals": {
@@ -29,7 +29,10 @@
       "at": "2026-12-04T09:58:32+00:00",
       "note": "Owner: Yes - approved Adam voice (am_adam, 0.85), Ep 4 only; replaces the earlier af_heart approval"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-04T11:44:08+00:00",
+      "note": "Owner: Approved (Adam voice version, 49.2 s)"
+    }
   },
   "log": [
     {
@@ -219,7 +222,15 @@
     {
       "t": "2026-12-04T11:42:31+00:00",
       "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-04T11:44:08+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-04T11:44:08+00:00",
+      "msg": "step delivered -> running"
     }
   ],
-  "updated": "2026-12-04T11:42:31+00:00"
+  "updated": "2026-12-04T11:44:08+00:00"
 }
