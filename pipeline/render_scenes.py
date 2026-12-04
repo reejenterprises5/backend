@@ -24,8 +24,12 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import os
 import subprocess
 import sys
+
+if "--vertical" in sys.argv:  # 1080x1920 Short; must be set before common/stickman are imported
+    os.environ["YT_VIDEO_SIZE"] = "1080x1920"
 
 from PIL import Image
 
@@ -33,9 +37,10 @@ from common import VIDEO, episode_dir, load_json, load_script, log_event, save_j
 from stickman import CONTINUOUS, DRAW, H, W, Canvas, text_bbox
 
 FPS = VIDEO["fps"]
+TH = (480, 270) if W > H else (270, 480)  # contact-sheet thumbnail size
 # Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
 # Keep drawings out of this box (with margin); outside it, drawings may go to y 1040.
-SUB_BOX = (420, 880, 1500, 1010)
+SUB_BOX = (420, 880, 1500, 1010) if W > H else (0, H - 140, W, H)
 
 
 def resolve_time(v, seg, words: int) -> float:
@@ -49,7 +54,7 @@ def resolve_time(v, seg, words: int) -> float:
     if v.endswith("%"):
         return off + seg["speech"] * float(v[:-1]) / 100
     if v.startswith("word:"):
-        n = int(v.split(":")[1])
+        n = float(v.split(":")[1])
         return off + seg["speech"] * min(n, words) / max(words, 1)
     return off + float(v)
 
@@ -161,6 +166,7 @@ def main():
     ap.add_argument("--check", action="store_true", help="only check layout and write sample frames")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--vertical", action="store_true", help="1080x1920 (9:16) Short; nothing in the bottom 140 px")
     ap.add_argument("--ss", type=int, default=2, help="supersampling (1 = fast draft)")
     a = ap.parse_args()
 
@@ -193,14 +199,14 @@ def main():
             st, _ = frame_state(els, t, seg, words[seg["id"]])
             im = draw_frame(st, t, 1)
             im.save(frames / f"{seg['id']}-end.png")
-            thumbs.append(im.resize((480, 270)))
+            thumbs.append(im.resize(TH))
         if thumbs:
             cols = 4
             rows = (len(thumbs) + cols - 1) // cols
             for page in range(0, rows, 6):
-                sheet = Image.new("RGB", (cols * 480, min(6, rows - page) * 270), "white")
+                sheet = Image.new("RGB", (cols * TH[0], min(6, rows - page) * TH[1]), "white")
                 for i, th in enumerate(thumbs[page * cols:(page + 6) * cols]):
-                    sheet.paste(th, ((i % cols) * 480, (i // cols) * 270))
+                    sheet.paste(th, ((i % cols) * TH[0], (i // cols) * TH[1]))
                 sheet.save(frames / f"contact-sheet-{page // 6 + 1}.png")
         save_json(ep / "work" / "frames" / "layout-issues.json", issues)
         for i in issues:

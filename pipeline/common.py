@@ -61,6 +61,9 @@ def voice_config() -> dict:
     return cfg
 PAUSES = {"default": 0.35, "question": 0.8, "chapter_end": 1.4, "final": 1.5}
 VIDEO = {"width": 1920, "height": 1080, "fps": 30}
+# Vertical 9:16 Shorts: set YT_VIDEO_SIZE=1080x1920 (render_scenes.py --vertical does this).
+if os.environ.get("YT_VIDEO_SIZE"):
+    VIDEO["width"], VIDEO["height"] = (int(v) for v in os.environ["YT_VIDEO_SIZE"].lower().split("x"))
 STYLE = {"bg": "#F7F4EC", "ink": "#222222", "accent": "#FF7A1A", "muted": "#8A8A8A"}
 
 
