@@ -1,52 +1,52 @@
 1
-00:00:00,500 --> 00:00:05,990
+00:00:00,500 --> 00:00:05,710
 You've used GPS your whole life, but
 have you ever wondered how it finds you?
 
 2
-00:00:05,990 --> 00:00:11,480
+00:00:05,710 --> 00:00:10,920
 Most people think your phone sends a
 signal to a satellite, but the reality is
 
 3
-00:00:11,480 --> 00:00:12,212
+00:00:10,920 --> 00:00:11,615
 completely different.
 
 4
-00:00:13,612 --> 00:00:16,293
+00:00:13,015 --> 00:00:15,569
 Your phone sends nothing
 to the satellites.
 
 5
-00:00:16,293 --> 00:00:21,271
+00:00:15,569 --> 00:00:20,311
 They broadcast the time they sent each
 signal, and your phone just listens.
 
 6
-00:00:22,671 --> 00:00:28,563
+00:00:21,711 --> 00:00:27,385
 A later arrival means a farther satellite,
 because delay times the speed of light
 
 7
-00:00:28,563 --> 00:00:31,930
+00:00:27,385 --> 00:00:30,628
 gives distance. Three
 distances cross at one spot.
 
 8
-00:00:33,329 --> 00:00:39,146
+00:00:32,028 --> 00:00:37,489
 But your phone's clock is cheap, and one
 millionth of a second of error is three
 
 9
-00:00:39,146 --> 00:00:42,054
+00:00:37,489 --> 00:00:40,220
 hundred metres. A fourth
 satellite fixes the clock.
 
 10
-00:00:43,455 --> 00:00:45,680
+00:00:41,620 --> 00:00:43,748
 So your phone never says a word.
 
 11
-00:00:45,680 --> 00:00:49,812
+00:00:43,748 --> 00:00:47,700
 It listens to the time from at least
 four satellites, and finds you.
