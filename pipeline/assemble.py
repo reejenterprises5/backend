@@ -72,6 +72,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--skip-burn", action="store_true")
+    ap.add_argument("--vertical", action="store_true", help="9:16 Short subtitle sizing (auto-detected from scene height > width)")
     a = ap.parse_args()
     ep = episode_dir(a.episode)
     script = load_script(ep)
@@ -113,8 +114,17 @@ def main():
 
     # 5. burned-in subtitles
     if not a.skip_burn:
-        style = ("FontName=Inter,FontSize=13,Bold=1,PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7,"
-                 "BorderStyle=1,Outline=2,Shadow=0,MarginV=22,Alignment=2")
+        vertical = a.vertical
+        if not vertical:
+            try:
+                wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                     "-of", "csv=p=0", str(picture)], capture_output=True, text=True).stdout.strip().split(",")
+                vertical = int(wh[1]) > int(wh[0])
+            except Exception:
+                vertical = False
+        fsize, mv = (6, 5) if vertical else (13, 22)
+        style = (f"FontName=Inter,FontSize={fsize},Bold=1,PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7,"
+                 f"BorderStyle=1,Outline=2,Shadow=0,MarginV={mv},Alignment=2")
         srt_esc = str(srt).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
         run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-vf", f"subtitles='{srt_esc}':force_style='{style}'",
              "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-threads", "4", "-c:a", "copy",
