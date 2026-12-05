@@ -3,14 +3,14 @@
   "topic": "how airplanes really stay up (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-05T08:11:32+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-05T08:49:34+00:00",
       "note": "Owner: 'Approved everything' - script as written (124 words), hook keeps 'Most people think' (owner's rule wording)"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-05T08:53:25+00:00",
+      "note": "Owner: 'Yes' - approved Adam voice (am_adam 0.85), full 7-line preview 41.9 s"
+    },
     "final_watch": null
   },
   "log": [
@@ -100,7 +103,15 @@
     {
       "t": "2026-12-05T08:51:38+00:00",
       "msg": "Voice QA: 7/7 lines 0% error. Full 7-line preview sent to owner (preview-full-14lufs.mp3, 41.9 s, -14.7 LUFS). Raw voice -18.4 LUFS - normalise at assembly. voice_preview.py bug: skips p003 on 7-line scripts (paras[:2]+paras[len//2:]) - for pipeline-optimizer."
+    },
+    {
+      "t": "2026-12-05T08:53:25+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-05T08:53:25+00:00",
+      "msg": "step visuals -> running"
     }
   ],
-  "updated": "2026-12-05T08:51:38+00:00"
+  "updated": "2026-12-05T08:53:25+00:00"
 }
