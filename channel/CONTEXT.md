@@ -50,7 +50,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 |---|---|---|
 | 2 | ep02-how-batteries-work | delivered |
 | 3 | ep03-beyond-dimensions-... | abandoned draft (outline approval was misrecorded); keep |
-| 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); not cleaned |
+| 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); cleaned 2026-12-05 by another session (old rules) - outline/script/scenes restored, work/ gone |
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **step 5 visuals rendering** (outline, script, voice_preview approved) |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
