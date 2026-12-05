@@ -176,6 +176,8 @@ def draw_spark(cv: Canvas, el: dict, p: float, t: float):
 
 def draw_text(cv: Canvas, el: dict, p: float, t: float):
     size = el.get("size", 64 if el["type"] == "text" else 44)
+    if el.get("plate"):
+        draw_plate(cv, text_bbox(el["text"], el["x"], el["y"], size), el["plate"], ease(p * 1.5))
     cv.text(el["text"], el["x"], el["y"], size, el.get("color", "ink"), alpha=ease(p * 1.5))
     if el.get("underline"):
         l, tp, r, b = text_bbox(el["text"], el["x"], el["y"], size)
@@ -737,8 +739,22 @@ def counter_text(el, k=1.0):
     return f"{el.get('prefix', '')}{s}{el.get('suffix', '')}"
 
 
+def draw_plate(cv: Canvas, bb, plate, k=1.0):
+    """Off-white rounded tag behind text so it reads on photos. plate: true or a colour."""
+    if k <= 0:
+        return
+    pad = 18
+    col = color("bg" if plate is True else plate)
+    l, tp, r, b = bb
+    cv.d.rounded_rectangle([cv.s(l - pad), cv.s(tp - pad * 0.7), cv.s(r + pad), cv.s(b + pad * 0.7)], int(cv.s(14)),
+                           fill=col)
+
+
 def draw_counter(cv: Canvas, el: dict, p: float, t: float):
-    cv.text(counter_text(el, ease_by(el.get("ease", "out"), p)), el["x"], el["y"], el.get("size", 96),
+    txt = counter_text(el, ease_by(el.get("ease", "out"), p))
+    if el.get("plate"):
+        draw_plate(cv, text_bbox(counter_text(el, 1.0), el["x"], el["y"], el.get("size", 96)), el["plate"])
+    cv.text(txt, el["x"], el["y"], el.get("size", 96),
             el.get("color", "ink"), alpha=min(1.0, ease(p * 4)))
 
 

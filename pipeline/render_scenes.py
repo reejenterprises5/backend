@@ -140,7 +140,7 @@ def check_scene(pid, els, seg, words, camera=None):
         a1 = resolve_time(el["until"], seg, words) if "until" in el else seg["duration"]
         timed.append((el, bb, a0, a1))
         if bb[0] < 40 or bb[1] < 40 or bb[2] > W - 40 or bb[3] > H - 40:
-            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} touches the frame edge {tuple(round(v) for v in bb)}")
+            issues.append(f"{pid}: {el['type']} {el.get('text', el.get('label', ''))!r} touches the frame edge {tuple(round(v) for v in bb)}")
         elif overlap(bb, SUB_BOX, pad=0):
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} reaches into the subtitle area {tuple(round(v) for v in bb)}")
         if a0 >= seg["duration"]:

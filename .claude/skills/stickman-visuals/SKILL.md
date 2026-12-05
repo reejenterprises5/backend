@@ -22,6 +22,7 @@ One key per paragraph id (`p001`...), read the `visual` field in `script.json`.
 ]}}
 ```
 Canvas 1920x1080. Keep everything inside x 40-1880, y 40-940 (bottom is subtitles).
+Vertical Short (`--vertical`): 1080x1920, keep the bottom 140 px empty.
 
 **Timing** (`at`, optional `until`, `dur` = draw-in, default 0.5 s):
 `1.5` = seconds after this paragraph's speech starts, `"40%"` = 40% through the
@@ -33,13 +34,94 @@ said.
 |---|---|
 | stickman | x, y (feet), h (height, 250-450), pose: stand wave point_right point_left think cheer shrug sit walk; mood: smile/surprised/none; flip |
 | spark | x, y, r, rays, pulse(bool), spin - the orange "thing we follow" |
-| text | text, x, y (centre), size (64), color (ink/accent/muted/#hex), underline |
+| text | text, x, y (centre), size (64), color (ink/accent/muted/#hex), underline, plate (true = off-white tag behind it - use on photos) |
 | label | like text, size 44, `to: [x,y]` draws a leader line |
 | arrow | from [x,y], to [x,y], color, width, head |
 | box | xy [x0,y0,x1,y1], label, size |
 | circle | x, y, r, label |
 | path | points [[x,y],...] drawn progressively (wires, paths, graphs) |
-| image | path, x, y, w (use sparingly; must match the style) |
+| image | path, x, y, w (use sparingly; must match the style) - photo options below |
+| airfoil | x, y (mid-chord), chord (600), angle (angle of attack, deg, + = leading edge up, air from the left), thickness (0.12), camber (0.04), fill (bg), color, width |
+| flow | airflow streamlines with travelling dots - see below |
+| force_arrow | from [x,y], to [x,y], color (ink), width (34), label, size (52), label_at [x,y], pulse (true), pulse_amount (0.06), pulse_period (1.2) - grows in, then gently pulses |
+| counter | x, y, from, to, decimals (0), prefix, suffix, size (96), color, ease (out); counts over `dur` - set `dur` (e.g. 1.5) |
+
+### Motion, airflow, camera and photos (added for Ep 5)
+All optional; scenes without these keys render exactly as before.
+
+**`move`** (any element) - glide from one point to another. `to` is where the
+element's anchor (x,y; arrows: `from`; boxes: centre; paths: first point) ends up;
+`from` (optional) is where it starts; `by: [dx,dy]` instead of `to`; `at` (same
+formats as the element's `at`, default = when it appears), `dur` (1.0 s), `ease`
+(`inout` default, `out`, `in`, `linear`). A list = several moves in a row.
+```json
+{"type": "image", "path": "channel/assets/plane.png", "x": 200, "y": 700, "w": 520, "at": 0,
+ "move": {"from": [-300, 820], "to": [760, 620], "at": 0.3, "dur": 3.0}}
+{"type": "stickman", "x": 540, "y": 1600, "h": 380, "at": 0, "move": [{"by": [200, 0], "dur": 1}, {"to": [300, 1600], "at": 2, "dur": 1}]}
+```
+The layout check also checks where it ends up; set `"offscreen_ok": true` if it
+is meant to fly off screen.
+
+**`rotate`** (any element) - degrees, + = counter-clockwise (nose up for something
+pointing right). A number = fixed tilt; or animate it: `{"from": 0, "to": 12, "at": 1.5, "dur": 1.5, "ease": "inout"}`
+(a list = several steps). Turns around the anchor (after `move`) or `pivot: [x,y]`.
+```json
+{"type": "airfoil", "x": 540, "y": 900, "chord": 620, "angle": 7, "rotate": {"from": 0, "to": 4, "at": 1, "dur": 2}}
+```
+Note: `rotate` turns the drawing only - a `flow` around an airfoil does not
+re-compute; for a different angle of attack use a second scene/airfoil+flow pair.
+
+**`flow`** - streamlines with dots (or dashes) travelling along them, forever.
+Around an airfoil (real potential-flow streamlines: they hug the wing, rise
+ahead of it and the dots run faster over the top; dots start in vertical
+columns, so you can SEE the top air arrive first):
+```json
+{"type": "flow", "airfoil": {"x": 540, "y": 900, "chord": 620, "angle": 7}, "n": 11, "spread": 900, "span": [40, 1040], "highlight": 4, "downwash": 0.6, "at": 0, "dur": 1}
+```
+Put an `airfoil` element with the SAME x/y/chord/angle(/thickness/camber) after it
+(it covers the lines). Or your own curves: `"lines": [[[60,600],[400,600],[1020,760]], ...]`.
+Options: `n` (9 lines), `spread` (px, top-to-bottom at the left edge), `span`
+[x_start, x_end], `highlight` (index or list, counted from the top: that line +
+its dots go orange), `downwash` (0-1: streams leaving the wing bend down; with
+`lines`, from `downwash_x`, default mid-way), `style` dots/dashes, `speed` (260 px/s),
+`gap` (90 px between dots), `dot` (9), `dash` (30), `width` (3), `line_color`
+(light grey), `dot_color` (ink), `lines_visible` (true), `stagger` (false).
+Lines that would stall on the wing's nose are dropped - nudge `spread`/`n` if a gap shows.
+
+**`camera`** (per scene, next to `elements`) - zoom/pan keyframes over the whole
+drawing, eased between them; `t` uses the `at` formats; `x,y` = point to centre on
+(clamped so the view never leaves the frame); zoom >= 1 (keep <= 2).
+```json
+"p004": {"camera": [{"t": 0, "zoom": 1}, {"t": 1.0, "zoom": 1}, {"t": 3.0, "zoom": 1.6, "x": 470, "y": 880}], "elements": [...]}
+```
+Zoomed scenes are drawn at 3x supersampling so lines stay sharp (about 3x slower
+per frame - use the camera for a few key moments, not every scene). The layout
+check flags anything the zoom pushes into the subtitle zone; subtitles are burned
+on top of the final video so they are never zoomed.
+
+**Photos (`image`)** - real photos, FREE + local files only (public domain /
+CC with attribution; NASA, Wikimedia Commons, own photos). Save in
+`EP/work/assets/` (or `channel/assets/` if reused). New options:
+`fit: "cover"` (fill the frame, or the box `xy: [x0,y0,x1,y1]`, cropping) /
+`"contain"`; `kenburns: true` or `{"zoom": [1.0, 1.15], "focus": [[0.5,0.5],[0.6,0.4]], "dur": 6, "ease": "inout"}`
+(focus = point inside the photo 0-1; default runs to the end of the scene);
+`frame: true` or `{"width": 8, "radius": 28, "color": "ink"}` (rounded inked border);
+`radius` (rounded corners without border); `tint: "paper"` (ink/off-white duotone -
+the most on-style look), or `"accent"` / `{"color": "bg", "amount": 0.15}` (colour wash);
+`opacity` (0-1); `credit: "Photo: NASA"` (tiny caption on an off-white tag in a corner
+of the photo, always kept above the subtitles), `credit_pos` br/bl/tr/tl, `credit_size` (22).
+```json
+{"type": "image", "path": "EP/work/assets/sky.jpg", "fit": "cover", "kenburns": true, "credit": "Photo: NASA (public domain)", "at": 0}
+{"type": "image", "path": "EP/work/assets/wing.jpg", "fit": "cover", "xy": [140, 1120, 940, 1640], "frame": true, "tint": "paper", "credit": "Photo: Wikimedia / CC BY 2.0", "credit_pos": "bl", "at": 1}
+```
+Put a full-frame photo FIRST in `elements` (it is the background). Drawings on
+top of a busy photo get hard to read - prefer a framed photo, `tint: "paper"`, or a
+photo scene with just a title, and give text on a photo `"plate": true`
+(`{"type": "text", "text": "Air gets pushed down", "x": 540, "y": 260, "plate": true}`). Photo scenes cost ~0.25-0.4 s/frame (vs ~0.13 for
+drawings); files are opened and scaled once per scene, not per frame.
+
+Draw order = list order. There is no grouping: to move a whole drawing (e.g. a
+plane), use one PNG `image` with `move`/`rotate`, or give every part the same `move`.
 
 **Style rules:** off-white background, black ink, orange ONLY for the spark /
 the one key idea; <= 3 labels on screen; big empty space; one new visual beat
