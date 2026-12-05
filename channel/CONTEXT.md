@@ -51,15 +51,19 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 2 | ep02-how-batteries-work | delivered |
 | 3 | ep03-beyond-dimensions-... | abandoned draft (outline approval was misrecorded); keep |
 | 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); not cleaned |
-| 5 | ep05-how-airplanes-really-stay-up-vertical-short | **waiting at outline + script gates** |
+| 5 | ep05-how-airplanes-really-stay-up-vertical-short | **step 5 visuals rendering** (outline, script, voice_preview approved) |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
 - Done: outline (recommended title "Planes Don't Fly the Way You Were Taught"),
   pre-draft script (124 words, ~54 s, marked PRE-DRAFT), fact-check (20 claims,
   0 errors, CHECK: hook "Most" vs "Many people think"), 3 NASA photos, renderer upgrade.
-- Next: owner approves outline + script (+ Most/Many) -> remove the PRE-DRAFT
-  comment, record gates with `state.py approve`, then voiceover (am_adam 0.85) ->
-  voice QA -> FULL-length preview to owner (voice_preview.py caps at 35 s) ->
-  visuals using the new features + photos -> assembly (check ~-14 LUFS; Adam ran
-  -16.1 on Ep 4) -> final check -> owner final watch.
+- Gates approved: outline + script ("Approved everything"; hook keeps "Most people
+  think"), voice_preview ("Yes"; am_adam 0.85, 7/7 lines 0% error, 39.0 s speech).
+- Voice raw loudness -18.4 LUFS -> must normalise to ~-14 at assembly.
+- `voice_preview.py` bug: skips p003 on 7-line scripts (paras[:2]+paras[len//2:]);
+  full preview was built with ffmpeg concat instead. Fix later (pipeline-optimizer).
+- Now: visual-artist writing scenes.json with new features + library photos and
+  rendering via heavy.sh. Next: manager views sample frames -> video-assembler
+  (vertical, loudness ~-14) -> final-qa-inspector -> owner final_watch ->
+  delivery-manager -> retrospective -> cleanup (keeps reusable material).
