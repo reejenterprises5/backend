@@ -7,7 +7,13 @@ is set later by assemble.py relative to the voice.
 
     python3 pipeline/make_sfx.py            # (re)write all effects
     python3 pipeline/make_sfx.py --list     # names + durations
-    python3 pipeline/make_sfx.py --only pop whoosh
+    python3 pipeline/make_sfx.py --only pop whoosh            # write just these
+    python3 pipeline/make_sfx.py --only thud fwump --preview  # ... and rebuild preview-all.wav
+
+Every run computes ALL effects in the order of EFFECTS (it takes well under a second), so an
+effect sounds the same whether it is written alone or with the rest. The first ten effects
+share one seeded random stream; effects added later get their own stream (seeded from the
+name) so new ones never change the old ones. Add new effects at the END of EFFECTS.
 
 Claude cannot hear audio: the owner must listen to the effects (channel/sfx/preview-all.wav
 plays them one after another with a gap) and say which to change.
@@ -56,9 +62,9 @@ def lowpass(x, fc):
     return y
 
 
-def bandnoise(n, lo, hi):
+def bandnoise(n, lo, hi, rng=None):
     """Noise band-limited with an FFT mask."""
-    spec = np.fft.rfft(RNG.standard_normal(n))
+    spec = np.fft.rfft((rng or RNG).standard_normal(n))
     f = np.fft.rfftfreq(n, 1 / SR)
     spec[(f < lo) | (f > hi)] = 0
     return np.fft.irfft(spec, n)
@@ -152,7 +158,103 @@ def blip():
     return sweep(1200, 1200, 0.06, "lin") * env(int(0.06 * SR), 0.002, 0.03)
 
 
-EFFECTS = {f.__name__: f for f in (tap, pop, boop, bzzt, boing, plop, scratch, whoosh, ding, blip)}
+# ---- added 2026-12-05 (Ep07). Each uses its own random stream: see the module docstring.
+def own_rng(name):
+    return np.random.default_rng(sum(name.encode()) * 1009 + len(name))
+
+
+def fade_io(n, fin, fout):
+    e = np.ones(n)
+    a, b = int(fin * SR), int(fout * SR)
+    if a:
+        e[:a] = np.linspace(0, 1, a)
+    if b:
+        e[-b:] *= np.linspace(1, 0, b) ** 2
+    return e
+
+
+def slidewhistle():
+    """Slide whistle falling: breathy tone gliding down (a phone falling)."""
+    rng = own_rng("slidewhistle")
+    dur = 1.1
+    t = t_(dur)
+    k = t / dur
+    f = 1700 * (380 / 1700) ** (k ** 1.3) * (1 + 0.012 * np.sin(2 * np.pi * 6 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) + 0.12 * np.sin(2 * ph)
+    breath = bandnoise(len(t), 600, 4000, rng) * 0.06
+    return (tone + breath) * (1 - 0.6 * k) * fade_io(len(t), 0.03, 0.18)
+
+
+def wind():
+    """Wind rush that swells and fades (free fall), 2.4 s."""
+    rng = own_rng("wind")
+    dur = 2.4
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    for i, (lo, hi) in enumerate(((150, 500), (400, 1200), (900, 2600), (2000, 5000))):
+        gust = 0.75 + 0.25 * np.sin(2 * np.pi * (0.7 + 0.35 * i) * t + i)
+        out += bandnoise(n, lo, hi, rng) * gust / (1 + 0.5 * i)
+    swell = np.clip(t / 0.9, 0, 1) ** 1.5
+    return out * swell * fade_io(n, 0.0, 0.9)
+
+
+def hum():
+    """Vibration hum: buzzy 170 Hz drone with a fast shimmer (a vibrating mass), 2 s."""
+    dur = 2.0
+    t = t_(dur)
+    ph = 2 * np.pi * 170 * t + 0.4 * np.sin(2 * np.pi * 4 * t)
+    x = sum(np.sin(h * ph) / h ** 0.8 for h in range(1, 8))
+    x *= 0.8 + 0.2 * np.sin(2 * np.pi * 23 * t)
+    return x * fade_io(len(t), 0.06, 0.5)
+
+
+def sproing():
+    """Short spring twang with a quick wobble (Wally on his springs)."""
+    dur = 0.45
+    t = t_(dur)
+    f = 330 + 260 * (1 - np.exp(-t * 14)) + 110 * np.sin(2 * np.pi * 21 * t) * np.exp(-t * 6)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) + 0.35 * np.sin(2.76 * ph) * np.exp(-t * 12)
+    return x * env(len(t), 0.002, 0.14)
+
+
+def thud():
+    """Dull thud of a phone hitting a hard floor: low knock + short clatter."""
+    rng = own_rng("thud")
+    dur = 0.35
+    n = int(dur * SR)
+    body = sweep(170, 60, dur) * env(n, 0.001, 0.06)
+    knock = bandnoise(n, 120, 900, rng) * env(n, 0.0005, 0.02) * 0.9
+    clack = bandnoise(n, 1500, 4500, rng) * env(n, 0.0003, 0.006) * 0.35
+    return body + knock + clack
+
+
+def fwump():
+    """Soft fwump of landing on a pillow or couch: muffled, no click."""
+    rng = own_rng("fwump")
+    dur = 0.4
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    soft = np.clip(t / 0.012, 0, 1) * np.exp(-t / 0.07)
+    air = bandnoise(n, 80, 700, rng) * soft
+    body = sweep(140, 70, dur) * soft * 0.6
+    return air + body
+
+
+def stamp():
+    """Rubber-stamp thunk for a label slammed onto the screen."""
+    rng = own_rng("stamp")
+    dur = 0.25
+    n = int(dur * SR)
+    knock = sweep(240, 110, dur) * env(n, 0.0008, 0.035)
+    slap = bandnoise(n, 300, 2800, rng) * env(n, 0.0005, 0.012) * 0.8
+    return knock + slap
+
+
+EFFECTS = {f.__name__: f for f in (tap, pop, boop, bzzt, boing, plop, scratch, whoosh, ding, blip,
+                                   slidewhistle, wind, hum, sproing, thud, fwump, stamp)}
 
 
 def finish(x, peak_db=-3.0):
@@ -171,10 +273,18 @@ def write_wav(path: Path, pcm: np.ndarray):
         w.writeframes(pcm.tobytes())
 
 
+def generate_all():
+    """Every effect as int16 PCM, computed in EFFECTS order (keeps the shared random stream stable)."""
+    global RNG
+    RNG = np.random.default_rng(7)
+    return {n: finish(f()) for n, f in EFFECTS.items()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", help="effect names")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--preview", action="store_true", help="with --only: also rebuild preview-all.wav (all effects)")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     names = a.only or list(EFFECTS)
@@ -182,15 +292,14 @@ def main():
     if bad:
         raise SystemExit(f"unknown effects {bad}; available: {', '.join(EFFECTS)}")
     gap = np.zeros(int(0.6 * SR), dtype=np.int16)
-    preview = []
+    pcms = generate_all()
     for n in names:
-        pcm = finish(EFFECTS[n]())
+        pcm = pcms[n]
         if not a.list:
             write_wav(OUT / f"{n}.wav", pcm)
-        preview += [pcm, gap]
-        print(f"{n:8s} {len(pcm) / SR:.2f}s  peak {np.abs(pcm).max() / 32767:.2f}  {EFFECTS[n].__doc__.strip()}")
-    if not a.list and not a.only:
-        write_wav(OUT / "preview-all.wav", np.concatenate(preview))
+        print(f"{n:12s} {len(pcm) / SR:.2f}s  peak {np.abs(pcm).max() / 32767:.2f}  {EFFECTS[n].__doc__.strip()}")
+    if not a.list and (not a.only or a.preview):
+        write_wav(OUT / "preview-all.wav", np.concatenate([x for p in pcms.values() for x in (p, gap)]))
         print("wrote", OUT, "(preview-all.wav plays every effect in order, 0.6 s apart)")
 
 
