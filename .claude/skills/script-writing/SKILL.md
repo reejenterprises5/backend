@@ -40,7 +40,11 @@ Hook question -> follow one thing -> twist -> payoff that answers the hook
 (max one sentence).
 
 ## Length
-~150 words per spoken minute. 10 min ~= 1,500 words.
+`target_minutes` counts the WHOLE video: narration + intro (4.5 s) + outro (12 s) when planned.
+Size the narration to target minus those clips, using the voice's measured words per minute
+(`channel/voice/wpm.json`; af_heart@0.85 = about 161 wpm, so 10 min with outro ~= 1,400 words;
+150 wpm only if the voice is unmeasured). `prep_script.py` prints the estimated final length
+and warns at more than 5% off, saying how many words to add or cut - fix it at the first draft.
 
 ## After writing
 ```bash

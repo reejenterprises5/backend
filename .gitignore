@@ -1,5 +1,6 @@
 # Intermediate production materials - never committed, removed by asset-cleaner
 episodes/*/work/
+episodes/scratch-*/
 *.raw
 *.tmp
 __pycache__/

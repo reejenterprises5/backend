@@ -2,6 +2,7 @@
 """Scaffold a new episode folder.
 
     python3 pipeline/new_episode.py "how batteries work" --minutes 10
+    python3 pipeline/new_episode.py "zz test" --minutes 1 --scratch   # test episode: episodes/scratch-zz-test, no number
 """
 import argparse
 import re
@@ -43,7 +44,17 @@ def main():
     ap.add_argument("--minutes", type=float, default=10)
     ap.add_argument("--number", type=int, help="episode number to use (default: highest of the episode folders "
                                                "and the episode numbers mentioned in channel/ files, plus 1)")
+    ap.add_argument("--scratch", action="store_true", help="test episode for tool tests: folder episodes/scratch-<slug>, "
+                    "takes no episode number, never affects numbering (delete it yourself when done)")
     a = ap.parse_args()
+
+    if a.scratch:
+        ep = EPISODES / f"scratch-{slugify(a.topic)}"
+        if ep.exists():
+            sys.exit(f"{ep.name} already exists (remove your old scratch folder first)")
+        make_episode(ep, None, a.topic, a.minutes)
+        print(ep)
+        return
 
     existing = sorted(p.name for p in EPISODES.glob("ep*") if p.is_dir())
     nums = [int(m.group(1)) for n in existing if (m := re.match(r"ep(\d+)", n))]
@@ -62,19 +73,23 @@ def main():
     if any(n == num for n in nums):
         sys.exit(f"episode {num} already exists in episodes/")
     ep = EPISODES / f"ep{num:02d}-{slugify(a.topic)}"
+    make_episode(ep, num, a.topic, a.minutes)
+    print(ep)
+
+
+def make_episode(ep, num, topic, minutes):
     for sub in ("work/voice", "work/scenes", "work/frames", "work/renders", "final"):
         (ep / sub).mkdir(parents=True, exist_ok=True)
     save_state(ep, {
         "episode": num,
-        "topic": a.topic,
-        "target_minutes": a.minutes,
+        "topic": topic,
+        "target_minutes": minutes,
         "created": now(),
         "step": "idea",
         "steps": {s: "pending" for s in STEPS},
         "approvals": {"outline": None, "script": None, "voice_preview": None, "final_watch": None},
         "log": [],
     })
-    print(ep)
 
 
 if __name__ == "__main__":

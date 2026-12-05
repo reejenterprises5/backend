@@ -14,7 +14,7 @@ import sys
 
 from PIL import Image, ImageDraw
 
-from common import CHANNEL, episode_dir, load_json, load_script, now, run, save_json, stream_duration
+from common import CHANNEL, episode_dir, load_json, load_script, now, run, save_json, stream_duration, true_peak_db
 from stickman import font
 
 
@@ -47,6 +47,53 @@ def end_screen_windows(timing, scenes, intro, outro):
         if (scenes.get(seg["id"]) or {}).get("end_screen"):
             win.append((intro + seg["start"], intro + seg["end"]))
     return win
+
+
+def parse_chapters(lines):
+    """[(seconds, title)] from chapters.txt lines ("m:ss Title" or "h:mm:ss Title"); unparsable lines give None."""
+    out = []
+    for ln in lines:
+        m = re.match(r"^(?:(\d+):)?(\d+):(\d{2})\s+(.+)$", ln.strip())
+        out.append(None if not m else (int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3)), m.group(4)))
+    return out
+
+
+def chapter_problems(chapters, outro_start, tol=1.0):
+    """Reasons chapters.txt cannot ship. With an outro clip, the last chapter must start where the clip starts
+    (Ep7: 9:00 listed, the real outro began at 9:16; a hand check caught it)."""
+    if not chapters or any(c is None for c in chapters):
+        return ["a chapter line is not 'm:ss Title'"]
+    bad = []
+    times = [c[0] for c in chapters]
+    if times != sorted(times) or len(set(times)) != len(times):
+        bad.append("chapter times are not strictly increasing")
+    if outro_start is not None and abs(times[-1] - outro_start) > tol:
+        bad.append(f"last chapter '{chapters[-1][1]}' starts at {times[-1]}s but the outro starts at {outro_start:.1f}s "
+                   f"(difference over {tol:g} s)")
+    return bad
+
+
+def brand_problems(brand, final_approved):
+    """(failures, warnings) for decisions that must not ship empty: brand.json required_before_final.
+    Before the owner approves the final they are warnings (the owner is asked at the gate); after, failures."""
+    msgs = []
+    for key in brand.get("required_before_final", []):
+        val = str(brand.get(key, "") or "").strip()
+        if not val or "placeholder" in val.lower() or re.search(r"\btodo\b", val, re.I):
+            msgs.append(f"brand.{key} is {'empty' if not val else 'a placeholder'}: ask the owner before posting")
+    return (msgs, []) if final_approved else ([], msgs)
+
+
+def thumbnail_problem(final_dir, state):
+    """Warning text when several thumbnails exist and no choice is recorded (state.py EP choose thumbnail thumbnail-a.png)."""
+    thumbs = sorted(p.name for p in final_dir.glob("thumbnail*.png")) if final_dir.is_dir() else []
+    if len(thumbs) < 2:
+        return None
+    note = str(((state.get("approvals") or {}).get("final_watch") or {}).get("note", ""))
+    if (state.get("choices") or {}).get("thumbnail") or re.search(r"thumbnail", note, re.I):
+        return None
+    return (f"{len(thumbs)} thumbnails ({', '.join(thumbs)}) and no choice recorded: ask the owner at the final-watch gate, "
+            f"then `python3 pipeline/state.py EP choose thumbnail <file>`")
 
 
 def main():
@@ -88,9 +135,16 @@ def main():
     chap = (final / "chapters.txt").read_text().splitlines() if (final / "chapters.txt").exists() else []
     check("chapters start at 0:00", bool(chap) and chap[0].startswith("0:00"))
     check("at least 3 chapters", len(chap) >= 3, f"{len(chap)} chapters")
+    outro_start = asm.get("outro_start") if outro else None
+    if outro and outro_start is None:
+        outro_start = intro + timing["total"]
+    bad_ch = chapter_problems(parse_chapters(chap), outro_start)
+    check("chapters match the video (last chapter = outro start)", not bad_ch, "; ".join(bad_ch))
     if (final / "episode.mp4").exists():
         lufs = loudness(final / "episode.mp4")
         check("loudness about -14 LUFS", lufs is not None and -16.5 <= lufs <= -12.5, f"{lufs} LUFS")
+        tp = true_peak_db(final / "episode.mp4")
+        check("true peak at or below -1.0 dBTP", tp is not None and tp <= -1.0, f"{tp} dBTP")
 
     # silence: more than 3 s of digital silence is a bug (dropped audio) unless it is the marked end screen
     if (final / "episode.mp4").exists():
@@ -114,12 +168,16 @@ def main():
 
     # decisions that must not ship as placeholders (channel/brand.json "required_before_final"); warn only
     texts = " ".join([(final / "script.md").read_text() if (final / "script.md").exists() else ""])
-    for key in brand.get("required_before_final", []):
-        val = str(brand.get(key, "") or "").strip()
-        if not val or "placeholder" in val.lower() or re.search(r"\btodo\b", val, re.I):
-            warnings.append(f"brand.{key} is {'empty' if not val else 'a placeholder'}: ask the owner before posting")
+    state = load_json(ep / "state.json", {}) or {}
+    fails, warns = brand_problems(brand, bool((state.get("approvals") or {}).get("final_watch")))
+    for f in fails:
+        check("decision made: " + f.split(" is ")[0], False, f + " (the owner already approved the final)")
+    warnings += warns
     if re.search(r"placeholder|\bTODO\b|\bTBD\b", texts, re.I):
         warnings.append("script.md contains 'placeholder'/'TODO'/'TBD' text (e.g. a next-episode teaser): confirm with the owner")
+    tw = thumbnail_problem(final, state)
+    if tw:
+        warnings.append(tw)
     for w in warnings:
         print("WARN", w)
 

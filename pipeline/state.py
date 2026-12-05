@@ -4,6 +4,7 @@
     python3 pipeline/state.py EP show
     python3 pipeline/state.py EP step voiceover running|done|failed
     python3 pipeline/state.py EP approve outline|script|voice_preview|final_watch [--note "..."]
+    python3 pipeline/state.py EP choose thumbnail thumbnail-a.png   # record an owner decision (not a gate)
     python3 pipeline/state.py EP require script        # exit 1 unless the gate is approved
     python3 pipeline/state.py EP log "message"
 """
@@ -21,6 +22,7 @@ def main():
     sub.add_parser("show")
     s = sub.add_parser("step"); s.add_argument("name", choices=STEPS); s.add_argument("status", choices=["pending", "running", "done", "failed", "skipped"])
     a_ = sub.add_parser("approve"); a_.add_argument("gate", choices=list(GATES)); a_.add_argument("--note", default="")
+    c = sub.add_parser("choose"); c.add_argument("key"); c.add_argument("value")
     r = sub.add_parser("require"); r.add_argument("gate", choices=list(GATES))
     l = sub.add_parser("log"); l.add_argument("msg")
     a = ap.parse_args()
@@ -41,6 +43,10 @@ def main():
         st["approvals"][a.gate] = {"at": now(), "note": a.note}
         save_state(ep, st)
         log_event(ep, f"owner approved {a.gate}")
+    elif a.cmd == "choose":
+        st.setdefault("choices", {})[a.key] = {"value": a.value, "at": now()}
+        save_state(ep, st)
+        log_event(ep, f"owner choice recorded: {a.key} = {a.value}")
     elif a.cmd == "require":
         if not st.get("approvals", {}).get(a.gate):
             sys.exit(f"BLOCKED: owner has not approved '{a.gate}' yet")

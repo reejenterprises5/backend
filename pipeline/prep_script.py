@@ -16,7 +16,7 @@ import argparse
 import re
 import sys
 
-from common import PAUSES, episode_dir, episode_voice, known_wpm, load_state, save_json, log_event, voice_label, wpm_key
+from common import CHANNEL, PAUSES, load_json, stream_duration, episode_dir, episode_voice, known_wpm, load_state, save_json, log_event, voice_label, wpm_key
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -135,6 +135,41 @@ def parse(md: str):
     return title, paras
 
 
+LENGTH_TOLERANCE = 0.05    # warn when the estimated final video is more than 5% off target_minutes
+CLIP_SECONDS = {"intro": 4.5, "outro": 12.0}
+
+
+def planned_extras(ep, state) -> tuple[float, float]:
+    """(intro seconds, outro seconds) planned for the final video: state.json plan, else channel/brand.json use_intro/use_outro.
+    target_minutes counts the WHOLE video, so the narration must be sized to target minus these."""
+    brand = load_json(CHANNEL / "brand.json", {}) or {}
+    plan = state.get("plan") or {}
+    out = []
+    for name in ("intro", "outro"):
+        if plan.get(name, brand.get(f"use_{name}")):
+            clip = CHANNEL / f"{name}.mp4"
+            out.append(float(stream_duration(clip, "v") or CLIP_SECONDS[name]) if clip.exists() else CLIP_SECONDS[name])
+        else:
+            out.append(0.0)
+    return out[0], out[1]
+
+
+def length_problem(words, pauses, wpm, target_min, extras_s, measured=True, tol=LENGTH_TOLERANCE):
+    """(warning or None, estimated final minutes). Ep7: 9:28 final vs 10:00 target went unwarned (outro not counted,
+    10% tolerance, wpm unmeasured)."""
+    total_s = words / wpm * 60 + pauses + extras_s
+    total_min = total_s / 60
+    diff = (total_min - target_min) / target_min
+    if abs(diff) <= tol:
+        return None, total_min
+    fit = int(round((target_min * 60 - extras_s - pauses) / 60 * wpm))
+    delta = fit - words
+    return (f"length: estimated final video {total_min:.1f} min is {diff:+.0%} vs target {target_min:g} min "
+            f"(narration {words} words + {extras_s:.0f} s intro/outro clips): "
+            f"{'add' if delta > 0 else 'cut'} about {abs(delta)} words (~{fit} words fit at {wpm:.0f} wpm"
+            f"{'' if measured else ', wpm NOT measured for this voice'})"), total_min
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
@@ -173,18 +208,23 @@ def main():
     wpm, measured = known_wpm(voice)
     pauses = sum(p["pause_after"] for p in out) + 0.5   # + lead-in
     est_min = (words / wpm * 60 + pauses) / 60          # narration incl. pauses, without intro/outro
+    st = load_state(ep)
+    intro_s, outro_s = planned_extras(ep, st)
+    target = st.get("target_minutes")
+    total_min = est_min + (intro_s + outro_s) / 60
     save_json(ep / "script.json", {"title": title, "paragraphs": out, "word_count": words,
                                    "estimated_minutes": round(est_min, 1), "wpm_used": wpm, "wpm_measured": measured,
-                                   "voice": wpm_key(voice)})
+                                   "voice": wpm_key(voice), "target_includes_intro_outro": True,
+                                   "intro_seconds": intro_s, "outro_seconds": outro_s,
+                                   "estimated_total_minutes": round(total_min, 1)})
     print(f"{len(out)} paragraphs, {words} words, ~{est_min:.1f} min narration at {wpm:.0f} words/min "
           f"({'measured for' if measured else 'NOT measured for, default 150 wpm;'} {voice_label(voice)})")
-    target = load_state(ep).get("target_minutes")
     if target:
-        diff = (est_min - target) / target
-        if abs(diff) > 0.10:
-            need = int(round((target * 60 - pauses) / 60 * wpm))
-            problems.append(f"length: estimated {est_min:.1f} min is {diff:+.0%} vs target {target:g} min "
-                            f"(~{need} words would fit the target at {wpm:.0f} wpm; script has {words})")
+        msg, total_min = length_problem(words, pauses, wpm, target, intro_s + outro_s, measured)
+        print(f"~{total_min:.1f} min final video = narration {est_min:.1f} min + intro {intro_s:.0f} s + outro {outro_s:.0f} s "
+              f"(target {target:g} min counts the whole video)")
+        if msg:
+            problems.append(msg)
     for pr in problems:
         print("WARN", pr)
     log_event(ep, f"prep_script: {len(out)} paragraphs, {len(problems)} warnings")

@@ -15,13 +15,13 @@ description: Safely turn lessons, analytics and retrospective proposals into tes
    - new visual needs -> `stickman.py` + `stickman-visuals` element table
 3. **Test** on a scratch episode (fake voice works for everything but steps 3-4):
    ```bash
-   EP=$(python3 pipeline/new_episode.py "zz test" --minutes 1)
+   EP=$(python3 pipeline/new_episode.py "zz test" --minutes 1 --scratch)   # episodes/scratch-zz-test, takes no number
    # write a 3-4 paragraph 02-script.md and scenes.json, then:
    python3 pipeline/prep_script.py $EP
    for p in p001 p002 p003; do ffmpeg -v error -f lavfi -i sine=d=3 -ar 24000 $EP/work/voice/$p.wav; done
    python3 pipeline/build_timing.py $EP && python3 pipeline/render_scenes.py $EP --check \
      && python3 pipeline/render_scenes.py $EP --ss 1 && python3 pipeline/assemble.py $EP && python3 pipeline/final_check.py $EP
-   rm -rf "$EP"      # scratch only - created by you in this test
+   rm -rf "$EP"      # scratch only - created by you in this test (python3 pipeline/tests/test_ep7_proposals.py covers the unit-level checks)
    ```
 4. Log in `channel/improvement-log.md`: date, change, why (evidence), files,
    how tested, how to roll back (commit hash).

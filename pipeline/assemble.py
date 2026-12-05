@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 
 from common import (CHANNEL, VIDEO, episode_dir, fmt_ts, load_json, load_script, log_event, run, save_json, srt_ts,
-                    stream_duration, voice_path)
+                    stream_duration, true_peak_db, voice_path)
 from render_scenes import resolve_time
 
 SR = 48000
@@ -168,6 +168,59 @@ def loudnorm_two_pass(raw: Path, out: Path):
     print(f"loudnorm two-pass: measured {meas['input_i']:.1f} LUFS (TP {meas['input_tp']:.1f}) -> target {TARGET_I} (gain {gain:+.1f} dB)")
 
 
+PRE_ENCODE_TP = -1.3   # limiter ceiling (dBTP) before the AAC encode; final_check fails above -1.0 dBTP (AAC overshoots a little)
+
+
+def limit_true_peak(wav: Path, ceiling: float = PRE_ENCODE_TP):
+    """Final safety limiter on the complete audio track (narration + SFX + intro/outro): keeps the true peak at or
+    below `ceiling` dBTP. Ep7: loudnorm left -0.3 dBFS, too hot for YouTube's re-encode. Loudness is hardly touched
+    (only the peaks are trimmed). Rewrites `wav` in place; returns (before, after) true peaks."""
+    before = true_peak_db(wav)
+    if before is None or before <= ceiling:
+        return before, before
+    lim, tmp = ceiling, wav.with_suffix(".lim.wav")
+    after = before
+    for _ in range(5):   # alimiter works on sample peaks; lower the limit until the measured true peak fits
+        run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-af",
+             f"alimiter=limit={10 ** (lim / 20):.4f}:attack=3:release=60:level=disabled", "-ar", SR, "-c:a", "pcm_s16le", tmp])
+        after = true_peak_db(tmp)
+        if after is None or after <= ceiling + 0.05:
+            break
+        lim -= after - ceiling + 0.05
+    tmp.replace(wav)
+    print(f"true-peak limiter: {before:.1f} -> {after:.1f} dBTP (ceiling {ceiling})")
+    return before, after
+
+
+def aac_safe_limit(wav: Path, max_tp: float = -1.0, ceiling: float = PRE_ENCODE_TP):
+    """Limit `wav`, then test-encode it like the final audio (AAC 192k) and tighten the limiter until the ENCODED
+    true peak is <= max_tp (AAC overshoots the input peaks by up to 1 dB or more). Returns the encoded true peak."""
+    limit_true_peak(wav, ceiling)
+    probe = wav.with_suffix(".probe.m4a")
+    tp = None
+    for _ in range(4):
+        run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-c:a", "aac", "-b:a", "192k", probe])
+        tp = true_peak_db(probe)
+        if tp is None or tp <= max_tp:
+            break
+        ceiling -= (tp - max_tp) + 0.1
+        limit_true_peak(wav, ceiling)
+    probe.unlink(missing_ok=True)
+    print(f"encoded (AAC) true peak {tp} dBTP (limit {max_tp})")
+    return tp
+
+
+def build_chapters(chapters, off: float, narration_total: float, outro: float):
+    """[(seconds in the final video, title)]. Script chapters are shifted by the intro length `off`. With an outro
+    clip, a script chapter called "Outro" is the narrated sign-off, which ends before the clip starts, so it is
+    renamed and a real "Outro" chapter is added where the clip begins (off + narration length)."""
+    out = [(0.0 if i == 0 else c["start"] + off, c["title"]) for i, c in enumerate(chapters)]
+    if outro:
+        out = [(t, "Subscribe and what's next" if title.strip().lower() == "outro" else title) for t, title in out]
+        out.append((off + narration_total, "Outro"))
+    return out
+
+
 def prepare_clip(path: Path, limit: float, renders: Path, tag: str):
     """Check an intro/outro clip and re-encode its picture to the scenes' exact format (stream-copy concat).
     Returns (picture_path, duration_s, audio_pcm_int16 of the same length)."""
@@ -264,8 +317,10 @@ def main():
     picture = renders / "picture.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst.name, "-c", "copy", picture])
     Path(lst.name).unlink()
+    # 2b. true-peak safety limiter on the whole track (before it is encoded to AAC)
+    aac_safe_limit(narration)
     save_json(ep / "work" / "assembly.json", {"intro": intro or 0.0, "outro": outro or 0.0, "sfx_cues": len(cues),
-                                              "sfx_skipped": skipped})
+                                              "sfx_skipped": skipped, "outro_start": (off + timing["total"]) if outro else None})
 
     # 3. captions (shifted by the intro length)
     by_id = {p["id"]: p for p in script["paragraphs"]}
@@ -282,6 +337,10 @@ def main():
     run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", narration, "-map", "0:v", "-map", "1:a",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", clean])
 
+    tp = true_peak_db(clean)
+    if tp is not None and tp > -1.0:
+        print(f"WARN true peak after AAC encode is {tp:.1f} dBTP (above -1.0); final_check will fail it")
+
     # 5. burned-in subtitles
     if not a.skip_burn:
         style = ("FontName=Inter,FontSize=13,Bold=1,PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7,"
@@ -292,15 +351,14 @@ def main():
              "-movflags", "+faststart", final / "episode.mp4"])
 
     # 6. chapters
-    ch = timing["chapters"]
+    ch = build_chapters(timing["chapters"], off, timing["total"], outro or 0.0)
     warn = []
     if len(ch) < 3:
         warn.append("YouTube needs at least 3 chapters for chapter markers")
-    for c1, c2 in zip(ch, ch[1:]):
-        if c2["start"] - c1["start"] < 10:
-            warn.append(f"chapter '{c1['title']}' is shorter than 10 s (YouTube minimum)")
-    (final / "chapters.txt").write_text("\n".join(f"{fmt_ts(0 if i == 0 else c['start'] + off)} {c['title']}"
-                                                  for i, c in enumerate(ch)) + "\n")
+    for (t1, n1), (t2, _) in zip(ch, ch[1:]):
+        if t2 - t1 < 10:
+            warn.append(f"chapter '{n1}' is shorter than 10 s (YouTube minimum)")
+    (final / "chapters.txt").write_text("\n".join(f"{fmt_ts(t)} {title}" for t, title in ch) + "\n")
     shutil.copy(ep / "02-script.md", final / "script.md")
     for w in warn:
         print("WARN", w)

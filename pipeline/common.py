@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -105,6 +106,8 @@ def known_wpm(v: dict) -> tuple[float, bool]:
 
 def record_wpm(ep: Path, v: dict | None = None) -> float | None:
     """Measure words per minute of speech (no pauses) from script.json + timing.json and store it by voice."""
+    if ep.name.startswith("scratch-"):    # test episodes use fake voices: never overwrite the measured rate
+        return None
     script, timing = load_json(ep / "script.json"), load_json(ep / "work" / "timing.json")
     if not script or not timing:
         return None
@@ -138,6 +141,17 @@ def episode_dir(slug_or_path: str) -> Path:
     if not p.is_dir():
         sys.exit(f"episode not found: {slug_or_path}")
     return p.resolve()
+
+
+def true_peak_db(path) -> float | None:
+    """Highest true peak (dBTP) of the audio in a file, measured with ffmpeg ebur128 (4x oversampled)."""
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vn", "-af", "ebur128=peak=true",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.findall(r"True peak:\s*Peak:\s*(-?[\d.]+|-?inf) dBFS", err)
+    try:
+        return float(m[-1]) if m else None
+    except ValueError:
+        return None
 
 
 def load_json(path: Path, default=None):
