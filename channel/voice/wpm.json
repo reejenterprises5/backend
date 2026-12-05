@@ -5,5 +5,12 @@
     "speech_seconds": 471.1,
     "episode": "ep06-how-a-touchscreen-knows-where-you-tapped",
     "measured": "2026-12-04"
+  },
+  "af_heart@0.85": {
+    "wpm": 161.0,
+    "words": 1430,
+    "speech_seconds": 532.8,
+    "episode": "ep07-how-your-phone-knows-which-way-is-up",
+    "measured": "2026-12-05"
   }
 }
