@@ -1,4 +1,3 @@
-<!-- PRE-DRAFT: outline and script not yet approved by owner -->
 # Planes Don't Fly the Way You Were Taught
 
 <!-- Vertical 9:16 Short, no channel intro. Voice: Kokoro am_adam, speed 0.85 (Ep 5 only). Hook = outline's recommended short variant, verbatim. Myth = the "catch up / meet again" reason only; Bernoulli and faster top air are kept as correct (beat 6). "Tonnes of air every second" softened to "a huge amount of air" pending fact-check. -->

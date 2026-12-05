@@ -3,11 +3,11 @@
   "topic": "how airplanes really stay up (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-05T08:11:32+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,8 +17,14 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
-    "script": null,
+    "outline": {
+      "at": "2026-12-05T08:49:34+00:00",
+      "note": "Owner: 'Approved everything' - outline as written, title 1 'Planes Don't Fly the Way You Were Taught'"
+    },
+    "script": {
+      "at": "2026-12-05T08:49:34+00:00",
+      "note": "Owner: 'Approved everything' - script as written (124 words), hook keeps 'Most people think' (owner's rule wording)"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -42,7 +48,27 @@
     {
       "t": "2026-12-05T08:49:15+00:00",
       "msg": "Owner: save context + never delete anything needed for other videos/channels. Added channel/CONTEXT.md, channel/library/ (photos, plane drawing, scene templates), cleanup.py keeps assets + text/spec files. No gate recorded."
+    },
+    {
+      "t": "2026-12-05T08:49:34+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-05T08:49:34+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-05T08:49:34+00:00",
+      "msg": "step script -> running"
+    },
+    {
+      "t": "2026-12-05T08:49:37+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-05T08:49:37+00:00",
+      "msg": "step script -> done"
     }
   ],
-  "updated": "2026-12-05T08:49:15+00:00"
+  "updated": "2026-12-05T08:49:37+00:00"
 }
