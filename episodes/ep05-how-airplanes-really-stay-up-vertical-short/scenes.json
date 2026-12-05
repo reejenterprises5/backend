@@ -36,8 +36,8 @@
     },
     "credit": "Photo: NASA",
     "credit_pos": "br",
-    "at": 0,
-    "dur": 0.25
+    "at": -0.5,
+    "dur": 0.01
    },
    {
     "type": "text",
@@ -2247,7 +2247,7 @@
     "width": 1.5,
     "downwash": 0.75,
     "highlight": 6,
-    "at": 2.55,
+    "at": 2.75,
     "dur": 0.7
    },
    {
@@ -2257,8 +2257,8 @@
     "chord": 330,
     "angle": 7,
     "width": 4,
-    "at": 2.45,
-    "dur": 0.7
+    "at": 2.7,
+    "dur": 0.6
    },
    {
     "type": "text",
@@ -2267,7 +2267,7 @@
     "y": 600,
     "size": 36,
     "plate": true,
-    "at": "word:8",
+    "at": "word:8.6",
     "dur": 0.4,
     "move": {
      "from": [
