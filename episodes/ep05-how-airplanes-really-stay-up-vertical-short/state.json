@@ -9,7 +9,7 @@
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -84,7 +84,23 @@
     {
       "t": "2026-12-05T08:50:30+00:00",
       "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-05T08:50:52+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-05T08:51:05+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-05T08:51:20+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-05T08:51:38+00:00",
+      "msg": "Voice QA: 7/7 lines 0% error. Full 7-line preview sent to owner (preview-full-14lufs.mp3, 41.9 s, -14.7 LUFS). Raw voice -18.4 LUFS - normalise at assembly. voice_preview.py bug: skips p003 on 7-line scripts (paras[:2]+paras[len//2:]) - for pipeline-optimizer."
     }
   ],
-  "updated": "2026-12-05T08:50:30+00:00"
+  "updated": "2026-12-05T08:51:38+00:00"
 }
