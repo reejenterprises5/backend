@@ -20,6 +20,23 @@ def history_files():
     return [CHANNEL / "lessons.md", CHANNEL / "improvement-log.md", *sorted((CHANNEL / "analytics").glob("*"))]
 
 
+MAX_REAL_EPISODE = 50   # a mention >= 50 is a scratch/test number (ep99), not a real episode
+
+
+def mentioned_episode_numbers(files) -> list[int]:
+    """Episode numbers named in history files, ignoring scratch/test mentions: lines containing 'scratch'
+    and any number >= MAX_REAL_EPISODE (Ep7 was once numbered 100 because the log mentions a scratch 'ep99')."""
+    out = []
+    for f in files:
+        for line in f.read_text(errors="ignore").splitlines():
+            if re.search(r"scratch", line, re.I):
+                continue
+            for m in re.finditer(r"\bEp(?:isode)?[ _-]?0*(\d{1,3})\b", line, re.I):
+                if int(m.group(1)) < MAX_REAL_EPISODE:
+                    out.append(int(m.group(1)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("topic")
@@ -32,8 +49,7 @@ def main():
     nums = [int(m.group(1)) for n in existing if (m := re.match(r"ep(\d+)", n))]
     # Episode 1 was made before this system existed. Folders can be cleaned away, so also look at the
     # numbers the channel history files mention ("Episode 6", "Ep06"): Ep6 was once numbered 03 because only ep02 existed.
-    mentioned = [int(m.group(1)) for f in history_files() if f.is_file()
-                 for m in re.finditer(r"\bEp(?:isode)?[ _-]?0*(\d{1,3})\b", f.read_text(errors="ignore"), re.I)]
+    mentioned = mentioned_episode_numbers([f for f in history_files() if f.is_file()])
     highest = max(nums + mentioned, default=1)
     num = a.number or highest + 1
     if a.number is None:
