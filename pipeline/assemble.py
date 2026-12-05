@@ -92,20 +92,25 @@ def normalize_loudness(src: Path, out: Path):
         if I_WINDOW[0] <= i <= I_WINDOW[1] and tp <= NARR_TP + 0.2:
             return
     limited = out.with_name(out.stem + ".limited.wav")
-    ceiling_db = NARR_TP - gain - 0.3   # sample-peak ceiling; 0.3 dB for inter-sample peaks
+    ceiling_db = NARR_TP - gain   # true-peak ceiling before the gain; tightened until linear fits
+    over = 1.0
     try:
-        for _ in range(8):
+        for _ in range(12):
             ceiling_db = max(-24.0, min(0.0, ceiling_db))
+            # limiter runs at 192 kHz so its sample-peak ceiling is effectively a true-peak ceiling;
+            # fast attack/release (1/10 ms) only shaves transients (Ep 5 test: keeps ~0.5 dB more
+            # loudness per dB of peak removed than the default 5/50 ms)
             run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af",
-                 f"alimiter=limit={10 ** (ceiling_db / 20):.5f}:attack=5:release=50:level=0:latency=1",
-                 "-ar", SR, "-c:a", "pcm_s24le", limited])
+                 f"aresample=192000,alimiter=limit={10 ** (ceiling_db / 20):.5f}:attack=1:release=10"
+                 f":level=0:latency=1,aresample={SR}", "-c:a", "pcm_s24le", limited])
             meas = loudnorm_measure(limited)
             g2 = LOUD_I - meas["input_i"]
             over = meas["input_tp"] + g2 - NARR_TP   # >0: linear loudnorm would fall back to dynamic
-            print(f"[loudness] limiter {ceiling_db:.1f} dBFS: TP={meas['input_tp']:.1f} I={meas['input_i']:.1f} "
+            print(f"[loudness] limiter {ceiling_db:.1f} dBTP: TP={meas['input_tp']:.1f} I={meas['input_i']:.1f} "
                   f"-> gain {g2:+.1f} dB, headroom {-over:+.1f} dB", flush=True)
             if over > 0:
-                ceiling_db -= over + 0.2  # limiting also lowered loudness; tighten and retry
+                # limiting also lowers loudness (~0.5 dB per dB of ceiling), so step ~2x the shortfall
+                ceiling_db -= max(0.25, 2 * over)
                 continue
             loudnorm_linear(limited, meas, out)
             i, tp = ebur128(out)
@@ -142,7 +147,7 @@ def build_narration(ep, timing, out: Path):
         pre.unlink(missing_ok=True)
 
 
-def cues_for(text: str, start: float, dur: float, max_chars=84):
+def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42):
     words = text.split()
     chunks, cur = [], []
     for w in words:
@@ -156,7 +161,7 @@ def cues_for(text: str, start: float, dur: float, max_chars=84):
     for c in chunks:
         d = dur * len(c) / total
         line = " ".join(c)
-        if len(line) > 42:  # break into two balanced lines
+        if len(line) > line_chars:  # break into two balanced lines
             mid = len(line) // 2
             cut = min((i for i, ch in enumerate(line) if ch == " "), key=lambda i: abs(i - mid))
             line = line[:cut] + "\n" + line[cut + 1:]
@@ -193,11 +198,22 @@ def main():
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst.name, "-c", "copy", picture])
     Path(lst.name).unlink()
 
-    # 3. captions
+    vertical = a.vertical
+    if not vertical:
+        try:
+            wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                 "-of", "csv=p=0", str(picture)], capture_output=True, text=True).stdout.strip().split(",")
+            vertical = int(wh[1]) > int(wh[0])
+        except Exception:
+            vertical = False
+
+    # 3. captions (vertical: 2 lines of <= 34 chars, so the widest line stays ~x 230-850 on a 1080 frame
+    # and clears bottom-corner photo credits; Ep 5 p001 'Photo: NASA' at x ~888)
+    max_chars, line_chars = (68, 34) if vertical else (84, 42)
     by_id = {p["id"]: p for p in script["paragraphs"]}
     n, lines = 1, []
     for seg in timing["segments"]:
-        for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"]):
+        for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"], max_chars, line_chars):
             lines += [str(n), f"{srt_ts(s)} --> {srt_ts(e)}", txt, ""]
             n += 1
     srt = final / "captions.srt"
@@ -214,14 +230,6 @@ def main():
 
     # 5. burned-in subtitles
     if not a.skip_burn:
-        vertical = a.vertical
-        if not vertical:
-            try:
-                wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
-                                     "-of", "csv=p=0", str(picture)], capture_output=True, text=True).stdout.strip().split(",")
-                vertical = int(wh[1]) > int(wh[0])
-            except Exception:
-                vertical = False
         # MarginV is in libass PlayResY=288 units (x6.67 on a 1920-high frame). Vertical: 27 -> text
         # bottom ~180 px above the frame bottom, clear of the Shorts UI (bottom 140 px). 16:9 unchanged.
         fsize, mv = (6, 27) if vertical else (13, 22)
