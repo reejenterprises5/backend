@@ -6,5 +6,7 @@ soundfile
 kokoro-onnx
 # Voice check (step 4) - transcribe lines back
 faster-whisper
+# faster-whisper 1.2.1 breaks with av 19.x (open() got an unexpected keyword 'metadata_errors')
+av>=14,<16
 # Optional cloned-voice engine (not used by default)
 # chatterbox-tts
