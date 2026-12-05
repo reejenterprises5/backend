@@ -3,14 +3,14 @@
   "topic": "how your phone knows which way is up",
   "target_minutes": 10.0,
   "created": "2026-12-05T08:09:43+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
-    "visuals": "pending",
+    "voice_check": "done",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-05T08:39:05+00:00",
       "note": "Owner: 'yh approved everything' (incl. recommended Wally-size wording fix in p005, keep 16 s hook). Also: 'If you think we'll need more sound effects you can just add them to Library'."
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-05T08:51:54+00:00",
+      "note": "Owner: 'Yh good' (voice preview p001,p005,p030 + SFX library + ~9:30 length OK)"
+    },
     "final_watch": null
   },
   "log": [
@@ -112,7 +115,19 @@
     {
       "t": "2026-12-05T08:45:12+00:00",
       "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-05T08:51:54+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-05T08:51:54+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-05T08:51:54+00:00",
+      "msg": "step visuals -> running"
     }
   ],
-  "updated": "2026-12-05T08:45:12+00:00"
+  "updated": "2026-12-05T08:51:54+00:00"
 }
