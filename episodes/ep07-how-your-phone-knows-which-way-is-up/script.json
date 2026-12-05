@@ -38,7 +38,7 @@
       "chapter": "A weight on a spring",
       "text": "Here's the real thing. This little square is a motion sensor chip from a tablet, about three millimeters wide, smaller than a grain of rice. Wally lives inside it, far too small to see without a microscope.",
       "tts_text": "Here's the real thing. This little square is a motion sensor chip from a tablet, about three millimeters wide, smaller than a grain of rice. Wally lives inside it, far too small to see without a microscope.",
-      "visual": "[PICTURE+STICKMAN] Image: Commons \"File:Motorola Xoom - Kionix KXTF9-1171.jpg\" in an ink frame, fading in on \"the real thing\"; caption \"The real chip: about 3 mm wide\"; credit line \"Raimond Spekking, CC BY-SA 4.0\". Beat 2 (on \"this little square\"): an orange highlight box moves onto the chip. Beat 3 (on \"grain of rice\"): a drawn grain of rice slides in beside the frame for scale and the stickman points at it. Backup if the download fails: drawn-in-code chip on a board with a rice grain for scale.",
+      "visual": "[PICTURE+STICKMAN] Image: Commons \"File:Motorola Xoom - Kionix KXTF9-1171.jpg\" in an ink frame, fading in on \"the real thing\"; caption \"The real chip: about 3 mm wide\"; credit line \"© Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)\" (the author's requested attribution on the file page). Beat 2 (on \"this little square\"): an orange highlight box moves onto the chip. Beat 3 (on \"grain of rice\"): a drawn grain of rice slides in beside the frame for scale and the stickman points at it. Backup if the download fails: drawn-in-code chip on a board with a rice grain for scale.",
       "pause_after": 0.35
     },
     {
@@ -166,7 +166,7 @@
       "chapter": "What does Wally feel?",
       "text": "Here's a chip like Wally's on a real circuit board, the kind people wire into robots and drones. Sitting still on a desk, it reads what engineers call one g, straight up. That's the same push you feel from the floor, just standing still.",
       "tts_text": "Here's a chip like Wally's on a real circuit board, the kind people wire into robots and drones. Sitting still on a desk, it reads what engineers call one g, straight up. That's the same push you feel from the floor, just standing still.",
-      "visual": "[PICTURE+STICKMAN] Image: Commons \"File:SparkFun 6DoF-Breakout Gyroscope+Accelerometer LSM6DS3 13339-01.jpg\" in an ink frame, caption \"A motion sensor on a real board\", credit line with author and licence as found at download (use only if CC BY or CC BY-SA). Beat 2 (on \"one g\"): a small readout \"1 g\" with an orange upward arrow appears beside the frame. Beat 3 (on \"standing still\"): the stickman stands on a line of floor with the same orange arrow under his feet. Backup: drawn-in-code board with one small chip.",
+      "visual": "[PICTURE+STICKMAN] Image: Commons \"File:SparkFun 6DoF-Breakout Gyroscope+Accelerometer LSM6DS3 13339-01.jpg\" in an ink frame, caption \"A motion sensor on a real board\", credit line \"SparkFun, CC BY 2.0\" (Commons: author SparkFun, source sparkfun.com/products/13339, licence CC BY 2.0 verified at fact-check). Beat 2 (on \"one g\"): a small readout \"1 g\" with an orange upward arrow appears beside the frame. Beat 3 (on \"standing still\"): the stickman stands on a line of floor with the same orange arrow under his feet. Backup: drawn-in-code board with one small chip.",
       "pause_after": 0.35
     },
     {
@@ -228,8 +228,8 @@
     {
       "id": "p029",
       "chapter": "Second twist: the gyroscope",
-      "text": "Meet the gyroscope. Not a spinning wheel like the old toy, but another speck of silicon, and this one is Wally's total opposite. It never sits still. It shakes back and forth, thousands of times a second, and when the phone turns, the turn nudges it sideways.",
-      "tts_text": "Meet the gyroscope. Not a spinning wheel like the old toy, but another speck of silicon, and this one is Wally's total opposite. It never sits still. It shakes back and forth, thousands of times a second, and when the phone turns, the turn nudges it sideways.",
+      "text": "Meet the gyroscope. Not a spinning wheel like the old toy, but another speck of silicon, and this one is Wally's total opposite. It never sits still. It shakes back and forth, tens of thousands of times a second, and when the phone turns, the turn nudges it sideways.",
+      "tts_text": "Meet the gyroscope. Not a spinning wheel like the old toy, but another speck of silicon, and this one is Wally's total opposite. It never sits still. It shakes back and forth, tens of thousands of times a second, and when the phone turns, the turn nudges it sideways.",
       "visual": "[PICTURE+STICKMAN] drawn-in-code: an old spinning-top gyroscope toy in ink, crossed out with a big ink X, next to a small silicon sketch of a jittery mass; caption \"Not this. This.\" Beat 1 (on \"old toy\"): the toy appears and gets crossed out. Beat 2 (on \"shakes back and forth\"): the silicon mass vibrates left-right fast (repeating move tween, small amplitude). Beat 3 (on \"nudges it sideways\"): the chip rotates and the vibrating mass is pushed up and down sideways, with a small orange sideways arrow. SFX: boop on \"nudges\".",
       "pause_after": 0.35
     },
@@ -274,7 +274,7 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 1426,
+  "word_count": 1428,
   "estimated_minutes": 9.9,
   "wpm_used": 150.0,
   "wpm_measured": false,
