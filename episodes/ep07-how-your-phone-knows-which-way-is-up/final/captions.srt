@@ -1,0 +1,610 @@
+1
+00:00:00,500 --> 00:00:05,753
+You've turned your phone sideways your whole
+life, but have you ever wondered how it
+
+2
+00:00:05,753 --> 00:00:10,655
+knows which way is up, or why a
+dropped phone thinks it's in space?
+
+3
+00:00:10,655 --> 00:00:14,857
+Most people think it feels gravity, but
+the reality is completely different.
+
+4
+00:00:15,207 --> 00:00:19,297
+Watch this. Here's my phone,
+here's my hand, and, oops.
+
+5
+00:00:19,297 --> 00:00:25,432
+That's drop number one. And for the split
+second it was falling, the chip inside
+
+6
+00:00:25,432 --> 00:00:29,522
+felt almost exactly what an
+astronaut feels, floating in space.
+
+7
+00:00:29,872 --> 00:00:35,426
+To find out why, we're going to follow
+one tiny thing hidden inside your phone.
+
+8
+00:00:35,426 --> 00:00:41,351
+Meet Wally the Weight. Wally is a speck of
+silicon hanging on springs, and he lives
+
+9
+00:00:41,351 --> 00:00:45,424
+by one simple rule: I'm not
+moving unless I'm forced to.
+
+10
+00:00:46,824 --> 00:00:52,008
+First, the usual suspects. Your phone
+does have a compass, but a compass finds
+
+11
+00:00:52,008 --> 00:00:57,933
+north, not up. And some old gadgets really
+did use a little rolling ball to sense
+
+12
+00:00:57,933 --> 00:01:02,376
+tilt. Your phone does something much
+cleverer, and it's all about Wally.
+
+13
+00:01:02,726 --> 00:01:08,453
+Here's the real thing. This little square
+is a motion sensor chip from a tablet,
+
+14
+00:01:08,453 --> 00:01:12,272
+about three millimeters wide,
+smaller than a grain of rice.
+
+15
+00:01:12,272 --> 00:01:17,617
+Wally lives inside it, so small you'd
+need a microscope to see him properly.
+
+16
+00:01:17,967 --> 00:01:24,072
+The idea is simple. Picture a box with
+a weight inside, held in the middle by
+
+17
+00:01:24,072 --> 00:01:29,796
+springs. Hold the box upright and still,
+and Wally sags a little toward the bottom.
+
+18
+00:01:29,796 --> 00:01:34,756
+Tilt the box, and Wally sags toward a
+new side, stretching different springs.
+
+19
+00:01:35,106 --> 00:01:40,264
+Notice the pattern. However you turn the
+box, Wally always sags toward the ground.
+
+20
+00:01:40,264 --> 00:01:46,159
+So if the chip can tell which way Wally
+has sagged, it knows where down is.
+
+21
+00:01:46,159 --> 00:01:48,738
+And up is simply the opposite direction.
+
+22
+00:01:49,088 --> 00:01:55,008
+Wally, of course, hates this. Every time
+you tilt your phone, the springs drag him
+
+23
+00:01:55,008 --> 00:02:00,928
+somewhere new, and he grumbles the same
+thing: I'm not moving unless I'm forced to.
+
+24
+00:02:00,928 --> 00:02:03,691
+Physicists have a name
+for Wally's attitude.
+
+25
+00:02:03,691 --> 00:02:04,875
+It's called inertia.
+
+26
+00:02:05,225 --> 00:02:10,769
+And Wally has company. A modern phone is
+packed with tiny sensors, for light, for
+
+27
+00:02:10,769 --> 00:02:14,465
+finding north, and for knowing
+when your face is close.
+
+28
+00:02:14,465 --> 00:02:20,009
+Wally's job is the most basic one of
+all, and he still complains about it.
+
+29
+00:02:21,409 --> 00:02:25,473
+So how does a chip notice a sag that tiny?
+
+30
+00:02:25,473 --> 00:02:31,162
+Let's zoom in. This is the silicon inside
+a real accelerometer chip, under a
+
+31
+00:02:31,162 --> 00:02:36,038
+microscope. Accelerometer is just the grown-up
+name for Wally's job: measuring every
+
+32
+00:02:36,038 --> 00:02:38,476
+push and shove the phone gets.
+
+33
+00:02:38,825 --> 00:02:44,026
+Wally has rows of thin fingers sticking
+out of his sides, like a comb.
+
+34
+00:02:44,026 --> 00:02:46,998
+They slot between fixed
+fingers that never move.
+
+35
+00:02:46,998 --> 00:02:53,314
+When Wally sags, the gaps on one side get
+narrower, and the gaps on the other side
+
+36
+00:02:53,314 --> 00:02:54,057
+get wider.
+
+37
+00:02:54,407 --> 00:02:59,484
+Each gap works like a capacitor, two
+surfaces holding a little electric charge
+
+38
+00:02:59,484 --> 00:03:03,390
+across a space. Squeeze
+the gap, and it holds more.
+
+39
+00:03:03,390 --> 00:03:09,248
+Widen it, and it holds less. The chip
+keeps counting that charge, many times a
+
+40
+00:03:09,248 --> 00:03:09,639
+second.
+
+41
+00:03:09,989 --> 00:03:15,009
+Sound familiar? It's the same trick your
+touchscreen uses, from our last episode.
+
+42
+00:03:15,009 --> 00:03:20,028
+A tiny gap, a little charge, and
+a chip that never stops counting.
+
+43
+00:03:20,028 --> 00:03:25,434
+Your phone, it turns out, is full of
+tiny gaps, and very patient chips.
+
+44
+00:03:25,785 --> 00:03:28,265
+One comb can only feel one direction.
+
+45
+00:03:28,265 --> 00:03:33,935
+So the chip measures three: side to side,
+top to bottom, and front to back, straight
+
+46
+00:03:33,935 --> 00:03:38,896
+through the screen. Put those three together,
+and they point at the ground, however
+
+47
+00:03:38,896 --> 00:03:40,313
+you hold the phone.
+
+48
+00:03:41,713 --> 00:03:44,536
+Now lay your phone flat on a table.
+
+49
+00:03:44,536 --> 00:03:47,712
+Nothing is moving, so Wally
+should be relaxed, right?
+
+50
+00:03:47,712 --> 00:03:53,357
+Nope. He's sagging into the back of the
+phone, as if something is pushing on him.
+
+51
+00:03:53,357 --> 00:03:59,003
+And something is. The table pushes the
+phone up, and the springs pass that push to
+
+52
+00:03:59,003 --> 00:03:59,356
+Wally.
+
+53
+00:03:59,705 --> 00:04:05,794
+Pick it up and turn it on its side,
+and Wally sags toward a different edge.
+
+54
+00:04:05,794 --> 00:04:11,121
+The software asks one question, many times
+a second: which edge is Wally sagging
+
+55
+00:04:11,121 --> 00:04:16,068
+toward? Whichever edge wins becomes the
+bottom, and the picture spins to match.
+
+56
+00:04:16,418 --> 00:04:19,319
+That's why your phone
+gets confused in bed.
+
+57
+00:04:19,319 --> 00:04:25,485
+Lie on your side to read, and Wally sags
+toward the long edge, so the phone decides
+
+58
+00:04:25,485 --> 00:04:30,200
+you want it sideways, and the screen
+flips just as you get comfortable.
+
+59
+00:04:30,200 --> 00:04:33,101
+It isn't being rude. It's
+being extremely literal.
+
+60
+00:04:33,451 --> 00:04:39,988
+Flat on the table, Wally sags toward no
+edge at all, so the screen just stays as it
+
+61
+00:04:39,988 --> 00:04:44,709
+was. Speaking of tables, oops, there
+goes drop number two, onto the couch.
+
+62
+00:04:44,709 --> 00:04:47,977
+I'm not moving unless I'm
+forced to, mutters Wally.
+
+63
+00:04:47,977 --> 00:04:49,430
+The couch forced him.
+
+64
+00:04:50,829 --> 00:04:54,338
+Here's a strange question. What
+is Wally actually feeling?
+
+65
+00:04:54,338 --> 00:04:57,457
+Gravity, surely. But
+take him in an elevator.
+
+66
+00:04:57,457 --> 00:05:03,305
+As it starts going up, you feel heavier
+for a moment, and so does Wally.
+
+67
+00:05:03,305 --> 00:05:06,424
+The floor pushes harder,
+and he sags further.
+
+68
+00:05:06,774 --> 00:05:11,669
+As it slows near the top, you feel
+lighter, and Wally sags less.
+
+69
+00:05:11,669 --> 00:05:16,187
+Gravity didn't change one bit. Only
+the push from the floor changed.
+
+70
+00:05:16,187 --> 00:05:21,835
+Remember that floaty moment at the top of
+a roller coaster, when your stomach lifts?
+
+71
+00:05:22,635 --> 00:05:28,507
+Here's a chip like Wally's on a real circuit
+board, the kind people wire into robots
+
+72
+00:05:28,507 --> 00:05:34,013
+and drones. Sitting still on a desk, it
+reads what engineers call one g, straight
+
+73
+00:05:34,013 --> 00:05:38,784
+up. That's the same push you feel
+from the floor, just standing still.
+
+74
+00:05:39,135 --> 00:05:43,265
+Wally hates all of this. Floor
+pushes harder, he gets squashed.
+
+75
+00:05:43,265 --> 00:05:45,143
+Floor pushes softer, he drifts.
+
+76
+00:05:45,143 --> 00:05:49,273
+He just wants to stay put.
+So here's the big question.
+
+77
+00:05:49,273 --> 00:05:54,154
+What happens to Wally if nothing
+at all is holding the phone up?
+
+78
+00:05:55,553 --> 00:06:00,801
+Let's find out. Drop number three, on
+purpose this time, and in slow motion.
+
+79
+00:06:00,801 --> 00:06:06,799
+The phone leaves your hand. The case falls,
+and Wally falls with it, at exactly the
+
+80
+00:06:06,799 --> 00:06:09,048
+same speed. Nothing pushes on anything.
+
+81
+00:06:09,048 --> 00:06:13,921
+The springs go slack, and Wally
+drifts to the middle of his box.
+
+82
+00:06:14,271 --> 00:06:18,587
+And the chip reads zero. Not
+down, not up, nothing at all.
+
+83
+00:06:18,587 --> 00:06:22,544
+To your phone, falling feels just
+like floating in deep space.
+
+84
+00:06:22,544 --> 00:06:27,940
+And for the first time in his life,
+nobody is forcing Wally to do anything.
+
+85
+00:06:27,940 --> 00:06:29,738
+He has never been happier.
+
+86
+00:06:30,738 --> 00:06:34,596
+Here's the twist. Your phone
+can't feel gravity at all.
+
+87
+00:06:34,596 --> 00:06:40,768
+Gravity pulls on the case and on Wally
+in exactly the same way, so nothing gets
+
+88
+00:06:40,768 --> 00:06:46,169
+squeezed or stretched. What Wally feels
+is the floor, or your hand, pushing the
+
+89
+00:06:46,169 --> 00:06:49,255
+phone, with the springs
+passing that push along.
+
+90
+00:06:49,605 --> 00:06:52,057
+That's the secret of astronauts, too.
+
+91
+00:06:52,057 --> 00:06:54,510
+The space station isn't beyond gravity.
+
+92
+00:06:54,510 --> 00:06:58,597
+Up there, it's still nearly
+as strong as down here.
+
+93
+00:06:58,597 --> 00:07:03,910
+The astronauts are just falling, very
+fast, very far, and very politely, moving
+
+94
+00:07:03,910 --> 00:07:07,589
+sideways so quickly that
+they keep missing the Earth.
+
+95
+00:07:07,939 --> 00:07:10,644
+And engineers put that zero to work.
+
+96
+00:07:10,644 --> 00:07:14,122
+Some laptops with spinning
+hard drives watched for it.
+
+97
+00:07:14,122 --> 00:07:19,146
+The moment the reading dropped to zero,
+they parked the drive's delicate reading
+
+98
+00:07:19,146 --> 00:07:22,237
+arm, before the laptop ever hit the floor.
+
+99
+00:07:22,237 --> 00:07:24,942
+A fraction of a second was enough.
+
+100
+00:07:26,342 --> 00:07:28,802
+But there's one thing Wally can't do.
+
+101
+00:07:28,802 --> 00:07:33,372
+Lay your phone flat and spin
+it on the table like a record.
+
+102
+00:07:33,372 --> 00:07:37,942
+The floor pushes the same way the
+whole time, so Wally barely notices.
+
+103
+00:07:37,942 --> 00:07:40,754
+And yet your phone still knows it turned.
+
+104
+00:07:40,754 --> 00:07:41,105
+How?
+
+105
+00:07:41,905 --> 00:07:47,495
+Meet the gyroscope. Not a spinning wheel
+like the old toy, but another speck of
+
+106
+00:07:47,495 --> 00:07:50,476
+silicon, and this one is
+Wally's total opposite.
+
+107
+00:07:50,476 --> 00:07:56,439
+It never sits still. It shakes back and
+forth, tens of thousands of times a second,
+
+108
+00:07:56,439 --> 00:08:00,166
+and when the phone turns,
+the turn nudges it sideways.
+
+109
+00:08:00,516 --> 00:08:03,531
+That sideways nudge is
+called the Coriolis effect.
+
+110
+00:08:03,531 --> 00:08:08,808
+It's the same thing that makes a ball rolled
+across a spinning playground roundabout
+
+111
+00:08:08,808 --> 00:08:14,838
+seem to curve. Most phones measure that
+nudge with the same comb and gap trick, and
+
+112
+00:08:14,838 --> 00:08:18,607
+use it to steer racing games
+and steady your videos.
+
+113
+00:08:20,007 --> 00:08:22,438
+So let's watch Wally one last time.
+
+114
+00:08:22,438 --> 00:08:26,605
+On the table, the floor pushes,
+and he sags toward the ground.
+
+115
+00:08:26,605 --> 00:08:31,467
+Turn the phone, and he sags toward
+a new edge, so the screen flips.
+
+116
+00:08:31,467 --> 00:08:34,940
+Drop it, and nothing pushes
+at all, and Wally floats.
+
+117
+00:08:35,290 --> 00:08:39,069
+Which is why, for drop number
+four, we brought a pillow.
+
+118
+00:08:39,069 --> 00:08:44,565
+Wally floats for a moment, then the pillow
+catches the phone, and the push is back.
+
+119
+00:08:44,565 --> 00:08:47,656
+I'm not moving unless
+I'm forced to, he sighs.
+
+120
+00:08:47,656 --> 00:08:48,687
+Fair enough, Wally.
+
+121
+00:08:49,037 --> 00:08:52,278
+So how does your phone
+know which way is up?
+
+122
+00:08:52,278 --> 00:08:55,195
+Up is simply the way the floor is pushing.
+
+123
+00:08:55,195 --> 00:08:56,816
+Your phone doesn't sense gravity.
+
+124
+00:08:56,816 --> 00:08:59,085
+It senses the floor holding it up.
+
+125
+00:09:00,485 --> 00:09:06,587
+If Wally changed how you see the phone in
+your hand, subscribe, and tell us in the
+
+126
+00:09:06,587 --> 00:09:09,458
+comments the strangest place
+you've ever dropped yours.
+
+127
+00:09:09,458 --> 00:09:12,330
+Next time: your bank card has no battery.
+
+128
+00:09:12,330 --> 00:09:14,842
+So what powers it when you tap?
