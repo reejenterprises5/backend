@@ -35,7 +35,7 @@ if "--vertical" in sys.argv:  # 1080x1920 Short; must be set before common/stick
 from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
-from stickman import (SUB_BOX, H, W, Canvas, airfoil_params, airfoil_points, anchor, cam_point, counter_text,
+from stickman import (SUB_BOX, H, W, Canvas, airfoil_params, airfoil_points, anchor, cam_point, car_bbox, counter_text,
                       draw_element, ease_by, force_arrow_geom, force_label_pos, is_continuous, shift_el, text_bbox)
 
 FPS = VIDEO["fps"]
@@ -80,6 +80,8 @@ def element_bbox(el):
     if t == "airfoil":
         pts = airfoil_points(*airfoil_params(el))
         return (min(q[0] for q in pts), min(q[1] for q in pts), max(q[0] for q in pts), max(q[1] for q in pts))
+    if t == "car":
+        return car_bbox(el)
     if t == "force_arrow":
         poly, tip, u = force_arrow_geom(dict(el, pulse=False))
         xs, ys = [q[0] for q in poly], [q[1] for q in poly]
@@ -222,9 +224,13 @@ def frame_state(els, t, seg, words):
         a0 = resolve_time(el.get("at"), seg, words)
         if t < a0:
             continue
-        if "until" in el and t >= resolve_time(el["until"], seg, words):
-            continue
         p = min(1.0, (t - a0) / el.get("dur", 0.5))
+        if "until" in el:
+            tu = resolve_time(el["until"], seg, words)
+            if t >= tu:
+                continue
+            if el.get("fade_out"):  # fade/undraw over the last fade_out seconds before `until`
+                p = min(p, (tu - t) / float(el["fade_out"]))
         if p < 1 or is_continuous(el) or el.get("pose") == "walk":
             anim = True
         e, moving = animate(el, t, seg, words)

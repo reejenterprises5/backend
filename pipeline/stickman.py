@@ -208,6 +208,20 @@ def draw_box(cv: Canvas, el: dict, p: float, t: float):
     x0, y0, x1, y1 = el["xy"]
     k = ease(p)
     col, w = el.get("color", "ink"), el.get("width", 8)
+    if el.get("fill"):  # filled panel / haze: fill (colour), fill_opacity (0-1), radius (rounded corners)
+        bx = [round(cv.s(v)) for v in (x0, y0, x1, y1)]
+        bw, bh = bx[2] - bx[0], bx[3] - bx[1]
+        a = max(0.0, min(1.0, float(el.get("fill_opacity", 1.0)))) * k
+        if bw > 1 and bh > 1 and a > 0:
+            m = Image.new("L", (bw, bh), 0)
+            ImageDraw.Draw(m).rounded_rectangle([0, 0, bw - 1, bh - 1], int(cv.s(el.get("radius", 0))),
+                                                fill=int(255 * a))
+            cv.img.paste(Image.new(cv.img.mode, (bw, bh), color(el["fill"])), (bx[0], bx[1]), m)
+    if el.get("radius") and w:
+        if k > 0.3:
+            cv.d.rounded_rectangle([cv.s(x0), cv.s(y0), cv.s(x1), cv.s(y1)], int(cv.s(el["radius"])),
+                                   outline=color(col), width=int(cv.s(w)))
+        w = 0
     per = 2 * ((x1 - x0) + (y1 - y0))
     pts, left = [(x0, y0)], per * k
     for nx, ny in ((x1, y0), (x1, y1), (x0, y1), (x0, y0)):
@@ -218,7 +232,7 @@ def draw_box(cv: Canvas, el: dict, p: float, t: float):
         else:
             f = left / seg if seg else 0
             pts.append((px + (nx - px) * f, py + (ny - py) * f)); break
-    if len(pts) > 1:
+    if len(pts) > 1 and w:
         cv.line(pts, col, w)
     if el.get("label"):
         cv.text(el["label"], (x0 + x1) / 2, (y0 + y1) / 2, el.get("size", 48), col, alpha=ease(p * 1.5 - 0.5))
@@ -692,6 +706,49 @@ def draw_flow(cv: Canvas, el: dict, p: float, t: float):
                 cv.circle(q[0], q[1], dot / 2, col_d, 1, fill=col_d)
 
 
+# ---------- car (side view, for "hand out of the window" scenes)
+CAR_BODY = [(-0.50, -0.10), (-0.50, -0.29), (-0.30, -0.32), (0.22, -0.32), (0.47, -0.28), (0.50, -0.21), (0.50, -0.10)]
+CAR_CABIN = [(-0.30, -0.32), (-0.21, -0.50), (0.07, -0.50), (0.22, -0.32)]
+
+
+def car_geom(el):
+    """x = centre, y = ground line under the wheels, w = length. Faces right (flip = faces left)."""
+    x, y, w = el["x"], el["y"], el.get("w", 700)
+    sx = -1 if el.get("flip") else 1
+    P = lambda q: (x + sx * q[0] * w, y + q[1] * w)
+    r = 0.095 * w
+    wheels = [(x + sx * dx * w, y - r) for dx in (-0.31, 0.31)]
+    return [P(q) for q in CAR_BODY], [P(q) for q in CAR_CABIN], wheels, r
+
+
+def draw_car(cv: Canvas, el: dict, p: float, t: float):
+    """Ink outline car; the cabin is open glass (draw a stickman BEFORE the car and its head shows through).
+    Keys: x, y (ground), w (700), flip, spin (wheel spokes turn, true), fill (bg), color, width (8)."""
+    body, cabin, wheels, r = car_geom(el)
+    col, w = el.get("color", "ink"), el.get("width", 8)
+    fill = color(el.get("fill", "bg"))
+    cv.d.polygon([(cv.s(a), cv.s(b)) for a, b in body], fill=fill)
+    cv.line(body + [body[0]], col, w)
+    cv.line(cabin, col, w)
+    dx = (body[0][0] + body[-1][0]) / 2 - 0.02 * (body[-1][0] - body[0][0])
+    cv.line([(dx, body[3][1] + 6), (dx, body[0][1] - 4)], col, w * 0.6)  # door line
+    spin = (-1 if el.get("flip") else 1) * (t * 9 if el.get("spin", True) else 0)
+    for cx, cy in wheels:
+        cv.circle(cx, cy, r, col, w, fill=el.get("fill", "bg"))
+        cv.circle(cx, cy, r * 0.18, col, 2, fill=col)
+        for i in range(3):
+            a = spin + i * 2 * math.pi / 3
+            cv.line([(cx + math.cos(a) * r * 0.2, cy + math.sin(a) * r * 0.2),
+                     (cx + math.cos(a) * r * 0.75, cy + math.sin(a) * r * 0.75)], col, w * 0.6)
+
+
+def car_bbox(el):
+    body, cabin, wheels, r = car_geom(el)
+    xs = [q[0] for q in body + cabin]
+    ys = [q[1] for q in body + cabin] + [el["y"]]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
 # ---------- force arrows + counters
 def force_arrow_geom(el, k=1.0, t=0.0):
     (x0, y0), (x1, y1) = el["from"], el["to"]
@@ -760,11 +817,14 @@ def draw_counter(cv: Canvas, el: dict, p: float, t: float):
 
 DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
         "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image,
-        "airfoil": draw_airfoil, "flow": draw_flow, "force_arrow": draw_force_arrow, "counter": draw_counter}
+        "airfoil": draw_airfoil, "flow": draw_flow, "force_arrow": draw_force_arrow, "counter": draw_counter,
+        "car": draw_car}
 CONTINUOUS = {"spark", "flow"}  # always animating
 
 
 def is_continuous(el) -> bool:
     if el["type"] in CONTINUOUS:
         return True
+    if el["type"] == "car":
+        return el.get("spin", True) is not False
     return el["type"] == "force_arrow" and el.get("pulse", True) is not False
