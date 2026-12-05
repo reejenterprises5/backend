@@ -51,7 +51,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 2 | ep02-how-batteries-work | delivered |
 | 3 | ep03-beyond-dimensions-... | abandoned draft (outline approval was misrecorded); keep |
 | 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); cleaned 2026-12-05 by another session (old rules) - outline/script/scenes restored, work/ gone |
-| 5 | ep05-how-airplanes-really-stay-up-vertical-short | **step 5 visuals rendering** (outline, script, voice_preview approved) |
+| 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
@@ -67,3 +67,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
   rendering via heavy.sh. Next: manager views sample frames -> video-assembler
   (vertical, loudness ~-14) -> final-qa-inspector -> owner final_watch ->
   delivery-manager -> retrospective -> cleanup (keeps reusable material).
+- 2026-12-05 17:40: visuals rendered (0 layout issues), assemble.py fixed (two-pass
+  loudnorm; vertical subs MarginV 27, sentence-based 34-char lines), final/episode.mp4
+  sent to owner. Waiting for final_watch. Then delivery-manager -> retrospective ->
+  pipeline-optimizer (voice_preview.py p003 bug; SUB_BOX vertical zone) -> cleanup.
