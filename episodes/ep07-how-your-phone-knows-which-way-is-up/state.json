@@ -29,7 +29,10 @@
       "at": "2026-12-05T08:51:54+00:00",
       "note": "Owner: 'Yh good' (voice preview p001,p005,p030 + SFX library + ~9:30 length OK)"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-05T16:20:29+00:00",
+      "note": "Owner: 'Approved' (final watch of episode.mp4; thumbnail/channel name decisions not given)"
+    }
   },
   "log": [
     {
@@ -179,7 +182,11 @@
     {
       "t": "2026-12-05T14:57:57+00:00",
       "msg": "step delivered -> done"
+    },
+    {
+      "t": "2026-12-05T16:20:29+00:00",
+      "msg": "owner approved final_watch"
     }
   ],
-  "updated": "2026-12-05T14:57:57+00:00"
+  "updated": "2026-12-05T16:20:29+00:00"
 }
