@@ -6,7 +6,7 @@
   "step": "idea",
   "steps": {
     "setup": "pending",
-    "idea": "running",
+    "idea": "done",
     "script": "pending",
     "voiceover": "pending",
     "voice_check": "pending",
@@ -34,7 +34,11 @@
     {
       "t": "2026-12-05T08:13:27+00:00",
       "msg": "Owner: 'Allow everything necessary I won't have my phone for a while' - taken as OK to keep working on tools/prep; NOT recorded as any gate approval. No settings change needed (allowlist already covers pipeline)."
+    },
+    {
+      "t": "2026-12-05T08:13:58+00:00",
+      "msg": "step idea -> done"
     }
   ],
-  "updated": "2026-12-05T08:13:27+00:00"
+  "updated": "2026-12-05T08:13:58+00:00"
 }
