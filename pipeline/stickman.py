@@ -269,13 +269,160 @@ def draw_path(cv: Canvas, el: dict, p: float, t: float):
     cv.line(pts[:n], el.get("color", "ink"), el.get("width", 8))
 
 
+# ---------- pictures ("image" element) ----------
+# Keys: path (absolute, or relative to the episode folder e.g. work/images/x.jpg), x, y (centre of the picture),
+# w, optional h (cover-crop, aspect kept; default = natural aspect), caption, credit, frame (default true),
+# tone ("natural" | "ink"), highlight [x0,y0,x1,y1] (fractions of the picture) + highlight_shape ("box"|"ellipse"),
+# at/dur (fade-in), move (like any element).
+IMAGE_ROOT: Path | None = None   # episode folder; set by render_scenes
+IMG_PAD, IMG_BORDER, IMG_CAP_SIZE, IMG_CREDIT_SIZE = 16, 5, 30, 20
+MAT = "#FCFAF5"                  # off-white mat, a touch lighter than the background
+
+
+class ImageError(Exception):
+    pass
+
+
+def set_image_root(root) -> None:
+    global IMAGE_ROOT
+    IMAGE_ROOT = Path(root) if root else None
+    _img_info.cache_clear()
+    _image_layer.cache_clear()
+
+
+def image_path(el_or_path) -> Path:
+    p = Path(el_or_path["path"] if isinstance(el_or_path, dict) else el_or_path)
+    if not p.is_absolute() and IMAGE_ROOT is not None:
+        p = IMAGE_ROOT / p
+    return p
+
+
+def image_file(el: dict) -> Path:
+    """Resolved path of the picture; raises ImageError naming the file when it is missing/unreadable."""
+    if "path" not in el:
+        raise ImageError("image element has no 'path'")
+    p = image_path(el)
+    if not p.is_file():
+        raise ImageError(f"image file not found: {p} (given as {el['path']!r})")
+    return p
+
+
+@lru_cache(maxsize=256)
+def _img_info(path: str, mtime: int, size: int):
+    try:
+        with Image.open(path) as im:
+            return im.size
+    except Exception as e:  # noqa: BLE001
+        raise ImageError(f"cannot read image file {path}: {e}")
+
+
+def image_size(el: dict) -> tuple[int, int]:
+    p = image_file(el)
+    st = p.stat()
+    return _img_info(str(p), st.st_mtime_ns, st.st_size)
+
+
+def image_layout(el: dict) -> dict:
+    """Geometry in 1920x1080 space: picture rect, outer frame rect, caption/credit text, total bbox."""
+    iw, ih = image_size(el)
+    w = float(el.get("w", min(iw, 700)))
+    h = float(el.get("h") or w * ih / iw)
+    x, y = el["x"], el["y"]
+    pic = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+    pad = IMG_PAD if el.get("frame", True) else 0
+    outer = (pic[0] - pad, pic[1] - pad, pic[2] + pad, pic[3] + pad)
+    boxes = [outer]
+    cap = cred = None
+    ty = outer[3]
+    if el.get("caption"):
+        size = el.get("caption_size", IMG_CAP_SIZE)
+        cap = (str(el["caption"]), x, ty + 12 + size * 0.6, size)
+        boxes.append(text_bbox(*cap))
+        ty = boxes[-1][3]
+    if el.get("credit"):
+        cred = (str(el["credit"]), x, ty + 8 + IMG_CREDIT_SIZE * 0.6, IMG_CREDIT_SIZE)
+        boxes.append(text_bbox(*cred))
+    bb = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+    return {"pic": pic, "outer": outer, "caption": cap, "credit": cred, "bbox": bb, "w": w, "h": h}
+
+
+def _toned(im: Image.Image, tone: str) -> Image.Image:
+    """RGBA picture -> RGBA in the requested tone (alpha kept)."""
+    if tone == "natural":
+        return im
+    if tone != "ink":
+        raise ImageError(f"unknown tone {tone!r} (use 'natural' or 'ink')")
+    from PIL import ImageOps
+    a = im.getchannel("A")
+    flat = Image.new("RGB", im.size, "white")   # transparent parts count as white, not black, for the contrast stretch
+    flat.paste(im, mask=a)
+    g = ImageOps.autocontrast(flat.convert("L"), cutoff=1)
+    out = ImageOps.colorize(g, black=color("ink"), white=color("bg"), mid=blend(color("ink"), color("bg"), 0.55))
+    out = out.convert("RGBA")
+    out.putalpha(a)
+    return out
+
+
+@lru_cache(maxsize=16)
+def _image_layer(path: str, mtime: int, size: int, ss: int, spec: str):
+    """Opaque-ish RGBA layer of the whole picture block (frame, picture, caption, credit, highlight) plus the
+    top-left of the layer in canvas pixels. Cached: only the fade changes between frames."""
+    import json as _json
+    el = _json.loads(spec)
+    L = image_layout(el)
+    pad = 6
+    ox, oy = int((L["bbox"][0] - pad) * ss), int((L["bbox"][1] - pad) * ss)
+    ex, ey = int((L["bbox"][2] + pad) * ss) + 1, int((L["bbox"][3] + pad) * ss) + 1
+    layer = Image.new("RGBA", (ex - ox, ey - oy), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    S = lambda v, o: int(round(v * ss)) - o
+    framed = el.get("frame", True)
+    px0, py0, px1, py1 = L["pic"]
+    pw, ph = max(1, int(round((px1 - px0) * ss))), max(1, int(round((py1 - py0) * ss)))
+    with Image.open(path) as src:
+        im = src.convert("RGBA")
+    scale = max(pw / im.width, ph / im.height)                       # cover
+    im = im.resize((max(pw, round(im.width * scale)), max(ph, round(im.height * scale))), Image.LANCZOS)
+    l, t = (im.width - pw) // 2, (im.height - ph) // 2
+    im = _toned(im.crop((l, t, l + pw, t + ph)), el.get("tone", "natural"))
+    if framed:
+        ox0, oy0, ox1, oy1 = L["outer"]
+        d.rounded_rectangle([S(ox0, ox), S(oy0, oy), S(ox1, ox), S(oy1, oy)], radius=int(18 * ss),
+                            fill=MAT, outline=color("ink"), width=int(IMG_BORDER * ss))
+        mask = Image.new("L", im.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=int(8 * ss), fill=255)
+        im.putalpha(Image.composite(im.getchannel("A"), Image.new("L", im.size, 0), mask))
+    layer.alpha_composite(im, (S(px0, ox), S(py0, oy)))
+    if el.get("highlight"):
+        hx0, hy0, hx1, hy1 = el["highlight"]
+        r = (px0 + hx0 * (px1 - px0), py0 + hy0 * (py1 - py0), px0 + hx1 * (px1 - px0), py0 + hy1 * (py1 - py0))
+        hw = int(el.get("highlight_width", 6) * ss)
+        if el.get("highlight_shape", "box") == "ellipse":
+            d.ellipse([S(r[0], ox), S(r[1], oy), S(r[2], ox), S(r[3], oy)], outline=color("accent"), width=hw)
+        else:
+            d.rounded_rectangle([S(r[0], ox), S(r[1], oy), S(r[2], ox), S(r[3], oy)], radius=int(6 * ss),
+                                outline=color("accent"), width=hw)
+    for key, col in (("caption", blend(color("ink"), color("bg"), 0.7)), ("credit", color("muted"))):
+        if L[key]:
+            txt, tx, ty, tsz = L[key]
+            d.multiline_text((S(tx, ox), S(ty, oy)), txt, font=font(int(tsz * ss)), fill=col, anchor="mm",
+                             align="center", spacing=int(tsz * 0.2 * ss))
+    return layer, ox, oy
+
+
 def draw_image(cv: Canvas, el: dict, p: float, t: float):
-    im = Image.open(el["path"]).convert("RGBA")
-    w = int(cv.s(el.get("w", im.width)))
-    im = im.resize((w, int(im.height * w / im.width)))
-    a = im.getchannel("A").point(lambda v: int(v * ease(p)))
-    im.putalpha(a)
-    cv.img.paste(im, (int(cv.s(el["x"]) - im.width / 2), int(cv.s(el["y"]) - im.height / 2)), im)
+    import json as _json
+    path = image_file(el)
+    st = path.stat()
+    keys = ("w", "h", "caption", "caption_size", "credit", "frame", "tone", "highlight",
+            "highlight_shape", "highlight_width", "path")
+    spec = _json.dumps({"x": 0, "y": 0, **{k: el[k] for k in keys if k in el}}, sort_keys=True)  # drawn at 0,0, pasted at x,y (moves reuse the layer)
+    layer, ox, oy = _image_layer(str(path), st.st_mtime_ns, st.st_size, cv.ss, spec)
+    k = ease(p)
+    if k < 1:
+        layer = layer.copy()
+        layer.putalpha(layer.getchannel("A").point(lambda v: int(v * k)))
+    cv.img.paste(layer, (ox + int(round(el["x"] * cv.ss)), oy + int(round(el["y"] * cv.ss))), layer)
 
 
 DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,

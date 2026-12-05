@@ -33,7 +33,8 @@ import time
 from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
-from stickman import CONTINUOUS, DRAW, H, W, Canvas, anchor, move_waypoints, moved, shifted, text_bbox
+from stickman import (CONTINUOUS, DRAW, H, W, Canvas, ImageError, anchor, image_file, image_layout, image_path, move_waypoints,
+                      moved, set_image_root, shifted, text_bbox)
 
 FPS = VIDEO["fps"]
 # Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
@@ -98,6 +99,8 @@ def _bbox(el):
         return text_bbox(el["text"], el["x"], el["y"], el.get("size", 64 if t == "text" else 44))
     if t == "box":
         return tuple(el["xy"])
+    if t == "image":   # frame + picture + caption + credit
+        return image_layout(el)["bbox"]
     if t == "stickman":
         h = el.get("h", 320)
         return (el["x"] - h * 0.3, el["y"] - h, el["x"] + h * 0.3, el["y"])
@@ -147,10 +150,24 @@ def path_hits_box(el, box, pad=12, samples=9):
     return False
 
 
+def _nm(el):
+    return el.get("text") or el.get("label") or el.get("path") or ""
+
+
 def check_scene(pid, els, seg, words):
     issues = []
     timed = []
     for el in els:
+        if el["type"] == "image":
+            try:
+                image_file(el)
+                image_layout(el)
+                hl = el.get("highlight")
+                if hl and not (len(hl) == 4 and all(0 <= v <= 1 for v in hl) and hl[0] < hl[2] and hl[1] < hl[3]):
+                    issues.append(f"{pid}: image {el['path']!r} highlight must be [x0,y0,x1,y1] fractions 0-1, got {hl}")
+            except ImageError as e:
+                issues.append(f"{pid}: {e}")
+                continue
         bb = element_bbox(el)
         a0 = resolve_time(el.get("at"), seg, words)
         a1 = resolve_time(el["until"], seg, words) if "until" in el else seg["duration"]
@@ -161,11 +178,11 @@ def check_scene(pid, els, seg, words):
             continue
         timed.append((el, bb, a0, a1))
         if bb[0] < 40 or bb[1] < 40 or bb[2] > W - 40 or bb[3] > H - 40:
-            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} touches the frame edge {tuple(round(v) for v in bb)}")
+            issues.append(f"{pid}: {el['type']} {_nm(el)!r} touches the frame edge {tuple(round(v) for v in bb)}")
         elif overlap(bb, SUB_BOX, pad=0):
-            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} reaches into the subtitle area {tuple(round(v) for v in bb)}")
+            issues.append(f"{pid}: {el['type']} {_nm(el)!r} reaches into the subtitle area {tuple(round(v) for v in bb)}")
         if a0 >= seg["duration"]:
-            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} appears after the scene ends")
+            issues.append(f"{pid}: {el['type']} {_nm(el)!r} appears after the scene ends")
         if "move" in el:
             try:
                 ms, me = move_times(el, seg, words)
@@ -195,8 +212,8 @@ def check_scene(pid, els, seg, words):
                 continue
             if e2["type"] == "box" and e1["type"] != "box" and inside(b1, b2):
                 continue
-            issues.append(f"{pid}: overlap {e1['type']} {e1.get('text', e1.get('label', ''))!r} x "
-                          f"{e2['type']} {e2.get('text', e2.get('label', ''))!r}")
+            issues.append(f"{pid}: overlap {e1['type']} {_nm(e1)!r} x "
+                          f"{e2['type']} {_nm(e2)!r}")
     return list(dict.fromkeys(issues))   # many strokes of one drawing hit the same label: report it once
 
 
@@ -260,9 +277,24 @@ def render_scene(ep, pid, els, seg, words, ss, out):
         sys.exit(f"ffmpeg failed on {pid}")
 
 
+def _file_digest(p) -> str:
+    try:
+        st = p.stat()
+        return f"{st.st_size}:{st.st_mtime_ns}:" + hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    except OSError:
+        return "missing"
+
+
 def scene_hash(els, seg, words, ss) -> str:
     """Cache key of one rendered scene: its elements + timing + quality. Any change re-renders just that scene."""
-    blob = json.dumps({"els": els, "seg": seg, "words": words, "ss": ss, "fps": FPS, "v": 1}, sort_keys=True)
+    d = {"els": els, "seg": seg, "words": words, "ss": ss, "fps": FPS, "v": 1}
+    imgs = {}
+    for el in els:   # a replaced picture (same path, new bytes) must re-render the scene
+        if el.get("type") == "image" and "path" in el:
+            imgs[el["path"]] = _file_digest(image_path(el))
+    if imgs:         # only when pictures are used, so caches of picture-less scenes stay valid
+        d["images"] = imgs
+    blob = json.dumps(d, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
@@ -276,6 +308,7 @@ def main():
     a = ap.parse_args()
 
     ep = episode_dir(a.episode)
+    set_image_root(ep)   # relative picture paths (work/images/x.jpg) are relative to the episode folder
     script = load_script(ep)
     timing = load_json(ep / "work" / "timing.json")
     if not timing:
@@ -302,7 +335,10 @@ def main():
             els = scenes[seg["id"]]["elements"]
             t = seg["duration"] - 0.05
             st, _ = frame_state(els, t, seg, words[seg["id"]])
-            im = draw_frame(st, t, 1)
+            try:
+                im = draw_frame(st, t, 1)
+            except ImageError:
+                continue   # already reported as an ISSUE above
             im.save(frames / f"{seg['id']}-end.png")
             thumbs.append(im.resize((480, 270)))
         if thumbs:
