@@ -11,6 +11,7 @@ Outputs in final/:
 HEAVY JOB: run through pipeline/heavy.sh.
 """
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -31,6 +32,97 @@ def read_pcm(path: Path) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.int16)
 
 
+# Loudness targets (YouTube): -14 LUFS integrated, true peak <= -1.5 dBTP.
+# The narration is aimed 0.5 dB under the true-peak target so the AAC encode
+# (which can overshoot a little) still lands at or below -1.5 dBTP.
+LOUD_I, LOUD_TP, LOUD_LRA = -14.0, -1.5, 11.0
+NARR_TP = LOUD_TP - 0.5
+I_WINDOW = (-15.0, -13.0)   # accepted integrated loudness of the result
+TP_HARD = -1.0              # never deliver above this
+
+
+def loudnorm_measure(path: Path, tp: float = NARR_TP) -> dict:
+    """loudnorm pass 1: measure input_i / input_tp / input_lra / input_thresh / target_offset."""
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af",
+                          f"loudnorm=I={LOUD_I}:TP={tp}:LRA={LOUD_LRA}:print_format=json",
+                          "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", err, re.S)
+    if not m:
+        raise RuntimeError("loudnorm measurement failed:\n" + err[-800:])
+    return {k: float(v) for k, v in json.loads(m.group(0)).items() if k != "normalization_type"}
+
+
+def ebur128(path: Path) -> tuple[float, float]:
+    """(integrated LUFS, true peak dBTP) as measured by ffmpeg's ebur128 filter."""
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-map", "0:a:0", "-af",
+                          "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+    summary = err[err.rfind("Summary:"):]
+    i = float(re.search(r"I:\s+(-?[\d.]+|-inf) LUFS", summary).group(1))
+    tp = float(re.search(r"True peak:\s+Peak:\s+(-?[\d.]+|-inf) dBFS", summary, re.S).group(1))
+    return i, tp
+
+
+def loudnorm_linear(src: Path, meas: dict, out: Path, tp: float = NARR_TP):
+    """loudnorm pass 2 with the pass-1 numbers, linear=true (a pure gain change when possible)."""
+    run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af",
+         f"loudnorm=I={LOUD_I}:TP={tp}:LRA={LOUD_LRA}:measured_I={meas['input_i']}:measured_TP={meas['input_tp']}"
+         f":measured_LRA={meas['input_lra']}:measured_thresh={meas['input_thresh']}:offset={meas['target_offset']}"
+         ":linear=true:print_format=summary", "-ar", SR, "-c:a", "pcm_s16le", out])
+
+
+def normalize_loudness(src: Path, out: Path):
+    """Two-pass loudnorm to -14 LUFS / -1.5 dBTP.
+
+    Linear mode is a plain gain change, but loudnorm only stays linear if
+    measured_TP + gain <= TP; otherwise it silently switches to dynamic mode and
+    undershoots (Ep 5: -15.9 LUFS). In that case peaks are first tamed with a
+    lookahead limiter (sample-peak limit placed so the needed gain leaves
+    true-peak headroom), then the limited track is re-measured and normalised
+    linearly. Because limiting also lowers loudness (so the needed gain grows),
+    the ceiling is re-tightened from the re-measured numbers until linear mode fits.
+    """
+    meas = loudnorm_measure(src)
+    gain = LOUD_I - meas["input_i"]
+    print(f"[loudness] pass 1: I={meas['input_i']:.1f} LUFS TP={meas['input_tp']:.1f} dBTP "
+          f"LRA={meas['input_lra']:.1f} -> gain {gain:+.1f} dB", flush=True)
+    if meas["input_tp"] + gain <= NARR_TP:
+        loudnorm_linear(src, meas, out)
+        i, tp = ebur128(out)
+        print(f"[loudness] linear: I={i:.1f} LUFS TP={tp:.1f} dBTP", flush=True)
+        if I_WINDOW[0] <= i <= I_WINDOW[1] and tp <= NARR_TP + 0.2:
+            return
+    limited = out.with_name(out.stem + ".limited.wav")
+    ceiling_db = NARR_TP - gain - 0.3   # sample-peak ceiling; 0.3 dB for inter-sample peaks
+    try:
+        for _ in range(8):
+            ceiling_db = max(-24.0, min(0.0, ceiling_db))
+            run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af",
+                 f"alimiter=limit={10 ** (ceiling_db / 20):.5f}:attack=5:release=50:level=0:latency=1",
+                 "-ar", SR, "-c:a", "pcm_s24le", limited])
+            meas = loudnorm_measure(limited)
+            g2 = LOUD_I - meas["input_i"]
+            over = meas["input_tp"] + g2 - NARR_TP   # >0: linear loudnorm would fall back to dynamic
+            print(f"[loudness] limiter {ceiling_db:.1f} dBFS: TP={meas['input_tp']:.1f} I={meas['input_i']:.1f} "
+                  f"-> gain {g2:+.1f} dB, headroom {-over:+.1f} dB", flush=True)
+            if over > 0:
+                ceiling_db -= over + 0.2  # limiting also lowered loudness; tighten and retry
+                continue
+            loudnorm_linear(limited, meas, out)
+            i, tp = ebur128(out)
+            print(f"[loudness] limited + linear: I={i:.1f} LUFS TP={tp:.1f} dBTP", flush=True)
+            if I_WINDOW[0] <= i <= I_WINDOW[1] and tp <= NARR_TP + 0.2:
+                return
+            ceiling_db -= 0.5
+    finally:
+        limited.unlink(missing_ok=True)
+    if over > 0:  # never got linear headroom: last resort, loudnorm (dynamic) on the original
+        loudnorm_linear(src, loudnorm_measure(src), out)
+        i, tp = ebur128(out)
+    if not (I_WINDOW[0] <= i <= I_WINDOW[1] and tp <= TP_HARD):
+        sys.exit(f"loudness out of range after limiting: I={i:.1f} LUFS TP={tp:.1f} dBTP")
+    print(f"WARN loudness I={i:.1f} LUFS TP={tp:.1f} dBTP: within hard limits but above the -1.5 dBTP aim")
+
+
 def build_narration(ep, timing, out: Path):
     total = int(round(timing["total"] * SR)) + SR
     track = np.zeros(total, dtype=np.int32)
@@ -41,9 +133,13 @@ def build_narration(ep, timing, out: Path):
     track = np.clip(track, -32768, 32767).astype(np.int16)[: int(round(timing["total"] * SR))]
     raw = out.with_suffix(".raw")
     raw.write_bytes(track.tobytes())
-    run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", SR, "-ac", 1, "-i", raw,
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", SR, out])
+    pre = out.with_name(out.stem + ".pre.wav")
+    run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", SR, "-ac", 1, "-i", raw, pre])
     raw.unlink()
+    try:
+        normalize_loudness(pre, out)
+    finally:
+        pre.unlink(missing_ok=True)
 
 
 def cues_for(text: str, start: float, dur: float, max_chars=84):
@@ -111,6 +207,10 @@ def main():
     clean = final / "episode-no-subs.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", narration, "-map", "0:v", "-map", "1:a",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", clean])
+    i, tp = ebur128(clean)
+    print(f"[loudness] delivered (AAC): I={i:.1f} LUFS TP={tp:.1f} dBTP", flush=True)
+    if not (I_WINDOW[0] <= i <= I_WINDOW[1]) or tp > TP_HARD:
+        sys.exit(f"delivered loudness out of range: I={i:.1f} LUFS TP={tp:.1f} dBTP (want -14, TP <= {TP_HARD})")
 
     # 5. burned-in subtitles
     if not a.skip_burn:
@@ -122,7 +222,9 @@ def main():
                 vertical = int(wh[1]) > int(wh[0])
             except Exception:
                 vertical = False
-        fsize, mv = (6, 5) if vertical else (13, 22)
+        # MarginV is in libass PlayResY=288 units (x6.67 on a 1920-high frame). Vertical: 27 -> text
+        # bottom ~180 px above the frame bottom, clear of the Shorts UI (bottom 140 px). 16:9 unchanged.
+        fsize, mv = (6, 27) if vertical else (13, 22)
         style = (f"FontName=Inter,FontSize={fsize},Bold=1,PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7,"
                  f"BorderStyle=1,Outline=2,Shadow=0,MarginV={mv},Alignment=2")
         srt_esc = str(srt).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")

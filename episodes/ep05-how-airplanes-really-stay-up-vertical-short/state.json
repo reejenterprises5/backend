@@ -3,7 +3,7 @@
   "topic": "how airplanes really stay up (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-05T08:11:32+00:00",
-  "step": "visuals",
+  "step": "assembly",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -11,7 +11,7 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "pending",
+    "assembly": "running",
     "final_check": "pending",
     "delivered": "pending",
     "cleaned": "pending"
@@ -123,7 +123,19 @@
     {
       "t": "2026-12-05T17:26:54+00:00",
       "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-05T17:27:31+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-05T17:28:03+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-05T17:29:56+00:00",
+      "msg": "assembled final deliverables"
     }
   ],
-  "updated": "2026-12-05T17:26:54+00:00"
+  "updated": "2026-12-05T17:29:56+00:00"
 }
