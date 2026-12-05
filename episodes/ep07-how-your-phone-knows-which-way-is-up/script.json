@@ -36,8 +36,8 @@
     {
       "id": "p005",
       "chapter": "A weight on a spring",
-      "text": "Here's the real thing. This little square is a motion sensor chip from a tablet, about three millimeters wide, smaller than a grain of rice. Wally lives inside it, far too small to see without a microscope.",
-      "tts_text": "Here's the real thing. This little square is a motion sensor chip from a tablet, about three millimeters wide, smaller than a grain of rice. Wally lives inside it, far too small to see without a microscope.",
+      "text": "Here's the real thing. This little square is a motion sensor chip from a tablet, about three millimeters wide, smaller than a grain of rice. Wally lives inside it, so small you'd need a microscope to see him properly.",
+      "tts_text": "Here's the real thing. This little square is a motion sensor chip from a tablet, about three millimeters wide, smaller than a grain of rice. Wally lives inside it, so small you'd need a microscope to see him properly.",
       "visual": "[PICTURE+STICKMAN] Image: Commons \"File:Motorola Xoom - Kionix KXTF9-1171.jpg\" in an ink frame, fading in on \"the real thing\"; caption \"The real chip: about 3 mm wide\"; credit line \"© Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)\" (the author's requested attribution on the file page). Beat 2 (on \"this little square\"): an orange highlight box moves onto the chip. Beat 3 (on \"grain of rice\"): a drawn grain of rice slides in beside the frame for scale and the stickman points at it. Backup if the download fails: drawn-in-code chip on a board with a rice grain for scale.",
       "pause_after": 0.35
     },
@@ -274,7 +274,7 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 1428,
+  "word_count": 1430,
   "estimated_minutes": 9.9,
   "wpm_used": 150.0,
   "wpm_measured": false,

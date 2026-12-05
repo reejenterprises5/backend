@@ -3,12 +3,12 @@
   "topic": "how your phone knows which way is up",
   "target_minutes": 10.0,
   "created": "2026-12-05T08:09:43+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -21,7 +21,10 @@
       "at": "2026-12-05T08:14:02+00:00",
       "note": "Owner: 'approved, defaults OK'. Defaults: title 'Your Phone Can't Feel Gravity (Here's What It Feels)', voice af_heart 0.85, Wally only, keep gyroscope twist (cut to 0:30 if long), CC BY-SA credits in description, intro off (no channel name), outro on, teaser = 'card pays with no battery'. Owner wants a banger."
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-05T08:39:05+00:00",
+      "note": "Owner: 'yh approved everything' (incl. recommended Wally-size wording fix in p005, keep 16 s hook). Also: 'If you think we'll need more sound effects you can just add them to Library'."
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -69,7 +72,19 @@
     {
       "t": "2026-12-05T08:27:04+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-05T08:39:05+00:00",
+      "msg": "prep_script: 34 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-05T08:39:05+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-05T08:39:05+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-12-05T08:27:04+00:00"
+  "updated": "2026-12-05T08:39:05+00:00"
 }
