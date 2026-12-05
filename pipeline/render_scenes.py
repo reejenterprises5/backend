@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import math
 import os
 import subprocess
 import sys
@@ -34,13 +35,12 @@ if "--vertical" in sys.argv:  # 1080x1920 Short; must be set before common/stick
 from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
-from stickman import CONTINUOUS, DRAW, H, W, Canvas, text_bbox
+from stickman import (SUB_BOX, H, W, Canvas, airfoil_params, airfoil_points, anchor, cam_point, counter_text,
+                      draw_element, ease_by, force_arrow_geom, force_label_pos, is_continuous, shift_el, text_bbox)
 
 FPS = VIDEO["fps"]
 TH = (480, 270) if W > H else (270, 480)  # contact-sheet thumbnail size
-# Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
-# Keep drawings out of this box (with margin); outside it, drawings may go to y 1040.
-SUB_BOX = (420, 880, 1500, 1010) if W > H else (0, H - 140, W, H)
+# SUB_BOX (subtitle area to keep clear) is defined in stickman.py.
 
 
 def resolve_time(v, seg, words: int) -> float:
@@ -73,25 +73,74 @@ def element_bbox(el):
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
     if t == "circle":
         return (el["x"] - el["r"], el["y"] - el["r"], el["x"] + el["r"], el["y"] + el["r"])
-    return None
+    if t == "counter":
+        size = el.get("size", 96)
+        bbs = [text_bbox(counter_text(el, k), el["x"], el["y"], size) for k in (0.0, 1.0)]
+        return (min(b[0] for b in bbs), min(b[1] for b in bbs), max(b[2] for b in bbs), max(b[3] for b in bbs))
+    if t == "airfoil":
+        pts = airfoil_points(*airfoil_params(el))
+        return (min(q[0] for q in pts), min(q[1] for q in pts), max(q[0] for q in pts), max(q[1] for q in pts))
+    if t == "force_arrow":
+        poly, tip, u = force_arrow_geom(dict(el, pulse=False))
+        xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+        if el.get("label"):
+            lb = text_bbox(el["label"], *force_label_pos(el, tip, u), el.get("size", 52))
+            xs += [lb[0], lb[2]]; ys += [lb[1], lb[3]]
+        return (min(xs), min(ys), max(xs), max(ys))
+    return None  # image / flow / path / arrow: not checked (backgrounds and lines)
+
+
+def move_end(el):
+    """el as it sits after all its `move` steps (for the layout check)."""
+    mv = el.get("move")
+    if not mv:
+        return el
+    ax, ay = anchor(el)
+    x, y = ax, ay
+    for m in (mv if isinstance(mv, list) else [mv]):
+        x, y = m["to"] if "to" in m else (x + m["by"][0], y + m["by"][1])
+    return shift_el(el, x - ax, y - ay)
+
+
+def scene_camera(scene, seg, words):
+    """Sorted camera keyframes [(t, zoom, x, y, ease)] or None."""
+    cam = scene.get("camera") if isinstance(scene, dict) else None
+    if not cam:
+        return None
+    return sorted((resolve_time(k.get("t", k.get("at", 0)), seg, words), float(k.get("zoom", 1)),
+                   float(k.get("x", W / 2)), float(k.get("y", H / 2)), k.get("ease")) for k in cam)
 
 
 def overlap(a, b, pad=12):
     return not (a[2] + pad <= b[0] or b[2] + pad <= a[0] or a[3] + pad <= b[1] or b[3] + pad <= a[1])
 
 
-def check_scene(pid, els, seg, words):
+def check_scene(pid, els, seg, words, camera=None):
     issues = []
     timed = []
     for el in els:
         bb = element_bbox(el)
         if bb is None:
             continue
+        if "move" in el:  # also check where it ends up
+            eb = element_bbox(move_end(el))
+            if eb[0] < 40 or eb[1] < 40 or eb[2] > W - 40 or eb[3] > H - 40 or overlap(eb, SUB_BOX, pad=0):
+                if not el.get("offscreen_ok"):
+                    issues.append(f"{pid}: {el['type']} {el.get('text', el.get('label', ''))!r} moves to the frame "
+                                  f"edge or subtitle area {tuple(round(v) for v in eb)} (set offscreen_ok if meant)")
+        if camera:  # zoomed/panned view must not push it into the subtitle area
+            for _, z, cx, cy, _e in camera:
+                x0, y0 = cam_point((z, cx, cy), bb[0], bb[1])
+                x1, y1 = cam_point((z, cx, cy), bb[2], bb[3])
+                if x1 > 0 and x0 < W and y1 > 0 and y0 < H and overlap((x0, y0, x1, y1), SUB_BOX, pad=0):
+                    issues.append(f"{pid}: camera zoom {z:g} pushes {el['type']} {el.get('text', el.get('label', ''))!r}"
+                                  f" into the subtitle area")
+                    break
         a0 = resolve_time(el.get("at"), seg, words)
         a1 = resolve_time(el["until"], seg, words) if "until" in el else seg["duration"]
         timed.append((el, bb, a0, a1))
         if bb[0] < 40 or bb[1] < 40 or bb[2] > W - 40 or bb[3] > H - 40:
-            issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} touches the frame edge {tuple(round(v) for v in bb)}")
+            issues.append(f"{pid}: {el['type']} {el.get('text', el.get('label', ''))!r} touches the frame edge {tuple(round(v) for v in bb)}")
         elif overlap(bb, SUB_BOX, pad=0):
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} reaches into the subtitle area {tuple(round(v) for v in bb)}")
         if a0 >= seg["duration"]:
@@ -116,6 +165,56 @@ def inside(a, b):
     return a[0] >= b[0] and a[1] >= b[1] and a[2] <= b[2] and a[3] <= b[3]
 
 
+def _steps(spec):
+    return spec if isinstance(spec, list) else [spec]
+
+
+def animate(el, t, seg, words):
+    """Apply `move` / `rotate` / `kenburns` timing. Returns (element to draw, still moving?)."""
+    if not any(k in el for k in ("move", "rotate", "kenburns")):
+        return el, False
+    e, moving = dict(el), False
+    t_el = resolve_time(el.get("at"), seg, words)
+
+    def window(m):
+        t0 = resolve_time(m["at"], seg, words) if "at" in m else t_el
+        return t0, max(1e-6, float(m.get("dur", 1.0)))
+
+    if el.get("move"):
+        ax, ay = anchor(el)
+        x, y = ax, ay
+        for i, m in enumerate(_steps(el["move"])):
+            t0, d = window(m)
+            if t < t0 and i:
+                break
+            sx, sy = m.get("from", (x, y))
+            ex, ey = m["to"] if "to" in m else (sx + m["by"][0], sy + m["by"][1])
+            k = ease_by(m.get("ease"), (t - t0) / d)
+            x, y = sx + (ex - sx) * k, sy + (ey - sy) * k
+            moving |= t0 <= t < t0 + d
+        e = shift_el(e, x - ax, y - ay)
+    rot = el.get("rotate")
+    if rot is not None:
+        if isinstance(rot, (int, float)):
+            e["_rot"] = float(rot)
+        else:
+            a = 0.0
+            for i, m in enumerate(_steps(rot)):
+                t0, d = window(m)
+                if t < t0 and i:
+                    break
+                a0 = float(m.get("from", a))
+                a = a0 + (float(m.get("to", a0)) - a0) * ease_by(m.get("ease"), (t - t0) / d)
+                moving |= t0 <= t < t0 + d
+            e["_rot"] = a
+        e["_pivot"] = tuple(e["pivot"]) if "pivot" in e else anchor(e)
+    if el.get("kenburns"):
+        kb = el["kenburns"] if isinstance(el["kenburns"], dict) else {}
+        e["_t0"], e["_sd"] = t_el, seg["duration"]
+        moving |= t < t_el + kb.get("dur", seg["duration"])
+    return e, moving
+
+
 def frame_state(els, t, seg, words):
     state = []
     anim = False
@@ -126,22 +225,59 @@ def frame_state(els, t, seg, words):
         if "until" in el and t >= resolve_time(el["until"], seg, words):
             continue
         p = min(1.0, (t - a0) / el.get("dur", 0.5))
-        if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk":
+        if p < 1 or is_continuous(el) or el.get("pose") == "walk":
             anim = True
-        state.append((el, p))
+        e, moving = animate(el, t, seg, words)
+        anim |= moving
+        if e is not el:
+            e["_id"] = id(el)
+        state.append((e, p))
     return state, anim
 
 
-def draw_frame(state, t, ss) -> Image.Image:
+def camera_at(keys, t):
+    """Camera (zoom, x, y) at time t, and whether it is moving. None = no camera."""
+    if not keys:
+        return None, False
+    if t <= keys[0][0]:
+        k = keys[0]
+    elif t >= keys[-1][0]:
+        k = keys[-1]
+    else:
+        i = next(i for i in range(1, len(keys)) if t < keys[i][0])
+        (t0, z0, x0, y0, _), (t1, z1, x1, y1, e) = keys[i - 1], keys[i]
+        f = ease_by(e, (t - t0) / max(1e-6, t1 - t0))
+        return (z0 * (z1 / z0) ** f, x0 + (x1 - x0) * f, y0 + (y1 - y0) * f), (z0, x0, y0) != (z1, x1, y1)
+    return (None if (k[1], k[2], k[3]) == (1.0, W / 2, H / 2) else k[1:4]), False
+
+
+def camera_ss(keys, ss):
+    """Supersampling for a camera scene: zoomed-in frames get more pixels so lines stay sharp (max 3)."""
+    if not keys:
+        return ss
+    return min(max(ss, 3), max(ss, math.ceil(ss * max(k[1] for k in keys) - 1e-6)))
+
+
+def draw_frame(state, t, ss, cam=None) -> Image.Image:
     cv = Canvas(ss)
     for el, p in state:
-        DRAW[el["type"]](cv, el, p, t)
-    return cv.finish()
+        draw_element(cv, el, p, t)
+    return cv.finish(cam)
 
 
-def render_scene(ep, pid, els, seg, words, ss, out):
+def scene_frame(scene, t, seg, words, ss) -> Image.Image:
+    """One frame of a scene (elements + camera) - used by --check and handy for previews."""
+    keys = scene_camera(scene, seg, words)
+    st, _ = frame_state(scene["elements"], t, seg, words)
+    cam, _ = camera_at(keys, t)
+    return draw_frame(st, t, camera_ss(keys, ss) if cam else ss, cam)
+
+
+def render_scene(ep, pid, els, seg, words, ss, out, scene=None):
     n = max(1, round(seg["duration"] * FPS))
     out.parent.mkdir(parents=True, exist_ok=True)
+    keys = scene_camera(scene, seg, words)
+    ss_cam = camera_ss(keys, ss)
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
                            "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "4", str(out)], stdin=subprocess.PIPE)
@@ -149,10 +285,12 @@ def render_scene(ep, pid, els, seg, words, ss, out):
     for f in range(n):
         t = f / FPS
         state, anim = frame_state(els, t, seg, words)
-        key = None if anim else tuple(id(e) for e, _ in state)
+        cam, cam_moving = camera_at(keys, t)
+        anim |= cam_moving
+        key = None if anim else (cam, tuple(e.get("_id", id(e)) for e, _ in state))
         if key is not None and key == last_key:
             ff.stdin.write(last_bytes); continue
-        b = draw_frame(state, t, ss).tobytes()
+        b = draw_frame(state, t, ss_cam if cam else ss, cam).tobytes()
         ff.stdin.write(b)
         last_key, last_bytes = key, b
     ff.stdin.close()
@@ -185,7 +323,8 @@ def main():
         if seg["id"] not in scenes:
             issues.append(f"{seg['id']}: no scene in scenes.json")
             continue
-        issues += check_scene(seg["id"], scenes[seg["id"]]["elements"], seg, words[seg["id"]])
+        issues += check_scene(seg["id"], scenes[seg["id"]]["elements"], seg, words[seg["id"]],
+                              scene_camera(scenes[seg["id"]], seg, words[seg["id"]]))
 
     if a.check:
         frames = ep / "work" / "frames"
@@ -194,10 +333,8 @@ def main():
         for seg in timing["segments"]:
             if seg["id"] not in scenes or (a.only and seg["id"] not in a.only):
                 continue
-            els = scenes[seg["id"]]["elements"]
             t = seg["duration"] - 0.05
-            st, _ = frame_state(els, t, seg, words[seg["id"]])
-            im = draw_frame(st, t, 1)
+            im = scene_frame(scenes[seg["id"]], t, seg, words[seg["id"]], 1)
             im.save(frames / f"{seg['id']}-end.png")
             thumbs.append(im.resize(TH))
         if thumbs:
@@ -228,7 +365,7 @@ def main():
         out = out_dir / f"{pid}.mp4"
         if out.exists() and not a.force:
             continue
-        render_scene(ep, pid, scenes[pid]["elements"], seg, words[pid], a.ss, out)
+        render_scene(ep, pid, scenes[pid]["elements"], seg, words[pid], a.ss, out, scenes[pid])
         done += 1
         print(f"rendered {pid} ({seg['duration']:.1f}s)", flush=True)
     log_event(ep, f"render_scenes: {done} scenes rendered")

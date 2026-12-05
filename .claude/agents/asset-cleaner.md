@@ -1,6 +1,6 @@
 ---
 name: asset-cleaner
-description: Deletes all the materials used to make an episode (voice clips, scene renders, frames, narration, outline, working script, scene specs) and keeps only the final version in final/. Use after the owner approved the final watch-through and the final files are saved, or when the owner asks to clean up / free space.
+description: Deletes the bulky work files of an episode (voice clips, scene renders, frames, narration) and keeps final/ plus everything reusable (assets/, outline, script, fact-check, scene specs) - never deletes anything other videos or channels might need. Use after the owner approved the final watch-through and the final files are saved, or when the owner asks to clean up / free space.
 tools: Bash, Read, Glob, Grep
 model: sonnet
 color: red

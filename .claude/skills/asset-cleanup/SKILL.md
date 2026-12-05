@@ -1,6 +1,6 @@
 ---
 name: asset-cleanup
-description: Delete every material used to make an episode (voice clips, scene renders, frames, narration, outline, working script, scene specs) so only the final version remains, using the guarded pipeline/cleanup.py. Use after the owner approved the final video and it is saved, or to free disk space.
+description: Delete the bulky work files of an episode (voice clips, scene renders, frames, narration) while keeping the final version and everything reusable (assets, outline, script, fact-check, scene specs), using the guarded pipeline/cleanup.py. Use after the owner approved the final video and it is saved, or to free disk space.
 ---
 
 # Asset cleanup
@@ -9,11 +9,16 @@ description: Delete every material used to make an episode (voice clips, scene r
 **Kept:** `EP/final/` (episode.mp4, episode-no-subs.mp4, captions.srt,
 chapters.txt, script.md, qa-report.json, metadata.md, short.mp4 ...) and
 `EP/state.json` (small history).
+Also kept (owner rule 2026-12-05 - never delete anything other videos or other
+channels might need): `EP/assets/` (photos, drawings, CREDITS.md) and every
+small text/spec file (`*.md`, `*.json`, `*.txt`, `*.srt`: outline, script,
+fact-check, script.json, scenes.json).
 **Deleted:** `work/` (voice clips, previews, scene renders, frames, narration,
-picture track), `01-outline.md`, `02-script.md`, `02-factcheck.md`,
-`script.json`, `scenes.json`, and anything else in the episode folder.
-**Never touched:** `channel/` (voice settings, lessons, analytics), `pipeline/`,
-`.claude/`, other episodes.
+picture track) and other bulky generated media only.
+**Never touched:** `channel/` (voice settings, lessons, analytics, `library/`),
+`pipeline/`, `.claude/`, other episodes.
+Reusable photos/drawings should ALSO be copied to `channel/library/` (with
+credits) so they survive independently of any episode.
 
 ## Order (things that need work/ must finish first)
 1. shorts-editor (if a short is wanted)

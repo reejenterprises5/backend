@@ -3,8 +3,12 @@
 
 Kept:     episodes/<ep>/final/   (videos, captions, chapters, script, metadata)
           episodes/<ep>/state.json (small history record)
-Deleted:  work/ (voice clips, scene renders, frames, narration), outline,
-          working script files, scene specs, and anything else in the folder.
+          REUSABLE material (owner rule 2026-12-05: never delete anything
+          that other videos or channels might need): assets/ (photos,
+          drawings, credits), outline, script, fact-check, script.json,
+          scenes.json and any other small text/spec files (*.md, *.json).
+Deleted:  work/ (voice clips, scene renders, frames, narration) and other
+          bulky generated media only.
 
 Never touches anything outside the episode folder, and never touches the
 voice sample in channel/voice/.
@@ -26,7 +30,12 @@ import sys
 
 from common import EPISODES, REPO, episode_dir, load_json, load_state, log_event, now, save_state
 
-KEEP = {"final", "state.json"}
+KEEP = {"final", "state.json", "assets"}
+KEEP_SUFFIXES = {".md", ".json", ".txt", ".srt"}  # small, reusable text: outline, script, fact-check, scene specs
+
+
+def kept(p):
+    return p.name in KEEP or (p.is_file() and p.suffix.lower() in KEEP_SUFFIXES)
 REQUIRED_FINAL = ["episode.mp4", "captions.srt", "chapters.txt"]
 
 
@@ -83,7 +92,7 @@ def main():
     if not committed and not a.allow_uncommitted:
         blockers.append(why + " (or rerun with --allow-uncommitted once the owner confirms a backup)")
 
-    targets = [p for p in sorted(ep.iterdir()) if p.name not in KEEP]
+    targets = [p for p in sorted(ep.iterdir()) if not kept(p)]
     freed = sum(size(p) for p in targets)
     print(f"Episode: {ep.name}")
     print("KEEP:  final/ ->", ", ".join(sorted(f.name for f in final.iterdir())) if final.exists() else "(none)")
@@ -107,7 +116,7 @@ def main():
     state["cleaned"] = {"at": now(), "freed_mb": round(freed / 1e6, 1), "deleted": [p.name for p in targets]}
     save_state(ep, state)
     log_event(ep, f"cleanup: deleted {len(targets)} items, freed {freed / 1e6:.1f} MB")
-    print("Deleted. Only the final version remains.")
+    print("Deleted. Final version and reusable material (assets, scripts, specs) remain.")
 
 
 if __name__ == "__main__":

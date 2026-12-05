@@ -3,6 +3,12 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## Owner rule: keep reusable material (2026-12-05)
+- "Do not delete or remove anything I might need in my other videos or other channel vids."
+- `pipeline/cleanup.py` now keeps `assets/` and all small text/spec files (outline, script, fact-check, script.json, scenes.json); it deletes only bulky work files (work/ renders, voice clips, frames).
+- Reusable photos, drawings and scene templates go to `channel/library/` (with CREDITS) so they outlive any episode.
+- New sessions: read `channel/CONTEXT.md` first (owner preferences, where things are, episode status).
+
 ## Episode 4 - How GPS Really Finds You, vertical Short (2026-12-04)
 - Time: about 2 h 45 min wall clock (08:59 to 11:44 final watch), roughly 1 h of it redo. First full build with af_heart finished at 09:33 (about 35 min: render 12 min, assembly and checks 2 min). Owner changed the voice at 09:53; the redo (voice, QA, timing, render 10:02, assembly, final check) ended 11:42. Slowest step: the voice-change redo, because the voice choice came after a full build. Assembly shows 10:02 to 11:41 in the log, which is mostly idle wait, not compute. Owner gates: outline 2 min, script 2 min, voice preview twice (09:18 af_heart, 09:58 Adam), final watch about 2 h after assembly started.
 - Ep 3 note: `episodes/ep03-beyond-dimensions-what-a-fourth-dimension-really-m` is an abandoned, unfinished standalone-short (outline + draft script, state "script", no voice). Its outline approval was recorded on a misreading (see Owner feedback). Owner then asked for a new video, which became Ep 4. Ep 3 has not been delivered or cleaned.
