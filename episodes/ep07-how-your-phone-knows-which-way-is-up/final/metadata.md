@@ -38,16 +38,16 @@ In this video you'll learn:
 - Bonus: how the gyroscope, a speck that never sits still, knows when you spin your phone
 
 Chapters:
-(PLACEHOLDER - timestamps are TBD. Replace this whole block with final/chapters.txt EXACTLY once the video is assembled. Do not publish with these lines; YouTube needs the first chapter at 0:00 and real times.)
-TBD The phone that thinks it's in space
-TBD A weight on a spring
-TBD Counting the shift
-TBD Why the screen flips
-TBD What does Wally feel?
-TBD The twist: free fall
-TBD Second twist: the gyroscope
-TBD Payoff
-TBD Outro
+0:00 The phone that thinks it's in space
+0:47 A weight on a spring
+2:21 Counting the shift
+3:42 Why the screen flips
+4:51 What does Wally feel?
+5:56 The twist: free fall
+7:26 Second twist: the gyroscope
+8:20 Payoff
+9:00 Subscribe and what's next
+9:16 Outro
 
 Sources:
 - Accelerometers read about 1 g at rest and zero in free fall: https://en.wikipedia.org/wiki/Accelerometer

@@ -3,7 +3,7 @@
   "topic": "how your phone knows which way is up",
   "target_minutes": 10.0,
   "created": "2026-12-05T08:09:43+00:00",
-  "step": "final_check",
+  "step": "delivered",
   "steps": {
     "setup": "done",
     "idea": "done",
@@ -12,8 +12,8 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
-    "delivered": "pending",
+    "final_check": "done",
+    "delivered": "running",
     "cleaned": "pending"
   },
   "approvals": {
@@ -167,7 +167,15 @@
     {
       "t": "2026-12-05T14:55:52+00:00",
       "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-05T14:57:38+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-05T14:57:44+00:00",
+      "msg": "step delivered -> running"
     }
   ],
-  "updated": "2026-12-05T14:55:52+00:00"
+  "updated": "2026-12-05T14:57:44+00:00"
 }

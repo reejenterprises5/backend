@@ -1,0 +1,101 @@
+{
+  "checked": "2026-12-05T14:56:20+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 568.30s audio 568.30s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "568.30s vs plan 568.34s (incl. intro 0.0s, outro 12.0s)"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 568.30s audio 568.30s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "568.30s vs plan 568.34s (incl. intro 0.0s, outro 12.0s)"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 554.8s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "9 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "check": "no unplanned silence over 3 s",
+      "pass": true,
+      "detail": "(allowed end-screen windows: 1)"
+    },
+    {
+      "check": "intro present as planned",
+      "pass": true,
+      "detail": "plan no, assembled 0.0s"
+    },
+    {
+      "check": "outro present as planned",
+      "pass": true,
+      "detail": "plan yes, assembled 12.0s"
+    }
+  ],
+  "warnings": [
+    "brand.name is empty: ask the owner before posting"
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Contact sheet + extra frames (p005@70s, p010@150s, p021@330s, 545/550/562s) match their VISUAL notes and SAYS text; no black/cut-off/frozen frames seen.",
+    "Credits on screen: p005 'Photo: Raimond Spekking, CC BY-SA 4.0 (Wikimedia Commons)'; p009 'Intel Free Press, CC BY 2.0'. Both match final/metadata.md. Text is very small; owner should confirm it is legible at full size.",
+    "p010/p021 are code-drawn and labelled '(drawing)'; no credit owed.",
+    "Chapters: last chapter 'Outro' at 9:00 (540.0s) is really the Payoff-end/CTA segment p034 (starts 540.485s: subscribe + next-time teaser). The 12 s outro card ('Thanks for watching!') starts 556.34s = 9:16. Recommend renaming 9:00 to 'Subscribe and next time' (or merging into Payoff) and optionally adding '9:16 Outro'. YouTube needs chapters >= 10 s; 9:16-9:28 is 12 s, OK.",
+    "Loudness -14.1 LUFS, true peak -0.3 dBFS (a bit hot; under 0 but above the -1 dBTP common target). No unplanned silence > 3 s.",
+    "Captions: 128 cues, in sync with the narration at spot checks; last cue ends 554.8 s, before the outro card at 556.3 s.",
+    "Claude cannot hear audio: voice quality, SFX and music balance are unchecked; owner must watch once (final_watch gate).",
+    "Warning: brand.name empty; metadata.md chapter block still says TBD and must be replaced with chapters.txt before posting."
+  ]
+}
