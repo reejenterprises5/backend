@@ -67,17 +67,11 @@ Picture credits:
 - "Motorola Xoom - Kionix KXTF9-1171.jpg" © Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)
   File: https://commons.wikimedia.org/wiki/File:Motorola_Xoom_-_Kionix_KXTF9-1171.jpg
   Licence: https://creativecommons.org/licenses/by-sa/4.0/
-- "ADXL345B -126 2495 PHIL.jpg" by Nl21vs7an, CC BY-SA 4.0
-  File: https://commons.wikimedia.org/wiki/File:ADXL345B_-126_2495_PHIL.jpg
-  Licence: https://creativecommons.org/licenses/by-sa/4.0/
 - "Mobile Device Sensors.png" by Intel Free Press, CC BY 2.0
   File: https://commons.wikimedia.org/wiki/File:Mobile_Device_Sensors.png
   Licence: https://creativecommons.org/licenses/by/2.0/
-- "SparkFun 6DoF-Breakout Gyroscope+Accelerometer LSM6DS3 13339-01.jpg" by SparkFun, CC BY 2.0
-  File: https://commons.wikimedia.org/wiki/File:SparkFun_6DoF-Breakout_Gyroscope%2BAccelerometer_LSM6DS3_13339-01.jpg
-  Licence: https://creativecommons.org/licenses/by/2.0/
 Sound effects and illustrations: made by the channel.
-(Reconcile note: work/images/credits.json did not exist yet when this was written - see "Open items" below.)
+(Reconciled with work/images/credits.json after the visuals step: only these two pictures are in the video. The microscope-die and SparkFun-board scenes use code-drawn diagrams, so no credit is owed for them.)
 
 Next episode: your bank card has no battery. So what powers it when you tap?
 
@@ -91,5 +85,5 @@ Wally the Weight only moves when he's forced to, so he's had a rough life with m
 - Pick thumbnail A or B (or test both). Claude viewed both images, including once at 160x90, but cannot judge click appeal beyond that.
 - Title: approved option 1 is kept first; options 2-5 are alternatives only.
 - Chapters are placeholders (TBD) until final/chapters.txt exists after assembly.
-- Picture credits are not yet reconciled: when this was written, work/images/ held only list.json (the same 4 titles) and no credits.json, and no picture had been downloaded. Before publishing, check credits.json against the list above. If any picture ended up drawn instead, remove its credit line.
+- Picture credits: reconciled with credits.json (2 real pictures used: Kionix chip in p005, sensor map in p009). The ADXL345 die and SparkFun board downloads failed (Commons returned 429, then the proxy refused the host), so p010 and p021 are drawn. If those pictures are fetched later, re-add their credit lines and swap the scenes.
 - The channel name is still empty in channel/brand.json; nothing in this file names the channel.
