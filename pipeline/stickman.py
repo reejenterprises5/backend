@@ -7,14 +7,19 @@ and is downscaled for smooth lines.
 from __future__ import annotations
 
 import math
+import os
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 from common import STYLE, VIDEO
 
 W, H = VIDEO["width"], VIDEO["height"]
+# Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
+# Keep drawings out of this box (with margin); outside it, drawings may go to y 1040.
+# Vertical Shorts: nothing in the bottom 140 px.
+SUB_BOX = (420, 880, 1500, 1010) if W > H else (0, H - 140, W, H)
 FONT_CANDIDATES = [
     "/usr/share/fonts/opentype/inter/Inter-Bold.otf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -91,7 +96,12 @@ class Canvas:
         self.d.multiline_text((self.s(x), self.s(y)), txt, font=f, fill=fill, anchor=anchor, align="center",
                               spacing=int(self.s(size * 0.2)))
 
-    def finish(self) -> Image.Image:
+    def finish(self, cam=None) -> Image.Image:
+        if cam:  # camera (zoom, cx, cy): crop the supersampled frame and scale it to the output size
+            z, cx, cy = cam_clamp(cam)
+            hw, hh = W / (2 * z), H / (2 * z)
+            box = tuple(v * self.ss for v in (cx - hw, cy - hh, cx + hw, cy + hh))
+            return self.img.resize((W, H), Image.LANCZOS, box=box)
         return self.img.resize((W, H), Image.LANCZOS) if self.ss != 1 else self.img
 
 
@@ -230,15 +240,3 @@ def draw_path(cv: Canvas, el: dict, p: float, t: float):
     cv.line(pts[:n], el.get("color", "ink"), el.get("width", 8))
 
 
-def draw_image(cv: Canvas, el: dict, p: float, t: float):
-    im = Image.open(el["path"]).convert("RGBA")
-    w = int(cv.s(el.get("w", im.width)))
-    im = im.resize((w, int(im.height * w / im.width)))
-    a = im.getchannel("A").point(lambda v: int(v * ease(p)))
-    im.putalpha(a)
-    cv.img.paste(im, (int(cv.s(el["x"]) - im.width / 2), int(cv.s(el["y"]) - im.height / 2)), im)
-
-
-DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
-        "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image}
-CONTINUOUS = {"spark"}  # always animating
