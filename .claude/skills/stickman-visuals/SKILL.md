@@ -37,7 +37,8 @@ said.
 | text | text, x, y (centre), size (64), color (ink/accent/muted/#hex), underline, plate (true = off-white tag behind it - use on photos) |
 | label | like text, size 44, `to: [x,y]` draws a leader line |
 | arrow | from [x,y], to [x,y], color, width, head |
-| box | xy [x0,y0,x1,y1], label, size |
+| box | xy [x0,y0,x1,y1], label, size; `fill` (colour) + `fill_opacity` (0-1) = filled panel/haze (a `bg` panel over a photo makes a drawing readable), `radius` (rounded), `width: 0` = no outline |
+| car | x (centre), y (ground line under the wheels), w (700), flip (faces left), spin (wheel spokes turn, true), fill, color, width - ink side-view car; the cabin is open glass, so a stickman drawn BEFORE the car shows through the window (Ep 5 p003). Library PNG: `channel/library/drawings/car.png` |
 | circle | x, y, r, label |
 | path | points [[x,y],...] drawn progressively (wires, paths, graphs) |
 | image | path, x, y, w (use sparingly; must match the style) - photo options below |
@@ -119,6 +120,10 @@ top of a busy photo get hard to read - prefer a framed photo, `tint: "paper"`, o
 photo scene with just a title, and give text on a photo `"plate": true`
 (`{"type": "text", "text": "Air gets pushed down", "x": 540, "y": 260, "plate": true}`). Photo scenes cost ~0.25-0.4 s/frame (vs ~0.13 for
 drawings); files are opened and scaled once per scene, not per frame.
+
+**`fade_out`** (any element with `until`) - seconds before `until` over which it fades out
+(images/text fade, lines un-draw) instead of vanishing on a hard cut. Handy for photo -> drawing
+hand-offs and for a camera zoom where one drawing replaces another (Ep 5 p004/p007).
 
 Draw order = list order. There is no grouping: to move a whole drawing (e.g. a
 plane), use one PNG `image` with `move`/`rotate`, or give every part the same `move`.
