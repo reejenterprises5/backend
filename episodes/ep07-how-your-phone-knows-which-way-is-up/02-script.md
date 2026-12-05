@@ -1,0 +1,118 @@
+# Your Phone Can't Feel Gravity (Here's What It Feels)
+
+<!-- Format notes: prep_script.py reads ONE Visual line per paragraph, so the scene tag, beats, image details and SFX all live on that one line. SFX names are only those in channel/sfx/README.md (tap, pop, boop, bzzt, boing, plop, scratch, whoosh, ding, blip). SFX words never appear in narration. -->
+<!-- Tags: [STICKMAN] / [PICTURE] / [ANIMATION] / [PICTURE+STICKMAN] / [ANIMATION+STICKMAN]. Every scene keeps the stickman narrator in frame unless the tag is PICTURE or ANIMATION only. Nothing in the bottom 140 px. Max ~3 labels per frame. Orange #FF7A1A = Wally and the key idea only. -->
+<!-- Running gags: Wally's line "I'm not moving unless I'm forced to" (inertia) and the drops counter, top-right, visible from p002 to the end: 1 (p002), 2 (couch), 3 (the twist), 4 (pillow). -->
+<!-- Physics hedges for fact-check: the chip measures the push (proper acceleration), not gravity; free fall reads close to zero (air drag and noise keep it from being perfectly zero); gyroscope = "most phones" use a vibrating mass; drop detection only as examples (some laptops with spinning hard drives). Intro OFF, outro clip ON (channel/outro.mp4 appended at assembly). -->
+
+## The phone that thinks it's in space
+You've turned your phone sideways your whole life, but have you ever wondered how it knows which way is up, or why a dropped phone thinks it's in space? Most people think it feels gravity, but the reality is completely different.
+Visual: [ANIMATION+STICKMAN] Beat 1 (on "turned your phone sideways"): the stickman holds a phone upright, then rotates it 90 degrees clockwise (move tween, 0.8 s); the photo on its screen (a tiny drawn cat) counter-rotates to stay level. Beat 2 (on "a dropped phone"): the phone slips from his hand and falls to the bottom of the frame; on its screen a tiny orange astronaut pops up with the label "0 g". Beat 3 (on "feels gravity"): the word "GRAVITY?" appears with a thick downward ink arrow, then a big orange question mark slides in and replaces the arrow. SFX: whoosh on "sideways".
+
+Watch this. Here's my phone, here's my hand, and, oops. That's drop number one. And for the split second it was falling, the chip inside felt almost exactly what an astronaut feels, floating in space.
+Visual: [ANIMATION+STICKMAN] Beat 1 (on "Here's my phone"): the stickman tosses the phone casually from hand to hand. Beat 2 (on "oops"): it slips and falls from hand height to the floor (move tween, 0.6 s); a small counter appears top-right, "drops: 1", and stays on screen for the rest of the episode. Beat 3 (on "astronaut"): a thought bubble shows the same phone floating next to a stickman astronaut, both turning slowly. SFX: whoosh on "oops"; blip when the counter shows 1.
+
+To find out why, we're going to follow one tiny thing hidden inside your phone. Meet Wally the Weight. Wally is a speck of silicon hanging on springs, and he lives by one simple rule: I'm not moving unless I'm forced to.
+Visual: [STICKMAN] Beat 1 (on "hidden inside your phone"): fast zoom into the phone's back to a small box; inside, an orange blob with two dot eyes hangs on four zigzag springs. Beat 2 (on "Meet Wally"): the label "Wally" appears; he gives one slow, lazy wave. Beat 3 (on "one simple rule"): Wally folds his arms, eyes half closed, with a speech bubble "I'm not moving unless I'm forced to." SFX: pop when Wally appears.
+
+## A weight on a spring
+First, the usual suspects. Your phone does have a compass, but a compass finds north, not up. And some old gadgets really did use a little rolling ball to sense tilt. Your phone does something much cleverer, and it's all about Wally.
+Visual: [STICKMAN] Beat 1 (on "compass"): a compass with a needle, label "finds north", stamped "NOT UP" in ink. Beat 2 (on "rolling ball"): a ball rolling in a little tube, stamped "OLD GADGETS". Beat 3 (on "much cleverer"): both slide off the left edge and orange Wally peeks in from the right, unimpressed. SFX: bzzt on the first stamp.
+
+Here's the real thing. This little square is a motion sensor chip from a tablet, about three millimeters wide, smaller than a grain of rice. Wally lives inside it, far too small to see without a microscope.
+Visual: [PICTURE+STICKMAN] Image: Commons "File:Motorola Xoom - Kionix KXTF9-1171.jpg" in an ink frame, fading in on "the real thing"; caption "The real chip: about 3 mm wide"; credit line "Raimond Spekking, CC BY-SA 4.0". Beat 2 (on "this little square"): an orange highlight box moves onto the chip. Beat 3 (on "grain of rice"): a drawn grain of rice slides in beside the frame for scale and the stickman points at it. Backup if the download fails: drawn-in-code chip on a board with a rice grain for scale.
+
+The idea is simple. Picture a box with a weight inside, held in the middle by springs. Hold the box upright and still, and Wally sags a little toward the bottom. Tilt the box, and Wally sags toward a new side, stretching different springs.
+Visual: [ANIMATION] Set-piece 1. Beat 1 (on "a box with a weight inside"): a square box draws itself with Wally in the middle on four springs. Beat 2 (on "sags a little toward the bottom"): Wally moves down about 20 px and the top spring stretches. Beat 3 (on "Tilt the box"): the box rotates to 30 degrees, then to 60 degrees (move tween, 1 s each); Wally slides toward whichever corner points at the ground, the springs stretching to match, while a small orange "down" arrow keeps pointing at the floor. SFX: boing on "Tilt".
+
+Notice the pattern. However you turn the box, Wally always sags toward the ground. So if the chip can tell which way Wally has sagged, it knows where down is. And up is simply the opposite direction.
+Visual: [STICKMAN] Beat 1: three small boxes in a row at three tilt angles, each with Wally sagging toward the ground. Beat 2 (on "where down is"): an orange "down" arrow under each box. Beat 3 (on "up"): one ink arrow labelled "up" points the other way. Max 3 labels.
+
+Wally, of course, hates this. Every time you tilt your phone, the springs drag him somewhere new, and he grumbles the same thing: I'm not moving unless I'm forced to. Physicists have a name for Wally's attitude. It's called inertia.
+Visual: [ANIMATION+STICKMAN] Beat 1 (on "tilt your phone"): the stickman tilts a big phone cutaway. Beat 2 (on "drag him somewhere new"): Wally is dragged sideways by a spring (move tween left to right, 1 s), heels dug in, little dust puffs. Beat 3 (on "inertia"): speech bubble "I'm not moving unless I'm forced to." then the word "INERTIA" stamps under Wally in orange.
+
+And Wally has company. A modern phone is packed with tiny sensors, for light, for finding north, and for knowing when your face is close. Wally's job is the most basic one of all, and he still complains about it.
+Visual: [PICTURE] Image: Commons "File:Mobile Device Sensors.png" in an ink frame, caption "Your phone's tiny sensors", credit line "Intel Free Press, CC BY 2.0". Beat 2 (on "Wally's job"): an orange highlight box moves onto the accelerometer label in the image. Beat 3 (on "complains"): a tiny orange Wally pops up at the frame's corner with a grumpy face. Backup: drawn-in-code sensor map of a phone with four small icons (light, compass, face, motion).
+
+## Counting the shift
+So how does a chip notice a sag that tiny? Let's zoom in. This is the silicon inside a real accelerometer chip, under a microscope. Accelerometer is just the grown-up name for Wally's job: measuring every push and shove the phone gets.
+Visual: [PICTURE+STICKMAN] Image: Commons "File:ADXL345B -126 2495 PHIL.jpg" in an ink frame, slow zoom (move tween, scale 1.0 to 1.3 over the whole line); caption "The silicon inside, under a microscope"; credit line "Nl21vs7an, CC BY-SA 4.0". Beat 1: the stickman holds a magnifying glass on the left. Beat 3 (on "accelerometer"): a label "accelerometer = Wally's chip" appears. Backup: drawn-in-code die with comb fingers.
+
+Wally has rows of thin fingers sticking out of his sides, like a comb. They slot between fixed fingers that never move. When Wally sags, the gaps on one side get narrower, and the gaps on the other side get wider.
+Visual: [ANIMATION] Set-piece 2, part 1. Beat 1 (on "rows of thin fingers"): Wally grows orange comb fingers on both sides. Beat 2 (on "fixed fingers"): black ink fingers slide in between them from the edges. Beat 3 (on "When Wally sags"): Wally and his fingers move down 15 px (move tween); the gaps on one side shrink and on the other side grow; two small brackets mark "narrow" and "wide".
+
+Each gap works like a capacitor, two surfaces holding a little electric charge across a space. Squeeze the gap, and it holds more. Widen it, and it holds less. The chip keeps counting that charge, many times a second.
+Visual: [ANIMATION] Set-piece 2, part 2. Beat 1 (on "capacitor"): zoom on one gap, label "capacitor"; small orange charge dots sit on both surfaces. Beat 2 (on "Squeeze"): the gap narrows and more dots pop in; (on "Widen") it widens and dots leave. Beat 3 (on "counting"): a readout number beside the gap ticks up and down as Wally wobbles. SFX: blip on "Squeeze".
+
+Sound familiar? It's the same trick your touchscreen uses, from our last episode. A tiny gap, a little charge, and a chip that never stops counting. Your phone, it turns out, is full of tiny gaps, and very patient chips.
+Visual: [ANIMATION+STICKMAN] Beat 1 (on "touchscreen"): a small sketch of a touchscreen grid slides in beside Wally's comb, label "same trick". Beat 2 (on "a tiny gap, a little charge"): the gap in each sketch pulses orange at the same time. Beat 3 (on "full of tiny gaps"): the stickman shrugs beside a phone drawn full of little gap symbols. No characters from earlier episodes.
+
+One comb can only feel one direction. So the chip measures three: side to side, top to bottom, and front to back, straight through the screen. Put those three together, and they point at the ground, however you hold the phone.
+Visual: [ANIMATION] Beat 1 (on "side to side"): an "x" arrow draws across a phone outline. Beat 2 (on "top to bottom"): a "y" arrow draws along it. Beat 3 (on "front to back"): a "z" arrow pokes out of the screen; then (on "point at the ground") the three arrows merge into one orange arrow pointing at the floor, and it keeps pointing down while the phone rotates (move tween, 2 s).
+
+## Why the screen flips
+Now lay your phone flat on a table. Nothing is moving, so Wally should be relaxed, right? Nope. He's sagging into the back of the phone, as if something is pushing on him. And something is. The table pushes the phone up, and the springs pass that push to Wally.
+Visual: [STICKMAN] Beat 1 (on "flat on a table"): side view of the phone on a table with a cutaway; Wally sags toward the back of the phone. Beat 2 (on "Nope"): close-up of Wally's annoyed face. Beat 3 (on "The table pushes"): an orange arrow grows up from the table into the phone, label "table pushes up".
+
+Pick it up and turn it on its side, and Wally sags toward a different edge. The software asks one question, many times a second: which edge is Wally sagging toward? Whichever edge wins becomes the bottom, and the picture spins to match.
+Visual: [ANIMATION+STICKMAN] Set-piece 3. Beat 1 (on "turn it on its side"): the stickman's hand rotates the phone 90 degrees (move tween, 1 s); Wally slides toward the new bottom edge. Beat 2 (on "which edge"): the four edges flicker grey one after another and the lowest edge lights orange. Beat 3 (on "the picture spins"): the screen content rotates 90 degrees to stay upright. SFX: whoosh on "spins".
+
+That's why your phone gets confused in bed. Lie on your side to read, and Wally sags toward the long edge, so the phone decides you want it sideways, and the screen flips just as you get comfortable. It isn't being rude. It's being extremely literal.
+Visual: [PICTURE+STICKMAN] drawn-in-code: a phone-screen mockup of a photo gallery, first in portrait layout, then in landscape layout; caption "Portrait... no, landscape". Beat 1 (on "in bed"): the stickman lies on his side under a blanket, holding the phone. Beat 2 (on "the screen flips"): the mockup flips from portrait to landscape (move tween rotate, 0.5 s). Beat 3 (on "extremely literal"): the stickman glares at the phone.
+
+Flat on the table, Wally sags toward no edge at all, so the screen just stays as it was. Speaking of tables, oops, there goes drop number two, onto the couch. I'm not moving unless I'm forced to, mutters Wally. The couch forced him.
+Visual: [STICKMAN] Beat 1 (on "toward no edge"): the phone lies flat, all four edges grey. Beat 2 (on "oops"): the stickman's elbow knocks the phone off the table, it bounces onto a couch cushion, and the counter top-right ticks to "drops: 2". Beat 3 (on "mutters Wally"): inside the cutaway Wally rubs his head with a speech bubble "...forced to." SFX: boing on the couch bounce; blip on the counter.
+
+## What does Wally feel?
+Here's a strange question. What is Wally actually feeling? Gravity, surely. But take him in an elevator. As it starts going up, you feel heavier for a moment, and so does Wally. The floor pushes harder, and he sags further.
+Visual: [ANIMATION+STICKMAN] Beat 1 (on "an elevator"): the stickman steps into a drawn elevator holding the phone; a bubble beside him shows Wally's box. Beat 2 (on "starts going up"): the elevator moves up the frame (move tween, 1.5 s); the stickman's knees bend slightly and, in the bubble, Wally sags lower with the springs stretched. Beat 3 (on "floor pushes harder"): an orange arrow under the elevator floor grows thicker, label "floor pushes harder". SFX: ding as the doors close.
+
+As it slows near the top, you feel lighter, and Wally sags less. Gravity didn't change one bit. Only the push from the floor changed. Remember that floaty moment at the top of a roller coaster, when your stomach lifts?
+Visual: [ANIMATION+STICKMAN] Beat 1 (on "slows near the top"): the elevator eases to a stop; in the bubble Wally rises back toward the middle and the floor arrow thins. Beat 2 (on "Gravity didn't change"): a label "gravity: same" with a tick. Beat 3 (on "roller coaster"): quick cut to the stickman in a coaster car cresting a hill (move tween along the track), his hair standing up, Wally drifting up in the bubble.
+
+Here's a chip like Wally's on a real circuit board, the kind people wire into robots and drones. Sitting still on a desk, it reads what engineers call one g, straight up. That's the same push you feel from the floor, just standing still.
+Visual: [PICTURE+STICKMAN] Image: Commons "File:SparkFun 6DoF-Breakout Gyroscope+Accelerometer LSM6DS3 13339-01.jpg" in an ink frame, caption "A motion sensor on a real board", credit line with author and licence as found at download (use only if CC BY or CC BY-SA). Beat 2 (on "one g"): a small readout "1 g" with an orange upward arrow appears beside the frame. Beat 3 (on "standing still"): the stickman stands on a line of floor with the same orange arrow under his feet. Backup: drawn-in-code board with one small chip.
+
+Wally hates all of this. Floor pushes harder, he gets squashed. Floor pushes softer, he drifts. He just wants to stay put. So here's the big question. What happens to Wally if nothing at all is holding the phone up?
+Visual: [STICKMAN] Beat 1 (on "squashed"): Wally on a tiny sofa, arms crossed, squashed flat, then (on "drifts") stretched tall. Beat 2 (on "stay put"): Wally pulls a blanket over himself. Beat 3 (on "nothing at all"): the floor under the phone is rubbed out to a dotted line and a big orange question mark appears.
+
+## The twist: free fall
+Let's find out. Drop number three, on purpose this time, and in slow motion. The phone leaves your hand. The case falls, and Wally falls with it, at exactly the same speed. Nothing pushes on anything. The springs go slack, and Wally drifts to the middle of his box.
+Visual: [ANIMATION+STICKMAN] Set-piece 4, the hero shot. Beat 1 (on "on purpose"): the stickman holds the phone out at arm's length; the counter ticks to "drops: 3". Beat 2 (on "leaves your hand"): the phone falls slowly down the frame (move tween over the rest of the line) with a cutaway window showing Wally. Beat 3 (on "springs go slack"): the springs relax into loose lines and Wally drifts to the exact centre of the box, eyes widening. SFX: blip on the counter; whoosh on "leaves your hand".
+
+And the chip reads zero. Not down, not up, nothing at all. To your phone, falling feels just like floating in deep space. And for the first time in his life, nobody is forcing Wally to do anything. He has never been happier.
+Visual: [ANIMATION] Beat 1 (on "reads zero"): freeze; a huge orange "0" slams in beside the box. Beat 2 (on "deep space"): the background fades to an ink starfield sketch, with Wally turning slowly in the middle. Beat 3 (on "never been happier"): Wally lies back as if on a pool float, smiling, hands behind his head. SFX: scratch on "zero", then let one second of the pause play silent.
+Pause: 1.0
+
+Here's the twist. Your phone can't feel gravity at all. Gravity pulls on the case and on Wally in exactly the same way, so nothing gets squeezed or stretched. What Wally feels is the floor, or your hand, pushing the phone, with the springs passing that push along.
+Visual: [ANIMATION] Set-piece 4b, side by side. Beat 1 (on "Here's the twist"): two boxes appear, left labelled "on the floor" with Wally sagging, right labelled "falling" with Wally floating, each with a readout bar. Beat 2 (on "pulls on the case and on Wally"): identical grey arrows pull down on the case and on Wally in both boxes. Beat 3 (on "the floor, or your hand"): an orange push arrow grows only under the left box; its bar fills to "1 g" while the right bar stays at "0".
+
+That's the secret of astronauts, too. The space station isn't beyond gravity. Up there, it's still nearly as strong as down here. The astronauts are just falling, very fast, very far, and very politely, moving sideways so quickly that they keep missing the Earth.
+Visual: [ANIMATION+STICKMAN] Beat 1 (on "space station"): a small drawn Earth with a stickman station circling it (move tween along a circle). Beat 2 (on "just falling"): a dotted line shows the station falling toward Earth and sliding past it, again and again. Beat 3 (on "very politely"): a stickman astronaut floats inside, tipping an imaginary hat, a tiny orange Wally floating beside him.
+
+And engineers put that zero to work. Some laptops with spinning hard drives watched for it. The moment the reading dropped to zero, they parked the drive's delicate reading arm, before the laptop ever hit the floor. A fraction of a second was enough.
+Visual: [PICTURE+STICKMAN] drawn-in-code: a laptop sketch with a cutaway showing a spinning disk and a thin reading arm; caption "Free fall detected: park the disk". Beat 1 (on "spinning hard drives"): the disk spins. Beat 2 (on "dropped to zero"): the laptop starts to fall, a small "0" lights orange and the arm swings off the disk (move tween, 0.3 s). Beat 3 (on "that was enough"): the laptop lands with a little dust puff while the stickman gives a thumbs up. SFX: boop when the arm parks.
+
+## Second twist: the gyroscope
+But there's one thing Wally can't do. Lay your phone flat and spin it on the table like a record. The floor pushes the same way the whole time, so Wally barely notices. And yet your phone still knows it turned. How?
+Visual: [ANIMATION+STICKMAN] Beat 1 (on "spin it on the table"): top-down view of the phone spinning on a table (move tween rotate, 360 degrees, 2 s), the stickman's finger flicking it. Beat 2 (on "barely notices"): in a corner bubble, Wally sits completely still, yawning. Beat 3 (on "How"): an orange question mark over the spinning phone.
+
+Meet the gyroscope. Not a spinning wheel like the old toy, but another speck of silicon, and this one is Wally's total opposite. It never sits still. It shakes back and forth, thousands of times a second, and when the phone turns, the turn nudges it sideways.
+Visual: [PICTURE+STICKMAN] drawn-in-code: an old spinning-top gyroscope toy in ink, crossed out with a big ink X, next to a small silicon sketch of a jittery mass; caption "Not this. This." Beat 1 (on "old toy"): the toy appears and gets crossed out. Beat 2 (on "shakes back and forth"): the silicon mass vibrates left-right fast (repeating move tween, small amplitude). Beat 3 (on "nudges it sideways"): the chip rotates and the vibrating mass is pushed up and down sideways, with a small orange sideways arrow. SFX: boop on "nudges".
+
+That sideways nudge is called the Coriolis effect. It's the same thing that makes a ball rolled across a spinning playground roundabout seem to curve. Most phones measure that nudge with the same comb and gap trick, and use it to steer racing games and steady your videos.
+Visual: [ANIMATION] Set-piece 5. Beat 1 (on "playground roundabout"): top-down view of a spinning roundabout; a ball rolled from the centre traces an orange curved path (move tween along the curve). Beat 2 (on "comb and gap trick"): the vibrating mass grows comb fingers and the gaps narrow and widen with each nudge. Beat 3 (on "racing games"): the stickman tilts a phone like a steering wheel and a tiny car on its screen turns.
+
+## Payoff
+So let's watch Wally one last time. On the table, the floor pushes, and he sags toward the ground. Turn the phone, and he sags toward a new edge, so the screen flips. Drop it, and nothing pushes at all, and Wally floats.
+Visual: [ANIMATION+STICKMAN] Replay montage, one beat per sentence. Beat 1 (on "On the table"): the phone on the table, Wally sagging, orange push arrow. Beat 2 (on "Turn the phone"): it rotates and the screen flips. Beat 3 (on "Drop it"): it falls, the springs go slack and Wally floats beside a small orange "0".
+
+Which is why, for drop number four, we brought a pillow. Wally floats for a moment, then the pillow catches the phone, and the push is back. I'm not moving unless I'm forced to, he sighs. Fair enough, Wally.
+Visual: [ANIMATION+STICKMAN] Beat 1 (on "drop number four"): the stickman places a big pillow on the floor, then drops the phone onto it (move tween, 0.6 s); the counter updates to "drops: 4 - pillow: 1". Beat 2 (on "the push is back"): an orange arrow grows up from the pillow and Wally sinks back into a sag. Beat 3 (on "he sighs"): Wally snuggles into the bottom of his box with a speech bubble "...forced to." SFX: tap when the phone lands on the pillow; blip on the counter.
+
+So how does your phone know which way is up? Up is simply the way the floor is pushing. Your phone doesn't sense gravity. It senses the floor holding it up.
+Visual: [STICKMAN] Beat 1 (on "which way is up"): the stickman holds the phone upright, Wally sagging inside. Beat 2 (on "the floor is pushing"): the stickman points at an orange arrow coming up from the floor. Beat 3 (on "It senses the floor"): the payoff sentence writes itself in ink across the top, with "the floor holding it up" in orange. SFX: ding as the sentence completes.
+
+## Outro
+If Wally changed how you see the phone in your hand, subscribe, and tell us in the comments the strangest place you've ever dropped yours. Next time: your bank card has no battery. So what powers it when you tap?
+Visual: [ANIMATION+STICKMAN] OUTRO end card with on-screen text "Next time: the card with no battery". Beat 1 (on "subscribe"): Wally waves from the left; a drawn "subscribe" button taps itself. Beat 2 (on "comments"): the drops counter slides to the centre and reads "drops: 4". Beat 3 (on "bank card"): a stickman taps a card on a reader and a big orange question mark pops above the card. Then the channel outro clip plays.

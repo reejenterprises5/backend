@@ -39,7 +39,30 @@ said.
 | box | xy [x0,y0,x1,y1], label, size |
 | circle | x, y, r, label |
 | path | points [[x,y],...] drawn progressively (wires, paths, graphs) |
-| image | path, x, y, w (use sparingly; must match the style) |
+| image | path (absolute, or relative to the episode folder, e.g. `work/images/chip.jpg`), x, y (centre), w, optional h (cover-crop, aspect kept), caption, credit, tone (`natural`/`ink`), highlight [x0,y0,x1,y1] (fractions of the picture) + highlight_shape (`box`/`ellipse`), frame (default true; false = no mat, keeps transparency), at/dur (fade-in), move. See "Pictures" below |
+
+### Pictures (the `image` element) - real things next to the stickman
+Use pictures of real things (a MEMS chip, a phone rotating, a diagram) to vary the visuals, mixed with 2D
+mechanism animations. Put the stickman beside the picture (pointing at it), not on it.
+```json
+{"type": "image", "path": "work/images/mems.jpg", "x": 1250, "y": 400, "w": 640, "tone": "ink",
+ "caption": "Inside the chip", "credit": "Photo: A. Author, CC BY-SA 4.0",
+ "highlight": [0.4, 0.35, 0.6, 0.6], "at": "word:6"}
+```
+- Drawn with an ink border, rounded corners and an off-white mat; caption (muted ink) and credit (tiny, grey)
+  sit under the frame. `--check` treats frame + caption + credit as one box (frame edge, subtitle area, overlap
+  with labels/text/boxes), also along a `move`. A missing file is an ISSUE naming the file (and a render error).
+- `tone: "ink"` = duotone in ink/off-white so a colour photo sits in the channel style; `natural` keeps colours.
+  Use `ink` for busy photos, `natural` when colour is the point. The highlight (orange) fades in with the picture.
+- The scene cache includes the picture's bytes: replacing a file re-renders the scenes that use it.
+- Keep captions short (one line, or `\n`); the box is centred on x, so check width with `--check`.
+- **Licences**: only public domain, CC0, CC BY, CC BY-SA. Never NC/ND/GFDL-only/fair use/screenshots of other
+  people's videos. Get pictures with `python3 pipeline/fetch_images.py EP list.json` (list = Commons file titles; it
+  downloads ~1280 px into `EP/work/images/`, refuses other licences, writes `work/images/credits.json` with
+  title, author, license, license_url, source_page, and prints a credits block for the video description).
+  Put the credits block into the description (delivery step) and show the short `credit` on screen. Pictures made
+  by us (drawn with PIL, own photos) need no credit. Claude cannot judge a photo's content reliably: look at the
+  sample frame and check that the picture really shows what the caption says.
 
 ### Motion: the `move` tween (any element)
 Add `"move"` to make an element travel from where it is drawn to other positions:
@@ -86,4 +109,4 @@ Done: `python3 pipeline/state.py EP step visuals done`.
 ## Extending the library
 New drawing needs -> add a `draw_<type>(cv, el, p, t)` to `pipeline/stickman.py`,
 register in `DRAW`, add a bbox in `render_scenes.element_bbox` if it can
-overlap text, test on a scratch scene, and document it in the table above.
+overlap text, test on a scratch scene (and add a regression test in `pipeline/tests/`), and document it in the table above.

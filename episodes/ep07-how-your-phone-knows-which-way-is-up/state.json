@@ -45,7 +45,15 @@
     {
       "t": "2026-12-05T08:14:27+00:00",
       "msg": "step setup -> done"
+    },
+    {
+      "t": "2026-12-05T08:19:10+00:00",
+      "msg": "prep_script: 34 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-05T08:19:27+00:00",
+      "msg": "prep_script: 34 paragraphs, 0 warnings"
     }
   ],
-  "updated": "2026-12-05T08:14:27+00:00"
+  "updated": "2026-12-05T08:19:27+00:00"
 }
