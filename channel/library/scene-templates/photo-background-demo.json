@@ -1,0 +1,6 @@
+{"r1": {"elements": [
+ {"type": "image", "path": "channel/library/photos/f16xl_smoke.jpg", "fit": "cover", "kenburns": {"zoom": [1.0, 1.2], "dur": 6}, "credit": "Photo: NASA (public domain)", "at": 0, "dur": 0.01},
+ {"type": "text", "text": "Air gets pushed\ndown", "x": 540, "y": 260, "size": 84, "plate": true, "at": 0}]},
+ "r2": {"elements": [
+ {"type": "image", "path": "channel/library/photos/f16xl_smoke.jpg", "fit": "cover", "xy": [90, 360, 990, 1000], "frame": true, "tint": "paper", "credit": "Photo: NASA", "at": 0, "dur": 0.01},
+ {"type": "force_arrow", "from": [540, 1150], "to": [540, 1500], "label": "air pushed down", "size": 48, "at": 0, "dur": 0.01}]}}

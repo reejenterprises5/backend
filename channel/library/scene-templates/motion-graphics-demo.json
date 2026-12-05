@@ -1,0 +1,39 @@
+{
+ "s1": {"elements": [
+   {"type": "image", "path": "channel/library/photos/b757.jpg", "fit": "cover",
+    "kenburns": {"zoom": [1.0, 1.15], "focus": [[0.5, 0.5], [0.6, 0.4]], "dur": 6}, "tint": {"color": "bg", "amount": 0.15},
+    "credit": "Photo: demo sky (synthetic)", "at": 0, "dur": 0.3},
+   {"type": "image", "path": "channel/library/drawings/plane.png", "x": 200, "y": 700, "w": 520,
+    "at": 0, "dur": 0.2,
+    "move": {"from": [-300, 820], "to": [760, 620], "at": 0.3, "dur": 3.0, "ease": "inout"},
+    "rotate": {"from": 0, "to": 12, "at": 1.5, "dur": 1.5}},
+   {"type": "text", "text": "How do planes\nstay up?", "x": 540, "y": 260, "size": 92, "at": 0.5},
+   {"type": "image", "path": "channel/library/photos/b757.jpg", "fit": "cover",
+    "xy": [140, 1120, 940, 1640], "frame": {"width": 8, "radius": 28}, "tint": "paper",
+    "credit": "Photo: demo (synthetic)", "credit_pos": "bl", "at": 1.0}
+ ]},
+ "s2": {"elements": [
+   {"type": "flow", "airfoil": {"x": 540, "y": 900, "chord": 620, "angle": 7}, "n": 11, "spread": 900,
+    "span": [40, 1040], "highlight": 4, "downwash": 0.6, "at": 0, "dur": 1.0},
+   {"type": "airfoil", "x": 540, "y": 900, "chord": 620, "angle": 7, "at": 0},
+   {"type": "force_arrow", "from": [540, 820], "to": [540, 470], "color": "accent", "label": "LIFT", "at": 1.0, "dur": 0.6},
+   {"type": "force_arrow", "from": [820, 1180], "to": [960, 1460], "width": 26, "label": "downwash", "size": 40,
+    "pulse": false, "at": 1.5},
+   {"type": "counter", "from": 0, "to": 250, "suffix": " km/h", "x": 540, "y": 200, "size": 84, "at": 0.5, "dur": 1.5}
+ ]},
+ "s3": {"camera": [{"t": 0, "zoom": 1.0}, {"t": 1.0, "zoom": 1.0}, {"t": 3.0, "zoom": 1.6, "x": 470, "y": 880}],
+  "elements": [
+   {"type": "flow", "airfoil": {"x": 540, "y": 900, "chord": 620, "angle": 7}, "n": 13, "spread": 800,
+    "span": [40, 1040], "style": "dashes", "highlight": [5], "at": 0},
+   {"type": "airfoil", "x": 540, "y": 900, "chord": 620, "angle": 7, "rotate": {"from": 0, "to": 4, "at": 1, "dur": 2}, "at": 0},
+   {"type": "label", "text": "faster up here", "x": 540, "y": 560, "to": [500, 760], "at": 1.0}
+ ]},
+ "s4": {"elements": [
+   {"type": "flow", "lines": [[[60, 600], [400, 600], [700, 640], [1020, 760]],
+                              [[60, 800], [400, 800], [700, 850], [1020, 980]],
+                              [[60, 1000], [400, 1000], [700, 1040], [1020, 1160]]],
+    "downwash": 0.5, "highlight": 1, "stagger": true, "at": 0},
+   {"type": "stickman", "x": 540, "y": 1600, "h": 380, "pose": "point_right", "at": 0,
+    "move": [{"by": [200, 0], "at": 0.5, "dur": 1.0}, {"to": [300, 1600], "at": 2.0, "dur": 1.0}]}
+ ]}
+}

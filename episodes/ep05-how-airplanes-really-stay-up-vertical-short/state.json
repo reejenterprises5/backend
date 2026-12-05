@@ -38,7 +38,11 @@
     {
       "t": "2026-12-05T08:13:58+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-05T08:49:15+00:00",
+      "msg": "Owner: save context + never delete anything needed for other videos/channels. Added channel/CONTEXT.md, channel/library/ (photos, plane drawing, scene templates), cleanup.py keeps assets + text/spec files. No gate recorded."
     }
   ],
-  "updated": "2026-12-05T08:13:58+00:00"
+  "updated": "2026-12-05T08:49:15+00:00"
 }
