@@ -4,20 +4,33 @@ Synthesized locally by `python3 pipeline/make_sfx.py` (numpy only: no downloads,
 services, no licensing). 48 kHz mono WAV, regenerated identically every run. Edit the
 function for an effect in `make_sfx.py` and re-run to change its sound.
 
-| name | sound | use for |
-|------|-------|---------|
-| tap | soft click + thump | finger / sausage tapping the screen |
-| pop | bubble pop | something appearing |
-| boop | two-note friendly blip | Pip landing / a reading registering |
-| bzzt | buzzer | "nothing happens", wrong answer |
-| boing | spring | hops, bounces |
-| plop | water drop | raindrop landing |
-| scratch | record scratch | the twist / "wait, what?" |
-| whoosh | air sweep | fast movement, scene change |
-| ding | bright bell | success, payoff |
-| blip | tiny electronic blip | sensor reading |
+Every file peaks at -3 dBFS. "loud RMS" is the RMS of the samples above 10% of the peak, the
+measure `assemble.py` uses to set the mix level, so in a video all effects sit at the same level
+whatever their file RMS (the existing ten span -9.3 to -14.8 dB; the 2026-12-05 additions sit inside or
+next to that range, and their K-weighted loudness after that scaling is within the existing spread).
 
-`preview-all.wav` plays every effect in the order above with 0.6 s gaps.
+| name | length | loud RMS | sound | use for |
+|------|--------|----------|-------|---------|
+| tap | 0.12 s | -12.9 dB | soft click + thump | finger / sausage tapping the screen |
+| pop | 0.15 s | -11.2 dB | bubble pop | something appearing |
+| boop | 0.25 s | -11.0 dB | two-note friendly blip | Pip landing / a reading registering |
+| bzzt | 0.50 s | -9.3 dB | buzzer | "nothing happens", wrong answer |
+| boing | 0.70 s | -11.6 dB | spring | hops, bounces |
+| plop | 0.25 s | -12.1 dB | water drop | raindrop landing |
+| scratch | 0.60 s | -13.3 dB | record scratch | the twist / "wait, what?" |
+| whoosh | 0.60 s | -14.8 dB | air sweep | fast movement, scene change |
+| ding | 0.80 s | -12.2 dB | bright bell | success, payoff |
+| blip | 0.06 s | -10.8 dB | tiny electronic blip | sensor reading |
+| slidewhistle | 1.10 s | -8.6 dB | slide whistle gliding down 1.7 kHz -> 380 Hz, fading | something falling (a dropped phone) |
+| wind | 2.40 s | -15.0 dB | wind rush, swells over 0.9 s then fades out over 0.9 s | free fall, a long drop |
+| hum | 2.00 s | -10.6 dB | buzzy 170 Hz vibration drone with a fast shimmer, 0.5 s fade out | a vibrating mass (gyroscope), a motor running |
+| sproing | 0.45 s | -12.8 dB | short spring twang with a quick wobble (shorter, tighter than `boing`) | Wally wobbling on his springs, a spring stretching |
+| thud | 0.35 s | -12.9 dB | dull low knock + tiny clatter | a phone/object landing on a hard floor |
+| fwump | 0.40 s | -11.6 dB | soft, muffled, no click | landing on a pillow, couch, cushion |
+| stamp | 0.25 s | -12.6 dB | rubber-stamp thunk | a stamped label ("NOT UP", "INERTIA") slamming in |
+
+`wind` and `hum` are long: start them a little before the action (`at`), and use `gain` -3 if they
+sit under a lot of speech. `preview-all.wav` plays every effect in the order above with 0.6 s gaps.
 **Claude cannot hear audio - the owner must listen to these and say which to change.**
 
 ## Using them: `sfx` list in a scene of scenes.json
@@ -42,4 +55,10 @@ Constants: `SFX_LEVEL_DB`, `DUCK_DEPTH` at the top of `pipeline/assemble.py`.
 Use sparingly (a few per chapter); the default level is meant to be heard but not to compete.
 
 ## Adding an effect
-Add a function returning a float numpy array to `make_sfx.py` and to `EFFECTS`, re-run, and add a row above.
+Add a function returning a float numpy array to `make_sfx.py` and append it to the END of `EFFECTS`
+(new effects use their own random stream via `own_rng(name)`, so the old files do not change), then write
+only the new one and refresh the preview: `python3 pipeline/make_sfx.py --only NAME --preview`. Add a row above.
+
+The `.wav` files are stored with Git LFS. In a fresh checkout they can be 130-byte pointer files that
+ffmpeg cannot read: run `git lfs pull --include "channel/sfx/*"` (or `python3 pipeline/make_sfx.py`,
+which rewrites byte-identical files) before assembling.
