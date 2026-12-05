@@ -14,7 +14,12 @@ python3 pipeline/state.py EP step assembly done
 What it does:
 1. Narration track: each voice line placed at its planned time, pauses from the
    script (0.35 s default, 0.8 s after questions, 1.4 s at chapter changes),
-   normalized to -14 LUFS.
+   normalized to -14 LUFS / true peak <= -1.5 dBTP with two-pass loudnorm
+   (linear). If the voice is too peaky for a pure gain change, a fast 192 kHz
+   limiter shaves the peaks first (printed as `[loudness] limiter ...`). The
+   delivered AAC is measured too; assembly stops if it's outside -15..-13 LUFS or
+   above -1.0 dBTP. (Claude can't hear the limiting, so if the owner reports
+   pumping or harsh plosives, look at how low the limiter ceiling went.)
 2. Picture: scene clips concatenated (stream copy - they're already timed).
 3. `final/captions.srt` from the script text (not the TTS text), max 2 lines of 42 chars.
 4. `final/episode-no-subs.mp4` (clean version) and `final/episode.mp4` (subtitles burned in).
@@ -27,3 +32,12 @@ Warnings to act on:
 
 Subtitle style lives in `assemble.py` (`style=`); dark text with an off-white
 outline to match the channel look.
+
+Vertical Shorts (`--vertical`, or auto when the scenes are taller than wide):
+FontSize 6, MarginV 27, so text sits at about y 1650-1750 with its bottom about
+170 px above the frame bottom, clear of the Shorts UI (bottom 140 px). Cues follow
+sentences, in 2 lines of up to about 34 chars (about x 230-850), so they also
+clear bottom-corner photo credits. 16:9 output is unchanged (FontSize 13, MarginV 22,
+lines of 42). Note: the renderer's vertical keep-clear zone (`SUB_BOX` in
+stickman.py) is still the bottom 140 px. Check frames for overlap around
+y 1640-1760.

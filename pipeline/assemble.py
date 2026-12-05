@@ -147,13 +147,45 @@ def build_narration(ep, timing, out: Path):
         pre.unlink(missing_ok=True)
 
 
-def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42):
+def balanced_chunks(words, max_chars):
+    """Split one sentence into the fewest roughly equal chunks of <= max_chars."""
+    k = 1
+    while True:
+        target = len(" ".join(words)) / k
+        chunks, cur = [], []
+        for w in words:
+            if cur and len(" ".join(cur + [w])) > target + 4 and len(chunks) < k - 1:
+                chunks.append(cur); cur = []
+            cur.append(w)
+        chunks.append(cur)
+        if all(len(" ".join(c)) <= max_chars for c in chunks) or k >= len(words):
+            return chunks
+        k += 1
+
+
+def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42, sentence_aligned=False):
     words = text.split()
     chunks, cur = [], []
-    for w in words:
-        if cur and (len(" ".join(cur + [w])) > max_chars or re.search(r"[.?!]$", cur[-1]) and len(" ".join(cur)) > 30):
-            chunks.append(cur); cur = []
-        cur.append(w)
+    if sentence_aligned:  # vertical: cues follow sentences; long ones split evenly; short ones may join
+        sentences, cur = [], []
+        for w in words:
+            cur.append(w)
+            if re.search(r"[.?!]$", w):
+                sentences.append(cur); cur = []
+        if cur:
+            sentences.append(cur)
+        for sen in sentences:
+            for piece in balanced_chunks(sen, max_chars):
+                if chunks and len(" ".join(chunks[-1])) <= 30 and len(" ".join(chunks[-1] + piece)) <= max_chars:
+                    chunks[-1] = chunks[-1] + piece
+                else:
+                    chunks.append(piece)
+        cur = []
+    else:
+        for w in words:
+            if cur and (len(" ".join(cur + [w])) > max_chars or re.search(r"[.?!]$", cur[-1]) and len(" ".join(cur)) > 30):
+                chunks.append(cur); cur = []
+            cur.append(w)
     if cur:
         chunks.append(cur)
     total = sum(len(c) for c in chunks) or 1
@@ -207,13 +239,14 @@ def main():
         except Exception:
             vertical = False
 
-    # 3. captions (vertical: 2 lines of <= 34 chars, so the widest line stays ~x 230-850 on a 1080 frame
+    # 3. captions (vertical: sentence-aligned cues, 2 lines of <= ~34 chars, so the widest line stays ~x 230-850 on a 1080 frame
     # and clears bottom-corner photo credits; Ep 5 p001 'Photo: NASA' at x ~888)
     max_chars, line_chars = (68, 34) if vertical else (84, 42)
     by_id = {p["id"]: p for p in script["paragraphs"]}
     n, lines = 1, []
     for seg in timing["segments"]:
-        for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"], max_chars, line_chars):
+        for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"], max_chars, line_chars,
+                                  sentence_aligned=vertical):
             lines += [str(n), f"{srt_ts(s)} --> {srt_ts(e)}", txt, ""]
             n += 1
     srt = final / "captions.srt"

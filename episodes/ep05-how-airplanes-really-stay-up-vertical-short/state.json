@@ -11,8 +11,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "running",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -143,7 +143,19 @@
     {
       "t": "2026-12-05T17:34:06+00:00",
       "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-05T17:35:26+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-05T17:37:48+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-05T17:39:06+00:00",
+      "msg": "step final_check -> done"
     }
   ],
-  "updated": "2026-12-05T17:34:06+00:00"
+  "updated": "2026-12-05T17:39:06+00:00"
 }
