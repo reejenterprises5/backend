@@ -13,7 +13,7 @@
     "visuals": "done",
     "assembly": "done",
     "final_check": "done",
-    "delivered": "pending",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -29,7 +29,10 @@
       "at": "2026-12-06T13:45:15+00:00",
       "note": "Owner: 'Yes, approve voice' - am_adam 0.85, full 8-line preview 48.2 s incl. subscribe line, QA 8/8 0% error"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-06T18:32:01+00:00",
+      "note": "Owner: 'I already posted ep6 you did a nice job' (2026-12-06) - watched and posted the 57.5 s final/episode.mp4"
+    }
   },
   "log": [
     {
@@ -127,7 +130,15 @@
     {
       "t": "2026-12-06T14:46:44+00:00",
       "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-06T18:32:01+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-06T18:32:01+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-12-06T14:46:44+00:00"
+  "updated": "2026-12-06T18:32:01+00:00"
 }
