@@ -51,7 +51,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 3 | ep03-beyond-dimensions-... | abandoned draft (outline approval was misrecorded); keep |
 | 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); cleaned 2026-12-05 by another session (old rules) - outline/script/scenes restored, work/ gone |
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
-| 6 | (not created yet) | **step 1: topic research** (branch ep06-work) |
+| 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **step 1: outline being written** (branch ep06-work) |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
@@ -77,6 +77,9 @@ the hand-off between sessions (sessions and their scratch files vanish).
   default), free/local visuals as Ep 5. Topic: owner said "Let's research first" ->
   trend-scout refreshing `channel/ideas.md`; then ask the owner to pick the topic.
 - 2026-12-06: ideas.md refreshed (vidIQ unavailable, estimates). Top 5: seasons/winter
-  (recommended), microwave, metal vs wood, fridge, sky blue. Waiting for owner's topic pick.
-  Owner also wrote "Yh I'm done with it" - unclear (Ep 5 final watch? research?); asked, NOT recorded.
+  (recommended), microwave, metal vs wood, fridge, sky blue.
+- Owner picked **"Winter isn't distance" (seasons)**. Owner clarified "Yh I'm done with it" =
+  "Yes, approve Ep 5" -> relayed to the Ep 5 session (unarchived it; it records final_watch).
+  This session did not touch ep05.
+- Note: other sessions are running Ep 7 (phone which way is up) and Ep 8 (bank card) on another branch.
 - Next: new_episode.py -> idea-strategist outline -> owner `outline` gate.
