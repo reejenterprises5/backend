@@ -71,3 +71,6 @@ the hand-off between sessions (sessions and their scratch files vanish).
   loudnorm; vertical subs MarginV 27, sentence-based 34-char lines), final/episode.mp4
   sent to owner. Waiting for final_watch. Then delivery-manager -> retrospective ->
   pipeline-optimizer (voice_preview.py p003 bug; SUB_BOX vertical zone) -> cleanup.
+- 2026-12-06: Ep 6 started in a separate session (title "Ep 6 – new episode"),
+  pushing to branch `ep06-work` (branched from this one). Merge its CONTEXT.md
+  notes back here when Ep 6 is delivered; keep Ep 5 work on ccr-f50a4521-n0rwct.
