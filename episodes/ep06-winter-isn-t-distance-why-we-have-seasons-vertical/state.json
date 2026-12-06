@@ -3,11 +3,11 @@
   "topic": "winter isn't distance - why we have seasons (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-06T10:19:00+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-06T12:21:02+00:00",
+      "note": "Owner: 'Approve' - outline as written, title 1 'Winter Isn't Because the Sun Is Far Away', 29-word hook, 7 beats ~115 words"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -30,7 +33,15 @@
     {
       "t": "2026-12-06T10:21:36+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-06T12:21:02+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-06T12:21:02+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-06T10:21:36+00:00"
+  "updated": "2026-12-06T12:21:02+00:00"
 }
