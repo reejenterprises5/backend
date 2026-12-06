@@ -15,6 +15,14 @@ the hand-off between sessions (sessions and their scratch files vanish).
   naming the tool and cost.
 - **Voice**: channel default **Kokoro `am_adam` 0.85** since 2026-12-06 (owner: "Adam, make
   default"; `channel/voice/config.json`). Previous default af_heart 0.85 (Ep 1-2).
+- **End CTA (owner, 2026-12-06)**: every video ends with a short spoken like/comment/subscribe
+  line (e.g. "If that surprised you, like, comment, and subscribe for more.") + an animated
+  end card (LIKE / COMMENT / SUBSCRIBE buttons). Budget ~10 extra words.
+- **New look (owner, 2026-12-06, from reference Short youtube.com/shorts/2e4q9UJfJt0, "Asia Maps & Tales")**:
+  real satellite/map imagery as the full-bleed background (we use NASA public-domain imagery,
+  NOT Google Earth), with flat cartoon characters (stickmen upgraded: coloured clothes/hats,
+  simple faces), map pins + dashed travel lines, bold white centred captions mid-screen.
+  First used for Ep 6.
 - **Hook rule**: "You've used/seen X your whole life, but have you ever wondered...?
   Most people think..., but the reality is completely different." (`channel/hook-examples.md`)
 - **Visual identity**: off-white #F7F4EC, ink #222222, one orange #FF7A1A accent.
@@ -51,7 +59,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 3 | ep03-beyond-dimensions-... | abandoned draft (outline approval was misrecorded); keep |
 | 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); cleaned 2026-12-05 by another session (old rules) - outline/script/scenes restored, work/ gone |
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
-| 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **outline approved; step 2 script in progress** (branch ep06-work) |
+| 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **script approved; next voice (am_adam)** (branch ep06-work) |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
@@ -83,3 +91,5 @@ the hand-off between sessions (sessions and their scratch files vanish).
   This session did not touch ep05.
 - Note: other sessions are running Ep 7 (phone which way is up) and Ep 8 (bank card) on another branch.
 - Next: new_episode.py -> idea-strategist outline -> owner `outline` gate.
+- Script approved ("Approve, Many people"), 130 words incl. subscribe line. Owner wants Ep 6 in the
+  new map + cartoon look (see Owner preferences).

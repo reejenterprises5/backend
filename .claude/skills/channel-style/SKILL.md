@@ -29,3 +29,10 @@ lots of empty space; nothing in the bottom 140 px (subtitles).
 
 **Pacing:** ~150 words per minute. Longer pauses after questions (0.8 s) and at
 chapter changes (1.4 s). A new visual beat at least every 5-8 seconds.
+
+
+## End call to action (owner, 2026-12-06)
+Every video ends with one short spoken line asking viewers to like, comment and subscribe (about 10 words, e.g. "If that surprised you, like, comment, and subscribe for more.") as its own last paragraph, with an animated end card (LIKE / COMMENT / SUBSCRIBE buttons, the orange one pressed). Count it in the word budget.
+
+## Map + cartoon look (owner, 2026-12-06)
+From Ep 6 the owner wants the style of the reference Short https://youtube.com/shorts/2e4q9UJfJt0 (Asia Maps & Tales): full-bleed real satellite/map imagery as the background (free sources only: NASA/USGS public-domain imagery, never Google Earth screenshots), flat cartoon characters on top (coloured clothes/hats, simple faces), map pins and dashed travel lines, and bold white captions centred mid-screen. The orange accent stays for the key element.

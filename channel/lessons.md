@@ -36,6 +36,10 @@ Newest first. `retrospective-coach` adds a section after every episode;
 9. Add www.gps.gov (and other primary-source hosts, e.g. nist.gov) to the fact-check network allow-list, or note primary-source gaps in the report; vidIQ was also unavailable, so have idea-strategist mark topic demand as "estimated" when so.
 10. Ask the owner whether Adam should become the default voice; if yes, update `channel/voice/config.json` (owner decision, not an automatic change).
 
+## Owner rules (2026-12-06)
+- Every video ends with a like/comment/subscribe line + animated end card.
+- New visual look from Ep 6: satellite/map background + flat cartoon characters (reference Short 2e4q9UJfJt0); free imagery only.
+
 ## Voice decision (2026-12-06)
 - Owner made **Kokoro `am_adam` 0.85** the channel default ("Adam, make default"), after using it in Ep 4 and Ep 5. `af_heart` 0.85 remains available with `--voice af_heart`.
 
