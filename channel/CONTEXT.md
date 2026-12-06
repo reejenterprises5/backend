@@ -59,7 +59,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 3 | ep03-beyond-dimensions-... | abandoned draft (outline approval was misrecorded); keep |
 | 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); cleaned 2026-12-05 by another session (old rules) - outline/script/scenes restored, work/ gone |
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
-| 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **voice approved; step 5 visuals (map + cartoon look)** (branch ep06-work) |
+| 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **assembled, final check PASS; waiting for owner final_watch** (57.5 s, -14.0 LUFS) (branch ep06-work) |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
@@ -94,3 +94,4 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - Script approved ("Approve, Many people"), 130 words incl. subscribe line. Owner wants Ep 6 in the
   new map + cartoon look (see Owner preferences).
 - Voice approved ("Yes, approve voice"), 48.2 s preview, raw -18.5 LUFS (assemble normalises to -14).
+- Visuals rendered (5 NASA photos to library, renderer: cartoon_person/sun/pin/snow/button/icon; templates end-cta.json, map-cartoon-demo.json). Assembled 57.5 s, -14.0 LUFS; final check PASS. Waiting for owner final_watch -> delivery -> retrospective -> cleanup.

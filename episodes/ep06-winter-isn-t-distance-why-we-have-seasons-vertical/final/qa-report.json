@@ -1,0 +1,80 @@
+{
+  "checked": "2026-12-06T14:46:04+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 57.47s audio 57.45s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "57.47s vs plan 57.48s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 57.47s audio 57.45s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "57.47s vs plan 57.48s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 56.0s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "8 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.0 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Contact sheet is 16:9-cropped for vertical; reviewed 15 full 9:16 frames in work/frames/final-check/full/ (1.7,6.9,9.3,16.2,29.8,38.1,42.5,44.9,45.9,46.6,47.5,49.7,51.6,54.1,55.8 s).",
+    "Every beat matches its Visual note at the spoken words: Blue Marble hook, 'farther = winter?' ellipse, red X on 'completely different', 23.4 deg tilt globe, summer/winter beams, near-circle orbit with km counter + 'only ~3%', 'early January: closest', north winter / Australia summer split with low/high beams, end card 'It's angle.' (angle in orange), LIKE/COMMENT/SUBSCRIBE+bell end screen.",
+    "Captions readable (white text, dark outline), bottom-centre, no overlap with 'Photo: NASA' credits (bottom-right), don't cover key drawings.",
+    "No black frames, cut-off text or frozen frames seen. Cosmetic only: the split-screen labels and beams fade in during the first ~1 s of the shot (45.9 s frame catches 'Australia: summer' half-faded) - intended animation, not a defect.",
+    "Chapters shorter than 10 s are fine for a Short. Claude cannot hear audio: owner must watch once (final_watch gate)."
+  ]
+}

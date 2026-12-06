@@ -3,7 +3,7 @@
   "topic": "winter isn't distance - why we have seasons (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-06T10:19:00+00:00",
-  "step": "visuals",
+  "step": "final_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -11,8 +11,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "pending",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -107,7 +107,27 @@
     {
       "t": "2026-12-06T14:44:19+00:00",
       "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-06T14:44:59+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-06T14:45:29+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-06T14:45:44+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-06T14:45:56+00:00",
+      "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-06T14:46:44+00:00",
+      "msg": "step final_check -> done"
     }
   ],
-  "updated": "2026-12-06T14:44:19+00:00"
+  "updated": "2026-12-06T14:46:44+00:00"
 }

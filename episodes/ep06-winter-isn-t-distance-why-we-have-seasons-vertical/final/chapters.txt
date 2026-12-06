@@ -1,0 +1,8 @@
+0:00 Hook
+0:12 Tilt
+0:19 Summer beam
+0:26 Winter beam
+0:34 Twist: distance
+0:40 Twist: January
+0:48 Payoff
+0:52 Subscribe
