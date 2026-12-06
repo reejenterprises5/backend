@@ -59,7 +59,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 3 | ep03-beyond-dimensions-... | abandoned draft (outline approval was misrecorded); keep |
 | 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); cleaned 2026-12-05 by another session (old rules) - outline/script/scenes restored, work/ gone |
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
-| 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **delivered; owner POSTED it 2026-12-06** (57.5 s); retrospective + cleanup next (branch ep06-work) |
+| 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **delivered + posted 2026-12-06** (57.5 s); retrospective done; cleaned (work/ removed, reusable kept) (branch ep06-work) |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
@@ -95,3 +95,4 @@ the hand-off between sessions (sessions and their scratch files vanish).
   new map + cartoon look (see Owner preferences).
 - Voice approved ("Yes, approve voice"), 48.2 s preview, raw -18.5 LUFS (assemble normalises to -14).
 - Visuals rendered (5 NASA photos to library, renderer: cartoon_person/sun/pin/snow/button/icon; templates end-cta.json, map-cartoon-demo.json). Assembled 57.5 s, -14.0 LUFS; final check PASS. Waiting for owner final_watch -> delivery -> retrospective -> cleanup.
+- Ep 7 continues in a separate session ("Ep 7 – phone knows which way is up (new look)", branch ep07-work, started from ep06-work). Older Ep 7/Ep 8 sessions on another branch lack the new rules.

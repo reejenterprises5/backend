@@ -14,7 +14,7 @@
     "assembly": "done",
     "final_check": "done",
     "delivered": "done",
-    "cleaned": "pending"
+    "cleaned": "done"
   },
   "approvals": {
     "outline": {
@@ -138,7 +138,18 @@
     {
       "t": "2026-12-06T18:32:01+00:00",
       "msg": "step delivered -> done"
+    },
+    {
+      "t": "2026-12-06T18:33:19+00:00",
+      "msg": "cleanup: deleted 1 items, freed 92.8 MB"
     }
   ],
-  "updated": "2026-12-06T18:32:01+00:00"
+  "updated": "2026-12-06T18:33:19+00:00",
+  "cleaned": {
+    "at": "2026-12-06T18:33:19+00:00",
+    "freed_mb": 92.8,
+    "deleted": [
+      "work"
+    ]
+  }
 }
