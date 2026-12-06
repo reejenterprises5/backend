@@ -9,7 +9,7 @@
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-06T13:30:28+00:00",
       "note": "Owner: 'Approve, \"Many people\"' - script as fact-checked with hook 'Many people think', payoff 'It's angle.'; plus owner-requested like/comment/subscribe end line (standing rule from 2026-12-06). 8 paragraphs, 130 words."
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-06T13:45:15+00:00",
+      "note": "Owner: 'Yes, approve voice' - am_adam 0.85, full 8-line preview 48.2 s incl. subscribe line, QA 8/8 0% error"
+    },
     "final_watch": null
   },
   "log": [
@@ -80,7 +83,15 @@
     {
       "t": "2026-12-06T13:31:57+00:00",
       "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-06T13:45:15+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-06T13:45:15+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-06T13:31:57+00:00"
+  "updated": "2026-12-06T13:45:15+00:00"
 }
