@@ -1,0 +1,644 @@
+1
+00:00:00,500 --> 00:00:05,836
+You've tapped a bank card your whole life,
+but have you ever wondered what powers
+
+2
+00:00:05,836 --> 00:00:07,971
+it, when there's no battery inside?
+
+3
+00:00:07,971 --> 00:00:12,951
+Most people think there's a tiny hidden
+battery in there, but the reality is
+
+4
+00:00:12,951 --> 00:00:13,663
+completely different.
+
+5
+00:00:14,013 --> 00:00:18,008
+Watch this. I'm Wally, and
+I'm about to pay for a coffee.
+
+6
+00:00:18,008 --> 00:00:23,668
+One tap, one beep, and a flat piece of
+plastic just did maths in under a second,
+
+7
+00:00:23,668 --> 00:00:26,664
+with not one drop of power of its own.
+
+8
+00:00:27,013 --> 00:00:29,988
+That doesn't add up, so
+I'm turning detective.
+
+9
+00:00:29,988 --> 00:00:35,937
+A battery has to be in here somewhere,
+so out come my magnifier and my torch.
+
+10
+00:00:35,937 --> 00:00:42,629
+And I find nothing. Just a tiny chip, and
+a thin loop of wire running round the edge
+
+11
+00:00:42,629 --> 00:00:44,860
+of the card. Batteries found: zero.
+
+12
+00:00:44,860 --> 00:00:45,232
+Suspicious.
+
+13
+00:00:45,582 --> 00:00:49,322
+So if there's no battery,
+where does the power come from?
+
+14
+00:00:49,322 --> 00:00:52,722
+To find out, we're going
+to follow one tiny thing.
+
+15
+00:00:52,722 --> 00:00:58,503
+Meet Zip. Zip is one single wiggle of a
+magnetic field, and this is the story of
+
+16
+00:00:58,503 --> 00:01:02,243
+Zip's trip, from the terminal
+to your card, and back again.
+
+17
+00:01:02,593 --> 00:01:08,291
+By the end, you'll know why your card never
+needs charging, why a thief can't reuse
+
+18
+00:01:08,291 --> 00:01:12,209
+what he steals, and why the
+terminal is really the battery.
+
+19
+00:01:12,209 --> 00:01:15,414
+So let's start where Zip
+starts, inside the terminal.
+
+20
+00:01:16,815 --> 00:01:22,812
+Every contactless terminal has a flat coil
+of wire hiding under its screen, and it's
+
+21
+00:01:22,812 --> 00:01:28,808
+switched on all day long. Electricity runs
+round that coil, first one way, then the
+
+22
+00:01:28,808 --> 00:01:32,406
+other, thirteen point five six
+million times every second.
+
+23
+00:01:32,406 --> 00:01:36,804
+That makes a magnetic field that
+wiggles right along with it.
+
+24
+00:01:37,154 --> 00:01:40,487
+Ever held two magnets
+close and felt them push?
+
+25
+00:01:40,487 --> 00:01:43,079
+That invisible push is a magnetic field.
+
+26
+00:01:43,079 --> 00:01:45,300
+This one just never stays still.
+
+27
+00:01:45,300 --> 00:01:51,595
+It breathes in and out, in rings around
+the coil, and Zip is one of those wiggles,
+
+28
+00:01:51,595 --> 00:01:52,706
+born right here.
+
+29
+00:01:53,056 --> 00:01:57,564
+You might think the terminal shoots
+out radio waves, like a Wi-Fi router.
+
+30
+00:01:57,564 --> 00:02:02,765
+Not quite. At this speed, a real radio wave
+would be about twenty-two metres long,
+
+31
+00:02:02,765 --> 00:02:05,886
+far too big to matter
+over a few centimetres.
+
+32
+00:02:05,886 --> 00:02:11,781
+Up close, it's less like a message, and
+more like a hum you can only feel when
+
+33
+00:02:11,781 --> 00:02:13,515
+you're right next to it.
+
+34
+00:02:13,865 --> 00:02:20,326
+Is it dangerous? I'm waving my hand right
+over it, and I feel nothing at all, though
+
+35
+00:02:20,326 --> 00:02:23,367
+my three hair strokes look a bit nervous.
+
+36
+00:02:23,367 --> 00:02:28,688
+And we've met this trick before, in the
+very first episode: wiggling magnets are
+
+37
+00:02:28,688 --> 00:02:30,969
+exactly how power plants make electricity.
+
+38
+00:02:30,969 --> 00:02:32,489
+Same idea, much smaller.
+
+39
+00:02:33,889 --> 00:02:39,675
+Now Zip leaps across the gap. Inside your
+card, that thin loop of wire is waiting,
+
+40
+00:02:39,675 --> 00:02:43,652
+and it works a bit like
+a paddle in a stream.
+
+41
+00:02:43,652 --> 00:02:49,076
+When a wiggling field sweeps through the
+loop, it pushes the electrons in the wire
+
+42
+00:02:49,076 --> 00:02:54,500
+round and round. That push is called
+induction, and it's the same trick behind many
+
+43
+00:02:54,500 --> 00:02:55,585
+electric toothbrush chargers.
+
+44
+00:02:55,935 --> 00:02:59,216
+So the wire fills with a
+tiny back-and-forth current.
+
+45
+00:02:59,216 --> 00:03:04,320
+But a chip can't run on that, it
+needs steady power in one direction.
+
+46
+00:03:04,320 --> 00:03:09,424
+So a little one-way gate, called a rectifier,
+flips the backward half around, and
+
+47
+00:03:09,424 --> 00:03:12,340
+now all the current runs the same way.
+
+48
+00:03:12,690 --> 00:03:18,332
+Next, that current fills a tiny store called
+a capacitor, a bit like a bucket under
+
+49
+00:03:18,332 --> 00:03:23,973
+a dripping tap. After a few thousandths
+of a second, the bucket is full, and the
+
+50
+00:03:23,973 --> 00:03:29,615
+chip wakes up. Zap. A chip with no battery,
+running on borrowed power, for just long
+
+51
+00:03:29,615 --> 00:03:31,378
+enough to finish the job.
+
+52
+00:03:31,728 --> 00:03:34,874
+This is exactly how wireless
+charging pads work, too.
+
+53
+00:03:34,874 --> 00:03:40,817
+A flat coil in the pad, a flat coil
+in the phone, and a field in between.
+
+54
+00:03:40,817 --> 00:03:46,759
+The only difference is that your card needs
+a whisper of power, and a phone needs a
+
+55
+00:03:46,759 --> 00:03:47,109
+lot.
+
+56
+00:03:47,459 --> 00:03:51,145
+And this is why you must
+hold the card close.
+
+57
+00:03:51,145 --> 00:03:53,726
+The field fades incredibly
+fast with distance.
+
+58
+00:03:53,726 --> 00:03:58,150
+At about four centimetres, there's
+barely enough left to wake the chip.
+
+59
+00:03:58,150 --> 00:04:01,099
+Slide my card in, and it lights up.
+
+60
+00:04:01,099 --> 00:04:03,679
+Pull it away, and it goes dark.
+
+61
+00:04:03,679 --> 00:04:05,891
+No field, no power, no beep.
+
+62
+00:04:07,291 --> 00:04:10,671
+Now the chip is awake,
+but it has a problem.
+
+63
+00:04:10,671 --> 00:04:12,699
+With no battery, it can't shout.
+
+64
+00:04:12,699 --> 00:04:15,064
+It can't even whisper on its own.
+
+65
+00:04:15,064 --> 00:04:18,106
+So how does it talk back to the terminal?
+
+66
+00:04:18,106 --> 00:04:20,134
+Surprisingly, it never talks at all.
+
+67
+00:04:20,484 --> 00:04:23,031
+It cheats, in a very clever way.
+
+68
+00:04:23,031 --> 00:04:26,668
+The card flicks a tiny
+switch across its own coil.
+
+69
+00:04:26,668 --> 00:04:32,489
+Each time it flicks, the card pulls a
+little more energy from the field, and the
+
+70
+00:04:32,489 --> 00:04:35,036
+terminal's coil feels a tiny extra tug.
+
+71
+00:04:35,036 --> 00:04:40,492
+It's Zip getting a gentle squeeze, so gentle
+that no one would ever notice, except
+
+72
+00:04:40,492 --> 00:04:41,220
+the terminal.
+
+73
+00:04:41,570 --> 00:04:44,019
+Think of pushing a kid on a swing.
+
+74
+00:04:44,019 --> 00:04:47,692
+If the kid just sits there,
+the swing is easy to push.
+
+75
+00:04:47,692 --> 00:04:51,672
+If the kid pushes back, you feel
+it in your arms right away.
+
+76
+00:04:51,672 --> 00:04:54,733
+The terminal is you,
+and the card is the kid.
+
+77
+00:04:55,083 --> 00:05:01,834
+Tug, no tug. Tug, tug, no tug. That pattern
+is a code, and the code is the card's
+
+78
+00:05:01,834 --> 00:05:05,209
+message. The terminal asks,
+which payment app are you?
+
+79
+00:05:05,209 --> 00:05:08,959
+And the card answers,
+with a row of tiny tugs.
+
+80
+00:05:08,959 --> 00:05:11,210
+The card never really sends anything.
+
+81
+00:05:11,210 --> 00:05:13,835
+It just changes how heavy it feels.
+
+82
+00:05:14,185 --> 00:05:18,947
+Which means the terminal does the powering,
+the asking and the listening, and the
+
+83
+00:05:18,947 --> 00:05:20,987
+card just quietly flicks a switch.
+
+84
+00:05:20,987 --> 00:05:26,089
+If you had to pick which one is the
+battery, you'd already be getting warm.
+
+85
+00:05:27,489 --> 00:05:32,023
+So far, so good. But here's a question
+that should be bothering you.
+
+86
+00:05:32,023 --> 00:05:37,604
+If the card sends your number through the
+air, couldn't someone copy it as you walk
+
+87
+00:05:37,604 --> 00:05:42,836
+past? Here's the twist. The card never
+sends its secret key, and nothing it does
+
+88
+00:05:42,836 --> 00:05:48,068
+send is worth replaying. What it sends
+instead is far cleverer, and far harder to
+
+89
+00:05:48,068 --> 00:05:48,417
+cheat.
+
+90
+00:05:48,767 --> 00:05:53,412
+Each time you tap, the terminal
+sends the amount and a random number.
+
+91
+00:05:53,412 --> 00:05:59,487
+Inside the chip, the card mixes those with
+a counter that goes up by one every time,
+
+92
+00:05:59,487 --> 00:06:02,703
+and a secret key that
+never leaves the chip.
+
+93
+00:06:02,703 --> 00:06:07,705
+Out comes a short code, scrambled so
+thoroughly that nobody can work backwards to
+
+94
+00:06:07,705 --> 00:06:11,636
+the key. And that code is
+good for exactly one payment.
+
+95
+00:06:11,986 --> 00:06:18,032
+The bank gets the code and does the very
+same sum, with its own copy of the very
+
+96
+00:06:18,032 --> 00:06:21,727
+same key. If the two answers
+match, the payment goes through.
+
+97
+00:06:21,727 --> 00:06:27,102
+A match means only your real card could
+have made it, because only your card and
+
+98
+00:06:27,102 --> 00:06:29,117
+your bank know that secret key.
+
+99
+00:06:29,467 --> 00:06:35,843
+Now watch a thief. He copies the code from
+the air, runs to another shop and taps.
+
+100
+00:06:35,843 --> 00:06:41,468
+Denied. That code was already used, and
+a new payment needs a brand new one.
+
+101
+00:06:41,468 --> 00:06:43,719
+All he stole was yesterday's answer.
+
+102
+00:06:43,719 --> 00:06:45,969
+A code that works once? Suspicious.
+
+103
+00:06:45,969 --> 00:06:48,219
+At least, if you're a thief.
+
+104
+00:06:48,569 --> 00:06:52,713
+Now I won't tell you cards are
+unhackable, because nothing is.
+
+105
+00:06:52,713 --> 00:06:58,365
+Researchers have found a few tricks over
+the years, like a relay attack, where a
+
+106
+00:06:58,365 --> 00:07:04,016
+fake reader passes your tap along to a
+real terminal far away, in real time.
+
+107
+00:07:04,016 --> 00:07:07,031
+But copying a code and using it later?
+
+108
+00:07:07,031 --> 00:07:09,668
+That is exactly what the design stops.
+
+109
+00:07:10,017 --> 00:07:14,822
+All of that happens inside a tiny computer,
+smaller than your fingernail, that
+
+110
+00:07:14,822 --> 00:07:19,627
+switches on for a fraction of a
+second, powered by nothing but Zip.
+
+111
+00:07:19,627 --> 00:07:24,801
+And it even works out the sum before
+you've stopped smiling at the cashier.
+
+112
+00:07:26,201 --> 00:07:31,277
+You've probably noticed that small taps
+rarely ask for a PIN, but a big shopping
+
+113
+00:07:31,277 --> 00:07:33,984
+trip sometimes does. That's
+the bank's safety rule.
+
+114
+00:07:33,984 --> 00:07:39,399
+Small payments are quick, and large ones
+get an extra check, a little like a shop
+
+115
+00:07:39,399 --> 00:07:43,121
+that waves through a coffee but
+looks twice at a television.
+
+116
+00:07:43,121 --> 00:07:48,535
+The limits depend on your country and your
+bank, and sometimes the card asks for a
+
+117
+00:07:48,535 --> 00:07:53,273
+PIN after a few taps in a row,
+just to check it's really you.
+
+118
+00:07:53,623 --> 00:07:58,237
+The short range helps, too. Because the
+card only wakes up within about four
+
+119
+00:07:58,237 --> 00:08:03,181
+centimetres, someone has to be very
+close to you just to ask it a question.
+
+120
+00:08:03,181 --> 00:08:09,113
+And if you ever lose the card, you can
+block it, and every code it could ever make
+
+121
+00:08:09,113 --> 00:08:09,772
+stops working.
+
+122
+00:08:10,123 --> 00:08:15,564
+What about your phone? When you tap a
+phone, it uses the same trick, with one
+
+123
+00:08:15,564 --> 00:08:18,284
+change. It doesn't hold
+your real card number.
+
+124
+00:08:18,284 --> 00:08:24,065
+It holds a stand-in called a token, which
+works only on that phone and lives in a
+
+125
+00:08:24,065 --> 00:08:27,126
+protected part of the
+phone, often a secure chip.
+
+126
+00:08:27,475 --> 00:08:33,903
+So the shop sees only the token and a one-time
+code, and your real number stays safe
+
+127
+00:08:33,903 --> 00:08:39,575
+at the bank. Same field, same tugs, same
+code that works once, just wearing a
+
+128
+00:08:39,575 --> 00:08:42,600
+different hat, with an
+extra disguise on top.
+
+129
+00:08:44,001 --> 00:08:49,809
+Let's replay Zip's trip. Born in the
+terminal's coil as one wiggle of the field.
+
+130
+00:08:49,809 --> 00:08:55,229
+Then jumping the gap, shaking the electrons
+in your card, and waking the chip.
+
+131
+00:08:55,229 --> 00:09:00,262
+Then squeezed ever so slightly, as the
+card tugs back its one-time answer.
+
+132
+00:09:00,262 --> 00:09:02,198
+Three steps, in one blink.
+
+133
+00:09:02,548 --> 00:09:07,418
+So that's the answer. The card has no
+battery, because the reader is the battery.
+
+134
+00:09:07,418 --> 00:09:12,938
+It lends the card a fraction of a second
+of power through thin air, and the card
+
+135
+00:09:12,938 --> 00:09:15,860
+pays you back with a code that works once.
+
+136
+00:09:16,210 --> 00:09:19,926
+If you enjoyed that, a
+subscribe would make my day.
+
+137
+00:09:19,926 --> 00:09:23,271
+Next time: how can adding
+sound make things quieter?

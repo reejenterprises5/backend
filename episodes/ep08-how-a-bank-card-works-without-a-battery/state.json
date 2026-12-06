@@ -3,7 +3,7 @@
   "topic": "how a bank card works without a battery",
   "target_minutes": 10.0,
   "created": "2026-12-06T10:19:04+00:00",
-  "step": "assembly",
+  "step": "final_check",
   "steps": {
     "setup": "done",
     "idea": "done",
@@ -11,8 +11,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "running",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "running",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -147,7 +147,19 @@
     {
       "t": "2026-12-06T15:13:00+00:00",
       "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-06T15:16:50+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-06T15:17:21+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-06T15:17:32+00:00",
+      "msg": "step final_check -> running"
     }
   ],
-  "updated": "2026-12-06T15:13:00+00:00"
+  "updated": "2026-12-06T15:17:32+00:00"
 }
