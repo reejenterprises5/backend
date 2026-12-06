@@ -33,8 +33,9 @@ import time
 from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
-from stickman import (CONTINUOUS, DRAW, H, W, Canvas, ImageError, anchor, image_file, image_layout, image_path, move_waypoints,
+from stickman import (ANIMATED_POSES, CONTINUOUS, DRAW, H, W, Canvas, ImageError, anchor, image_file, image_layout, image_path, move_waypoints,
                       moved, set_image_root, shifted, text_bbox)
+from stickman_rich import CONT_KINDS, bbox_of as rich_bbox, is_texty
 
 FPS = VIDEO["fps"]
 # Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
@@ -108,6 +109,8 @@ def _bbox(el):
         pts = el["points"]
         g = el.get("width", 8) / 2
         return (min(x for x, _ in pts) - g, min(y for _, y in pts) - g, max(x for x, _ in pts) + g, max(y for _, y in pts) + g)
+    if t in ("scene_bg", "title_card", "caption_word", "smoke", "prop", "bar", "orbit"):
+        return rich_bbox(el) if t != "scene_bg" else None   # Ep8 elements
     if t in ("spark", "pip"):
         r = el.get("r", 40)
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
@@ -151,7 +154,7 @@ def path_hits_box(el, box, pad=12, samples=9):
 
 
 def _nm(el):
-    return el.get("text") or el.get("label") or el.get("path") or ""
+    return el.get("text") or el.get("label") or el.get("path") or el.get("kind") or ""
 
 
 def check_scene(pid, els, seg, words):
@@ -194,7 +197,6 @@ def check_scene(pid, els, seg, words):
     for (e1, b1, s1, t1), (e2, b2, s2, t2) in itertools.combinations(timed, 2):
         if s1 >= t2 or s2 >= t1:
             continue  # never on screen together
-        texty = {"text", "label", "box"}
         words_ = {"text", "label"}
         # a path is judged by its real line segments against every text/label (any element, also while moving)
         for pa, pb, bb_ in ((e1, e2, b2), (e2, e1, b1)):
@@ -205,7 +207,7 @@ def check_scene(pid, els, seg, words):
                               f" - move the text or add allow_overlap if intended")
         if "path" in (e1["type"], e2["type"]):
             continue
-        if (e1["type"] in texty or e2["type"] in texty) and overlap(b1, b2):
+        if (is_texty(e1) or is_texty(e2)) and overlap(b1, b2):
             if {e1["type"], e2["type"]} == {"box"} or e1.get("allow_overlap") or e2.get("allow_overlap"):
                 continue
             if e1["type"] == "box" and e2["type"] != "box" and inside(b2, b1):
@@ -234,7 +236,8 @@ def frame_state(els, t, seg, words):
         if "until" in el and t >= resolve_time(el["until"], seg, words):
             continue
         p = min(1.0, (t - a0) / el.get("dur", 0.5))
-        if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk":
+        if p < 1 or el["type"] in CONTINUOUS or el.get("pose") in ANIMATED_POSES \
+                or (el["type"] == "prop" and el.get("kind") in CONT_KINDS) or el.get("shiver"):
             anim = True
         if "move" in el:
             ms, me = move_times(el, seg, words)

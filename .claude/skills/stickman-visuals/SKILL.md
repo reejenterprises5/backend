@@ -41,6 +41,19 @@ said.
 | path | points [[x,y],...] drawn progressively (wires, paths, graphs) |
 | image | path (absolute, or relative to the episode folder, e.g. `work/images/chip.jpg`), x, y (centre), w, optional h (cover-crop, aspect kept), caption, credit, tone (`natural`/`ink`), highlight [x0,y0,x1,y1] (fractions of the picture) + highlight_shape (`box`/`ellipse`), frame (default true; false = no mat, keeps transparency), at/dur (fade-in), move. See "Pictures" below |
 
+### Rich elements (Ep8; all optional, older scenes unchanged) - code in `pipeline/stickman_rich.py`
+| type | keys |
+|---|---|
+| stickman (new keys) | poses `reach tap surprised smug`; `mood` also `smug`/`meh`; `big_eyes`, `look` (left/right/camera), `props` list of `cap hoodie mask apron hair`, `shiver`, `shadow`, `head_fill` |
+| scene_bg | `preset`: `shop` `night` `dusk_map` (gradient, vignette, lit props). Draw first |
+| title_card | text (`\n` lines), `highlight` (the orange word), x, y, size, `dark`; slam-in, give `dur` 0.3 and `until` |
+| caption_word | text, x, y, size, color, angle (white word with ink outline, pop) |
+| smoke | x, y (base), r, dur (puff that fades by itself) |
+| prop | `kind`: card terminal phone magnifier tick cross cat coffee lamp bubble tag stamp keybox chip coil house swing pile bank desk electron zip magnet wifi plug plant headphones; kind keys in the source (`tag` uses `xy`) |
+| orbit | points (closed), n, r, speed, `fig`, `osc` (dots running round a loop) |
+| bar | xy, f0, f1 (fill fraction tween over the draw-in) |
+`stickman_rich.hand_xy(stickman_el)` gives the hand position to put a card/phone in it. Import `stickman` before `stickman_rich`.
+
 ### Pictures (the `image` element) - real things next to the stickman
 Use pictures of real things (a MEMS chip, a phone rotating, a diagram) to vary the visuals, mixed with 2D
 mechanism animations. Put the stickman beside the picture (pointing at it), not on it.

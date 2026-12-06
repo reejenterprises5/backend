@@ -1,0 +1,6066 @@
+{
+ "p001": {
+  "elements": [
+   {
+    "preset": "shop",
+    "type": "scene_bg"
+   },
+   {
+    "type": "prop",
+    "kind": "cat",
+    "at": 0.3,
+    "x": 1660,
+    "y": 540,
+    "r": 62,
+    "clip_y": 642,
+    "mood": "smile"
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 1380,
+    "y": 652,
+    "w": 190
+   },
+   {
+    "type": "stickman",
+    "x": 170,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 0.3,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "until": 2.2
+   },
+   {
+    "type": "stickman",
+    "x": 170,
+    "y": 860,
+    "h": 360,
+    "pose": "walk",
+    "props": [
+     "cap"
+    ],
+    "at": 2.2,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "dur": 0.01,
+    "until": 5.2,
+    "move": {
+     "to": [
+      1060,
+      860
+     ],
+     "at": 2.2,
+     "dur": 3.0,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "stickman",
+    "x": 1060,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 5.2,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "dur": 0.01,
+    "until": 8.89
+   },
+   {
+    "type": "stickman",
+    "x": 1060,
+    "y": 860,
+    "h": 360,
+    "pose": "think",
+    "props": [
+     "cap"
+    ],
+    "at": 8.89,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "dur": 0.01,
+    "mood": "none"
+   },
+   {
+    "text": "THE CARD WITH NO\nBATTERY",
+    "highlight": "BATTERY",
+    "x": 960,
+    "y": 250,
+    "size": 88,
+    "at": 0.7,
+    "until": 3.4,
+    "dur": 0.3,
+    "type": "title_card"
+   },
+   {
+    "type": "prop",
+    "kind": "bubble",
+    "at": 10.67,
+    "x": 760,
+    "y": 360,
+    "text": "hidden battery?",
+    "size": 40,
+    "tail": [
+     1020,
+     490
+    ],
+    "fill": "#FCFAF5"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 7.12,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "whoosh",
+    "at": 2.2,
+    "gain": -2
+   }
+  ]
+ },
+ "p002": {
+  "elements": [
+   {
+    "preset": "shop",
+    "type": "scene_bg"
+   },
+   {
+    "type": "prop",
+    "kind": "cat",
+    "at": 0,
+    "x": 1660,
+    "y": 540,
+    "until": 5.33,
+    "r": 62,
+    "clip_y": 642,
+    "mood": "smile"
+   },
+   {
+    "type": "prop",
+    "kind": "cat",
+    "at": 5.33,
+    "x": 1660,
+    "y": 540,
+    "r": 62,
+    "clip_y": 642,
+    "mood": "surprised",
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0,
+    "x": 1380,
+    "y": 652,
+    "until": 5.33,
+    "w": 190
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 5.33,
+    "x": 1380,
+    "y": 652,
+    "w": 190,
+    "screen": "ok",
+    "dur": 0.01
+   },
+   {
+    "type": "stickman",
+    "x": 1060,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 0.01,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "dur": 0.01,
+    "until": 4.49
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 0,
+    "x": 1217.3838869591912,
+    "y": 604.3502368416168,
+    "until": 4.49,
+    "w": 130,
+    "loop": true
+   },
+   {
+    "type": "stickman",
+    "x": 1060,
+    "y": 860,
+    "h": 360,
+    "pose": "tap",
+    "props": [
+     "cap"
+    ],
+    "at": 4.49,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "dur": 0.01,
+    "until": 7.32
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 4.49,
+    "x": 1221.38222739013,
+    "y": 626.7518923870152,
+    "until": 7.32,
+    "w": 130,
+    "loop": true,
+    "dur": 0.01
+   },
+   {
+    "type": "stickman",
+    "x": 1060,
+    "y": 860,
+    "h": 360,
+    "pose": "surprised",
+    "props": [
+     "cap"
+    ],
+    "at": 7.32,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "dur": 0.01,
+    "look": "camera"
+   },
+   {
+    "type": "prop",
+    "kind": "tick",
+    "at": 5.43,
+    "x": 1380,
+    "y": 420,
+    "r": 34
+   },
+   {
+    "x": 1660,
+    "y": 470,
+    "r": 62,
+    "at": 5.48,
+    "dur": 1.4,
+    "type": "smoke"
+   },
+   {
+    "text": "Beep.",
+    "x": 1230,
+    "y": 282,
+    "size": 120,
+    "at": 5.43,
+    "until": 8.33,
+    "dur": 0.3,
+    "type": "caption_word"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "tap",
+    "at": 4.49
+   },
+   {
+    "cue": "beep",
+    "at": 5.33,
+    "gain": -2
+   },
+   {
+    "cue": "pop",
+    "at": 5.53
+   }
+  ]
+ },
+ "p003": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 800,
+    "y": 860,
+    "h": 360,
+    "pose": "think",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "until": 6.32
+   },
+   {
+    "type": "stickman",
+    "x": 800,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 6.32,
+    "shadow": false,
+    "dur": 0.01,
+    "until": 16.36,
+    "move": {
+     "via": [
+      [
+       860,
+       830
+      ],
+      [
+       950,
+       850
+      ],
+      [
+       860,
+       830
+      ],
+      [
+       800,
+       860
+      ]
+     ],
+     "at": 6.32,
+     "dur": 8.0,
+     "smooth": false
+    }
+   },
+   {
+    "type": "stickman",
+    "x": 800,
+    "y": 860,
+    "h": 360,
+    "pose": "shrug",
+    "props": [
+     "cap"
+    ],
+    "at": 16.36,
+    "shadow": false,
+    "dur": 0.01,
+    "mood": "meh"
+   },
+   {
+    "type": "image",
+    "path": "work/images/card-xray.png",
+    "x": 1390,
+    "y": 430,
+    "w": 720,
+    "tone": "natural",
+    "caption": "Inside a card: just a chip and a loop of wire",
+    "at": 2.23,
+    "dur": 0.8
+   },
+   {
+    "type": "prop",
+    "kind": "magnifier",
+    "at": 6.32,
+    "x": 839.383886959191,
+    "y": 508.35023684161683,
+    "until": 16.36,
+    "r": 62,
+    "move": {
+     "via": [
+      [
+       899.383886959191,
+       478.35023684161683
+      ],
+      [
+       989.383886959191,
+       498.35023684161683
+      ],
+      [
+       899.383886959191,
+       478.35023684161683
+      ],
+      [
+       839.383886959191,
+       508.35023684161683
+      ]
+     ],
+     "at": 6.32,
+     "dur": 8.0,
+     "smooth": false
+    }
+   },
+   {
+    "type": "circle",
+    "x": 1166,
+    "y": 430,
+    "r": 74,
+    "color": "accent",
+    "width": 8,
+    "at": 11.53,
+    "dur": 0.6
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1060,
+      233
+     ],
+     [
+      1720,
+      233
+     ],
+     [
+      1720,
+      627
+     ],
+     [
+      1060,
+      627
+     ],
+     [
+      1060,
+      233
+     ]
+    ],
+    "color": "accent",
+    "width": 7,
+    "at": 13.76,
+    "dur": 1.8
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false,
+    "until": 17.1
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "accent",
+    "outline": "accent",
+    "at": 17.1,
+    "allow_overlap": false,
+    "width": 8,
+    "until": 18.03,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 18.03,
+    "allow_overlap": false,
+    "dur": 0.01
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "scratch",
+    "at": 10.22
+   }
+  ]
+ },
+ "p004": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "point_right",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "until": 7.48
+   },
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 7.48,
+    "shadow": false,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 760,
+    "y": 700,
+    "w": 220
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 0.3,
+    "x": 1560,
+    "y": 600,
+    "w": 250,
+    "loop": true
+   },
+   {
+    "type": "label",
+    "text": "terminal",
+    "x": 760,
+    "y": 770,
+    "size": 40,
+    "at": 0.6,
+    "color": "ink"
+   },
+   {
+    "type": "label",
+    "text": "card",
+    "x": 1560,
+    "y": 720,
+    "size": 40,
+    "at": 0.6,
+    "color": "ink"
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 7.48,
+    "x": 760,
+    "y": 400,
+    "w": 150,
+    "move": {
+     "to": [
+      760,
+      320
+     ],
+     "at": 7.82,
+     "dur": 0.5,
+     "ease": "out"
+    }
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      900,
+      480
+     ],
+     [
+      1080,
+      380
+     ],
+     [
+      1300,
+      380
+     ],
+     [
+      1440,
+      520
+     ]
+    ],
+    "color": "accent",
+    "width": 6,
+    "at": 13.6,
+    "dur": 1.5
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1440,
+      640
+     ],
+     [
+      1300,
+      700
+     ],
+     [
+      1080,
+      700
+     ],
+     [
+      920,
+      620
+     ]
+    ],
+    "color": "accent",
+    "width": 6,
+    "at": 15.64,
+    "dur": 1.5
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": []
+ },
+ "p005": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "cheer",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "plug",
+    "at": 2.49,
+    "x": 800,
+    "y": 480,
+    "w": 170
+   },
+   {
+    "type": "prop",
+    "kind": "cross",
+    "at": 3.92,
+    "x": 880,
+    "y": 400,
+    "r": 44
+   },
+   {
+    "type": "stickman",
+    "x": 1180,
+    "y": 700,
+    "h": 300,
+    "pose": "stand",
+    "props": [
+     "hoodie",
+     "mask"
+    ],
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "at": 4.99
+   },
+   {
+    "type": "prop",
+    "kind": "cross",
+    "at": 6.77,
+    "x": 1290,
+    "y": 470,
+    "r": 44
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 7.84,
+    "x": 1600,
+    "y": 700,
+    "w": 240
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 9.62,
+    "x": 1600,
+    "y": 700,
+    "w": 240,
+    "glow": true,
+    "dur": 0.4
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p006": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 1080,
+    "y": 790,
+    "w": 440
+   },
+   {
+    "type": "prop",
+    "kind": "coil",
+    "at": 2.4,
+    "x": 1080,
+    "y": 372,
+    "r": 125,
+    "squash": 0.3,
+    "dur": 0.8
+   },
+   {
+    "from": [
+     880,
+     372
+    ],
+    "to": [
+     1280,
+     372
+    ],
+    "color": "accent",
+    "width": 10,
+    "at": 9.99,
+    "until": 11.59,
+    "type": "arrow"
+   },
+   {
+    "from": [
+     1280,
+     372
+    ],
+    "to": [
+     880,
+     372
+    ],
+    "color": "accent",
+    "width": 10,
+    "at": 11.59,
+    "until": 13.19,
+    "type": "arrow"
+   },
+   {
+    "type": "circle",
+    "x": 1080,
+    "y": 372,
+    "r": 190,
+    "color": "muted",
+    "width": 5,
+    "at": 15.99,
+    "dur": 0.4,
+    "move": {
+     "to": [
+      1080,
+      372
+     ],
+     "at": 16.19,
+     "dur": 1.6,
+     "r_to": 300,
+     "ease": "out"
+    },
+    "until": 18.29
+   },
+   {
+    "type": "circle",
+    "x": 1080,
+    "y": 372,
+    "r": 190,
+    "color": "muted",
+    "width": 5,
+    "at": 17.19,
+    "dur": 0.4,
+    "move": {
+     "to": [
+      1080,
+      372
+     ],
+     "at": 17.39,
+     "dur": 1.6,
+     "r_to": 300,
+     "ease": "out"
+    },
+    "until": 19.490000000000002
+   },
+   {
+    "type": "circle",
+    "x": 1080,
+    "y": 372,
+    "r": 190,
+    "color": "muted",
+    "width": 5,
+    "at": 18.39,
+    "dur": 0.4,
+    "move": {
+     "to": [
+      1080,
+      372
+     ],
+     "at": 18.59,
+     "dur": 1.6,
+     "r_to": 300,
+     "ease": "out"
+    }
+   },
+   {
+    "type": "label",
+    "text": "13.56 million wiggles a second",
+    "x": 1080,
+    "y": 850,
+    "size": 46,
+    "at": 12.79,
+    "color": "ink"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "hum",
+    "at": 5.6,
+    "gain": -3
+   }
+  ]
+ },
+ "p007": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "think",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "x": 980,
+    "y": 430,
+    "r": 230,
+    "color": "muted",
+    "width": 5,
+    "at": 0.74,
+    "until": 8.52,
+    "type": "circle"
+   },
+   {
+    "type": "prop",
+    "kind": "magnet",
+    "at": 1.11,
+    "x": 880,
+    "y": 430,
+    "until": 8.52,
+    "w": 170,
+    "move": {
+     "to": [
+      850,
+      430
+     ],
+     "at": 2.96,
+     "dur": 0.8,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "magnet",
+    "at": 1.11,
+    "x": 1080,
+    "y": 430,
+    "until": 8.52,
+    "w": 170,
+    "flip": true,
+    "move": {
+     "to": [
+      1110,
+      430
+     ],
+     "at": 2.96,
+     "dur": 0.8,
+     "ease": "inout"
+    }
+   },
+   {
+    "from": [
+     860,
+     520
+    ],
+    "to": [
+     800,
+     520
+    ],
+    "color": "accent",
+    "width": 8,
+    "head": 24,
+    "at": 3.15,
+    "until": 8.52,
+    "type": "arrow"
+   },
+   {
+    "from": [
+     1100,
+     520
+    ],
+    "to": [
+     1160,
+     520
+    ],
+    "color": "accent",
+    "width": 8,
+    "head": 24,
+    "at": 3.15,
+    "until": 8.52,
+    "type": "arrow"
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 8.52,
+    "x": 1200,
+    "y": 790,
+    "w": 360
+   },
+   {
+    "type": "prop",
+    "kind": "coil",
+    "at": 8.52,
+    "x": 1200,
+    "y": 520,
+    "r": 100,
+    "squash": 0.3
+   },
+   {
+    "type": "circle",
+    "x": 1200,
+    "y": 520,
+    "r": 150,
+    "color": "muted",
+    "width": 5,
+    "at": 9.26,
+    "dur": 0.4,
+    "move": {
+     "to": [
+      1200,
+      520
+     ],
+     "at": 9.459999999999999,
+     "dur": 1.8,
+     "r_to": 300,
+     "ease": "out"
+    },
+    "until": 11.66
+   },
+   {
+    "type": "circle",
+    "x": 1200,
+    "y": 520,
+    "r": 150,
+    "color": "muted",
+    "width": 5,
+    "at": 10.37,
+    "dur": 0.4,
+    "move": {
+     "to": [
+      1200,
+      520
+     ],
+     "at": 10.569999999999999,
+     "dur": 1.8,
+     "r_to": 300,
+     "ease": "out"
+    },
+    "until": 12.77
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 12.59,
+    "x": 1200,
+    "y": 520,
+    "w": 120,
+    "move": {
+     "to": [
+      1450,
+      500
+     ],
+     "at": 13.33,
+     "dur": 2.2,
+     "ease": "inout",
+     "smooth": true
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p008": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "until": 13.18
+   },
+   {
+    "type": "prop",
+    "kind": "wifi",
+    "at": 2.08,
+    "x": 1100,
+    "y": 520,
+    "until": 5.55,
+    "r": 170
+   },
+   {
+    "type": "prop",
+    "kind": "cross",
+    "at": 4.16,
+    "x": 1100,
+    "y": 380,
+    "until": 5.55,
+    "r": 70
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      560,
+      470.0
+     ],
+     [
+      580,
+      484.28455158389096
+     ],
+     [
+      600,
+      498.1099859265074
+     ],
+     [
+      620,
+      511.0319421924725
+     ],
+     [
+      640,
+      522.635098075177
+     ],
+     [
+      660,
+      532.5465185974424
+     ],
+     [
+      680,
+      540.4476425485391
+     ],
+     [
+      700,
+      546.0845213036123
+     ],
+     [
+      720,
+      549.2759809414348
+     ],
+     [
+      740,
+      549.9194453233051
+     ],
+     [
+      760,
+      547.9942329745459
+     ],
+     [
+      780,
+      543.562221804116
+     ],
+     [
+      800,
+      536.7658602977042
+     ],
+     [
+      820,
+      527.8235891061913
+     ],
+     [
+      840,
+      517.0228201833978
+     ],
+     [
+      860,
+      504.71069912940465
+     ],
+     [
+      880,
+      491.28294764533405
+     ],
+     [
+      900,
+      477.17114471227467
+     ],
+     [
+      920,
+      462.8288552877254
+     ],
+     [
+      940,
+      448.717052354666
+     ],
+     [
+      960,
+      435.28930087059535
+     ],
+     [
+      980,
+      422.9771798166022
+     ],
+     [
+      1000,
+      412.1764108938087
+     ],
+     [
+      1020,
+      403.2341397022958
+     ],
+     [
+      1040,
+      396.43777819588394
+     ],
+     [
+      1060,
+      392.00576702545413
+     ],
+     [
+      1080,
+      390.0805546766948
+     ],
+     [
+      1100,
+      390.7240190585652
+     ],
+     [
+      1120,
+      393.9154786963877
+     ],
+     [
+      1140,
+      399.5523574514609
+     ],
+     [
+      1160,
+      407.4534814025576
+     ],
+     [
+      1180,
+      417.36490192482296
+     ],
+     [
+      1200,
+      428.9680578075275
+     ],
+     [
+      1220,
+      441.8900140734926
+     ],
+     [
+      1240,
+      455.71544841610904
+     ],
+     [
+      1260,
+      470.0
+     ],
+     [
+      1280,
+      484.28455158389085
+     ],
+     [
+      1300,
+      498.1099859265074
+     ],
+     [
+      1320,
+      511.0319421924724
+     ],
+     [
+      1340,
+      522.635098075177
+     ],
+     [
+      1360,
+      532.5465185974424
+     ],
+     [
+      1380,
+      540.4476425485391
+     ],
+     [
+      1400,
+      546.0845213036123
+     ],
+     [
+      1420,
+      549.2759809414348
+     ],
+     [
+      1440,
+      549.9194453233051
+     ],
+     [
+      1460,
+      547.9942329745459
+     ],
+     [
+      1480,
+      543.562221804116
+     ],
+     [
+      1500,
+      536.7658602977042
+     ],
+     [
+      1520,
+      527.8235891061913
+     ],
+     [
+      1540,
+      517.0228201833979
+     ],
+     [
+      1560,
+      504.7106991294047
+     ],
+     [
+      1580,
+      491.28294764533405
+     ],
+     [
+      1600,
+      477.1711447122747
+     ],
+     [
+      1620,
+      462.82885528772533
+     ],
+     [
+      1640,
+      448.717052354666
+     ],
+     [
+      1660,
+      435.28930087059535
+     ],
+     [
+      1680,
+      422.9771798166022
+     ],
+     [
+      1700,
+      412.1764108938087
+     ],
+     [
+      1720,
+      403.2341397022958
+     ],
+     [
+      1740,
+      396.437778195884
+     ],
+     [
+      1760,
+      392.00576702545413
+     ],
+     [
+      1780,
+      390.0805546766948
+     ]
+    ],
+    "color": "ink",
+    "width": 8,
+    "at": 5.55,
+    "dur": 3.5,
+    "until": 13.18
+   },
+   {
+    "type": "label",
+    "text": "22 metres",
+    "x": 910,
+    "y": 320,
+    "size": 46,
+    "at": 8.67,
+    "color": "ink",
+    "until": 13.18
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 10.4,
+    "x": 1560,
+    "y": 690,
+    "until": 13.18,
+    "w": 140
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1480,
+      770
+     ],
+     [
+      1480,
+      790
+     ],
+     [
+      1640,
+      790
+     ],
+     [
+      1640,
+      770
+     ]
+    ],
+    "color": "ink",
+    "width": 6,
+    "at": 11.44,
+    "dur": 0.5,
+    "until": 13.18
+   },
+   {
+    "type": "label",
+    "text": "a few centimetres",
+    "x": 1560,
+    "y": 850,
+    "size": 36,
+    "at": 11.44,
+    "color": "ink",
+    "until": 13.18
+   },
+   {
+    "type": "stickman",
+    "x": 900,
+    "y": 860,
+    "h": 360,
+    "pose": "think",
+    "props": [
+     "cap"
+    ],
+    "at": 13.18,
+    "shadow": false,
+    "dur": 0.01,
+    "flip": false
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 13.18,
+    "x": 1400,
+    "y": 700,
+    "w": 220
+   },
+   {
+    "x": 1400,
+    "y": 520,
+    "r": 120,
+    "color": "muted",
+    "width": 5,
+    "at": 13.52,
+    "type": "circle"
+   },
+   {
+    "x": 1400,
+    "y": 520,
+    "r": 190,
+    "color": "muted",
+    "width": 5,
+    "at": 13.87,
+    "type": "circle"
+   },
+   {
+    "x": 1400,
+    "y": 520,
+    "r": 260,
+    "color": "muted",
+    "width": 5,
+    "at": 14.22,
+    "type": "circle"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p009": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 880,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "hair"
+    ],
+    "at": 0,
+    "shadow": false,
+    "shiver": true
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 1220,
+    "y": 800,
+    "w": 250
+   },
+   {
+    "type": "circle",
+    "x": 1220,
+    "y": 610,
+    "r": 100,
+    "color": "muted",
+    "width": 5,
+    "at": 2.28,
+    "dur": 0.4,
+    "move": {
+     "to": [
+      1220,
+      610
+     ],
+     "at": 2.48,
+     "dur": 1.4,
+     "r_to": 190,
+     "ease": "out"
+    },
+    "until": 4.279999999999999
+   },
+   {
+    "type": "circle",
+    "x": 1220,
+    "y": 610,
+    "r": 100,
+    "color": "muted",
+    "width": 5,
+    "at": 3.42,
+    "dur": 0.4,
+    "move": {
+     "to": [
+      1220,
+      610
+     ],
+     "at": 3.62,
+     "dur": 1.4,
+     "r_to": 190,
+     "ease": "out"
+    },
+    "until": 5.42
+   },
+   {
+    "type": "circle",
+    "x": 1220,
+    "y": 610,
+    "r": 100,
+    "color": "muted",
+    "width": 5,
+    "at": 4.56,
+    "dur": 0.4,
+    "move": {
+     "to": [
+      1220,
+      610
+     ],
+     "at": 4.76,
+     "dur": 1.4,
+     "r_to": 190,
+     "ease": "out"
+    },
+    "until": 6.56
+   },
+   {
+    "type": "prop",
+    "kind": "tick",
+    "at": 5.7,
+    "x": 740,
+    "y": 360,
+    "r": 40
+   },
+   {
+    "type": "prop",
+    "kind": "plant",
+    "at": 11.4,
+    "x": 1650,
+    "y": 480,
+    "until": 17.86,
+    "w": 260
+   },
+   {
+    "type": "label",
+    "text": "Episode 1: power plants",
+    "x": 1650,
+    "y": 570,
+    "size": 34,
+    "at": 11.4,
+    "color": "ink",
+    "until": 17.86
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p010": {
+  "elements": [
+   {
+    "preset": "dusk_map",
+    "type": "scene_bg"
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      330,
+      280
+     ],
+     [
+      1330,
+      280
+     ],
+     [
+      1330,
+      760
+     ],
+     [
+      330,
+      760
+     ],
+     [
+      330,
+      280
+     ]
+    ],
+    "color": "#9AA7C6",
+    "width": 40,
+    "at": 0.2,
+    "dur": 0.3
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      330,
+      280
+     ],
+     [
+      1330,
+      280
+     ],
+     [
+      1330,
+      760
+     ],
+     [
+      330,
+      760
+     ],
+     [
+      330,
+      280
+     ]
+    ],
+    "color": "#F7F4EC",
+    "width": 4,
+    "at": 0.2,
+    "dur": 0.3
+   },
+   {
+    "type": "prop",
+    "kind": "house",
+    "at": 0.3,
+    "x": 830,
+    "y": 700,
+    "w": 300
+   },
+   {
+    "type": "orbit",
+    "points": [
+     [
+      330,
+      280
+     ],
+     [
+      1330,
+      280
+     ],
+     [
+      1330,
+      760
+     ],
+     [
+      330,
+      760
+     ]
+    ],
+    "n": 6,
+    "r": 30,
+    "speed": 0,
+    "fig": true,
+    "at": 0.4,
+    "until": 10.12
+   },
+   {
+    "type": "orbit",
+    "points": [
+     [
+      330,
+      280
+     ],
+     [
+      1330,
+      280
+     ],
+     [
+      1330,
+      760
+     ],
+     [
+      330,
+      760
+     ]
+    ],
+    "n": 6,
+    "r": 30,
+    "speed": 360,
+    "fig": true,
+    "at": 10.12,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 170,
+    "y": 700,
+    "w": 140,
+    "glow": true
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 0.72,
+    "x": 200,
+    "y": 520,
+    "until": 10.12,
+    "w": 140,
+    "move": {
+     "to": [
+      560,
+      520
+     ],
+     "at": 1.08,
+     "dur": 1.2,
+     "ease": "out"
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 10.12,
+    "x": 560,
+    "y": 520,
+    "w": 140,
+    "dur": 0.01,
+    "move": {
+     "to": [
+      830,
+      520
+     ],
+     "at": 10.85,
+     "dur": 1.0,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "stickman",
+    "x": 1740,
+    "y": 860,
+    "h": 320,
+    "pose": "think",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true
+   },
+   {
+    "text": "FOUR CENTIMETRES",
+    "highlight": "CENTIMETRES",
+    "x": 960,
+    "y": 140,
+    "size": 80,
+    "at": 0.6,
+    "until": 3.5,
+    "dur": 0.3,
+    "dark": true,
+    "type": "title_card"
+   },
+   {
+    "type": "label",
+    "text": "induction",
+    "x": 830,
+    "y": 845,
+    "size": 52,
+    "at": 18.08,
+    "color": "#F7F4EC"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#2E3850",
+    "color": "#F7F4EC",
+    "outline": "#F7F4EC",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": []
+ },
+ "p011": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "point_right",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      600,
+      520
+     ],
+     [
+      1090,
+      520
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 0.3,
+    "dur": 0.5
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1090,
+      470
+     ],
+     [
+      1090,
+      570
+     ],
+     [
+      1190,
+      520
+     ],
+     [
+      1090,
+      470
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 8.02,
+    "dur": 0.5
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1200,
+      470
+     ],
+     [
+      1200,
+      570
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 8.02,
+    "dur": 0.5
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1200,
+      520
+     ],
+     [
+      1700,
+      520
+     ],
+     [
+      1700,
+      740
+     ],
+     [
+      600,
+      740
+     ],
+     [
+      600,
+      520
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 0.3,
+    "dur": 0.5
+   },
+   {
+    "type": "orbit",
+    "points": [
+     [
+      600,
+      520
+     ],
+     [
+      1700,
+      520
+     ],
+     [
+      1700,
+      740
+     ],
+     [
+      600,
+      740
+     ]
+    ],
+    "n": 6,
+    "r": 13,
+    "osc": true,
+    "rate": 1.1,
+    "at": 0.6,
+    "until": 11.67
+   },
+   {
+    "type": "orbit",
+    "points": [
+     [
+      600,
+      520
+     ],
+     [
+      1700,
+      520
+     ],
+     [
+      1700,
+      740
+     ],
+     [
+      600,
+      740
+     ]
+    ],
+    "n": 7,
+    "r": 13,
+    "speed": 300,
+    "at": 11.67,
+    "dur": 0.01
+   },
+   {
+    "type": "label",
+    "text": "one-way gate",
+    "x": 1145,
+    "y": 400,
+    "size": 42,
+    "at": 9.48,
+    "color": "ink",
+    "to": [
+     1145,
+     460
+    ]
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p012": {
+  "elements": [
+   {
+    "preset": "dusk_map",
+    "type": "scene_bg"
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      330,
+      280
+     ],
+     [
+      1330,
+      280
+     ],
+     [
+      1330,
+      760
+     ],
+     [
+      330,
+      760
+     ],
+     [
+      330,
+      280
+     ]
+    ],
+    "color": "#9AA7C6",
+    "width": 40,
+    "at": 0,
+    "dur": 0.5
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      330,
+      280
+     ],
+     [
+      1330,
+      280
+     ],
+     [
+      1330,
+      760
+     ],
+     [
+      330,
+      760
+     ],
+     [
+      330,
+      280
+     ]
+    ],
+    "color": "#F7F4EC",
+    "width": 4,
+    "at": 0,
+    "dur": 0.5
+   },
+   {
+    "type": "prop",
+    "kind": "house",
+    "at": 0,
+    "x": 830,
+    "y": 700,
+    "until": 11.99,
+    "w": 300
+   },
+   {
+    "type": "prop",
+    "kind": "house",
+    "at": 11.99,
+    "x": 830,
+    "y": 700,
+    "w": 300,
+    "lit": true,
+    "dur": 0.3
+   },
+   {
+    "type": "orbit",
+    "points": [
+     [
+      330,
+      280
+     ],
+     [
+      1330,
+      280
+     ],
+     [
+      1330,
+      760
+     ],
+     [
+      330,
+      760
+     ]
+    ],
+    "n": 6,
+    "r": 30,
+    "speed": 360,
+    "fig": true,
+    "at": 0
+   },
+   {
+    "type": "bar",
+    "xy": [
+     1440,
+     330,
+     1530,
+     640
+    ],
+    "f0": 0.0,
+    "f1": 1.0,
+    "at": 4.23,
+    "dur": 6.35
+   },
+   {
+    "type": "label",
+    "text": "capacitor",
+    "x": 1485,
+    "y": 700,
+    "size": 42,
+    "at": 2.82,
+    "color": "#F7F4EC"
+   },
+   {
+    "type": "stickman",
+    "x": 1740,
+    "y": 860,
+    "h": 320,
+    "pose": "surprised",
+    "props": [
+     "cap"
+    ],
+    "at": 11.99,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "dur": 0.01
+   },
+   {
+    "type": "stickman",
+    "x": 1740,
+    "y": 860,
+    "h": 320,
+    "pose": "think",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "until": 11.99
+   },
+   {
+    "x": 925,
+    "y": 372,
+    "r": 50,
+    "at": 12.69,
+    "dur": 1.6,
+    "type": "smoke"
+   },
+   {
+    "text": "Zap.",
+    "x": 1620,
+    "y": 215,
+    "size": 130,
+    "at": 12.69,
+    "until": 15.89,
+    "dur": 0.3,
+    "type": "caption_word"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#2E3850",
+    "color": "#F7F4EC",
+    "outline": "#F7F4EC",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "chargeup",
+    "at": 6.35,
+    "gain": -2
+   },
+   {
+    "cue": "ding",
+    "at": 11.99
+   }
+  ]
+ },
+ "p013": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "point_right",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "image",
+    "path": "work/images/charger-coil.png",
+    "x": 1120,
+    "y": 440,
+    "w": 640,
+    "tone": "natural",
+    "caption": "Same trick: a coil in a charger",
+    "at": 1.05,
+    "dur": 0.8
+   },
+   {
+    "type": "prop",
+    "kind": "phone",
+    "at": 5.59,
+    "x": 1690,
+    "y": 330,
+    "w": 130,
+    "move": {
+     "to": [
+      1690,
+      470
+     ],
+     "at": 6.09,
+     "dur": 1.0,
+     "ease": "out"
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p014": {
+  "elements": [
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 1300,
+    "y": 780,
+    "w": 250
+   },
+   {
+    "x": 1300,
+    "y": 545,
+    "r": 300,
+    "color": "muted",
+    "width": 5,
+    "at": 4.06,
+    "dur": 0.8,
+    "type": "circle"
+   },
+   {
+    "type": "stickman",
+    "x": 460,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "until": 10.709999999999999
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 0,
+    "x": 619.383886959191,
+    "y": 604.3502368416168,
+    "until": 10.709999999999999,
+    "w": 130,
+    "loop": true,
+    "dur": 0.5
+   },
+   {
+    "type": "prop",
+    "kind": "lamp",
+    "at": 0,
+    "x": 619.383886959191,
+    "y": 496.35023684161683,
+    "until": 10.709999999999999,
+    "r": 26,
+    "on": false,
+    "dur": 0.5
+   },
+   {
+    "type": "stickman",
+    "x": 460,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 10.69,
+    "shadow": false,
+    "dur": 0.01,
+    "until": 13.11,
+    "move": {
+     "to": [
+      840,
+      860
+     ],
+     "at": 10.7,
+     "dur": 2.4,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 10.69,
+    "x": 619.383886959191,
+    "y": 604.3502368416168,
+    "until": 13.11,
+    "w": 130,
+    "loop": true,
+    "dur": 0.01,
+    "move": {
+     "to": [
+      999.3838869591909,
+      604.3502368416168
+     ],
+     "at": 10.7,
+     "dur": 2.4,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "lamp",
+    "at": 10.69,
+    "x": 619.383886959191,
+    "y": 496.35023684161683,
+    "until": 13.11,
+    "r": 26,
+    "on": false,
+    "dur": 0.01,
+    "move": {
+     "to": [
+      999.3838869591909,
+      496.35023684161683
+     ],
+     "at": 10.7,
+     "dur": 2.4,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "stickman",
+    "x": 840,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 13.09,
+    "shadow": false,
+    "dur": 0.01,
+    "until": 14.03
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 13.09,
+    "x": 999.383886959191,
+    "y": 604.3502368416168,
+    "until": 14.03,
+    "w": 130,
+    "loop": true,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "lamp",
+    "at": 13.09,
+    "x": 999.383886959191,
+    "y": 496.35023684161683,
+    "until": 14.03,
+    "r": 26,
+    "on": true,
+    "dur": 0.01
+   },
+   {
+    "type": "stickman",
+    "x": 840,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 14.01,
+    "shadow": false,
+    "dur": 0.01,
+    "until": 16.43,
+    "move": {
+     "to": [
+      460,
+      860
+     ],
+     "at": 14.02,
+     "dur": 2.4,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 14.01,
+    "x": 999.383886959191,
+    "y": 604.3502368416168,
+    "until": 16.43,
+    "w": 130,
+    "loop": true,
+    "dur": 0.01,
+    "move": {
+     "to": [
+      619.3838869591909,
+      604.3502368416168
+     ],
+     "at": 14.02,
+     "dur": 2.4,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "lamp",
+    "at": 14.01,
+    "x": 999.383886959191,
+    "y": 496.35023684161683,
+    "until": 16.43,
+    "r": 26,
+    "on": false,
+    "dur": 0.01,
+    "move": {
+     "to": [
+      619.3838869591909,
+      496.35023684161683
+     ],
+     "at": 14.02,
+     "dur": 2.4,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "stickman",
+    "x": 460,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 16.41,
+    "shadow": false,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 16.41,
+    "x": 619.383886959191,
+    "y": 604.3502368416168,
+    "w": 130,
+    "loop": true,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "lamp",
+    "at": 16.41,
+    "x": 619.383886959191,
+    "y": 496.35023684161683,
+    "r": 26,
+    "on": false,
+    "dur": 0.01
+   },
+   {
+    "type": "bar",
+    "xy": [
+     1720,
+     300,
+     1780,
+     640
+    ],
+    "f0": 1.0,
+    "f1": 0.1,
+    "at": 4.06,
+    "dur": 9.0
+   },
+   {
+    "type": "label",
+    "text": "field strength",
+    "x": 1750,
+    "y": 700,
+    "size": 34,
+    "at": 4.06,
+    "color": "ink"
+   },
+   {
+    "type": "label",
+    "text": "about 4 cm",
+    "x": 840,
+    "y": 330,
+    "size": 44,
+    "at": 7.0,
+    "color": "ink",
+    "to": [
+     1005,
+     470
+    ]
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "bzzt",
+    "at": 14.81,
+    "gain": -2
+   }
+  ]
+ },
+ "p015": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 520,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "mood": "meh"
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 0.4,
+    "x": 749.383886959191,
+    "y": 598.3502368416168,
+    "w": 250,
+    "face": true
+   },
+   {
+    "type": "prop",
+    "kind": "bubble",
+    "at": 5.75,
+    "x": 1000,
+    "y": 330,
+    "text": "...",
+    "size": 64,
+    "tail": [
+     759.383886959191,
+     528.3502368416168
+    ]
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 7.44,
+    "x": 1560,
+    "y": 760,
+    "w": 230
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 8.11,
+    "x": 1560,
+    "y": 400,
+    "w": 130,
+    "mood": "smile"
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      919.383886959191,
+      598.3502368416168
+     ],
+     [
+      1200,
+      560
+     ],
+     [
+      1420,
+      440
+     ]
+    ],
+    "color": "accent",
+    "width": 6,
+    "at": 9.13,
+    "dur": 1.4
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p016": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 250,
+    "y": 860,
+    "h": 320,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "coil",
+    "at": 0.3,
+    "x": 640,
+    "y": 450,
+    "r": 130,
+    "squash": 0.8
+   },
+   {
+    "type": "prop",
+    "kind": "coil",
+    "at": 0.3,
+    "x": 1340,
+    "y": 450,
+    "r": 130,
+    "squash": 0.8
+   },
+   {
+    "type": "label",
+    "text": "terminal",
+    "x": 640,
+    "y": 270,
+    "size": 40,
+    "at": 0.6,
+    "color": "ink"
+   },
+   {
+    "type": "label",
+    "text": "card",
+    "x": 1340,
+    "y": 270,
+    "size": 40,
+    "at": 0.6,
+    "color": "ink"
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1220,
+      640
+     ],
+     [
+      1300,
+      640
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 2.91,
+    "dur": 0.5
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1380,
+      640
+     ],
+     [
+      1460,
+      640
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 2.91,
+    "dur": 0.5
+   },
+   {
+    "type": "label",
+    "text": "load",
+    "x": 1340,
+    "y": 770,
+    "size": 44,
+    "at": 12.37,
+    "color": "ink"
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1370,
+      590
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 2.91,
+    "dur": 0.5,
+    "until": 3.64
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.85,
+    "f1": 0.85,
+    "at": 0,
+    "dur": 0.5,
+    "until": 3.64
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 0,
+    "x": 990,
+    "y": 450,
+    "until": 3.64,
+    "w": 130,
+    "dur": 0.5
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1370,
+      590
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 4.84,
+    "dur": 0.5,
+    "until": 6.04
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.85,
+    "f1": 0.85,
+    "at": 4.84,
+    "dur": 0.01,
+    "until": 6.04
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 4.84,
+    "x": 990,
+    "y": 450,
+    "until": 6.04,
+    "w": 130,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1370,
+      590
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 7.24,
+    "dur": 0.5,
+    "until": 8.44
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.85,
+    "f1": 0.85,
+    "at": 7.24,
+    "dur": 0.01,
+    "until": 8.44
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 7.24,
+    "x": 990,
+    "y": 450,
+    "until": 8.44,
+    "w": 130,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1370,
+      590
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 9.64,
+    "dur": 0.5,
+    "until": 10.84
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.85,
+    "f1": 0.85,
+    "at": 9.64,
+    "dur": 0.01,
+    "until": 10.84
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 9.64,
+    "x": 990,
+    "y": 450,
+    "until": 10.84,
+    "w": 130,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1370,
+      590
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 12.04,
+    "dur": 0.5,
+    "until": 13.24
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.85,
+    "f1": 0.85,
+    "at": 12.04,
+    "dur": 0.01,
+    "until": 13.24
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 12.04,
+    "x": 990,
+    "y": 450,
+    "until": 13.24,
+    "w": 130,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1370,
+      590
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 14.44,
+    "dur": 0.5,
+    "until": 15.64
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.85,
+    "f1": 0.85,
+    "at": 14.44,
+    "dur": 0.01,
+    "until": 15.64
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 14.44,
+    "x": 990,
+    "y": 450,
+    "until": 15.64,
+    "w": 130,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1370,
+      590
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 16.84,
+    "dur": 0.5,
+    "until": 18.04
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.85,
+    "f1": 0.85,
+    "at": 16.84,
+    "dur": 0.01,
+    "until": 18.04
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 16.84,
+    "x": 990,
+    "y": 450,
+    "until": 18.04,
+    "w": 130,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1370,
+      590
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 19.24,
+    "dur": 0.5
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.85,
+    "f1": 0.85,
+    "at": 19.24,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 19.24,
+    "x": 990,
+    "y": 450,
+    "w": 130,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1380,
+      640
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 3.64,
+    "dur": 0.01,
+    "until": 4.84
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.78,
+    "f1": 0.78,
+    "at": 3.64,
+    "until": 4.84,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 3.64,
+    "x": 990,
+    "y": 450,
+    "until": 4.84,
+    "w": 130,
+    "squeeze": 0.55,
+    "mood": "surprised",
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1380,
+      640
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 6.04,
+    "dur": 0.01,
+    "until": 7.24
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.78,
+    "f1": 0.78,
+    "at": 6.04,
+    "until": 7.24,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 6.04,
+    "x": 990,
+    "y": 450,
+    "until": 7.24,
+    "w": 130,
+    "squeeze": 0.55,
+    "mood": "surprised",
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1380,
+      640
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 8.44,
+    "dur": 0.01,
+    "until": 9.64
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.78,
+    "f1": 0.78,
+    "at": 8.44,
+    "until": 9.64,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 8.44,
+    "x": 990,
+    "y": 450,
+    "until": 9.64,
+    "w": 130,
+    "squeeze": 0.55,
+    "mood": "surprised",
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1380,
+      640
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 10.84,
+    "dur": 0.01,
+    "until": 12.04
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.78,
+    "f1": 0.78,
+    "at": 10.84,
+    "until": 12.04,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 10.84,
+    "x": 990,
+    "y": 450,
+    "until": 12.04,
+    "w": 130,
+    "squeeze": 0.55,
+    "mood": "surprised",
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1380,
+      640
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 13.24,
+    "dur": 0.01,
+    "until": 14.44
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.78,
+    "f1": 0.78,
+    "at": 13.24,
+    "until": 14.44,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 13.24,
+    "x": 990,
+    "y": 450,
+    "until": 14.44,
+    "w": 130,
+    "squeeze": 0.55,
+    "mood": "surprised",
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1380,
+      640
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 15.64,
+    "dur": 0.01,
+    "until": 16.84
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.78,
+    "f1": 0.78,
+    "at": 15.64,
+    "until": 16.84,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 15.64,
+    "x": 990,
+    "y": 450,
+    "until": 16.84,
+    "w": 130,
+    "squeeze": 0.55,
+    "mood": "surprised",
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1300,
+      640
+     ],
+     [
+      1380,
+      640
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 18.04,
+    "dur": 0.01,
+    "until": 19.24
+   },
+   {
+    "type": "bar",
+    "xy": [
+     570,
+     600,
+     630,
+     800
+    ],
+    "f0": 0.78,
+    "f1": 0.78,
+    "at": 18.04,
+    "until": 19.24,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 18.04,
+    "x": 990,
+    "y": 450,
+    "until": 19.24,
+    "w": 130,
+    "squeeze": 0.55,
+    "mood": "surprised",
+    "dur": 0.01
+   },
+   {
+    "type": "label",
+    "text": "reader strength",
+    "x": 600,
+    "y": 850,
+    "size": 34,
+    "at": 8.0,
+    "color": "ink"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "warble",
+    "at": 3.64
+   }
+  ]
+ },
+ "p017": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 780,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "until": 9.18
+   },
+   {
+    "type": "stickman",
+    "x": 780,
+    "y": 860,
+    "h": 360,
+    "pose": "smug",
+    "props": [
+     "cap"
+    ],
+    "at": 9.18,
+    "shadow": false,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "swing",
+    "at": 0.3,
+    "x": 1330,
+    "y": 300,
+    "len": 330,
+    "amp": 22
+   },
+   {
+    "type": "label",
+    "text": "terminal",
+    "x": 780,
+    "y": 440,
+    "size": 44,
+    "at": 10.41,
+    "color": "ink"
+   },
+   {
+    "type": "label",
+    "text": "card",
+    "x": 1330,
+    "y": 220,
+    "size": 44,
+    "at": 11.94,
+    "color": "ink"
+   },
+   {
+    "from": [
+     1180,
+     560
+    ],
+    "to": [
+     1070,
+     560
+    ],
+    "color": "accent",
+    "width": 9,
+    "head": 26,
+    "at": 6.43,
+    "until": 10.41,
+    "type": "arrow"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "sproing",
+    "at": 6.43,
+    "gain": -2
+   }
+  ]
+ },
+ "p018": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "point_right",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 330,
+    "y": 440,
+    "w": 190
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 0.3,
+    "x": 1560,
+    "y": 300,
+    "w": 230,
+    "loop": true
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      700,
+      700
+     ],
+     [
+      800,
+      700
+     ],
+     [
+      800,
+      620
+     ],
+     [
+      900,
+      620
+     ],
+     [
+      900,
+      700
+     ],
+     [
+      1000,
+      700
+     ],
+     [
+      1000,
+      700
+     ],
+     [
+      1100,
+      700
+     ],
+     [
+      1100,
+      620
+     ],
+     [
+      1200,
+      620
+     ],
+     [
+      1200,
+      620
+     ],
+     [
+      1300,
+      620
+     ],
+     [
+      1300,
+      700
+     ],
+     [
+      1400,
+      700
+     ],
+     [
+      1400,
+      620
+     ],
+     [
+      1500,
+      620
+     ]
+    ],
+    "color": "accent",
+    "width": 9,
+    "at": 0.38,
+    "dur": 5.5
+   },
+   {
+    "type": "prop",
+    "kind": "bubble",
+    "at": 8.25,
+    "x": 960,
+    "y": 230,
+    "text": "which payment app are you?",
+    "size": 40,
+    "tail": [
+     1450,
+     290
+    ]
+   },
+   {
+    "type": "label",
+    "text": "tug = dip",
+    "x": 1100,
+    "y": 790,
+    "size": 40,
+    "at": 4.5,
+    "color": "ink"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p019": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "think",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 1000,
+    "y": 760,
+    "w": 300
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 9.86,
+    "x": 1000,
+    "y": 760,
+    "w": 300,
+    "glow": true,
+    "dur": 0.4
+   },
+   {
+    "type": "label",
+    "text": "powers",
+    "x": 1500,
+    "y": 380,
+    "size": 48,
+    "at": 2.04,
+    "color": "ink",
+    "to": [
+     1170,
+     520
+    ]
+   },
+   {
+    "type": "label",
+    "text": "asks",
+    "x": 1500,
+    "y": 500,
+    "size": 48,
+    "at": 2.72,
+    "color": "ink",
+    "to": [
+     1170,
+     560
+    ]
+   },
+   {
+    "type": "label",
+    "text": "listens",
+    "x": 1500,
+    "y": 620,
+    "size": 48,
+    "at": 3.74,
+    "color": "ink",
+    "to": [
+     1170,
+     600
+    ]
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p020": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "until": 10.81
+   },
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "surprised",
+    "props": [
+     "cap"
+    ],
+    "at": 10.81,
+    "shadow": false,
+    "dur": 0.01,
+    "big_eyes": true
+   },
+   {
+    "type": "stickman",
+    "x": 1500,
+    "y": 760,
+    "h": 240,
+    "pose": "reach",
+    "flip": true,
+    "props": [
+     "hoodie",
+     "mask"
+    ],
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "at": 4.88
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1390,
+      640
+     ],
+     [
+      1100,
+      700
+     ],
+     [
+      700,
+      700
+     ]
+    ],
+    "color": "muted",
+    "width": 5,
+    "at": 7.67,
+    "dur": 1.5
+   },
+   {
+    "type": "text",
+    "text": "?",
+    "x": 1000,
+    "y": 470,
+    "size": 300,
+    "at": 5.58,
+    "color": "ink"
+   },
+   {
+    "from": [
+     850,
+     330
+    ],
+    "to": [
+     1150,
+     600
+    ],
+    "color": "accent",
+    "width": 16,
+    "head": 1,
+    "at": 11.51,
+    "dur": 0.3,
+    "type": "arrow"
+   },
+   {
+    "type": "text",
+    "text": "no secret number",
+    "x": 1000,
+    "y": 190,
+    "size": 72,
+    "at": 12.21,
+    "color": "accent",
+    "dur": 0.3
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "scratch",
+    "at": 10.81
+   }
+  ]
+ },
+ "p021": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 210,
+    "y": 860,
+    "h": 300,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 560,
+    "y": 720,
+    "w": 170
+   },
+   {
+    "type": "prop",
+    "kind": "bubble",
+    "at": 1.79,
+    "x": 560,
+    "y": 220,
+    "text": "amount + random number",
+    "size": 36,
+    "tail": [
+     620,
+     400
+    ]
+   },
+   {
+    "from": [
+     680,
+     600
+    ],
+    "to": [
+     820,
+     600
+    ],
+    "color": "ink",
+    "width": 8,
+    "at": 3.22,
+    "type": "arrow"
+   },
+   {
+    "xy": [
+     830,
+     300,
+     1430,
+     730
+    ],
+    "color": "ink",
+    "width": 8,
+    "at": 5.0,
+    "dur": 1.0,
+    "type": "box"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "at": 7.86,
+    "xy": [
+     870,
+     340,
+     1090,
+     400
+    ],
+    "text": "counter +1",
+    "size": 34
+   },
+   {
+    "type": "prop",
+    "kind": "keybox",
+    "at": 11.43,
+    "x": 960,
+    "y": 600,
+    "w": 130
+   },
+   {
+    "type": "circle",
+    "x": 1260,
+    "y": 470,
+    "r": 80,
+    "color": "accent",
+    "width": 8,
+    "label": "mix",
+    "size": 40,
+    "at": 6.43
+   },
+   {
+    "from": [
+     1340,
+     470
+    ],
+    "to": [
+     1500,
+     440
+    ],
+    "color": "accent",
+    "width": 8,
+    "at": 14.29,
+    "type": "arrow"
+   },
+   {
+    "type": "prop",
+    "kind": "bubble",
+    "at": 14.65,
+    "x": 1640,
+    "y": 400,
+    "text": "one-time\ncode",
+    "size": 38,
+    "fill": "#FFF1E3"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "lockclick",
+    "at": 12.86
+   }
+  ]
+ },
+ "p022": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "bank",
+    "at": 0.3,
+    "x": 1680,
+    "y": 720,
+    "w": 300
+   },
+   {
+    "type": "prop",
+    "kind": "keybox",
+    "at": 4.03,
+    "x": 1680,
+    "y": 810,
+    "w": 90
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "at": 1.34,
+    "xy": [
+     720,
+     430,
+     880,
+     490
+    ],
+    "text": "7F3K",
+    "size": 40,
+    "move": {
+     "to": [
+      780,
+      430
+     ],
+     "at": 7.39,
+     "dur": 0.8,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "at": 2.69,
+    "xy": [
+     1330,
+     430,
+     1490,
+     490
+    ],
+    "text": "7F3K",
+    "size": 40,
+    "move": {
+     "to": [
+      1070,
+      430
+     ],
+     "at": 7.39,
+     "dur": 0.8,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "tick",
+    "at": 8.4,
+    "x": 1005,
+    "y": 460,
+    "r": 40
+   },
+   {
+    "type": "label",
+    "text": "match",
+    "x": 1005,
+    "y": 580,
+    "size": 46,
+    "at": 8.4,
+    "color": "ink"
+   },
+   {
+    "type": "label",
+    "text": "same key",
+    "x": 1180,
+    "y": 800,
+    "size": 40,
+    "at": 4.03,
+    "color": "ink"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "ding",
+    "at": 8.4
+   }
+  ]
+ },
+ "p023": {
+  "elements": [
+   {
+    "preset": "night",
+    "type": "scene_bg"
+   },
+   {
+    "type": "stickman",
+    "x": 500,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "until": 13.5
+   },
+   {
+    "type": "stickman",
+    "x": 500,
+    "y": 860,
+    "h": 360,
+    "pose": "shrug",
+    "props": [
+     "cap"
+    ],
+    "at": 13.5,
+    "shadow": true,
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "dur": 0.01,
+    "mood": "smug"
+   },
+   {
+    "type": "stickman",
+    "x": 780,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "hoodie",
+     "mask"
+    ],
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "shadow": true,
+    "at": 0.3,
+    "dur": 0.01,
+    "until": 4.5,
+    "flip": true
+   },
+   {
+    "type": "prop",
+    "kind": "phone",
+    "at": 0.3,
+    "x": 618.616113040809,
+    "y": 598.3502368416168,
+    "until": 4.5,
+    "w": 70,
+    "screen_fill": "#FFE2C2"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "at": 2.25,
+    "until": 4.5,
+    "xy": [
+     500,
+     560,
+     640,
+     610
+    ],
+    "text": "7F3K",
+    "size": 34,
+    "allow_overlap": true,
+    "move": {
+     "to": [
+      590,
+      520
+     ],
+     "at": 2.25,
+     "dur": 0.8,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "stickman",
+    "x": 780,
+    "y": 860,
+    "h": 360,
+    "pose": "walk",
+    "props": [
+     "hoodie",
+     "mask"
+    ],
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "shadow": true,
+    "at": 4.5,
+    "dur": 0.01,
+    "until": 7.5,
+    "move": {
+     "to": [
+      1400,
+      860
+     ],
+     "at": 4.5,
+     "dur": 3.0,
+     "ease": "inout"
+    }
+   },
+   {
+    "type": "stickman",
+    "x": 1400,
+    "y": 860,
+    "h": 360,
+    "pose": "tap",
+    "props": [
+     "hoodie",
+     "mask"
+    ],
+    "head_fill": "#F1E6CF",
+    "big_eyes": true,
+    "shadow": true,
+    "at": 7.5,
+    "dur": 0.01,
+    "until": 12.0
+   },
+   {
+    "type": "prop",
+    "kind": "phone",
+    "at": 7.5,
+    "x": 1557.38222739013,
+    "y": 620.7518923870152,
+    "until": 12.0,
+    "w": 70,
+    "screen_fill": "#FFE2C2",
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 1660,
+    "y": 700,
+    "until": 6.75,
+    "w": 200
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 6.75,
+    "x": 1660,
+    "y": 700,
+    "w": 200,
+    "screen": "no",
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "cross",
+    "at": 6.85,
+    "x": 1660,
+    "y": 440,
+    "r": 38
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "at": 6.95,
+    "xy": [
+     1580,
+     270,
+     1740,
+     330
+    ],
+    "text": "7F3K",
+    "size": 40,
+    "fill": "#FFF1E3"
+   },
+   {
+    "type": "prop",
+    "kind": "stamp",
+    "at": 7.69,
+    "x": 1660,
+    "y": 300,
+    "text": "USED",
+    "size": 64,
+    "dur": 0.35,
+    "allow_overlap": true
+   },
+   {
+    "x": 1400,
+    "y": 620,
+    "r": 80,
+    "at": 12.0,
+    "dur": 1.8,
+    "type": "smoke"
+   },
+   {
+    "text": "Denied.",
+    "x": 1160,
+    "y": 300,
+    "size": 120,
+    "at": 6.85,
+    "until": 9.95,
+    "dur": 0.3,
+    "type": "caption_word"
+   },
+   {
+    "text": "THE ONE-TIME CODE",
+    "highlight": "CODE",
+    "x": 960,
+    "y": 190,
+    "size": 80,
+    "at": 0.6,
+    "until": 3.6,
+    "dur": 0.3,
+    "dark": true,
+    "type": "title_card"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#232A3C",
+    "color": "#F7F4EC",
+    "outline": "#F7F4EC",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "stamp",
+    "at": 7.69
+   },
+   {
+    "cue": "bzzt",
+    "at": 6.75,
+    "gain": -3
+   }
+  ]
+ },
+ "p024": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 340,
+    "pose": "shrug",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "mood": "meh"
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 4.52,
+    "x": 800,
+    "y": 600,
+    "w": 190
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 5.27,
+    "x": 1600,
+    "y": 600,
+    "w": 190
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      910,
+      430
+     ],
+     [
+      1490,
+      430
+     ]
+    ],
+    "color": "muted",
+    "width": 6,
+    "at": 8.67,
+    "dur": 1.5
+   },
+   {
+    "type": "circle",
+    "x": 1200,
+    "y": 430,
+    "r": 36,
+    "color": "ink",
+    "width": 6,
+    "fill": "#F7F4EC",
+    "at": 10.55
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1200,
+      430
+     ],
+     [
+      1200,
+      408
+     ]
+    ],
+    "color": "ink",
+    "width": 5,
+    "at": 10.55,
+    "dur": 0.5
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1200,
+      430
+     ],
+     [
+      1216,
+      440
+     ]
+    ],
+    "color": "ink",
+    "width": 5,
+    "at": 10.55,
+    "dur": 0.5
+   },
+   {
+    "type": "label",
+    "text": "relay attack",
+    "x": 1200,
+    "y": 330,
+    "size": 46,
+    "at": 8.29,
+    "color": "ink"
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 15.82,
+    "x": 1200,
+    "y": 570,
+    "w": 120,
+    "loop": true
+   },
+   {
+    "type": "prop",
+    "kind": "stamp",
+    "at": 17.71,
+    "x": 1200,
+    "y": 780,
+    "text": "copy it later: no",
+    "size": 52,
+    "angle": -6,
+    "dur": 0.35
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p025": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 1650,
+    "y": 860,
+    "h": 340,
+    "pose": "cheer",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "chip",
+    "at": 0.3,
+    "x": 960,
+    "y": 450,
+    "until": 8.13,
+    "w": 330,
+    "awake": false
+   },
+   {
+    "type": "prop",
+    "kind": "chip",
+    "at": 8.13,
+    "x": 960,
+    "y": 450,
+    "w": 330,
+    "face": true,
+    "awake": true,
+    "dur": 0.3
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 7.39,
+    "x": 300,
+    "y": 480,
+    "w": 130,
+    "move": {
+     "to": [
+      660,
+      430
+     ],
+     "at": 8.13,
+     "dur": 1.6,
+     "ease": "inout",
+     "smooth": true
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": []
+ },
+ "p026": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 1690,
+    "y": 780,
+    "h": 300,
+    "pose": "stand",
+    "props": [
+     "apron"
+    ],
+    "at": 0.3,
+    "mood": "smile"
+   },
+   {
+    "type": "prop",
+    "kind": "desk",
+    "at": 0.3,
+    "x": 1470,
+    "y": 860,
+    "w": 560
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 1300,
+    "y": 672,
+    "until": 2.09,
+    "w": 170
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 2.09,
+    "x": 1300,
+    "y": 672,
+    "until": 4.74,
+    "w": 170,
+    "screen": "ok",
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 4.74,
+    "x": 1300,
+    "y": 672,
+    "until": 9.48,
+    "w": 170,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "coffee",
+    "at": 0.8,
+    "x": 1450,
+    "y": 668,
+    "until": 4.74,
+    "w": 90
+   },
+   {
+    "type": "stickman",
+    "x": 1010,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "until": 6.09
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 0,
+    "x": 1167.3838869591912,
+    "y": 604.3502368416168,
+    "until": 4.74,
+    "w": 120,
+    "loop": true
+   },
+   {
+    "type": "prop",
+    "kind": "tick",
+    "at": 2.19,
+    "x": 1300,
+    "y": 440,
+    "until": 4.74,
+    "r": 34
+   },
+   {
+    "type": "prop",
+    "kind": "pile",
+    "at": 4.74,
+    "x": 1500,
+    "y": 380,
+    "w": 230,
+    "move": {
+     "to": [
+      1500,
+      668
+     ],
+     "at": 4.74,
+     "dur": 0.5,
+     "ease": "out"
+    }
+   },
+   {
+    "type": "stickman",
+    "x": 1010,
+    "y": 860,
+    "h": 360,
+    "pose": "surprised",
+    "props": [
+     "cap"
+    ],
+    "at": 6.09,
+    "shadow": false,
+    "dur": 0.01,
+    "until": 23.69
+   },
+   {
+    "type": "stickman",
+    "x": 1010,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 23.69,
+    "shadow": false,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 9.48,
+    "x": 1300,
+    "y": 672,
+    "until": 20.98,
+    "w": 170,
+    "screen": "pin",
+    "dots": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 20.98,
+    "x": 1300,
+    "y": 672,
+    "until": 21.66,
+    "w": 170,
+    "screen": "pin",
+    "dots": 1,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 21.66,
+    "x": 1300,
+    "y": 672,
+    "until": 22.33,
+    "w": 170,
+    "screen": "pin",
+    "dots": 2,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 22.33,
+    "x": 1300,
+    "y": 672,
+    "until": 23.01,
+    "w": 170,
+    "screen": "pin",
+    "dots": 3,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 23.01,
+    "x": 1300,
+    "y": 672,
+    "until": 23.69,
+    "w": 170,
+    "screen": "pin",
+    "dots": 4,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 23.69,
+    "x": 1300,
+    "y": 672,
+    "w": 170,
+    "screen": "ok",
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "tick",
+    "at": 23.790000000000003,
+    "x": 1300,
+    "y": 440,
+    "r": 34
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "beep",
+    "at": 2.09,
+    "gain": -2
+   }
+  ]
+ },
+ "p027": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 640,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "until": 9.89
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 0,
+    "x": 797.383886959191,
+    "y": 604.3502368416168,
+    "until": 9.89,
+    "w": 130,
+    "loop": true
+   },
+   {
+    "x": 797.383886959191,
+    "y": 604.3502368416168,
+    "r": 210,
+    "color": "accent",
+    "width": 6,
+    "at": 3.95,
+    "until": 9.89,
+    "type": "circle"
+   },
+   {
+    "type": "label",
+    "text": "about 4 cm",
+    "x": 797.383886959191,
+    "y": 330,
+    "size": 46,
+    "at": 4.28,
+    "color": "ink",
+    "until": 9.89
+   },
+   {
+    "type": "stickman",
+    "x": 1500,
+    "y": 860,
+    "h": 340,
+    "pose": "shrug",
+    "mood": "meh",
+    "at": 5.93,
+    "until": 9.89
+   },
+   {
+    "type": "stickman",
+    "x": 640,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 9.89,
+    "shadow": false,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 9.89,
+    "x": 1250,
+    "y": 520,
+    "w": 360,
+    "loop": true
+   },
+   {
+    "type": "prop",
+    "kind": "stamp",
+    "at": 12.85,
+    "x": 1250,
+    "y": 540,
+    "text": "BLOCKED",
+    "size": 84,
+    "dur": 0.35,
+    "allow_overlap": true
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "stamp",
+    "at": 12.85
+   }
+  ]
+ },
+ "p028": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "reach",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false,
+    "until": 5.78
+   },
+   {
+    "type": "prop",
+    "kind": "phone",
+    "at": 0,
+    "x": 491.3838869591911,
+    "y": 602.3502368416168,
+    "until": 5.78,
+    "w": 100
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 640,
+    "y": 780,
+    "until": 5.78,
+    "w": 210
+   },
+   {
+    "type": "prop",
+    "kind": "tick",
+    "at": 3.06,
+    "x": 640,
+    "y": 540,
+    "until": 5.78,
+    "r": 34
+   },
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "point_right",
+    "props": [
+     "cap"
+    ],
+    "at": 5.78,
+    "shadow": false,
+    "dur": 0.01
+   },
+   {
+    "type": "prop",
+    "kind": "phone",
+    "at": 5.78,
+    "x": 1150,
+    "y": 470,
+    "w": 270,
+    "text": "5421 8870",
+    "size": 30,
+    "dur": 0.5
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "at": 8.5,
+    "xy": [
+     1030,
+     250,
+     1270,
+     320
+    ],
+    "text": "TOKEN",
+    "size": 44,
+    "fill": "#FF7A1A",
+    "color": "#FFFFFF",
+    "outline": "#222222",
+    "allow_overlap": true,
+    "move": {
+     "to": [
+      1030,
+      440
+     ],
+     "at": 8.84,
+     "dur": 1.0,
+     "ease": "out"
+    }
+   },
+   {
+    "type": "prop",
+    "kind": "chip",
+    "at": 13.26,
+    "x": 1150,
+    "y": 640,
+    "w": 90
+   },
+   {
+    "type": "label",
+    "text": "secure chip",
+    "x": 1560,
+    "y": 640,
+    "size": 42,
+    "at": 13.6,
+    "color": "ink",
+    "to": [
+     1215,
+     640
+    ]
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p029": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 330,
+    "y": 860,
+    "h": 360,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "phone",
+    "at": 0.3,
+    "x": 780,
+    "y": 520,
+    "w": 170
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "at": 1.89,
+    "xy": [
+     700,
+     470,
+     860,
+     520
+    ],
+    "text": "token",
+    "size": 36,
+    "fill": "#FF7A1A",
+    "color": "#FFFFFF",
+    "allow_overlap": true
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 1.13,
+    "x": 1200,
+    "y": 700,
+    "w": 210
+   },
+   {
+    "from": [
+     900,
+     500
+    ],
+    "to": [
+     1090,
+     500
+    ],
+    "color": "accent",
+    "width": 8,
+    "at": 2.27,
+    "type": "arrow"
+   },
+   {
+    "type": "label",
+    "text": "token + one-time code",
+    "x": 1100,
+    "y": 410,
+    "size": 36,
+    "at": 3.02,
+    "color": "ink"
+   },
+   {
+    "type": "prop",
+    "kind": "bank",
+    "at": 5.29,
+    "x": 1660,
+    "y": 760,
+    "w": 300
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "at": 5.67,
+    "xy": [
+     1540,
+     640,
+     1780,
+     700
+    ],
+    "text": "real number",
+    "size": 34,
+    "allow_overlap": true
+   },
+   {
+    "type": "prop",
+    "kind": "keybox",
+    "at": 6.05,
+    "x": 1660,
+    "y": 390,
+    "w": 90
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ]
+ },
+ "p030": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 1790,
+    "y": 860,
+    "h": 260,
+    "pose": "stand",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "xy": [
+     100,
+     250,
+     600,
+     700
+    ],
+    "width": 6,
+    "at": 1.55,
+    "type": "box"
+   },
+   {
+    "type": "prop",
+    "kind": "coil",
+    "at": 1.94,
+    "x": 350,
+    "y": 560,
+    "r": 120,
+    "squash": 0.35
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 3.87,
+    "x": 350,
+    "y": 400,
+    "w": 120,
+    "move": {
+     "to": [
+      350,
+      360
+     ],
+     "at": 4.26,
+     "dur": 0.6,
+     "ease": "out"
+    }
+   },
+   {
+    "type": "text",
+    "text": "one",
+    "x": 350,
+    "y": 770,
+    "size": 56,
+    "at": 1.94,
+    "color": "ink"
+   },
+   {
+    "xy": [
+     640,
+     250,
+     1140,
+     700
+    ],
+    "width": 6,
+    "at": 6.19,
+    "type": "box"
+   },
+   {
+    "type": "prop",
+    "kind": "coil",
+    "at": 6.19,
+    "x": 700,
+    "y": 560,
+    "r": 55,
+    "squash": 0.4
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      930,
+      470
+     ],
+     [
+      1090,
+      470
+     ],
+     [
+      1090,
+      600
+     ],
+     [
+      930,
+      600
+     ],
+     [
+      930,
+      470
+     ]
+    ],
+    "color": "ink",
+    "width": 6,
+    "at": 6.58,
+    "dur": 0.5
+   },
+   {
+    "type": "orbit",
+    "points": [
+     [
+      930,
+      470
+     ],
+     [
+      1090,
+      470
+     ],
+     [
+      1090,
+      600
+     ],
+     [
+      930,
+      600
+     ]
+    ],
+    "n": 4,
+    "r": 13,
+    "speed": 260,
+    "at": 8.13
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 6.19,
+    "x": 760,
+    "y": 400,
+    "w": 110,
+    "move": {
+     "to": [
+      930,
+      400
+     ],
+     "at": 6.58,
+     "dur": 1.6,
+     "ease": "out"
+    }
+   },
+   {
+    "type": "text",
+    "text": "two",
+    "x": 890,
+    "y": 770,
+    "size": 56,
+    "at": 6.58,
+    "color": "ink"
+   },
+   {
+    "xy": [
+     1180,
+     250,
+     1680,
+     700
+    ],
+    "width": 6,
+    "at": 11.62,
+    "type": "box"
+   },
+   {
+    "type": "prop",
+    "kind": "coil",
+    "at": 11.62,
+    "x": 1290,
+    "y": 560,
+    "r": 55,
+    "squash": 0.4
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1440,
+      470
+     ],
+     [
+      1600,
+      470
+     ],
+     [
+      1600,
+      600
+     ],
+     [
+      1440,
+      600
+     ],
+     [
+      1440,
+      470
+     ]
+    ],
+    "color": "ink",
+    "width": 6,
+    "at": 11.62,
+    "dur": 0.5
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 12.0,
+    "x": 1370,
+    "y": 420,
+    "w": 110,
+    "squeeze": 0.55,
+    "mood": "surprised"
+   },
+   {
+    "type": "text",
+    "text": "three",
+    "x": 1430,
+    "y": 770,
+    "size": 56,
+    "at": 12.0,
+    "color": "ink"
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": []
+ },
+ "p031": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 840,
+    "y": 860,
+    "h": 360,
+    "pose": "tap",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "card",
+    "at": 0,
+    "x": 1001.3822273901301,
+    "y": 626.7518923870152,
+    "w": 130,
+    "loop": true
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 0.3,
+    "x": 1130,
+    "y": 700,
+    "until": 3.9,
+    "w": 240
+   },
+   {
+    "type": "prop",
+    "kind": "terminal",
+    "at": 3.9,
+    "x": 1130,
+    "y": 700,
+    "w": 240,
+    "glow": true,
+    "screen": "ok",
+    "dur": 0.4
+   },
+   {
+    "type": "prop",
+    "kind": "zip",
+    "at": 4.55,
+    "x": 1550,
+    "y": 520,
+    "w": 150
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "batteries found: 0",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "ink",
+    "outline": "ink",
+    "at": 0,
+    "allow_overlap": false,
+    "until": 3.9
+   },
+   {
+    "type": "prop",
+    "kind": "tag",
+    "xy": [
+     1440,
+     46,
+     1840,
+     108
+    ],
+    "text": "reader found: 1",
+    "size": 38,
+    "fill": "#FCFAF5",
+    "color": "accent",
+    "outline": "accent",
+    "at": 3.9,
+    "allow_overlap": false
+   }
+  ],
+  "sfx": [
+   {
+    "cue": "tap",
+    "at": 0.4
+   },
+   {
+    "cue": "ding",
+    "at": 3.9
+   }
+  ]
+ },
+ "p032": {
+  "elements": [
+   {
+    "type": "stickman",
+    "x": 450,
+    "y": 860,
+    "h": 380,
+    "pose": "wave",
+    "props": [
+     "cap"
+    ],
+    "at": 0,
+    "shadow": false
+   },
+   {
+    "type": "prop",
+    "kind": "headphones",
+    "at": 4.46,
+    "x": 1250,
+    "y": 360,
+    "w": 300
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1000,
+      520.0
+     ],
+     [
+      1012,
+      546.4964520755943
+     ],
+     [
+      1024,
+      566.4380359026109
+     ],
+     [
+      1036,
+      574.891470063555
+     ],
+     [
+      1048,
+      569.765487885631
+     ],
+     [
+      1060,
+      552.3281888760861
+     ],
+     [
+      1072,
+      526.8933278460368
+     ],
+     [
+      1084,
+      499.7531496023427
+     ],
+     [
+      1096,
+      477.62177164733157
+     ],
+     [
+      1108,
+      465.9742012099221
+     ],
+     [
+      1120,
+      467.6918916037665
+     ],
+     [
+      1132,
+      482.34990917392213
+     ],
+     [
+      1144,
+      506.32205620593294
+     ],
+     [
+      1156,
+      533.677943794067
+     ],
+     [
+      1168,
+      557.6500908260779
+     ],
+     [
+      1180,
+      572.3081083962335
+     ],
+     [
+      1192,
+      574.0257987900778
+     ],
+     [
+      1204,
+      562.3782283526684
+     ],
+     [
+      1216,
+      540.2468503976573
+     ],
+     [
+      1228,
+      513.1066721539634
+     ],
+     [
+      1240,
+      487.671811123914
+     ],
+     [
+      1252,
+      470.23451211436895
+     ],
+     [
+      1264,
+      465.10852993644505
+     ],
+     [
+      1276,
+      473.5619640973892
+     ],
+     [
+      1288,
+      493.5035479244056
+     ],
+     [
+      1300,
+      520.0
+     ],
+     [
+      1312,
+      546.4964520755943
+     ],
+     [
+      1324,
+      566.4380359026109
+     ],
+     [
+      1336,
+      574.891470063555
+     ],
+     [
+      1348,
+      569.765487885631
+     ],
+     [
+      1360,
+      552.3281888760861
+     ],
+     [
+      1372,
+      526.8933278460368
+     ],
+     [
+      1384,
+      499.75314960234266
+     ],
+     [
+      1396,
+      477.62177164733157
+     ],
+     [
+      1408,
+      465.9742012099221
+     ],
+     [
+      1420,
+      467.6918916037665
+     ],
+     [
+      1432,
+      482.34990917392213
+     ],
+     [
+      1444,
+      506.32205620593305
+     ],
+     [
+      1456,
+      533.6779437940669
+     ],
+     [
+      1468,
+      557.6500908260779
+     ],
+     [
+      1480,
+      572.3081083962335
+     ]
+    ],
+    "color": "ink",
+    "width": 7,
+    "at": 5.2,
+    "dur": 0.8
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1000,
+      520.0
+     ],
+     [
+      1012,
+      493.50354792440567
+     ],
+     [
+      1024,
+      473.56196409738914
+     ],
+     [
+      1036,
+      465.10852993644505
+     ],
+     [
+      1048,
+      470.23451211436895
+     ],
+     [
+      1060,
+      487.6718111239139
+     ],
+     [
+      1072,
+      513.1066721539632
+     ],
+     [
+      1084,
+      540.2468503976572
+     ],
+     [
+      1096,
+      562.3782283526684
+     ],
+     [
+      1108,
+      574.0257987900779
+     ],
+     [
+      1120,
+      572.3081083962335
+     ],
+     [
+      1132,
+      557.6500908260779
+     ],
+     [
+      1144,
+      533.677943794067
+     ],
+     [
+      1156,
+      506.322056205933
+     ],
+     [
+      1168,
+      482.34990917392213
+     ],
+     [
+      1180,
+      467.6918916037665
+     ],
+     [
+      1192,
+      465.97420120992217
+     ],
+     [
+      1204,
+      477.62177164733157
+     ],
+     [
+      1216,
+      499.75314960234266
+     ],
+     [
+      1228,
+      526.8933278460366
+     ],
+     [
+      1240,
+      552.328188876086
+     ],
+     [
+      1252,
+      569.765487885631
+     ],
+     [
+      1264,
+      574.891470063555
+     ],
+     [
+      1276,
+      566.4380359026109
+     ],
+     [
+      1288,
+      546.4964520755943
+     ],
+     [
+      1300,
+      520.0
+     ],
+     [
+      1312,
+      493.50354792440567
+     ],
+     [
+      1324,
+      473.56196409738914
+     ],
+     [
+      1336,
+      465.10852993644505
+     ],
+     [
+      1348,
+      470.23451211436895
+     ],
+     [
+      1360,
+      487.6718111239139
+     ],
+     [
+      1372,
+      513.1066721539632
+     ],
+     [
+      1384,
+      540.2468503976573
+     ],
+     [
+      1396,
+      562.3782283526684
+     ],
+     [
+      1408,
+      574.0257987900779
+     ],
+     [
+      1420,
+      572.3081083962335
+     ],
+     [
+      1432,
+      557.6500908260779
+     ],
+     [
+      1444,
+      533.677943794067
+     ],
+     [
+      1456,
+      506.3220562059331
+     ],
+     [
+      1468,
+      482.34990917392213
+     ],
+     [
+      1480,
+      467.6918916037665
+     ]
+    ],
+    "color": "muted",
+    "width": 7,
+    "at": 5.57,
+    "dur": 0.8
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      1000,
+      520
+     ],
+     [
+      1480,
+      520
+     ]
+    ],
+    "color": "accent",
+    "width": 9,
+    "at": 6.13,
+    "dur": 0.6
+   },
+   {
+    "type": "text",
+    "text": "Next time: how can adding sound make things quieter?",
+    "x": 960,
+    "y": 150,
+    "size": 46,
+    "at": 2.23,
+    "color": "ink"
+   }
+  ],
+  "sfx": []
+ }
+}

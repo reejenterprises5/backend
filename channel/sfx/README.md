@@ -28,6 +28,10 @@ next to that range, and their K-weighted loudness after that scaling is within t
 | thud | 0.35 s | -12.9 dB | dull low knock + tiny clatter | a phone/object landing on a hard floor |
 | fwump | 0.40 s | -11.6 dB | soft, muffled, no click | landing on a pillow, couch, cushion |
 | stamp | 0.25 s | -12.6 dB | rubber-stamp thunk | a stamped label ("NOT UP", "INERTIA") slamming in |
+| beep | 0.28 s | n/a | two quick 2.7 kHz tones | payment terminal approves (Ep8; NEW, owner to listen) |
+| chargeup | 0.80 s | n/a | rising whine 300 -> 1800 Hz with flutter | a capacitor filling (Ep8; NEW) |
+| warble | 0.50 s | n/a | fast 16 Hz pitch flutter 600-900 Hz | load modulation (Ep8; NEW) |
+| lockclick | 0.23 s | n/a | two tiny metal clacks | a key box shutting (Ep8; NEW) |
 
 `wind` and `hum` are long: start them a little before the action (`at`), and use `gain` -3 if they
 sit under a lot of speech. `preview-all.wav` plays every effect in the order above with 0.6 s gaps.

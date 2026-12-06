@@ -54,7 +54,16 @@ POSES = {
     "sit":         dict(lu=-20, ll=-40, ru=20, rl=40, lleg=-80, rleg=80),
     "walk":        dict(lu=-25, ll=-10, ru=25, rl=10, lleg=-25, rleg=25),
     "hold":        dict(lu=-28, ll=-10, ru=30, rl=100, lleg=-12, rleg=12),   # right hand out to the side (clipboard)
+    # Ep8: acting poses. reach = right arm out forward at hand height (holding a card); tap = same, forearm angled
+    # down-forward and pressing (small oscillation); surprised = both arms up a little; smug = left arm down, right
+    # hand on hip.
+    "reach":       dict(lu=-28, ll=-10, ru=70, rl=95, lleg=-12, rleg=12),
+    "tap":         dict(lu=-28, ll=-10, ru=72, rl=80, lleg=-12, rleg=12),
+    "surprised":   dict(lu=-62, ll=-105, ru=62, rl=105, lleg=-14, rleg=14),
+    "smug":        dict(lu=-28, ll=-10, ru=58, rl=-35, lleg=-10, rleg=14),
 }
+POSE_MOOD = {"surprised": "surprised", "smug": "smug"}   # default face of the new poses (old poses keep "smile")
+ANIMATED_POSES = {"walk", "tap"}
 
 
 def _pt(origin, angle_deg, length):
@@ -116,6 +125,8 @@ def draw_stickman(cv: Canvas, el: dict, p: float, t: float):
     if el.get("pose") == "walk":
         sw = math.sin(t * 6) * 25
         pose.update(lleg=-sw, rleg=sw, lu=sw * 0.8, ru=-sw * 0.8)
+    if el.get("pose") == "tap":
+        pose["rl"] = 80 + math.sin(t * 9) * 9
     if el.get("flip"):
         pose = {k: -v for k, v in pose.items()}
     k = ease(p)
@@ -126,8 +137,18 @@ def draw_stickman(cv: Canvas, el: dict, p: float, t: float):
     hip = (x, y - h * 0.45)
     neck = (x, y - h * 0.80)
     head_r = h * 0.1
+    if el.get("shadow"):
+        _shadow(cv, x, y, h)
+    props = el.get("props") or []
+    if "hoodie" in props:
+        _hoodie_back(cv, x, neck, head_r, h, col)
+    if "apron" in props:
+        _apron(cv, x, neck, hip, h, col)
     cv.line([hip, neck], col, w)
-    cv.circle(x, neck[1] - head_r, head_r, col, w)
+    if el.get("head_fill") or "hoodie" in props:
+        cv.circle(x, neck[1] - head_r, head_r, col, w, fill=el.get("head_fill") or "#F1E6CF")
+    else:
+        cv.circle(x, neck[1] - head_r, head_r, col, w)
     shoulder = (x, neck[1] + h * 0.05)
     for up, low in (("lu", "ll"), ("ru", "rl")):
         elbow = _pt(shoulder, pose[up], h * 0.2)
@@ -137,7 +158,10 @@ def draw_stickman(cv: Canvas, el: dict, p: float, t: float):
         knee = _pt(hip, pose[leg], h * 0.23)
         foot = _pt(knee, pose[leg] * 0.6, h * 0.23)
         cv.line([hip, knee, foot], col, w)
-    if el.get("face", True) and h > 150:
+    if el.get("face", True) and h > 150 and (el.get("big_eyes") or el.get("pose") in POSE_MOOD
+                                             or el.get("mood") in ("smug", "meh")):
+        _face_rich(cv, el, x, neck, head_r, h, w, col, t)
+    elif el.get("face", True) and h > 150:
         ex = head_r * 0.35
         cy = neck[1] - head_r * 1.1
         for dx in (-ex, ex):
@@ -149,6 +173,8 @@ def draw_stickman(cv: Canvas, el: dict, p: float, t: float):
                      fill=color(col), width=int(cv.s(w * 0.6)))
         elif mood == "surprised":
             cv.circle(x, my, ex * 0.4, col, w * 0.6)
+    for pr in props:
+        _prop_front(cv, pr, el, x, neck, head_r, h, w, col, t)
 
 
 def draw_spark(cv: Canvas, el: dict, p: float, t: float):
@@ -425,6 +451,7 @@ def draw_image(cv: Canvas, el: dict, p: float, t: float):
     cv.img.paste(layer, (ox + int(round(el["x"] * cv.ss)), oy + int(round(el["y"] * cv.ss))), layer)
 
 
+# (the Ep8 helpers used above live in stickman_rich.py; they are bound at the bottom of this file)
 DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
         "pip": draw_pip, "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image}
 CONTINUOUS = {"spark", "pip"}  # always animating
@@ -526,3 +553,10 @@ def shifted(el: dict, dx: float, dy: float) -> dict:
     if "points" in e:
         e["points"] = [[x + dx, y + dy] for x, y in e["points"]]
     return e
+
+
+# ---------- Ep8: rich elements (scene_bg, title_card, caption_word, smoke, prop, ...) live in stickman_rich.py
+import stickman_rich as _rich  # noqa: E402  (needs everything above to be defined)
+_shadow, _hoodie_back, _apron = _rich.shadow, _rich.hoodie_back, _rich.apron
+_face_rich, _prop_front = _rich.face_rich, _rich.prop_front
+_rich.register(DRAW, CONTINUOUS)

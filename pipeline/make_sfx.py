@@ -253,8 +253,53 @@ def stamp():
     return knock + slap
 
 
+# ---- Ep8 additions (appended at the END of EFFECTS so older sounds stay identical) ----------------
+def beep():
+    """Payment-terminal approval: two quick 2.7 kHz tones."""
+    t1 = t_(0.11)
+    one = np.sin(2 * np.pi * 2700 * t1) * env(len(t1), 0.004, 0.2)
+    gap = np.zeros(int(0.06 * SR))
+    return np.concatenate([one, gap, one * 1.0, ])
+
+
+def chargeup():
+    """Rising whine, a capacitor filling: pitch climbs 300 -> 1800 Hz over 0.8 s, with a small flutter."""
+    dur = 0.8
+    n = int(dur * SR)
+    t = t_(dur)
+    f = 300 * (1800 / 300) ** (t / dur)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) + 0.35 * np.sin(2 * ph)
+    x *= (0.75 + 0.25 * np.sin(2 * np.pi * 18 * t)) * np.minimum(1, t / 0.03) * (0.35 + 0.65 * t / dur)
+    return x * np.minimum(1, (dur - t) / 0.04)
+
+
+def warble():
+    """Fast flutter (load modulation): a tone wobbling between 600 and 900 Hz at about 16 times a second."""
+    dur = 0.5
+    t = t_(dur)
+    f = 750 + 150 * np.sin(2 * np.pi * 16 * t)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    return x * np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.08)
+
+
+def lockclick():
+    """Short metal click (a key box shutting): two tiny clacks 70 ms apart."""
+    rng = own_rng("lockclick")
+    n = int(0.16 * SR)
+    a = bandnoise(n, 2500, 9000, rng) * env(n, 0.0004, 0.006)
+    b = sweep(1800, 900, 0.16) * env(n, 0.0004, 0.01)
+    x = 0.8 * a + 0.5 * b
+    y = np.zeros(int(0.23 * SR))
+    y[:n] += x
+    s = int(0.07 * SR)
+    y[s:s + n] += 0.7 * (0.9 * bandnoise(n, 1500, 6000, rng) * env(n, 0.0004, 0.008) + 0.4 * sweep(1200, 600, 0.16) * env(n, 0.0004, 0.012))
+    return y
+
+
 EFFECTS = {f.__name__: f for f in (tap, pop, boop, bzzt, boing, plop, scratch, whoosh, ding, blip,
-                                   slidewhistle, wind, hum, sproing, thud, fwump, stamp)}
+                                   slidewhistle, wind, hum, sproing, thud, fwump, stamp,
+                                   beep, chargeup, warble, lockclick)}
 
 
 def finish(x, peak_db=-3.0):
