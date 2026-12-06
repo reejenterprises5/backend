@@ -22,7 +22,7 @@ What it does:
 
 Options (all off by default; existing behaviour is unchanged without them):
 - Sound effects: `sfx` cues in `scenes.json` are mixed automatically (ducked under the voice, loudness
-  still -14 LUFS). Skipped cues are printed as `WARN sfx skipped`. `--no-sfx` turns them off.
+  still -14 LUFS). Skipped cues are printed as `WARN sfx skipped`; more than 3 cues per minute prints `WARN sfx` (aim at about 2/min). `--no-sfx` turns them off.
   Library and format: `channel/sfx/README.md` (`python3 pipeline/make_sfx.py` regenerates it).
 - Intro/outro: `assemble.py EP --intro --outro` (defaults `channel/intro.mp4` <= 6 s and `channel/outro.mp4`
   <= 15 s with end-screen space; or `--intro PATH`). Make/replace them with

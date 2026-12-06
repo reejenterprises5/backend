@@ -154,7 +154,10 @@ def planned_extras(ep, state) -> tuple[float, float]:
     return out[0], out[1]
 
 
-def length_problem(words, pauses, wpm, target_min, extras_s, measured=True, tol=LENGTH_TOLERANCE):
+LENGTH_MARGIN = 0.02   # word suggestions aim 2% ABOVE the target: a short cut costs more than a few seconds over (Ep8: 23 s short)
+
+
+def length_problem(words, pauses, wpm, target_min, extras_s, measured=True, tol=LENGTH_TOLERANCE, margin=LENGTH_MARGIN):
     """(warning or None, estimated final minutes). Ep7: 9:28 final vs 10:00 target went unwarned (outro not counted,
     10% tolerance, wpm unmeasured)."""
     total_s = words / wpm * 60 + pauses + extras_s
@@ -162,11 +165,11 @@ def length_problem(words, pauses, wpm, target_min, extras_s, measured=True, tol=
     diff = (total_min - target_min) / target_min
     if abs(diff) <= tol:
         return None, total_min
-    fit = int(round((target_min * 60 - extras_s - pauses) / 60 * wpm))
+    fit = int(round((target_min * (1 + margin) * 60 - extras_s - pauses) / 60 * wpm))
     delta = fit - words
     return (f"length: estimated final video {total_min:.1f} min is {diff:+.0%} vs target {target_min:g} min "
             f"(narration {words} words + {extras_s:.0f} s intro/outro clips): "
-            f"{'add' if delta > 0 else 'cut'} about {abs(delta)} words (~{fit} words fit at {wpm:.0f} wpm"
+            f"{'add' if delta > 0 else 'cut'} about {abs(delta)} words (~{fit} words aim at target +{margin:.0%} at {wpm:.0f} wpm"
             f"{'' if measured else ', wpm NOT measured for this voice'})"), total_min
 
 
@@ -222,7 +225,7 @@ def main():
     if target:
         msg, total_min = length_problem(words, pauses, wpm, target, intro_s + outro_s, measured)
         print(f"~{total_min:.1f} min final video = narration {est_min:.1f} min + intro {intro_s:.0f} s + outro {outro_s:.0f} s "
-              f"(target {target:g} min counts the whole video)")
+              f"(target {target:g} min counts the whole video; pauses total {pauses:.0f} s)")
         if msg:
             problems.append(msg)
     for pr in problems:

@@ -23,3 +23,15 @@ a placeholder voice (Episode 1 needed a 1.5x re-timing pass because of that).
 
 If a scene needs a drawing the library can't do, add a small, tested function
 to `pipeline/stickman.py` (keep the style) rather than breaking the look.
+- Pictures: before running `fetch_images.py`, read `channel/images/blocked-hosts.txt`; if the host is listed, draw the pictures in code at once. If a download gets a 403, append the host to that file (one line) and use the code-drawn fallback.
+- SFX: about 2 cues per minute of narration; `assemble.py` warns above 3/min.
+
+## Rules for every step agent (Ep8 lessons)
+- **Do not edit `.claude/skills/*`, `.claude/agents/*` or `.claude/settings.json`.** They are shared channel
+  know-how reviewed by the pipeline-optimizer. If a skill or agent needs a change, add a line
+  `PROPOSAL (<your agent name>): <what and why>` to `channel/improvement-log.md` (or in your report) and carry on.
+  The manager checks `git diff --name-only -- .claude/` after each step. Document new tools in your report and
+  in code docstrings, not in the skills.
+- **End with a structured report**, never a single word: `Done:` (what you did), `Files:` (paths created or
+  changed), `Checks:` (commands run and results, or "none"), `Open issues:` (or "none"). The manager rejects
+  one-word or empty reports and asks once more.

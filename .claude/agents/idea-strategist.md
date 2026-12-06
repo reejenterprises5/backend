@@ -30,5 +30,27 @@ hook question, the "one thing" the viewer follows through the story, the twist,
 the payoff that answers the hook, and a chapter list with target minutes per
 chapter adding up to the target length.
 
+Reference videos that cannot be downloaded: if `yt-dlp` (or any fetch) hits a YouTube
+bot check or similar block, do NOT retry it - one attempt only. Put a line at the TOP of
+the outline: "Reference videos: NOT READABLE (download blocked); style matched from
+titles/thumbnails/transcripts only". Use only what you can actually read, do not guess
+the style, and ask the owner for a screen recording or 3 still images of the style
+wanted. (Ep8: reference Shorts could not be read, the style was guessed from
+thumbnails, and the outline needed a second round.)
+
+Outline template extras (Ep8): include the "Option costs" table and the picture-source
+line described in the `idea-outline` skill. Read `channel/images/blocked-hosts.txt`
+before promising real photos.
+
 Do not write the script. Finish by returning a short summary the manager can
 show the owner for the `outline` approval.
+
+## Rules for every step agent (Ep8 lessons)
+- **Do not edit `.claude/skills/*`, `.claude/agents/*` or `.claude/settings.json`.** They are shared channel
+  know-how reviewed by the pipeline-optimizer. If a skill or agent needs a change, add a line
+  `PROPOSAL (<your agent name>): <what and why>` to `channel/improvement-log.md` (or in your report) and carry on.
+  The manager checks `git diff --name-only -- .claude/` after each step. Document new tools in your report and
+  in code docstrings, not in the skills.
+- **End with a structured report**, never a single word: `Done:` (what you did), `Files:` (paths created or
+  changed), `Checks:` (commands run and results, or "none"), `Open issues:` (or "none"). The manager rejects
+  one-word or empty reports and asks once more.

@@ -97,6 +97,7 @@ Elements without `move` render exactly as before.
 ### Sound effects (scene key `sfx`, not an element)
 `"sfx": ["pop", {"cue": "boop", "at": "word:9", "gain": -3}]` next to `"elements"`; mixed by `assemble.py`.
 Names, levels and ducking: `channel/sfx/README.md`. Unknown names are skipped. Claude cannot hear them.
+**Density: about 2 cues per minute of narration** (Ep8 had about 40 in 9.6 min and was trimmed to 20 by hand). `assemble.py` prints the cues per minute and warns above 3/min.
 
 **Style rules:** off-white background, black ink, orange ONLY for the spark /
 the one key idea; <= 3 labels on screen; big empty space; one new visual beat

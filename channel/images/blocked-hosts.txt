@@ -1,0 +1,5 @@
+# Hosts the agent proxy refused (HTTP 403 "no rule or network setting allows this host").
+# idea-strategist reads this at the outline: listed host => "Real photos: 0", code-drawn pictures by default.
+# Only the owner can allow a host (permissions/proxy). Remove the line once the owner allows it.
+# format: host | first seen | episodes | note
+upload.wikimedia.org | 2026-12-05 | ep07, ep08 | commons API lookup works, file download 403

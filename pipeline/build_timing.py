@@ -39,7 +39,7 @@ def main():
     print(f"{len(segs)} segments, total {fmt_ts(t)} ({t:.1f}s), {len(chapters)} chapters")
     wpm = record_wpm(ep)
     if wpm:
-        print(f"measured speech rate: {wpm} words/min (saved in channel/voice/wpm.json for length planning)")
+        print(f"measured speech rate: {wpm} words/min this episode (saved in channel/voice/wpm.json; planning uses the rolling average)")
     log_event(ep, f"timing built: {t:.1f}s")
 
 

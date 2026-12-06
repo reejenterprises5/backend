@@ -8,11 +8,12 @@ if ! command -v ffmpeg >/dev/null; then
 fi
 command -v git-lfs >/dev/null && git lfs install --local >/dev/null || true
 python3 -m pip install -q numpy pillow soundfile faster-whisper 'av>=14,<16' kokoro-onnx
-# SFX wavs are Git LFS files: fetch the real audio (checkouts without LFS only have pointer files)
+# SFX wavs and channel/intro.mp4, outro.mp4 are Git LFS files: fetch the real media for ALL of channel/
+# (checkouts without LFS only have pointer files; Ep8 assembly failed on pointer intro/outro)
 if command -v git-lfs >/dev/null; then
-  git lfs pull --include "channel/sfx/*" || echo "WARN: git lfs pull failed (network?) - the self-test below will say if SFX are unreadable"
+  git lfs pull --include "channel/*" || echo "WARN: git lfs pull failed (network?) - the self-test below will say if SFX are unreadable"
 else
-  echo "WARN: git-lfs not installed - SFX wavs may be pointer files"
+  echo "WARN: git-lfs not installed - SFX wavs and intro/outro clips may be pointer files"
 fi
 # Kokoro model files (the channel voice: af_heart) - ~350 MB, cached outside the repo
 KDIR="$HOME/.cache/kokoro"; mkdir -p "$KDIR"

@@ -53,6 +53,19 @@ def write_wav(path: Path, pcm: np.ndarray):
         w.writeframes(pcm.astype(np.int16).tobytes())
 
 
+SFX_PER_MIN_WARN = 3.0   # Ep8: about 40 cues in 9.6 min (4/min) were trimmed to 20 (2/min) by hand: too busy
+SFX_PER_MIN_TARGET = 2.0
+
+
+def sfx_density(n_cues: int, narration_seconds: float) -> tuple[float, str | None]:
+    """(cues per minute, warning above SFX_PER_MIN_WARN)."""
+    per_min = n_cues / (narration_seconds / 60) if narration_seconds > 0 else 0.0
+    if per_min > SFX_PER_MIN_WARN:
+        return per_min, (f"{n_cues} sound effects = {per_min:.1f} per minute (above {SFX_PER_MIN_WARN:g}/min is too busy; "
+                         f"aim at about {SFX_PER_MIN_TARGET:g}/min): trim cues in scenes.json")
+    return per_min, None
+
+
 def collect_sfx(ep, script, timing, scenes):
     """Resolve scenes.json "sfx" cues to (absolute seconds, file, gain_db, duck). Missing files are skipped."""
     words = {p["id"]: len(p["tts_text"].split()) for p in script["paragraphs"]}
@@ -288,7 +301,10 @@ def main():
     for m in skipped:
         print("WARN sfx skipped:", m)
     if cues:
-        print(f"mixing {len(cues)} sound effects")
+        dens, dwarn = sfx_density(len(cues), timing["total"])
+        print(f"mixing {len(cues)} sound effects ({dens:.1f} per minute of narration)")
+        if dwarn:
+            print("WARN sfx:", dwarn)
     narration = renders / "narration.wav"
     build_narration(ep, timing, narration, cues)
 
@@ -319,7 +335,7 @@ def main():
     Path(lst.name).unlink()
     # 2b. true-peak safety limiter on the whole track (before it is encoded to AAC)
     aac_safe_limit(narration)
-    save_json(ep / "work" / "assembly.json", {"intro": intro or 0.0, "outro": outro or 0.0, "sfx_cues": len(cues),
+    save_json(ep / "work" / "assembly.json", {"intro": intro or 0.0, "outro": outro or 0.0, "sfx_cues": len(cues), "sfx_per_minute": round(len(cues) / (timing["total"] / 60), 2) if timing.get("total") else 0,
                                               "sfx_skipped": skipped, "outro_start": (off + timing["total"]) if outro else None})
 
     # 3. captions (shifted by the intro length)

@@ -17,7 +17,23 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 
-def run_checks(sfx_dir: Path) -> list[str]:
+LFS_HEAD = b"version https://git-lfs"
+
+
+def lfs_pointers(root: Path) -> list[Path]:
+    """Files under root that are Git LFS pointer files (tiny text stubs) instead of real media (Ep8: intro.mp4 and
+    outro.mp4 were pointers and the first assembly failed)."""
+    out = []
+    for f in sorted(root.rglob("*")):
+        try:
+            if f.is_file() and f.stat().st_size < 1024 and f.read_bytes()[:len(LFS_HEAD)] == LFS_HEAD:
+                out.append(f)
+        except OSError:
+            pass
+    return out
+
+
+def run_checks(sfx_dir: Path, channel_dir: Path | None = None) -> list[str]:
     bad = []
     for mod in ("numpy", "PIL", "soundfile", "av", "faster_whisper", "kokoro_onnx"):
         try:
@@ -40,19 +56,24 @@ def run_checks(sfx_dir: Path) -> list[str]:
                                capture_output=True)
             if r.returncode != 0 or len(r.stdout) < 2000:
                 bad.append(f"could not read SFX {w.name} with ffmpeg: {r.stderr.decode()[:200]}")
+    channel_dir = channel_dir or REPO / "channel"
+    for f in lfs_pointers(channel_dir):
+        bad.append(f"{f.relative_to(channel_dir.parent) if channel_dir.parent in f.parents else f} is a Git LFS pointer, not media: "
+                   f"run `git lfs pull --include \"channel/*\"`")
     return bad
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sfx-dir", type=Path, default=REPO / "channel" / "sfx")
+    ap.add_argument("--channel-dir", type=Path, default=REPO / "channel")
     a = ap.parse_args()
-    bad = run_checks(a.sfx_dir)
+    bad = run_checks(a.sfx_dir, a.channel_dir)
     for b in bad:
         print("SELFTEST FAIL:", b, file=sys.stderr)
     if bad:
         sys.exit(1)
-    print("selftest ok: packages import, ffmpeg present, SFX readable")
+    print("selftest ok: packages import, ffmpeg present, SFX readable, no LFS pointer files in channel/")
 
 
 if __name__ == "__main__":

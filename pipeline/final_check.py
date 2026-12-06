@@ -84,6 +84,44 @@ def brand_problems(brand, final_approved):
     return (msgs, []) if final_approved else ([], msgs)
 
 
+_TEXT_KEYS = ("text", "caption", "title", "label", "words", "tag")
+
+
+def onscreen_texts(scenes):
+    """All text strings drawn on screen by scenes.json elements (text/caption/title/label...), whitespace-joined."""
+    out = []
+    for sc in (scenes or {}).values():
+        for el in (sc or {}).get("elements", []) if isinstance(sc, dict) else []:
+            for k in _TEXT_KEYS:
+                v = el.get(k)
+                if isinstance(v, str) and v.strip():
+                    out.append(" ".join(v.split()))
+    return out
+
+
+def _core_words(text):
+    t = re.sub(r"^\W*next\s+time\W*", "", text.strip(), flags=re.I)
+    return {w for w in re.findall(r"[a-z']+", t.lower()) if len(w) > 3}
+
+
+def _covers(text, core):
+    return bool(core) and len(core & set(re.findall(r"[a-z']+", text.lower()))) >= max(2, int(len(core) * 0.7 + 0.5))
+
+
+def teaser_problem(brand_teaser, scenes, srt_text):
+    """Warning when the next-episode teaser is both drawn on screen AND in the captions (Ep8: shown twice). The teaser
+    is brand.json `teaser` plus any on-screen text that starts with 'Next time'."""
+    onscreen = onscreen_texts(scenes)
+    cands = [t for t in [brand_teaser or ""] + [t for t in onscreen if re.match(r"\W*next\s+time", t, re.I)] if t.strip()]
+    caps = " ".join(l for l in srt_text.splitlines() if l.strip() and not l.strip().isdigit() and "-->" not in l)
+    for t in cands:
+        core = _core_words(t)
+        if any(_covers(o, core) for o in onscreen) and _covers(caps, core):
+            return (f"the teaser ({t[:60]!r}) appears both on screen and in the captions/narration: show it once "
+                    f"(on-screen only, or spoken only) unless the owner wants both")
+    return None
+
+
 def thumbnail_problem(final_dir, state):
     """Warning text when several thumbnails exist and no choice is recorded (state.py EP choose thumbnail thumbnail-a.png)."""
     thumbs = sorted(p.name for p in final_dir.glob("thumbnail*.png")) if final_dir.is_dir() else []
@@ -175,6 +213,9 @@ def main():
     warnings += warns
     if re.search(r"placeholder|\bTODO\b|\bTBD\b", texts, re.I):
         warnings.append("script.md contains 'placeholder'/'TODO'/'TBD' text (e.g. a next-episode teaser): confirm with the owner")
+    tp_ = teaser_problem(brand.get("teaser", ""), load_json(ep / "scenes.json", {}) or {}, srt)
+    if tp_:
+        warnings.append(tp_)
     tw = thumbnail_problem(final, state)
     if tw:
         warnings.append(tw)

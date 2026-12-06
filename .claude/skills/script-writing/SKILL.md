@@ -51,3 +51,6 @@ and warns at more than 5% off, saying how many words to add or cut - fix it at t
 python3 pipeline/prep_script.py EP     # fix every WARN, re-run until clean
 ```
 Then hand to fact-checker. Never start voice before the owner approves.
+
+## Length margin (Ep8)
+`prep_script.py` plans with the rolling-average measured words per minute (`channel/voice/wpm.json`) and prints the pause total and the estimated final length. Aim at target minus the outro plus about 2% (slightly over, never short); the "add/cut about N words" warning already includes that margin. A script with many questions or chapter ends carries more pause seconds, so check the printed pause total.

@@ -39,6 +39,22 @@ Inputs: topic, target minutes, owner notes. Read first: `channel/lessons.md`,
 ## Visual ideas
 - 3-5 signature drawings that will carry the episode
 
+## Option costs (measured, so the owner chooses knowing the real cost)
+| Option | Agent time | Render time | Notes |
+|---|---|---|---|
+| Flat scene (labels, arrows, stickman poses) | ~1 min | ~30 s per scene (Ep8: 32 scenes = 1166 s = 19 min, serial) | cheapest |
+| Rich clip (new drawing library or story clip) | ~10 min each; Ep8 total visuals 38 min for 3 rich clips + new library | included above | drop the optional one first if time runs out (Ep8 dropped RC4) |
+| Real picture (Wikimedia) | 2 min if reachable | - | see blocked hosts below; fallback is a code-drawn picture |
+| SFX | ~2 cues per minute default (Ep8: 20 in 9.6 min after trimming from 40) | none | new sounds cost one make_sfx.py edit; Claude cannot hear them |
+Update the numbers from the latest retrospective in `channel/lessons.md` instead of guessing; mark any figure you could not measure as "estimate".
+
+## Picture sources and reference material
+- Real photos: read `channel/images/blocked-hosts.txt` first. If upload.wikimedia.org is listed, write "Real photos: 0 (host blocked; pictures drawn in code)" and offer code-drawn pictures by default. Only the owner can allow the host.
+- Reference videos: say at the top if they could not be downloaded; list what was actually read (titles/thumbnails/transcripts) and ask for a screen recording or 3 stills.
+
+## Open owner decisions (ask now, at this gate, where they cost nothing)
+List every empty/open item: `channel/brand.json` name, tagline, teaser; the thumbnail A/B choice carried over from the last episode; intro on/off. If `brand.name` is still empty after 4 episodes, say "pick a channel name now" in the first line of this block.
+
 ## Risks / facts to verify
 ```
 

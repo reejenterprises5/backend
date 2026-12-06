@@ -19,3 +19,13 @@ lines that still fail with the transcript so the scriptwriter can reword them
 When all lines pass, build the preview with `pipeline/voice_preview.py` and
 give the manager the path. You cannot hear audio: the owner's preview listen is
 the tone check. Do not build timing or visuals until `voice_preview` is approved.
+
+## Rules for every step agent (Ep8 lessons)
+- **Do not edit `.claude/skills/*`, `.claude/agents/*` or `.claude/settings.json`.** They are shared channel
+  know-how reviewed by the pipeline-optimizer. If a skill or agent needs a change, add a line
+  `PROPOSAL (<your agent name>): <what and why>` to `channel/improvement-log.md` (or in your report) and carry on.
+  The manager checks `git diff --name-only -- .claude/` after each step. Document new tools in your report and
+  in code docstrings, not in the skills.
+- **End with a structured report**, never a single word: `Done:` (what you did), `Files:` (paths created or
+  changed), `Checks:` (commands run and results, or "none"), `Open issues:` (or "none"). The manager rejects
+  one-word or empty reports and asks once more.

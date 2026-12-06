@@ -20,3 +20,13 @@ Report back to the manager:
 You must NOT change `.claude/settings.json`, environment network rules or
 credentials yourself - list what is needed and the manager will ask the owner.
 Run installs through `pipeline/heavy.sh` so they don't collide with other heavy jobs.
+
+## Rules for every step agent (Ep8 lessons)
+- **Do not edit `.claude/skills/*`, `.claude/agents/*` or `.claude/settings.json`.** They are shared channel
+  know-how reviewed by the pipeline-optimizer. If a skill or agent needs a change, add a line
+  `PROPOSAL (<your agent name>): <what and why>` to `channel/improvement-log.md` (or in your report) and carry on.
+  The manager checks `git diff --name-only -- .claude/` after each step. Document new tools in your report and
+  in code docstrings, not in the skills.
+- **End with a structured report**, never a single word: `Done:` (what you did), `Files:` (paths created or
+  changed), `Checks:` (commands run and results, or "none"), `Open issues:` (or "none"). The manager rejects
+  one-word or empty reports and asks once more.

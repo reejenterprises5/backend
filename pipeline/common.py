@@ -104,6 +104,23 @@ def known_wpm(v: dict) -> tuple[float, bool]:
     return (float(hit["wpm"]), True) if hit else (DEFAULT_WPM, False)
 
 
+WPM_WINDOW = 3     # "wpm" in wpm.json is the average of the last N episodes (Ep8: one episode swung 161 -> 168)
+
+
+def update_wpm_entry(old: dict | None, new: dict) -> dict:
+    """New wpm.json entry for a voice: keeps a per-episode history (same episode replaces its own line) and sets
+    "wpm" to the rolling average of the last WPM_WINDOW episodes. words/speech_seconds/episode describe the latest."""
+    hist = list((old or {}).get("history") or ([{k: old[k] for k in ("episode", "wpm", "measured") if k in old}] if old else []))
+    hist = [h for h in hist if h.get("episode") != new["episode"]] + [
+        {"episode": new["episode"], "wpm": new["wpm"], "measured": new["measured"]}]
+    hist = hist[-WPM_WINDOW:]
+    entry = dict(new)
+    entry["last_wpm"] = new["wpm"]
+    entry["wpm"] = round(sum(h["wpm"] for h in hist) / len(hist), 1)
+    entry["history"] = hist
+    return entry
+
+
 def record_wpm(ep: Path, v: dict | None = None) -> float | None:
     """Measure words per minute of speech (no pauses) from script.json + timing.json and store it by voice."""
     if ep.name.startswith("scratch-"):    # test episodes use fake voices: never overwrite the measured rate
@@ -118,8 +135,8 @@ def record_wpm(ep: Path, v: dict | None = None) -> float | None:
     wpm = round(words / secs * 60, 1)
     v = v or episode_voice(ep)
     data = load_json(WPM_FILE, {}) or {}
-    data[wpm_key(v)] = {"wpm": wpm, "words": words, "speech_seconds": round(secs, 1), "episode": ep.name,
-                        "measured": now()[:10]}
+    data[wpm_key(v)] = update_wpm_entry(data.get(wpm_key(v)), {
+        "wpm": wpm, "words": words, "speech_seconds": round(secs, 1), "episode": ep.name, "measured": now()[:10]})
     save_json(WPM_FILE, data)
     return wpm
 
