@@ -1,0 +1,113 @@
+{
+  "checked": "2026-12-06T15:18:04+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 576.77s audio 576.75s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "576.77s vs plan 576.77s (incl. intro 0.0s, outro 12.0s)"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 576.77s audio 576.75s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "576.77s vs plan 576.77s (incl. intro 0.0s, outro 12.0s)"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 563.3s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "8 chapters"
+    },
+    {
+      "check": "chapters match the video (last chapter = outro start)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.5 LUFS"
+    },
+    {
+      "check": "true peak at or below -1.0 dBTP",
+      "pass": true,
+      "detail": "-1.4 dBTP"
+    },
+    {
+      "check": "no unplanned silence over 3 s",
+      "pass": true,
+      "detail": "(allowed end-screen windows: 1)"
+    },
+    {
+      "check": "intro present as planned",
+      "pass": true,
+      "detail": "plan no, assembled 0.0s"
+    },
+    {
+      "check": "outro present as planned",
+      "pass": true,
+      "detail": "plan yes, assembled 12.0s"
+    }
+  ],
+  "warnings": [
+    "brand.name is empty: ask the owner before posting",
+    "brand.tagline empty (not required)",
+    "owner has not yet watched/listened (final_watch gate)"
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Contact sheet (8 tiles) + 11 extra frames reviewed; all match VISUAL/SAYS, subtitles readable, no black/frozen/cut-off frames.",
+    "90.5s: 13.56 million wiggles label with caption 'thirteen point five six' - correct; label sits just above the caption, tight but not overlapping.",
+    "121s: radio wave drawing with 'twenty-two metres long' caption - correct.",
+    "362s: counter +1 / mix / secret key box with 'secret key that never leaves the chip' - correct.",
+    "392s/398s: thief scene (night street, copy code 7F3K) and 'Denied' + USED stamp - correct and on the right words.",
+    "546-549s: counter 'batteries found: 0' until ~549-552s, then flips to orange 'reader found: 1' with green tick as 'It lends the card a fraction of a second' is said - correct.",
+    "562s: closing teaser 'Next time: how can adding sound make things quieter?' shown on screen and in caption; matches brand.json teaser.",
+    "Claude cannot hear audio: voice quality, pacing, sfx (tap/ding) need owner listening."
+  ]
+}
