@@ -7,7 +7,7 @@
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "running",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -61,7 +61,19 @@
     {
       "t": "2026-12-06T13:51:23+00:00",
       "msg": "prep_script: 32 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-06T13:52:24+00:00",
+      "msg": "prep_script: 32 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-06T13:53:06+00:00",
+      "msg": "prep_script: 32 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-06T13:53:06+00:00",
+      "msg": "step script -> done"
     }
   ],
-  "updated": "2026-12-06T13:51:23+00:00"
+  "updated": "2026-12-06T13:53:06+00:00"
 }

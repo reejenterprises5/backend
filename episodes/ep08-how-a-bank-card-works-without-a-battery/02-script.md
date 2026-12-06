@@ -70,7 +70,7 @@ Visual: [STICKMAN] Wally with a thinking pose; three ink labels appear in turn o
 Pause: 1.4
 
 ## The twist: a code that works once
-So far, so good. But here's a question that should be bothering you. If the card sends your number through the air, couldn't someone copy it as you walk past? Here's the twist. The card never sends a secret number worth stealing. What it sends instead is far cleverer, and far harder to cheat.
+So far, so good. But here's a question that should be bothering you. If the card sends your number through the air, couldn't someone copy it as you walk past? Here's the twist. The card never sends its secret key, and nothing it does send is worth replaying. What it sends instead is far cleverer, and far harder to cheat.
 Visual: [STICKMAN + A] Wally in the pocket scene: a tiny hooded figure far back in the crowd points a gadget; a big question mark; then the question mark gets crossed by an orange stroke and the words "no secret number" slam in. Wally says it with big surprised eyes. SFX: scratch on the twist.
 
 Each time you tap, the terminal sends the amount and a random number. Inside the chip, the card mixes those with a counter that goes up by one every time, and a secret key that never leaves the chip. Out comes a short code, scrambled so thoroughly that nobody can work backwards to the key. And that code is good for exactly one payment.
@@ -82,21 +82,21 @@ Visual: [A7 mechanism] A bank desk with its own scrambler and the same key box; 
 Now watch a thief. He copies the code from the air, runs to another shop and taps. Denied. That code was already used, and a new payment needs a brand new one. All he stole was yesterday's answer. A code that works once? Suspicious. At least, if you're a thief.
 Visual: [RC3 rich clip] Night street with a lamp and brick wall, shaded; title card "THE ONE-TIME CODE" with CODE highlighted in orange; a costumed thief (hoodie, mask, big eyes) holds a gadget to Wally's pocket, copies the code, runs to a second terminal (walk, move 3 s) and taps; red cross, a stamp "USED" slams on the code; caption word "Denied."; the thief puffs into a cloud of smoke; Wally shrugs smugly. SFX: scratch on the copy, stamp on "USED", bzzt on the rejection.
 
-Now I won't tell you cards are unhackable, because nothing is. Researchers have found a few tricks over the years, like a relay attack, where a fake reader passes your tap along to a real terminal far away, in real time. But copying your number and using it later? That doesn't work.
+Now I won't tell you cards are unhackable, because nothing is. Researchers have found a few tricks over the years, like a relay attack, where a fake reader passes your tap along to a real terminal far away, in real time. But copying a code and using it later? That is exactly what the design stops.
 Visual: [STICKMAN + A] Two terminals far apart with a long dotted line between them and a small clock icon on it, label "relay attack"; Wally holds up a hand with a "not magic" shrug; then a small card icon is stamped with "copy it later: no". SFX: thud when the stamp lands.
 
-All of that happens inside a tiny computer, smaller than your fingernail, that switches on for a few thousandths of a second, powered by nothing but Zip. And it even works out the sum before you've stopped smiling at the cashier.
+All of that happens inside a tiny computer, smaller than your fingernail, that switches on for a fraction of a second, powered by nothing but Zip. And it even works out the sum before you've stopped smiling at the cashier.
 Visual: [STICKMAN + P] A magnified box of the chip with a tiny drawn face, the lamp icon flickering on; Zip hops in from the left and the chip's face grins; Wally in the corner gives a thumbs-up. The counter reads "batteries found: 0". SFX: blip as the chip wakes.
 Pause: 1.4
 
 ## Limits and your phone
-You've probably noticed that small taps never ask for a PIN, but a big shopping trip sometimes does. That's the bank's safety rule. Small payments are quick, and large ones get an extra check, a little like a shop that waves through a coffee but looks twice at a television. The limits depend on your country and your bank, and sometimes the card asks for a PIN after a few taps in a row, just to check it's really you.
+You've probably noticed that small taps rarely ask for a PIN, but a big shopping trip sometimes does. That's the bank's safety rule. Small payments are quick, and large ones get an extra check, a little like a shop that waves through a coffee but looks twice at a television. The limits depend on your country and your bank, and sometimes the card asks for a PIN after a few taps in a row, just to check it's really you.
 Visual: [W7 set-piece] Shop scene: a cashier on a stool and a customer; a small coffee tap, beep, tick; then a huge pile of shopping drops on the counter, the terminal asks for a PIN, Wally types dots and looks surprised and then relieved. SFX: beep (NEW) on the coffee tap, thud when the pile drops, boop when the PIN is accepted.
 
-The short range helps, too. Because the card only wakes up within about four centimetres, someone has to be practically touching you just to ask it a question. And if you ever lose the card, you can block it, and every code it could ever make stops working.
+The short range helps, too. Because the card only wakes up within about four centimetres, someone has to be very close to you just to ask it a question. And if you ever lose the card, you can block it, and every code it could ever make stops working.
 Visual: [A4 reprise + Wally] A small bubble drawn round Wally's card labelled "about 4 cm", a person standing far outside it, shrugging; then a big "BLOCKED" stamp comes down on a drawn card. SFX: stamp on "BLOCKED".
 
-What about your phone? When you tap a phone, it uses the same trick, with one change. It doesn't hold your real card number. It holds a stand-in called a token, which works only on that phone and lives inside a secure chip.
+What about your phone? When you tap a phone, it uses the same trick, with one change. It doesn't hold your real card number. It holds a stand-in called a token, which works only on that phone and lives in a protected part of the phone, often a secure chip.
 Visual: [RC4 rich clip, optional; fallback W8 + A8] Warm shop scene: Wally holds up a phone to the reader; title card "THE TOKEN TRICK" with TOKEN highlighted in orange; a masked token badge hops over the real card number, which stays locked in a vault at the bank in the background; the terminal beeps happily; caption word "Swap." SFX: pop when the badge hops, beep (NEW) on approval.
 
 So the shop sees only the token and a one-time code, and your real number stays safe at the bank. Same field, same tugs, same code that works once, just wearing a different hat, with an extra disguise on top.
@@ -107,7 +107,7 @@ Pause: 1.4
 Let's replay Zip's trip. Born in the terminal's coil as one wiggle of the field. Then jumping the gap, shaking the electrons in your card, and waking the chip. Then squeezed ever so slightly, as the card tugs back its one-time answer. Three steps, in one blink.
 Visual: [W9 replay montage] Three quick scenes in a row: Zip born in the coil, Zip crossing the gap with electrons shoved round, Zip squeezed by the tug; each beat has a number "one", "two", "three" in ink; Wally in cap watches from the corner. SFX: whoosh between scenes, blip on each number.
 
-So that's the answer. The card has no battery, because the reader is the battery. It lends the card a few thousandths of a second of power through thin air, and the card pays you back with a code that works once.
+So that's the answer. The card has no battery, because the reader is the battery. It lends the card a fraction of a second of power through thin air, and the card pays you back with a code that works once.
 Visual: [W9 final tap] Wally taps the card on the terminal one last time; the counter top-right flips from "batteries found: 0" to "reader found: 1" with an orange highlight, the terminal lights up orange, and Zip does a little bow beside Wally. SFX: tap on the touch, ding on the counter flip.
 
 If you enjoyed that, a subscribe would make my day. Next time: how can adding sound make things quieter?

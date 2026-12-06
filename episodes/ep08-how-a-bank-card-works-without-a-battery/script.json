@@ -156,8 +156,8 @@
     {
       "id": "p020",
       "chapter": "The twist: a code that works once",
-      "text": "So far, so good. But here's a question that should be bothering you. If the card sends your number through the air, couldn't someone copy it as you walk past? Here's the twist. The card never sends a secret number worth stealing. What it sends instead is far cleverer, and far harder to cheat.",
-      "tts_text": "So far, so good. But here's a question that should be bothering you. If the card sends your number through the air, couldn't someone copy it as you walk past? Here's the twist. The card never sends a secret number worth stealing. What it sends instead is far cleverer, and far harder to cheat.",
+      "text": "So far, so good. But here's a question that should be bothering you. If the card sends your number through the air, couldn't someone copy it as you walk past? Here's the twist. The card never sends its secret key, and nothing it does send is worth replaying. What it sends instead is far cleverer, and far harder to cheat.",
+      "tts_text": "So far, so good. But here's a question that should be bothering you. If the card sends your number through the air, couldn't someone copy it as you walk past? Here's the twist. The card never sends its secret key, and nothing it does send is worth replaying. What it sends instead is far cleverer, and far harder to cheat.",
       "visual": "[STICKMAN + A] Wally in the pocket scene: a tiny hooded figure far back in the crowd points a gadget; a big question mark; then the question mark gets crossed by an orange stroke and the words \"no secret number\" slam in. Wally says it with big surprised eyes. SFX: scratch on the twist.",
       "pause_after": 0.35
     },
@@ -188,40 +188,40 @@
     {
       "id": "p024",
       "chapter": "The twist: a code that works once",
-      "text": "Now I won't tell you cards are unhackable, because nothing is. Researchers have found a few tricks over the years, like a relay attack, where a fake reader passes your tap along to a real terminal far away, in real time. But copying your number and using it later? That doesn't work.",
-      "tts_text": "Now I won't tell you cards are unhackable, because nothing is. Researchers have found a few tricks over the years, like a relay attack, where a fake reader passes your tap along to a real terminal far away, in real time. But copying your number and using it later? That doesn't work.",
+      "text": "Now I won't tell you cards are unhackable, because nothing is. Researchers have found a few tricks over the years, like a relay attack, where a fake reader passes your tap along to a real terminal far away, in real time. But copying a code and using it later? That is exactly what the design stops.",
+      "tts_text": "Now I won't tell you cards are unhackable, because nothing is. Researchers have found a few tricks over the years, like a relay attack, where a fake reader passes your tap along to a real terminal far away, in real time. But copying a code and using it later? That is exactly what the design stops.",
       "visual": "[STICKMAN + A] Two terminals far apart with a long dotted line between them and a small clock icon on it, label \"relay attack\"; Wally holds up a hand with a \"not magic\" shrug; then a small card icon is stamped with \"copy it later: no\". SFX: thud when the stamp lands.",
       "pause_after": 0.35
     },
     {
       "id": "p025",
       "chapter": "The twist: a code that works once",
-      "text": "All of that happens inside a tiny computer, smaller than your fingernail, that switches on for a few thousandths of a second, powered by nothing but Zip. And it even works out the sum before you've stopped smiling at the cashier.",
-      "tts_text": "All of that happens inside a tiny computer, smaller than your fingernail, that switches on for a few thousandths of a second, powered by nothing but Zip. And it even works out the sum before you've stopped smiling at the cashier.",
+      "text": "All of that happens inside a tiny computer, smaller than your fingernail, that switches on for a fraction of a second, powered by nothing but Zip. And it even works out the sum before you've stopped smiling at the cashier.",
+      "tts_text": "All of that happens inside a tiny computer, smaller than your fingernail, that switches on for a fraction of a second, powered by nothing but Zip. And it even works out the sum before you've stopped smiling at the cashier.",
       "visual": "[STICKMAN + P] A magnified box of the chip with a tiny drawn face, the lamp icon flickering on; Zip hops in from the left and the chip's face grins; Wally in the corner gives a thumbs-up. The counter reads \"batteries found: 0\". SFX: blip as the chip wakes.",
       "pause_after": 1.4
     },
     {
       "id": "p026",
       "chapter": "Limits and your phone",
-      "text": "You've probably noticed that small taps never ask for a PIN, but a big shopping trip sometimes does. That's the bank's safety rule. Small payments are quick, and large ones get an extra check, a little like a shop that waves through a coffee but looks twice at a television. The limits depend on your country and your bank, and sometimes the card asks for a PIN after a few taps in a row, just to check it's really you.",
-      "tts_text": "You've probably noticed that small taps never ask for a PIN, but a big shopping trip sometimes does. That's the bank's safety rule. Small payments are quick, and large ones get an extra check, a little like a shop that waves through a coffee but looks twice at a television. The limits depend on your country and your bank, and sometimes the card asks for a PIN after a few taps in a row, just to check it's really you.",
+      "text": "You've probably noticed that small taps rarely ask for a PIN, but a big shopping trip sometimes does. That's the bank's safety rule. Small payments are quick, and large ones get an extra check, a little like a shop that waves through a coffee but looks twice at a television. The limits depend on your country and your bank, and sometimes the card asks for a PIN after a few taps in a row, just to check it's really you.",
+      "tts_text": "You've probably noticed that small taps rarely ask for a PIN, but a big shopping trip sometimes does. That's the bank's safety rule. Small payments are quick, and large ones get an extra check, a little like a shop that waves through a coffee but looks twice at a television. The limits depend on your country and your bank, and sometimes the card asks for a PIN after a few taps in a row, just to check it's really you.",
       "visual": "[W7 set-piece] Shop scene: a cashier on a stool and a customer; a small coffee tap, beep, tick; then a huge pile of shopping drops on the counter, the terminal asks for a PIN, Wally types dots and looks surprised and then relieved. SFX: beep (NEW) on the coffee tap, thud when the pile drops, boop when the PIN is accepted.",
       "pause_after": 0.35
     },
     {
       "id": "p027",
       "chapter": "Limits and your phone",
-      "text": "The short range helps, too. Because the card only wakes up within about four centimetres, someone has to be practically touching you just to ask it a question. And if you ever lose the card, you can block it, and every code it could ever make stops working.",
-      "tts_text": "The short range helps, too. Because the card only wakes up within about four centimetres, someone has to be practically touching you just to ask it a question. And if you ever lose the card, you can block it, and every code it could ever make stops working.",
+      "text": "The short range helps, too. Because the card only wakes up within about four centimetres, someone has to be very close to you just to ask it a question. And if you ever lose the card, you can block it, and every code it could ever make stops working.",
+      "tts_text": "The short range helps, too. Because the card only wakes up within about four centimetres, someone has to be very close to you just to ask it a question. And if you ever lose the card, you can block it, and every code it could ever make stops working.",
       "visual": "[A4 reprise + Wally] A small bubble drawn round Wally's card labelled \"about 4 cm\", a person standing far outside it, shrugging; then a big \"BLOCKED\" stamp comes down on a drawn card. SFX: stamp on \"BLOCKED\".",
       "pause_after": 0.35
     },
     {
       "id": "p028",
       "chapter": "Limits and your phone",
-      "text": "What about your phone? When you tap a phone, it uses the same trick, with one change. It doesn't hold your real card number. It holds a stand-in called a token, which works only on that phone and lives inside a secure chip.",
-      "tts_text": "What about your phone? When you tap a phone, it uses the same trick, with one change. It doesn't hold your real card number. It holds a stand-in called a token, which works only on that phone and lives inside a secure chip.",
+      "text": "What about your phone? When you tap a phone, it uses the same trick, with one change. It doesn't hold your real card number. It holds a stand-in called a token, which works only on that phone and lives in a protected part of the phone, often a secure chip.",
+      "tts_text": "What about your phone? When you tap a phone, it uses the same trick, with one change. It doesn't hold your real card number. It holds a stand-in called a token, which works only on that phone and lives in a protected part of the phone, often a secure chip.",
       "visual": "[RC4 rich clip, optional; fallback W8 + A8] Warm shop scene: Wally holds up a phone to the reader; title card \"THE TOKEN TRICK\" with TOKEN highlighted in orange; a masked token badge hops over the real card number, which stays locked in a vault at the bank in the background; the terminal beeps happily; caption word \"Swap.\" SFX: pop when the badge hops, beep (NEW) on approval.",
       "pause_after": 0.35
     },
@@ -244,8 +244,8 @@
     {
       "id": "p031",
       "chapter": "The payoff",
-      "text": "So that's the answer. The card has no battery, because the reader is the battery. It lends the card a few thousandths of a second of power through thin air, and the card pays you back with a code that works once.",
-      "tts_text": "So that's the answer. The card has no battery, because the reader is the battery. It lends the card a few thousandths of a second of power through thin air, and the card pays you back with a code that works once.",
+      "text": "So that's the answer. The card has no battery, because the reader is the battery. It lends the card a fraction of a second of power through thin air, and the card pays you back with a code that works once.",
+      "tts_text": "So that's the answer. The card has no battery, because the reader is the battery. It lends the card a fraction of a second of power through thin air, and the card pays you back with a code that works once.",
       "visual": "[W9 final tap] Wally taps the card on the terminal one last time; the counter top-right flips from \"batteries found: 0\" to \"reader found: 1\" with an orange highlight, the terminal lights up orange, and Zip does a little bow beside Wally. SFX: tap on the touch, ding on the counter flip.",
       "pause_after": 0.35
     },
@@ -258,13 +258,13 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 1515,
-  "estimated_minutes": 9.7,
+  "word_count": 1531,
+  "estimated_minutes": 9.8,
   "wpm_used": 161.0,
   "wpm_measured": true,
   "voice": "af_heart@0.85",
   "target_includes_intro_outro": true,
   "intro_seconds": 0.0,
   "outro_seconds": 12.0,
-  "estimated_total_minutes": 9.9
+  "estimated_total_minutes": 10.0
 }
