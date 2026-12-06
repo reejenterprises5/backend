@@ -45,7 +45,23 @@
     {
       "t": "2026-12-06T13:49:38+00:00",
       "msg": "step script -> running"
+    },
+    {
+      "t": "2026-12-06T13:51:02+00:00",
+      "msg": "prep_script: 32 paragraphs, 1 warnings"
+    },
+    {
+      "t": "2026-12-06T13:51:12+00:00",
+      "msg": "prep_script: 32 paragraphs, 1 warnings"
+    },
+    {
+      "t": "2026-12-06T13:51:17+00:00",
+      "msg": "prep_script: 32 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-06T13:51:23+00:00",
+      "msg": "prep_script: 32 paragraphs, 0 warnings"
     }
   ],
-  "updated": "2026-12-06T13:49:38+00:00"
+  "updated": "2026-12-06T13:51:23+00:00"
 }
