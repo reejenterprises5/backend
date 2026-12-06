@@ -29,7 +29,10 @@
       "at": "2026-12-06T14:32:20+00:00",
       "note": "Owner: 'Yes' after hearing the preview"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-06T17:06:53+00:00",
+      "note": "Owner: 'Approved' after watching episode.mp4"
+    }
   },
   "log": [
     {
@@ -167,7 +170,11 @@
     {
       "t": "2026-12-06T15:19:14+00:00",
       "msg": "step delivered -> done"
+    },
+    {
+      "t": "2026-12-06T17:06:53+00:00",
+      "msg": "owner approved final_watch"
     }
   ],
-  "updated": "2026-12-06T15:19:14+00:00"
+  "updated": "2026-12-06T17:06:53+00:00"
 }
