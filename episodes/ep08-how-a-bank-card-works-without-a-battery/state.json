@@ -3,11 +3,11 @@
   "topic": "how a bank card works without a battery",
   "target_minutes": 10.0,
   "created": "2026-12-06T10:19:04+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-06T13:49:38+00:00",
+      "note": "Owner said 'Approved' to outline v2 with the listed recommended defaults: title 1, Wally narrator + Zip, teaser noise-cancelling, new SFX/poses, Wikimedia hosts with code-drawn fallback, two scene tints, drop RC4 if long, gag + 'Suspicious.'"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -34,7 +37,15 @@
     {
       "t": "2026-12-06T10:22:08+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-06T13:49:38+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-06T13:49:38+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-06T10:22:08+00:00"
+  "updated": "2026-12-06T13:49:38+00:00"
 }
