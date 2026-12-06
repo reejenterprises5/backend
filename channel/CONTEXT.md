@@ -76,4 +76,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - 2026-12-06: owner chose vertical Short, voice am_adam 0.85 (and made Adam the channel
   default), free/local visuals as Ep 5. Topic: owner said "Let's research first" ->
   trend-scout refreshing `channel/ideas.md`; then ask the owner to pick the topic.
+- 2026-12-06: ideas.md refreshed (vidIQ unavailable, estimates). Top 5: seasons/winter
+  (recommended), microwave, metal vs wood, fridge, sky blue. Waiting for owner's topic pick.
+  Owner also wrote "Yh I'm done with it" - unclear (Ep 5 final watch? research?); asked, NOT recorded.
 - Next: new_episode.py -> idea-strategist outline -> owner `outline` gate.
