@@ -1,7 +1,7 @@
 # YouTube channel production system
 
 This repo produces episodes for the owner's YouTube channel: narrated stickman
-explainers voiced by an AI voice (Kokoro "af_heart"). The process follows the
+explainers voiced by an AI voice (Kokoro "am_adam" since 2026-12-06). The process follows the
 "YouTube Episode Production Guide" (7 steps, 4 owner approval gates).
 
 **Start every session by reading `channel/CONTEXT.md`** (owner preferences, where
@@ -26,8 +26,8 @@ things are, current episode status) and keep it updated.
 1. Owner approves the **outline** and the **script** before anything is recorded,
    the **voice preview** before visuals, and **watches the final** before posting.
    Record approvals with `python3 pipeline/state.py EP approve <gate>`.
-2. Voice = **Kokoro `af_heart`, speed 0.85** (the Episode 1 voice - the owner prefers it
-   over their cloned voice). Settings in `channel/voice/config.json`; change only if the owner asks.
+2. Voice = **Kokoro `am_adam`, speed 0.85** (owner made Adam the default on 2026-12-06;
+   before that `af_heart` 0.85, the Episode 1 voice). Settings in `channel/voice/config.json`; change only if the owner asks.
 3. Visuals are timed to the FINAL voice (`build_timing.py` after voice approval).
 4. **One heavy job at a time** - wrap heavy commands in `pipeline/heavy.sh`.
 5. Save work after every step (commit + push the working branch). Never force-push.

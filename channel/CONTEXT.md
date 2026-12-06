@@ -1,6 +1,6 @@
 # Channel context - read this first in every new session
 
-Last updated: 2026-12-05 (by the Channel Manager). Keep this file current; it is
+Last updated: 2026-12-06 (by the Channel Manager). Keep this file current; it is
 the hand-off between sessions (sessions and their scratch files vanish).
 
 ## Owner preferences (standing)
@@ -13,9 +13,8 @@ the hand-off between sessions (sessions and their scratch files vanish).
   keep working on prep/tools, NOT a gate approval. Ask a one-line yes/no.
 - **No paid credits, no publishing/uploading/posting** without an explicit OK
   naming the tool and cost.
-- **Voice**: channel default Kokoro `af_heart` 0.85 (`channel/voice/config.json`).
-  Owner chose **`am_adam` 0.85** for Ep 4 and Ep 5 (per-episode choice; default not
-  changed - ask at the start of each episode, and ask whether Adam should become default).
+- **Voice**: channel default **Kokoro `am_adam` 0.85** since 2026-12-06 (owner: "Adam, make
+  default"; `channel/voice/config.json`). Previous default af_heart 0.85 (Ep 1-2).
 - **Hook rule**: "You've used/seen X your whole life, but have you ever wondered...?
   Most people think..., but the reality is completely different." (`channel/hook-examples.md`)
 - **Visual identity**: off-white #F7F4EC, ink #222222, one orange #FF7A1A accent.
@@ -52,6 +51,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 3 | ep03-beyond-dimensions-... | abandoned draft (outline approval was misrecorded); keep |
 | 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); cleaned 2026-12-05 by another session (old rules) - outline/script/scenes restored, work/ gone |
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
+| 6 | (not created yet) | **step 1: topic research** (branch ep06-work) |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
@@ -71,3 +71,9 @@ the hand-off between sessions (sessions and their scratch files vanish).
   loudnorm; vertical subs MarginV 27, sentence-based 34-char lines), final/episode.mp4
   sent to owner. Waiting for final_watch. Then delivery-manager -> retrospective ->
   pipeline-optimizer (voice_preview.py p003 bug; SUB_BOX vertical zone) -> cleanup.
+
+### Ep 6 details (vertical Short; branch `ep06-work`)
+- 2026-12-06: owner chose vertical Short, voice am_adam 0.85 (and made Adam the channel
+  default), free/local visuals as Ep 5. Topic: owner said "Let's research first" ->
+  trend-scout refreshing `channel/ideas.md`; then ask the owner to pick the topic.
+- Next: new_episode.py -> idea-strategist outline -> owner `outline` gate.

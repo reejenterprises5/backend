@@ -1,6 +1,6 @@
 ---
 name: voiceover-producer
-description: Step 3 of the episode guide - generates the voiceover with the channel voice (Kokoro "af_heart", speed 0.85 - the Episode 1 AI voice), one file per paragraph, and retakes individual lines on request. Use after the script is approved, or to redo specific lines flagged by voice QA.
+description: Step 3 of the episode guide - generates the voiceover with the channel voice (Kokoro "am_adam", speed 0.85 - default since 2026-12-06; read channel/voice/config.json), one file per paragraph, and retakes individual lines on request. Use after the script is approved, or to redo specific lines flagged by voice QA.
 tools: Bash, Read, Glob, Grep
 model: sonnet
 color: blue

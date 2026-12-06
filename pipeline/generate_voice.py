@@ -71,7 +71,7 @@ def main():
     ap.add_argument("--only", nargs="*", help="paragraph ids to (re)generate")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--engine", choices=["kokoro", "chatterbox"])
-    ap.add_argument("--voice", help="kokoro voice id (default from config: af_heart)")
+    ap.add_argument("--voice", help="kokoro voice id (default from config: am_adam)")
     ap.add_argument("--speed", type=float, help="kokoro speed (default from config: 0.85)")
     ap.add_argument("--seed", type=int, help="chatterbox only")
     ap.add_argument("--exaggeration", type=float, help="chatterbox only")

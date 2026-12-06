@@ -1,6 +1,6 @@
 # Channel voice
 
-**Kokoro, voice `af_heart`, speed 0.85** - the free AI voice from Episode 1.
+**Kokoro, voice `am_adam`, speed 0.85** - channel default since 2026-12-06 (owner). Previous default: `af_heart` 0.85, the Episode 1 voice.
 The owner tried a cloned version of their own voice and preferred this one
 (2026-11-28). Settings: `config.json` in this folder. Model files are
 downloaded by `pipeline/setup_env.sh` to `~/.cache/kokoro/`.

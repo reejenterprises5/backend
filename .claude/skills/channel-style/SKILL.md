@@ -18,7 +18,7 @@ Full guide: `channel/style-guide.md` (keep it updated as the channel evolves).
 3. **Twist** around 60-70% in - the surprising fact that reframes the question.
 4. **Payoff** that explicitly answers the hook in one memorable line.
 
-**Voice:** Kokoro "af_heart" at speed 0.85 (the Episode 1 AI voice), friendly, talking to a friend.
+**Voice:** Kokoro "am_adam" at speed 0.85 (owner default since 2026-12-06), friendly, talking to a friend.
 Short sentences. Second person ("you"). No filler intros ("Hey guys, welcome
 back"). No jargon without an immediate plain-words explanation.
 

@@ -1,11 +1,11 @@
 ---
 name: voiceover
-description: Step 3 - generate the voiceover with the channel voice, Kokoro "af_heart" at speed 0.85 (the Episode 1 AI voice the owner chose), one WAV per paragraph, and retake single lines. Use after the script is approved or when voice QA flags lines.
+description: Step 3 - generate the voiceover with the channel voice, Kokoro "am_adam" at speed 0.85 (owner default since 2026-12-06; settings in channel/voice/config.json), one WAV per paragraph, and retake single lines. Use after the script is approved or when voice QA flags lines.
 ---
 
 # Voiceover (step 3)
 
-**Channel voice: Kokoro, voice `af_heart`, speed 0.85** - the free AI voice
+**Channel voice: Kokoro, voice `am_adam`, speed 0.85** (default since 2026-12-06; before that `af_heart` 0.85) - the free AI voice
 from Episode 1. The owner tried their cloned voice and prefers this one
 (2026-11-28). Settings live in `channel/voice/config.json`. Do not switch
 voice, engine or speed unless the owner asks.

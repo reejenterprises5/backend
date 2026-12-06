@@ -1,11 +1,11 @@
 {
   "engine": "kokoro",
   "kokoro": {
-    "voice": "af_heart",
+    "voice": "am_adam",
     "speed": 0.85,
     "lang": "en-us",
     "model_dir": "~/.cache/kokoro",
-    "_note": "The Episode 1 voice. Owner chose this over the cloned voice (2026-11-28)."
+    "_note": "Channel default since 2026-12-06: am_adam 0.85 (owner: 'Adam, make default'; used in Ep 4/5). Previous default af_heart 0.85 (Episode 1 voice)."
   },
   "chatterbox": {
     "exaggeration": 0.8,
