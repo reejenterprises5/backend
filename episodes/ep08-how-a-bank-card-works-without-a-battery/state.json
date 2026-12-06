@@ -3,14 +3,14 @@
   "topic": "how a bank card works without a battery",
   "target_minutes": 10.0,
   "created": "2026-12-06T10:19:04+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-06T14:03:37+00:00",
       "note": "Owner: 'Script approved, start the voice'; phone line 'same tugs' left as is"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-06T14:32:20+00:00",
+      "note": "Owner: 'Yes' after hearing the preview"
+    },
     "final_watch": null
   },
   "log": [
@@ -112,7 +115,19 @@
     {
       "t": "2026-12-06T14:08:57+00:00",
       "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-06T14:32:20+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-06T14:32:23+00:00",
+      "msg": "timing built: 564.8s"
+    },
+    {
+      "t": "2026-12-06T14:32:23+00:00",
+      "msg": "step visuals -> running"
     }
   ],
-  "updated": "2026-12-06T14:08:57+00:00"
+  "updated": "2026-12-06T14:32:23+00:00"
 }

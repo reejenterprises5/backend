@@ -7,10 +7,10 @@
     "measured": "2026-12-04"
   },
   "af_heart@0.85": {
-    "wpm": 161.0,
-    "words": 1430,
-    "speech_seconds": 532.8,
-    "episode": "ep07-how-your-phone-knows-which-way-is-up",
-    "measured": "2026-12-05"
+    "wpm": 168.4,
+    "words": 1531,
+    "speech_seconds": 545.6,
+    "episode": "ep08-how-a-bank-card-works-without-a-battery",
+    "measured": "2026-12-06"
   }
 }
