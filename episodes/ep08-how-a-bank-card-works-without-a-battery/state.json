@@ -14,7 +14,7 @@
     "assembly": "done",
     "final_check": "done",
     "delivered": "done",
-    "cleaned": "pending"
+    "cleaned": "done"
   },
   "approvals": {
     "outline": {
@@ -174,7 +174,25 @@
     {
       "t": "2026-12-06T17:06:53+00:00",
       "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-06T18:32:57+00:00",
+      "msg": "cleanup: deleted 8 items, freed 163.4 MB"
     }
   ],
-  "updated": "2026-12-06T17:06:53+00:00"
+  "updated": "2026-12-06T18:32:57+00:00",
+  "cleaned": {
+    "at": "2026-12-06T18:32:57+00:00",
+    "freed_mb": 163.4,
+    "deleted": [
+      "01-outline.md",
+      "02-factcheck.md",
+      "02-script.md",
+      "make_pictures.py",
+      "scenes.json",
+      "scenes_src.py",
+      "script.json",
+      "work"
+    ]
+  }
 }
