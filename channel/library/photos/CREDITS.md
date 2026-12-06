@@ -29,3 +29,22 @@ Downloaded from Wikimedia Commons standard thumbnails (upload.wikimedia.org was 
 - `vortex.jpg` 1920x1561 - red smoke wake vortex behind a crop-duster (NASA Langley). Looks great.
 - `f16xl_smoke.jpg` 1920x2400 portrait - F-16XL model in smoke/laser tunnel, red/blue lighting (optional).
 Checked visually by the manager; all are real JPEGs (file + PIL).
+
+# Episode 6 - satellite / Earth imagery (added 2026-12-06, visual-artist)
+
+All five are NASA works, **public domain** (`{{PD-USGov-NASA}}` confirmed on each Commons file page via the
+API page wikitext, 2026-12-06; Commons LicenseShortName "Public domain"). Downloaded as standard 1920 px
+thumbnails from upload.wikimedia.org (the API now returns thumb.wikimedia.org URLs, which the proxy blocks -
+rewrite the host to upload.wikimedia.org). Checked with `file` + PIL and viewed. On-screen credit: "Photo: NASA".
+
+| File | Size | Title / source page | Author | Licence | Notes |
+|---|---|---|---|---|---|
+| `blue_marble_apollo17.jpg` | 1920x1921 | "The Earth seen from Apollo 17" (AS17-148-22727, "The Blue Marble", 1972-12-07) https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg | NASA / Apollo 17 crew | PD-USGov-NASA | Full Earth, Africa/Arabia, Antarctica at the bottom; north is up |
+| `snow_central_europe_modis.jpg` | 1920x1509 | "Snow in central Europe (MODIS 2017-01-28)" https://commons.wikimedia.org/wiki/File:Snow_in_central_Europe_(MODIS_2017-01-28).jpg | Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC | PD-USGov-NASA | Snowy Alps / France / N. Italy in January - "northern winter" |
+| `britain_snow_modis.jpg` | 1920x2806 (portrait) | "Britain under snow by MODIS on Terra satellite" (2013-01) https://commons.wikimedia.org/wiki/File:Britain_under_snow_by_MODIS_on_Terra_satellite.jpg | NASA / Terra MODIS | PD-USGov-NASA | Portrait - good full-bleed for 9:16 (not used in Ep 6) |
+| `australia_blue_marble.jpg` | 1920x1580 | "Australia satellite plane" (Blue Marble composite) https://commons.wikimedia.org/wiki/File:Australia_satellite_plane.jpg | Reto Stöckl / NASA Goddard Space Flight Center | PD-USGov-NASA | Whole continent, cloud-free (not used in Ep 6) |
+| `western_australia_jan_modis.jpg` | 1920x1639 | "Western Australia (MODIS 2017-01-27)" https://commons.wikimedia.org/wiki/File:Western_Australia_(MODIS_2017-01-27).jpg | Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC | PD-USGov-NASA | Red-earth coast in January - "Australian summer" |
+
+Derived drawing: `channel/library/drawings/earth_disc.png` (1200x1200 RGBA) - the Earth disc cut out of
+`blue_marble_apollo17.jpg` with a transparent background (for orbits/tilt diagrams; `image` + `rotate` works).
+Credit "Photo: NASA".

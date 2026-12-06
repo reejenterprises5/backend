@@ -1,0 +1,88 @@
+{
+ "end_cta": {
+  "_note": "Reusable end card (owner rule 2026-12-06): every video ends with it. Vertical 1080x1920. Times are seconds after the CTA line's speech starts - retime 'at' / 'press_at' to the words LIKE / COMMENT / SUBSCRIBE of the new line (Ep 6: 'If that surprised you, like, comment, and subscribe for more.' - like 1.16 s, comment 1.76 s, subscribe 2.38 s). Swap the background photo / character look to match the episode. 16:9: scale x by 1920/1080 and keep y above 880.",
+  "elements": [
+   {
+    "type": "image",
+    "path": "channel/library/photos/blue_marble_apollo17.jpg",
+    "fit": "cover",
+    "tint": {
+     "color": "#0B1426",
+     "amount": 0.55
+    },
+    "kenburns": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "dur": 6
+    },
+    "credit": "Photo: NASA",
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "cartoon_person",
+    "x": 540,
+    "y": 1600,
+    "h": 380,
+    "at": 0,
+    "shirt": "#2E86DE",
+    "pants": "#4A4E69",
+    "hat": "cap",
+    "hat_color": "#F39C12",
+    "mood": "happy",
+    "pose": "wave",
+    "dur": 0.3
+   },
+   {
+    "type": "button",
+    "x": 540,
+    "y": 620,
+    "w": 640,
+    "h": 140,
+    "text": "LIKE",
+    "icon": "like",
+    "size": 64,
+    "at": 1.1,
+    "dur": 0.45
+   },
+   {
+    "type": "button",
+    "x": 540,
+    "y": 820,
+    "w": 640,
+    "h": 140,
+    "text": "COMMENT",
+    "icon": "comment",
+    "size": 64,
+    "at": 1.7,
+    "dur": 0.45
+   },
+   {
+    "type": "button",
+    "x": 540,
+    "y": 1020,
+    "w": 640,
+    "h": 140,
+    "text": "SUBSCRIBE",
+    "fill": "accent",
+    "text_color": "#FFFFFF",
+    "size": 64,
+    "at": 2.3,
+    "dur": 0.45,
+    "press_at": 2.95
+   },
+   {
+    "type": "icon",
+    "kind": "bell",
+    "x": 950,
+    "y": 1020,
+    "size": 110,
+    "ring": true,
+    "at": 2.95,
+    "dur": 0.3
+   }
+  ]
+ }
+}

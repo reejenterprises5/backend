@@ -47,6 +47,29 @@ said.
 | force_arrow | from [x,y], to [x,y], color (ink), width (34), label, size (52), label_at [x,y], pulse (true), pulse_amount (0.06), pulse_period (1.2) - grows in, then gently pulses |
 | counter | x, y, from, to, decimals (0), prefix, suffix, size (96), color, ease (out); counts over `dur` - set `dur` (e.g. 1.5) |
 
+### Map + cartoon look (added for Ep 6) - owner's new look from Ep 6
+All optional and new types; old scenes render pixel-identically (268 frames of ep02/04/05 + templates checked).
+Working examples: `channel/library/scene-templates/map-cartoon-demo.json`, `end-cta.json` (the end card every
+video ends with), and `episodes/ep06-*/scenes.json`.
+
+| type | keys |
+|---|---|
+| cartoon_person | flat coloured cartoon person (round head, outlined tunic). x, y (feet), h (360; incl. head), shirt, pants, skin, shoe (hex), hat `beanie`/`sunhat`/`cap`, hat_color, scarf (colour or true), sunglasses, belt (colour), mood `happy`/`cold` (chattering + red nose)/`surprised`/`angry`/`neutral`, pose (stickman poses), flip, shiver (true = shakes). Pops in with a small overshoot. Keep ONE recurring "you" character per episode (Ep 6: blue coat; winter = red beanie + scarf; summer = orange cap) |
+| sun | cartoon sun: x, y, r (90), face, rays (12), spin (1; 0 = still), fill (yellow) |
+| poly | filled shape: points, fill (accent), fill_opacity, color + width (outline, 0 = none). Use it for beams, spots, and full-frame background colours (backgrounds as `poly` are not layout-checked; a full-frame `box` is flagged) |
+| pin | map pin: x, y = the tip (the place), size (56), color (red), label (bold serif, white with ink outline), label_pos above/left/right/below, label_size (46 - use 52+). Drops in |
+| snow | falling flakes in xy [x0,y0,x1,y1]: n, size (9), speed (90; 0 = still stars, with `outline: false`), seed |
+| button | end-card pill: x, y, w, h, text, icon `like`/`comment`/`bell`, fill, text_color, size; pops in; `press_at` (time formats) = pressed (scales down and back); `pressed_fill` |
+| icon | like / comment / bell: x, y, size, fill, `ring: true` (bell wobble from when it appears) |
+
+New keys on existing types: text/label `font: "serif"|"sans"`, `stroke` (outline colour, e.g. "ink") +
+`stroke_width` - real alpha fade, reads on photos (white text + ink stroke = the reference look);
+path `dash: [on, off]` (dashed travel lines / orbits), `march` (px/s, dashes crawl).
+Tips: a beam that changes angle = a stepped series of `poly` beams with at/until windows (each with its
+foot on the ground) + the sun gliding with `move` (see `sweep()` in Ep 6) - `rotate` on a beam tilts its
+foot under the ground. Space background = `poly` in #0B1426 + `snow` speed 0. Captions are burned by
+assemble.py at y ~1653-1751 (x 248-830) on vertical - keep characters' feet above ~1620.
+
 ### Motion, airflow, camera and photos (added for Ep 5)
 All optional; scenes without these keys render exactly as before.
 

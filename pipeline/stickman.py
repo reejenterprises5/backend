@@ -144,7 +144,7 @@ def styled_text(cv, txt, x, y, size, col, k=1.0, family=None, stroke=None, strok
         return
     if k <= 0:
         return
-    l, t, r, b = cv.d.multiline_textbbox((cv.s(x), cv.s(y)), txt, **kw)
+    l, t, r, b = cv.d.multiline_textbbox((cv.s(x), cv.s(y)), txt, **{a: v for a, v in kw.items() if a != "stroke_fill"})
     l, t, r, b = int(l) - 2, int(t) - 2, int(r) + 3, int(b) + 3
     layer = Image.new("RGBA", (r - l, b - t), (0, 0, 0, 0))
     ImageDraw.Draw(layer).multiline_text((cv.s(x) - l, cv.s(y) - t), txt, fill=color(col), **kw)
@@ -901,7 +901,10 @@ def _poly(cv, pts, fill=None, outline="ink", width=0, alpha=1.0):
     """Filled polygon (frame coords) with optional ink outline and real alpha."""
     P = [(cv.s(a), cv.s(b)) for a, b in pts]
     if fill and alpha > 0:
-        if alpha >= 1:
+        if cv.img.mode == "RGBA":  # rotation layer: write colour + alpha directly (no blend with transparent black)
+            h = color(fill)
+            cv.d.polygon(P, fill=tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (int(255 * min(1.0, alpha)),))
+        elif alpha >= 1:
             cv.d.polygon(P, fill=color(fill))
         else:
             xs, ys = [q[0] for q in P], [q[1] for q in P]

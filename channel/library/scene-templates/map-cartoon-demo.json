@@ -1,0 +1,157 @@
+{
+ "m1": {
+  "_note": "Map + cartoon look (Ep 6): satellite photo background, cartoon people (winter / beach / plain), map pins with serif labels, dashed travel line, cartoon sun, snow, white text with ink outline.",
+  "elements": [
+   {
+    "type": "image",
+    "path": "channel/library/photos/snow_central_europe_modis.jpg",
+    "fit": "cover",
+    "credit": "Photo: NASA",
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "snow",
+    "xy": [
+     0,
+     0,
+     1080,
+     1780
+    ],
+    "n": 50,
+    "at": 0
+   },
+   {
+    "type": "sun",
+    "x": 850,
+    "y": 230,
+    "r": 80,
+    "face": true,
+    "at": 0
+   },
+   {
+    "type": "text",
+    "text": "Map + cartoon look",
+    "x": 400,
+    "y": 200,
+    "size": 64,
+    "font": "serif",
+    "color": "#FFFFFF",
+    "stroke": "ink",
+    "at": 0
+   },
+   {
+    "type": "cartoon_person",
+    "x": 220,
+    "y": 860,
+    "h": 400,
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "shirt": "#2E86DE",
+    "mood": "cold",
+    "shiver": true,
+    "at": 0
+   },
+   {
+    "type": "cartoon_person",
+    "x": 540,
+    "y": 860,
+    "h": 400,
+    "hat": "sunhat",
+    "hat_color": "#F4D03F",
+    "sunglasses": true,
+    "shirt": "#F39C12",
+    "pants": "#16A085",
+    "mood": "happy",
+    "pose": "cheer",
+    "at": 0.3
+   },
+   {
+    "type": "cartoon_person",
+    "x": 860,
+    "y": 860,
+    "h": 400,
+    "shirt": "#27AE60",
+    "belt": "white",
+    "mood": "angry",
+    "hat": "cap",
+    "hat_color": "#C0392B",
+    "pose": "wave",
+    "at": 0.6
+   },
+   {
+    "type": "pin",
+    "x": 260,
+    "y": 1250,
+    "label": "Start",
+    "at": 0.8
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      260,
+      1250
+     ],
+     [
+      520,
+      1380
+     ],
+     [
+      820,
+      1300
+     ]
+    ],
+    "dash": [
+     26,
+     18
+    ],
+    "color": "#FFFFFF",
+    "width": 7,
+    "at": 1.0,
+    "dur": 1.0
+   },
+   {
+    "type": "pin",
+    "x": 820,
+    "y": 1300,
+    "label": "Finish",
+    "at": 1.8
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      700,
+      1420
+     ],
+     [
+      780,
+      1420
+     ],
+     [
+      560,
+      1600
+     ],
+     [
+      480,
+      1600
+     ]
+    ],
+    "fill": "accent",
+    "fill_opacity": 0.85,
+    "at": 2.0
+   },
+   {
+    "type": "image",
+    "path": "channel/library/drawings/earth_disc.png",
+    "x": 160,
+    "y": 1500,
+    "w": 200,
+    "at": 0,
+    "rotate": -23.4
+   }
+  ]
+ }
+}
