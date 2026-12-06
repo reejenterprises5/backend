@@ -3,13 +3,13 @@
   "topic": "winter isn't distance - why we have seasons (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-06T10:19:00+00:00",
-  "step": "script",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -60,7 +60,27 @@
     {
       "t": "2026-12-06T13:30:28+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-06T13:30:42+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-06T13:31:07+00:00",
+      "msg": "generate_voice: 8 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-06T13:31:09+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-06T13:31:21+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-06T13:31:57+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
     }
   ],
-  "updated": "2026-12-06T13:30:28+00:00"
+  "updated": "2026-12-06T13:31:57+00:00"
 }
