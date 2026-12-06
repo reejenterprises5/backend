@@ -1,0 +1,36 @@
+{
+  "episode": 8,
+  "topic": "how a bank card works without a battery",
+  "target_minutes": 10.0,
+  "created": "2026-12-06T10:19:04+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "done",
+    "idea": "running",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-06T10:19:07+00:00",
+      "msg": "step setup -> done"
+    },
+    {
+      "t": "2026-12-06T10:19:07+00:00",
+      "msg": "step idea -> running"
+    }
+  ],
+  "updated": "2026-12-06T10:19:07+00:00"
+}
