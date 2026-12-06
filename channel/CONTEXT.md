@@ -60,6 +60,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); cleaned 2026-12-05 by another session (old rules) - outline/script/scenes restored, work/ gone |
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
 | 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **delivered + posted 2026-12-06** (57.5 s); retrospective done; cleaned (work/ removed, reusable kept) (branch ep06-work) |
+| 7 | ep07-how-your-phone-knows-which-way-is-up-vertical-shor | **outline in progress** (vertical Short ~50 s, am_adam 0.85, map+cartoon look, CTA end card); branch `ep07-work` |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
@@ -96,3 +97,8 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - Voice approved ("Yes, approve voice"), 48.2 s preview, raw -18.5 LUFS (assemble normalises to -14).
 - Visuals rendered (5 NASA photos to library, renderer: cartoon_person/sun/pin/snow/button/icon; templates end-cta.json, map-cartoon-demo.json). Assembled 57.5 s, -14.0 LUFS; final check PASS. Waiting for owner final_watch -> delivery -> retrospective -> cleanup.
 - Ep 7 continues in a separate session ("Ep 7 – phone knows which way is up (new look)", branch ep07-work, started from ep06-work). Older Ep 7/Ep 8 sessions on another branch lack the new rules.
+
+### Ep 7 details (vertical Short, "How your phone knows which way is up"; branch `ep07-work`)
+- 2026-12-06: owner picked topic in the Ep 6 session; new rules: <=115 words incl. CTA (Ep 6 lesson: 130 words -> 57.5 s), hook "Many people think", am_adam 0.85, map + cartoon look, end-cta card.
+- An older session made a 10-min long-form Ep 7 on the same topic on branch `ccr-bbd0266f-6gkcb0` (af_heart, old rules; delivered there). This session replaces it as the Ep 7 Short; its script was used only for myth/twist ideas.
+- Next: idea-strategist outline -> owner `outline` gate.
