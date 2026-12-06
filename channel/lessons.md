@@ -3,6 +3,25 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## Episode 6 - Winter Isn't Because the Sun Is Far Away, vertical Short (2026-12-06)
+- Time: about 8 h 15 min wall clock (state created 10:19, owner final_watch 18:32); production active about 4 h 30 min (to final_check 14:47). Owner time: 4 gates, each approved on the first reply. Per step vs guide: idea 3 min logged (10:19-10:21; trend-scout research ran first, not logged) vs 10; outline gate wait 2 h 0 min (10:21-12:21); script + fact-check 69 min (12:21-13:30) vs 20, including the owner's mid-script reference Short and CTA request (prep_script re-run 7 -> 8 paragraphs); voice 27 s; voice QA 36 s + preview gate 13 min; visuals 58 min (13:46-14:44, render itself 4 min 20 s) vs 60-120; assembly 45 s; final check 48 s; final watch wait 3 h 46 min. Slowest step: visuals, because the new look (owner reference Short 2e4q9UJfJt0) needed new renderer elements (cartoon_person, sun, poly, pin, snow, button, icon), 5 NASA photos and 2 templates; script was second (new rules arrived mid-step). Permission prompts stalled voice QA and the visual artist twice until the owner approved.
+- Voice: 0/8 lines retaken (qa.json all ok, error 0.0 on every line; numbers written as words - "twenty-three and a half", "three percent" - passed via digit conversion). Shortest line p007 "So winter isn't distance. It's angle." (2.4 s, 6 words) was fine. am_adam 0.85 now the channel default, no voice redo (Ep 4 lesson applied).
+- Length: 130 words incl. CTA -> preview 48.2 s, but the final is 57.5 s: build_timing pause_after/beat timing adds about 9 s over the preview's 0.35 s gaps. Only 2.5 s under the 60 s Short limit; owner approved the voice without hearing the real pacing.
+- Visuals: layout-issues.json empty (0 issues). Claude reviewed 15 full 9:16 frames (contact sheet still 16:9-cropped). Commons thumb.wikimedia.org is blocked; upload.wikimedia.org works. Reusable assets saved to channel/library (5 NASA public-domain photos with credits, templates end-cta.json, map-cartoon-demo.json).
+- Assembly: raw narration -18.5 LUFS; assemble needed the limiter/loudnorm to reach -14.0 LUFS (qa pass). am_adam is consistently quiet (Ep 4 -16.1).
+- Owner feedback: outline "Approve"; script "Approve, Many people" (hook Most -> Many per fact-check); voice "Yes"; final posted by owner ("you did a nice job"). Mid-script standing rules: like/comment/subscribe ending on every video; map/satellite background + flat cartoon characters. Claude viewed only free thumbnails of the reference (vidIQ transcript/watch tools cost credits; vidIQ demand numbers were estimates). An ambiguous "Yh I'm done with it" (meant Ep 5) was asked about, not recorded (Ep 4 lesson applied); Ep 5's archived session was unarchived to relay it.
+- Risk: other sessions are making Ep 7/Ep 8 on another branch - episode numbers can collide.
+- Keep doing: fixing the voice before the build; asking on ambiguous replies; fact-check wording changes offered to the owner at the script gate; saving reusable art/templates to channel/library; reviewing full-size vertical frames; free/public-domain imagery with credits.
+### Proposals for pipeline-optimizer
+1. Make `voice_preview.py` use the same pause_after/beat gaps as `build_timing.py` (or print the planned video length next to the preview) - preview 48.2 s vs final 57.5 s; owner approves the real pacing and a Short cannot silently pass 60 s.
+2. Short length guard: `prep_script.py`/`build_timing.py` warn when a vertical plan exceeds about 55 s; budget about 110-115 words incl. the CTA line - 130 words gave 57.5 s.
+3. Pre-approve the routine tools for subagents in `.claude/settings.json` (voice QA scripts, render_scenes, image fetch to channel/library) - two permission stalls blocked work until the owner was back. Owner must approve this settings change.
+4. Episode-number reservation: `state.py new` checks all branches (git ls-tree on remotes) or a shared `channel/episodes-index` before assigning N - Ep 7/8 are being made in parallel on another branch.
+5. Log every sub-step in state.json (research, fact-check, reference review, permission waits) so time per step is measurable; Ep 6 idea showed 3 min although research ran earlier.
+6. Library fetch helper: rewrite thumb.wikimedia.org URLs to upload.wikimedia.org and write CREDITS automatically.
+7. Apply a fixed pre-gain for am_adam (about +4 dB) before loudnorm, or confirm the limiter is always on - raw -18.5 LUFS (Ep 4 -16.1).
+8. Still open from Ep 4: portrait contact sheet in `final_check.py` (sheet was 16:9-cropped again) and a stored vertical flag in state.json.
+
 ## Owner rule: keep reusable material (2026-12-05)
 - "Do not delete or remove anything I might need in my other videos or other channel vids."
 - `pipeline/cleanup.py` now keeps `assets/` and all small text/spec files (outline, script, fact-check, script.json, scenes.json); it deletes only bulky work files (work/ renders, voice clips, frames).
