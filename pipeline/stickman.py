@@ -27,6 +27,9 @@ FONT_CANDIDATES = [
     "C:/Windows/Fonts/arialbd.ttf",
 ]
 HAND_FONT = Path(__file__).resolve().parent.parent / "channel" / "assets" / "font.ttf"
+SERIF_FONTS = ["/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+               "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+               "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf", "C:/Windows/Fonts/timesbd.ttf"]
 
 
 def color(c: str | None, default="ink") -> str:
@@ -35,8 +38,10 @@ def color(c: str | None, default="ink") -> str:
 
 
 @lru_cache(maxsize=64)
-def font(size: int):
-    for p in [HAND_FONT, *map(Path, FONT_CANDIDATES)]:
+def font(size: int, family: str | None = None):
+    """family None = channel font (hand font or Inter Bold); "serif" = bold serif (map labels); "sans" = Inter Bold."""
+    cands = {"serif": SERIF_FONTS, "sans": FONT_CANDIDATES}.get(family) if family else None
+    for p in ([*map(Path, cands)] if cands else [HAND_FONT, *map(Path, FONT_CANDIDATES)]):
         if p.exists():
             return ImageFont.truetype(str(p), size)
     return ImageFont.load_default(size)
@@ -111,11 +116,40 @@ def blend(c1: str, c2: str, a: float) -> str:
     return "#%02x%02x%02x" % tuple(r)
 
 
-def text_bbox(txt, x, y, size) -> tuple[float, float, float, float]:
-    f = font(size)
+def text_bbox(txt, x, y, size, family=None, stroke=0) -> tuple[float, float, float, float]:
+    f = font(size, family) if family else font(size)
     d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     l, t, r, b = d.multiline_textbbox((x, y), txt, font=f, anchor="mm", align="center", spacing=int(size * 0.2))
-    return l, t, r, b
+    return l - stroke, t - stroke, r + stroke, b + stroke
+
+
+def _el_text_bbox(el, size):
+    fam, sw = el.get("font"), _stroke_w(el, size)
+    return text_bbox(el["text"], el["x"], el["y"], size, fam, sw) if (fam or sw) else text_bbox(el["text"], el["x"], el["y"], size)
+
+
+def _stroke_w(el, size):
+    if not el.get("stroke"):
+        return 0
+    return el.get("stroke_width", max(2, round(size * 0.08)))
+
+
+def styled_text(cv, txt, x, y, size, col, k=1.0, family=None, stroke=None, stroke_width=0, anchor="mm"):
+    """Text with a real alpha fade (works on photos), optional font family and outline (stroke)."""
+    f = font(int(cv.s(size)), family) if family else font(int(cv.s(size)))
+    kw = dict(font=f, anchor=anchor, align="center", spacing=int(cv.s(size * 0.2)),
+              stroke_width=int(cv.s(stroke_width)) if stroke else 0, stroke_fill=color(stroke) if stroke else None)
+    if k >= 1:
+        cv.d.multiline_text((cv.s(x), cv.s(y)), txt, fill=color(col), **kw)
+        return
+    if k <= 0:
+        return
+    l, t, r, b = cv.d.multiline_textbbox((cv.s(x), cv.s(y)), txt, **kw)
+    l, t, r, b = int(l) - 2, int(t) - 2, int(r) + 3, int(b) + 3
+    layer = Image.new("RGBA", (r - l, b - t), (0, 0, 0, 0))
+    ImageDraw.Draw(layer).multiline_text((cv.s(x) - l, cv.s(y) - t), txt, fill=color(col), **kw)
+    layer.putalpha(layer.getchannel("A").point(lambda v: int(v * k)))
+    cv.img.paste(layer, (l, t), layer)
 
 
 # ---------- elements
@@ -177,8 +211,12 @@ def draw_spark(cv: Canvas, el: dict, p: float, t: float):
 def draw_text(cv: Canvas, el: dict, p: float, t: float):
     size = el.get("size", 64 if el["type"] == "text" else 44)
     if el.get("plate"):
-        draw_plate(cv, text_bbox(el["text"], el["x"], el["y"], size), el["plate"], ease(p * 1.5))
-    cv.text(el["text"], el["x"], el["y"], size, el.get("color", "ink"), alpha=ease(p * 1.5))
+        draw_plate(cv, _el_text_bbox(el, size), el["plate"], ease(p * 1.5))
+    if el.get("font") or el.get("stroke"):  # map-look text: serif/sans, outline, real alpha fade
+        styled_text(cv, el["text"], el["x"], el["y"], size, el.get("color", "ink"), ease(p * 1.5), el.get("font"),
+                    el.get("stroke"), _stroke_w(el, size))
+    else:
+        cv.text(el["text"], el["x"], el["y"], size, el.get("color", "ink"), alpha=ease(p * 1.5))
     if el.get("underline"):
         l, tp, r, b = text_bbox(el["text"], el["x"], el["y"], size)
         cv.line([(l, b + 10), (l + (r - l) * ease(p), b + 10)], "accent", 6)
@@ -252,8 +290,33 @@ def draw_circle(cv: Canvas, el: dict, p: float, t: float):
 
 def draw_path(cv: Canvas, el: dict, p: float, t: float):
     pts = el["points"]
+    if el.get("dash"):  # dashed line (map travel line / orbit): dash [on, off] px, drawn in by length
+        draw_dashed(cv, pts, el["dash"], el.get("color", "ink"), el.get("width", 8), ease(p), el.get("march", 0) * t)
+        return
     n = max(2, int(round(1 + (len(pts) - 1) * ease(p))))
     cv.line(pts[:n], el.get("color", "ink"), el.get("width", 8))
+
+
+def draw_dashed(cv, pts, dash, col, width, k=1.0, offset=0.0):
+    on, off = (dash, dash) if isinstance(dash, (int, float)) else dash
+    seg = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])]
+    total = sum(seg) * k
+    period = on + off
+    pos = -(offset % period)
+
+    def at(d):
+        j, a = 0, 0.0
+        while j < len(seg) - 1 and a + seg[j] < d:
+            a += seg[j]; j += 1
+        f = (d - a) / seg[j] if seg[j] else 0
+        return (pts[j][0] + (pts[j + 1][0] - pts[j][0]) * f, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * f)
+
+    while pos < total:
+        d0, d1 = max(0.0, pos), min(total, pos + on)
+        if d1 > d0:
+            n = max(2, int((d1 - d0) / 12) + 1)
+            cv.line([at(d0 + (d1 - d0) * q / (n - 1)) for q in range(n)], col, width)
+        pos += period
 
 
 
@@ -815,11 +878,380 @@ def draw_counter(cv: Canvas, el: dict, p: float, t: float):
             el.get("color", "ink"), alpha=min(1.0, ease(p * 4)))
 
 
+# ---------- map + cartoon look (Ep 6): flat cartoon people, sun, filled shapes, map pins, snow, end-card buttons
+CARTOON = {"skin": "#F2C49B", "shirt": "#C0392B", "pants": "#4A4E69", "shoe": "#3B2F2F", "hat": "#2E86DE",
+           "scarf": "#E74C3C", "sun": "#FFC83D", "pin": "#E0483B", "white": "#FFFFFF", "space": "#0B1426"}
+
+
+def ccol(c, default):
+    c = c or default
+    return CARTOON.get(c, color(c))
+
+
+def pop_scale(p, overshoot=True):
+    """0 -> 1 with a small overshoot (back-out) - the cartoon 'pop' in."""
+    q = max(0.0, min(1.0, p))
+    if not overshoot:
+        return ease(q)
+    c1 = 1.70158 * 1.2
+    return 1 + (c1 + 1) * (q - 1) ** 3 + c1 * (q - 1) ** 2
+
+
+def _poly(cv, pts, fill=None, outline="ink", width=0, alpha=1.0):
+    """Filled polygon (frame coords) with optional ink outline and real alpha."""
+    P = [(cv.s(a), cv.s(b)) for a, b in pts]
+    if fill and alpha > 0:
+        if alpha >= 1:
+            cv.d.polygon(P, fill=color(fill))
+        else:
+            xs, ys = [q[0] for q in P], [q[1] for q in P]
+            x0, y0 = max(0, int(min(xs)) - 1), max(0, int(min(ys)) - 1)
+            x1, y1 = min(cv.img.width, int(max(xs)) + 2), min(cv.img.height, int(max(ys)) + 2)
+            if x1 > x0 and y1 > y0:
+                m = Image.new("L", (x1 - x0, y1 - y0), 0)
+                ImageDraw.Draw(m).polygon([(a - x0, b - y0) for a, b in P], fill=int(255 * alpha))
+                cv.img.paste(Image.new(cv.img.mode, m.size, color(fill)), (x0, y0), m)
+    if width and outline:
+        cv.line(list(pts) + [pts[0]], outline, width)
+
+
+def ellipse_pts(cx, cy, rx, ry, n=72, a0=0.0, a1=360.0, rot=0.0):
+    out = []
+    cr, sr = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    for i in range(n + 1):
+        a = math.radians(a0 + (a1 - a0) * i / n)
+        dx, dy = math.cos(a) * rx, math.sin(a) * ry
+        out.append((cx + dx * cr - dy * sr, cy + dx * sr + dy * cr))
+    return out
+
+
+def _oval(cv, cx, cy, rx, ry, fill=None, outline="ink", width=0):
+    b = [cv.s(cx - rx), cv.s(cy - ry), cv.s(cx + rx), cv.s(cy + ry)]
+    cv.d.ellipse(b, fill=color(fill) if fill else None, outline=color(outline) if width else None,
+                 width=int(cv.s(width)) if width else 0)
+
+
+def _limb(cv, pts, col, w, ow):
+    cv.line(pts, "ink", w + 2 * ow)
+    cv.line(pts, col, w)
+
+
+def draw_cartoon_person(cv: Canvas, el: dict, p: float, t: float):
+    """Flat cartoon person (map look). x, y = feet, h = height (incl. head). Keys: shirt, pants, skin, hat
+    (beanie / sunhat / cap / none), hat_color, scarf (colour or false), sunglasses, mood (happy / cold / surprised /
+    angry / neutral), pose (stickman POSES), flip, shiver, belt (colour), outline width scale."""
+    k = pop_scale(p)
+    if k <= 0.01:
+        return
+    h = el.get("h", 360) * (0.85 + 0.15 * k) if p < 1 else el.get("h", 360)
+    x, y = el["x"], el["y"]
+    if el.get("shiver"):
+        x += math.sin(t * 55) * h * 0.012
+    ow = max(2.5, h * 0.012)  # ink outline
+    skin = ccol(el.get("skin"), "skin")
+    shirt, pants = ccol(el.get("shirt"), "shirt"), ccol(el.get("pants"), "pants")
+    pose = dict(POSES.get(el.get("pose", "stand"), POSES["stand"]))
+    if el.get("pose") == "walk":
+        sw = math.sin(t * 6) * 25
+        pose.update(lleg=-sw, rleg=sw, lu=sw * 0.8, ru=-sw * 0.8)
+    if el.get("flip"):
+        pose = {kk: -v for kk, v in pose.items()}
+    # legs
+    hip_y = y - h * 0.25
+    for side, leg in ((-1, "lleg"), (1, "rleg")):
+        top = (x + side * h * 0.07, hip_y)
+        foot = _pt(top, pose[leg] * 0.5, h * 0.22)
+        _limb(cv, [top, foot], pants, h * 0.075, ow)
+        _oval(cv, foot[0] + side * h * 0.02, foot[1], h * 0.055, h * 0.03, ccol(el.get("shoe"), "shoe"), "ink", ow)
+    # arms (drawn before the body so the shoulders tuck under the tunic)
+    sh_y = y - h * 0.58
+    hands = []
+    for side, up, low in ((-1, "lu", "ll"), (1, "ru", "rl")):
+        s0 = (x + side * h * 0.13, sh_y + h * 0.03)
+        e = _pt(s0, pose[up], h * 0.16)
+        hnd = _pt(e, pose[low], h * 0.14)
+        _limb(cv, [s0, e, hnd], shirt, h * 0.07, ow)
+        hands.append(hnd)
+    # body / tunic
+    tunic = ellipse_pts(x, sh_y + h * 0.05, h * 0.15, h * 0.06, 16, 180, 360) + \
+        [(x + h * 0.19, y - h * 0.22)] + ellipse_pts(x, y - h * 0.22, h * 0.19, h * 0.025, 12, 0, 180)[1:-1] + \
+        [(x - h * 0.19, y - h * 0.22)]
+    _poly(cv, tunic, shirt, "ink", ow)
+    if el.get("belt"):
+        by = y - h * 0.3
+        cv.d.rectangle([cv.s(x - h * 0.18 + ow), cv.s(by - h * 0.02), cv.s(x + h * 0.18 - ow), cv.s(by + h * 0.02)],
+                       fill=ccol(el["belt"], "white"))
+    for hx, hy in hands:
+        _oval(cv, hx, hy, h * 0.042, h * 0.042, skin, "ink", ow)
+    # head
+    r = h * 0.19
+    hx, hy = x, sh_y - r * 0.92
+    if el.get("scarf"):
+        sc = ccol(el["scarf"] if isinstance(el["scarf"], str) else None, "scarf")
+        cv.d.rounded_rectangle([cv.s(x - h * 0.16), cv.s(sh_y - h * 0.045), cv.s(x + h * 0.16), cv.s(sh_y + h * 0.05)],
+                               int(cv.s(h * 0.04)), fill=sc, outline=color("ink"), width=int(cv.s(ow)))
+    _oval(cv, hx, hy, r, r, skin, "ink", ow)
+    mood = el.get("mood", "happy")
+    ey = hy + r * 0.02
+    for dx in (-r * 0.36, r * 0.36):
+        if el.get("sunglasses"):
+            cv.d.rounded_rectangle([cv.s(hx + dx - r * 0.3), cv.s(ey - r * 0.2), cv.s(hx + dx + r * 0.3),
+                                    cv.s(ey + r * 0.18)], int(cv.s(r * 0.12)), fill=color("ink"))
+        else:
+            _oval(cv, hx + dx, ey, r * 0.085, r * 0.11, "ink")
+    if el.get("sunglasses"):
+        cv.line([(hx - r * 0.08, ey - r * 0.08), (hx + r * 0.08, ey - r * 0.08)], "ink", ow)
+    if mood in ("happy", "cold"):  # rosy cheeks (cold: red nose too)
+        for dx in (-r * 0.58, r * 0.58):
+            _oval(cv, hx + dx, ey + r * 0.3, r * 0.14, r * 0.09, "#F29C8F")
+    if mood == "cold":
+        _oval(cv, hx, ey + r * 0.22, r * 0.13, r * 0.11, "#E8695A")
+    my = hy + r * 0.52
+    mw = int(cv.s(max(2, ow * 0.9)))
+    if mood == "happy":
+        cv.d.arc([cv.s(hx - r * 0.34), cv.s(my - r * 0.3), cv.s(hx + r * 0.34), cv.s(my + r * 0.16)], 15, 165,
+                 fill=color("ink"), width=mw)
+    elif mood == "cold":  # chattering zig-zag mouth
+        zz = [(hx - r * 0.3 + i * r * 0.1, my + (r * 0.05 if i % 2 else -r * 0.05)) for i in range(7)]
+        cv.line(zz, "ink", ow * 0.8)
+    elif mood == "surprised":
+        _oval(cv, hx, my, r * 0.11, r * 0.15, "ink")
+    elif mood == "angry":
+        cv.d.arc([cv.s(hx - r * 0.3), cv.s(my - r * 0.02), cv.s(hx + r * 0.3), cv.s(my + r * 0.3)], 200, 340,
+                 fill=color("ink"), width=mw)
+        for sd in (-1, 1):
+            cv.line([(hx + sd * r * 0.55, ey - r * 0.3), (hx + sd * r * 0.15, ey - r * 0.18)], "ink", ow)
+    else:
+        cv.line([(hx - r * 0.2, my), (hx + r * 0.2, my)], "ink", ow * 0.8)
+    hat = el.get("hat")
+    hc = ccol(el.get("hat_color"), "hat")
+    if hat == "beanie":
+        _poly(cv, ellipse_pts(hx, hy - r * 0.2, r * 1.02, r * 0.95, 40, 180, 360), hc, "ink", ow)
+        cv.d.rounded_rectangle([cv.s(hx - r * 1.08), cv.s(hy - r * 0.38), cv.s(hx + r * 1.08), cv.s(hy - r * 0.08)],
+                               int(cv.s(r * 0.12)), fill=color(blend(hc, "#FFFFFF", 0.8)), outline=color("ink"),
+                               width=int(cv.s(ow)))
+        _oval(cv, hx, hy - r * 1.18, r * 0.2, r * 0.2, "#FFFFFF", "ink", ow)
+    elif hat == "sunhat":
+        _oval(cv, hx, hy - r * 0.45, r * 1.6, r * 0.3, hc, "ink", ow)
+        _poly(cv, ellipse_pts(hx, hy - r * 0.5, r * 0.82, r * 0.7, 30, 180, 360), hc, "ink", ow)
+        cv.line([(hx - r * 0.8, hy - r * 0.6), (hx + r * 0.8, hy - r * 0.6)], ccol(el.get("band"), "#E74C3C"), ow * 2)
+    elif hat == "cap":
+        _poly(cv, ellipse_pts(hx, hy - r * 0.35, r * 0.98, r * 0.75, 30, 180, 360), hc, "ink", ow)
+        _oval(cv, hx + (-1 if el.get("flip") else 1) * r * 0.75, hy - r * 0.38, r * 0.55, r * 0.12, hc, "ink", ow)
+
+
+def cartoon_person_bbox(el):
+    h = el.get("h", 360)
+    top = h * (1.17 if el.get("hat") == "beanie" else 1.05)
+    return el["x"] - h * 0.3, el["y"] - top, el["x"] + h * 0.3, el["y"] + h * 0.03
+
+
+def draw_sun(cv: Canvas, el: dict, p: float, t: float):
+    """Cartoon sun: yellow disc, ink outline, spinning triangle rays, optional face. x, y, r, rays (12), spin, face."""
+    k = pop_scale(p)
+    if k <= 0.01:
+        return
+    x, y, r = el["x"], el["y"], el.get("r", 90) * k
+    fill = ccol(el.get("fill"), "sun")
+    ow = el.get("width", max(3, r * 0.05))
+    n = el.get("rays", 12)
+    a0 = t * 0.4 * el.get("spin", 1)
+    for i in range(n):
+        a = a0 + i * 2 * math.pi / n
+        da = math.pi / n * 0.55
+        _poly(cv, [(x + math.cos(a - da) * r * 1.12, y + math.sin(a - da) * r * 1.12),
+                   (x + math.cos(a) * r * 1.55, y + math.sin(a) * r * 1.55),
+                   (x + math.cos(a + da) * r * 1.12, y + math.sin(a + da) * r * 1.12)], fill, "ink", ow * 0.8)
+    _oval(cv, x, y, r, r, fill, "ink", ow)
+    if el.get("face"):
+        for dx in (-r * 0.32, r * 0.32):
+            _oval(cv, x + dx, y - r * 0.12, r * 0.08, r * 0.11, "ink")
+        cv.d.arc([cv.s(x - r * 0.38), cv.s(y - r * 0.05), cv.s(x + r * 0.38), cv.s(y + r * 0.42)], 20, 160,
+                 fill=color("ink"), width=int(cv.s(ow)))
+
+
+def sun_bbox(el):
+    r = el.get("r", 90) * 1.55
+    return el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r
+
+
+def draw_poly(cv: Canvas, el: dict, p: float, t: float):
+    """Filled shape: points [[x,y],...], fill, fill_opacity (1), color (outline), width (0 = none). Fades in."""
+    k = ease(p)
+    _poly(cv, [tuple(q) for q in el["points"]], el.get("fill", "accent"), el.get("color", "ink"),
+          el.get("width", 0) if k > 0.3 else 0, float(el.get("fill_opacity", 1.0)) * k)
+
+
+def pin_geom(el, k=1.0):
+    s = el.get("size", 56)
+    drop = (1 - k) * s * 2.5
+    return el["x"], el["y"] - drop, s
+
+
+def draw_pin(cv: Canvas, el: dict, p: float, t: float):
+    """Map pin: x, y = the tip (the place). size (56), color (red), label (serif, white with ink outline),
+    label_pos above/right/left/below, label_size (46). Drops in with a bounce."""
+    k = pop_scale(p)
+    if k <= 0.01:
+        return
+    x, y, s = pin_geom(el, min(1.0, k))
+    col = ccol(el.get("color"), "pin")
+    cy, r = y - s * 0.95, s * 0.5
+    _poly(cv, [(x, y), (x - r * 0.86, cy + r * 0.5), (x + r * 0.86, cy + r * 0.5)], col)
+    _oval(cv, x, cy, r, r, col, "ink", max(2, s * 0.06))
+    cv.line([(x - r * 0.62, cy + r * 0.78), (x, y), (x + r * 0.62, cy + r * 0.78)], "ink", max(2, s * 0.06))
+    _oval(cv, x, cy, r * 0.38, r * 0.38, "#FFFFFF")
+    if el.get("label"):
+        lx, ly = pin_label_pos(el)
+        sz = el.get("label_size", 46)
+        styled_text(cv, el["label"], lx, ly, sz, el.get("label_color", "#FFFFFF"), ease(p * 1.5 - 0.3), "serif",
+                    el.get("label_stroke", "ink"), max(2, round(sz * 0.09)))
+
+
+def pin_label_pos(el):
+    s, sz = el.get("size", 56), el.get("label_size", 46)
+    l, tp, r, b = text_bbox(el["label"], 0, 0, sz, "serif")
+    w, hh = r - l, b - tp
+    pos = el.get("label_pos", "above")
+    x, y = el["x"], el["y"]
+    if pos == "right":
+        return x + s * 0.6 + w / 2 + 10, y - s * 0.95
+    if pos == "left":
+        return x - s * 0.6 - w / 2 - 10, y - s * 0.95
+    if pos == "below":
+        return x, y + hh / 2 + 14
+    return x, y - s * 1.5 - hh / 2 - 8
+
+
+def pin_bbox(el):
+    s = el.get("size", 56)
+    bb = [el["x"] - s * 0.5, el["y"] - s * 1.5, el["x"] + s * 0.5, el["y"]]
+    if el.get("label"):
+        sz = el.get("label_size", 46)
+        lb = text_bbox(el["label"], *pin_label_pos(el), sz, "serif", max(2, round(sz * 0.09)))
+        bb = [min(bb[0], lb[0]), min(bb[1], lb[1]), max(bb[2], lb[2]), max(bb[3], lb[3])]
+    return tuple(bb)
+
+
+def draw_snow(cv: Canvas, el: dict, p: float, t: float):
+    """Falling snowflakes (or still stars with speed 0) inside xy [x0,y0,x1,y1]: n (40), size (9), speed (90 px/s),
+    color (white), seed, outline (light grey ring so flakes read on white)."""
+    import random
+    x0, y0, x1, y1 = el.get("xy", (0, 0, W, H))
+    rnd = random.Random(el.get("seed", 7))
+    k = ease(p)
+    sp = el.get("speed", 90)
+    col = ccol(el.get("color"), "white")
+    for i in range(el.get("n", 40)):
+        fx, fy, fs = rnd.random(), rnd.random(), 0.6 + 0.8 * rnd.random()
+        sz = el.get("size", 9) * fs * k
+        hgt = y1 - y0
+        yy = y0 + (fy * hgt + t * sp * fs) % hgt
+        xx = x0 + fx * (x1 - x0) + (math.sin(t * 1.3 + i) * 12 if sp else 0)
+        if el.get("outline", sp > 0):
+            _oval(cv, xx, yy, sz + 2, sz + 2, "#9FB3C8")
+        _oval(cv, xx, yy, sz, sz, col)
+
+
+# end-card icons + buttons
+def _icon(cv, kind, x, y, s, col="ink", fill="#FFFFFF", ow=4, ang=0.0):
+    """s = icon size (px). kinds: like (thumbs-up), comment (speech bubble), bell."""
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    R = lambda q: (x + q[0] * s * ca - q[1] * s * sa, y + q[0] * s * sa + q[1] * s * ca)
+    if kind == "like":
+        cuff = [(-0.5, -0.05), (-0.28, -0.05), (-0.28, 0.45), (-0.5, 0.45)]
+        hand = [(-0.24, -0.02), (-0.05, -0.12), (0.05, -0.45), (0.14, -0.48), (0.2, -0.38), (0.14, -0.1),
+                (0.44, -0.1), (0.5, -0.02), (0.46, 0.08), (0.48, 0.18), (0.42, 0.28), (0.4, 0.38), (0.3, 0.45),
+                (-0.24, 0.45)]
+        _poly(cv, [R(q) for q in cuff], col, col, ow)
+        _poly(cv, [R(q) for q in hand], fill, col, ow)
+        for yy in (0.08, 0.18, 0.28):
+            cv.line([R((0.2, yy)), R((0.45, yy))], col, ow * 0.7)
+    elif kind == "comment":
+        body = ellipse_pts(0, -0.05, 0.5, 0.38, 40)
+        tail = [(-0.25, 0.22), (-0.38, 0.5), (-0.02, 0.3)]
+        _poly(cv, [R(q) for q in tail], fill, col, ow)
+        _poly(cv, [R(q) for q in body], fill, col, ow)
+        _poly(cv, [R(q) for q in [(-0.27, 0.2), (-0.02, 0.2), (-0.1, 0.32)]], fill)
+        for dx in (-0.2, 0, 0.2):
+            _oval(cv, *R((dx, -0.05)), s * 0.06, s * 0.06, col)
+    elif kind == "bell":
+        dome = [(-0.42, 0.28), (-0.3, 0.1), (-0.3, -0.15)] + ellipse_pts(0, -0.15, 0.3, 0.3, 20, 180, 360)[1:-1] + \
+               [(0.3, -0.15), (0.3, 0.1), (0.42, 0.28)]
+        _oval(cv, *R((0, 0.36)), s * 0.1, s * 0.1, col)
+        _poly(cv, [R(q) for q in dome], fill, col, ow)
+        _oval(cv, *R((0, -0.5)), s * 0.06, s * 0.06, col)
+
+
+def draw_icon(cv: Canvas, el: dict, p: float, t: float):
+    """Icon: kind like/comment/bell, x, y, size (120), color (outline), fill, ring (bell wobble from `at`)."""
+    k = pop_scale(p)
+    if k <= 0.01:
+        return
+    s = el.get("size", 120) * k
+    ang = 0.0
+    if el.get("ring"):
+        tt = t - el.get("_t0", 0.0)
+        ang = math.sin(tt * 16) * 22 * math.exp(-max(0.0, tt - 0.3) * 0.9) if tt > 0 else 0
+    _icon(cv, el.get("kind", "bell"), el["x"], el["y"], s, el.get("color", "ink"), ccol(el.get("fill"), "white"),
+          max(3, s * 0.045), ang)
+
+
+def icon_bbox(el):
+    s = el.get("size", 120) * 0.55
+    return el["x"] - s, el["y"] - s, el["x"] + s, el["y"] + s
+
+
+def button_scale(el, p, t):
+    k = pop_scale(p)
+    pt = el.get("_press")
+    if pt is not None and pt <= t < pt + 0.35:
+        k *= 1 - 0.12 * math.sin(math.pi * (t - pt) / 0.35)
+    return k
+
+
+def draw_button(cv: Canvas, el: dict, p: float, t: float):
+    """End-card button: x, y (centre), w (620), h (130), text, icon (like/comment/bell/none), fill (white),
+    text_color (ink), size (60); pops in, `press_at` (time formats) = pressed (scales down and back);
+    `pressed_fill` = colour after the press."""
+    k = button_scale(el, p, t)
+    if k <= 0.01:
+        return
+    x, y = el["x"], el["y"]
+    w, h = el.get("w", 620) * k, el.get("h", 130) * k
+    pt = el.get("_press")
+    fill = el.get("pressed_fill") if (pt is not None and t >= pt + 0.15 and el.get("pressed_fill")) else el.get("fill")
+    fill = ccol(fill, "white")
+    ow = max(3, 6 * k)
+    sh = 10 * k  # flat drop shadow
+    cv.d.rounded_rectangle([cv.s(x - w / 2), cv.s(y - h / 2 + sh), cv.s(x + w / 2), cv.s(y + h / 2 + sh)],
+                           int(cv.s(h / 2)), fill=color("ink"))
+    cv.d.rounded_rectangle([cv.s(x - w / 2), cv.s(y - h / 2), cv.s(x + w / 2), cv.s(y + h / 2)], int(cv.s(h / 2)),
+                           fill=fill, outline=color("ink"), width=int(cv.s(ow)))
+    size = el.get("size", 60) * k
+    tx = x
+    if el.get("icon"):
+        ic = h * 0.62
+        l, tp, r, b = text_bbox(el["text"], 0, 0, max(1, int(size)), "sans")
+        gap = h * 0.18
+        total = ic + gap + (r - l)
+        icx = x - total / 2 + ic / 2
+        tx = icx + ic / 2 + gap + (r - l) / 2
+        _icon(cv, el["icon"], icx, y, ic, "ink", ccol(el.get("icon_fill"), "white"), max(3, ic * 0.05))
+    styled_text(cv, el["text"], tx, y, max(1, size), ccol(el.get("text_color"), "ink"), 1.0, "sans")
+
+
+def button_bbox(el):
+    w, h = el.get("w", 620), el.get("h", 130)
+    return el["x"] - w / 2, el["y"] - h / 2, el["x"] + w / 2, el["y"] + h / 2 + 10
+
+
 DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
         "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image,
         "airfoil": draw_airfoil, "flow": draw_flow, "force_arrow": draw_force_arrow, "counter": draw_counter,
-        "car": draw_car}
-CONTINUOUS = {"spark", "flow"}  # always animating
+        "car": draw_car, "cartoon_person": draw_cartoon_person, "sun": draw_sun, "poly": draw_poly, "pin": draw_pin,
+        "snow": draw_snow, "icon": draw_icon, "button": draw_button}
+CONTINUOUS = {"spark", "flow", "snow"}  # always animating
 
 
 def is_continuous(el) -> bool:
@@ -827,4 +1259,10 @@ def is_continuous(el) -> bool:
         return True
     if el["type"] == "car":
         return el.get("spin", True) is not False
+    if el["type"] == "sun":
+        return el.get("spin", 1) != 0
+    if el["type"] == "cartoon_person":
+        return bool(el.get("shiver"))
+    if el["type"] == "icon":
+        return bool(el.get("ring"))
     return el["type"] == "force_arrow" and el.get("pulse", True) is not False

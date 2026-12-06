@@ -35,8 +35,9 @@ if "--vertical" in sys.argv:  # 1080x1920 Short; must be set before common/stick
 from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
-from stickman import (SUB_BOX, H, W, Canvas, airfoil_params, airfoil_points, anchor, cam_point, car_bbox, counter_text,
-                      draw_element, ease_by, force_arrow_geom, force_label_pos, is_continuous, shift_el, text_bbox)
+from stickman import (SUB_BOX, H, W, Canvas, _el_text_bbox, airfoil_params, airfoil_points, anchor, button_bbox,
+                      cam_point, car_bbox, cartoon_person_bbox, counter_text, draw_element, ease_by, force_arrow_geom,
+                      force_label_pos, icon_bbox, is_continuous, pin_bbox, shift_el, sun_bbox, text_bbox)
 
 FPS = VIDEO["fps"]
 TH = (480, 270) if W > H else (270, 480)  # contact-sheet thumbnail size
@@ -62,7 +63,17 @@ def resolve_time(v, seg, words: int) -> float:
 def element_bbox(el):
     t = el["type"]
     if t in ("text", "label"):
-        return text_bbox(el["text"], el["x"], el["y"], el.get("size", 64 if t == "text" else 44))
+        return _el_text_bbox(el, el.get("size", 64 if t == "text" else 44))
+    if t == "cartoon_person":
+        return cartoon_person_bbox(el)
+    if t == "sun":
+        return sun_bbox(el)
+    if t == "pin":
+        return pin_bbox(el)
+    if t == "icon":
+        return icon_bbox(el)
+    if t == "button":
+        return button_bbox(el)
     if t == "box":
         return tuple(el["xy"])
     if t == "stickman":
@@ -89,7 +100,7 @@ def element_bbox(el):
             lb = text_bbox(el["label"], *force_label_pos(el, tip, u), el.get("size", 52))
             xs += [lb[0], lb[2]]; ys += [lb[1], lb[3]]
         return (min(xs), min(ys), max(xs), max(ys))
-    return None  # image / flow / path / arrow: not checked (backgrounds and lines)
+    return None  # image / flow / path / arrow / poly / snow: not checked (backgrounds, shapes and lines)
 
 
 def move_end(el):
@@ -173,7 +184,7 @@ def _steps(spec):
 
 def animate(el, t, seg, words):
     """Apply `move` / `rotate` / `kenburns` timing. Returns (element to draw, still moving?)."""
-    if not any(k in el for k in ("move", "rotate", "kenburns")):
+    if not any(k in el for k in ("move", "rotate", "kenburns", "press_at", "ring")):
         return el, False
     e, moving = dict(el), False
     t_el = resolve_time(el.get("at"), seg, words)
@@ -210,6 +221,11 @@ def animate(el, t, seg, words):
                 moving |= t0 <= t < t0 + d
             e["_rot"] = a
         e["_pivot"] = tuple(e["pivot"]) if "pivot" in e else anchor(e)
+    if el.get("ring"):  # bell icon wobble starts when it appears
+        e["_t0"] = t_el
+    if "press_at" in el:  # button press (scales down and back over 0.35 s)
+        e["_press"] = resolve_time(el["press_at"], seg, words)
+        moving |= e["_press"] <= t < e["_press"] + 0.4
     if el.get("kenburns"):
         kb = el["kenburns"] if isinstance(el["kenburns"], dict) else {}
         e["_t0"], e["_sd"] = t_el, seg["duration"]
