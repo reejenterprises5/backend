@@ -60,7 +60,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); cleaned 2026-12-05 by another session (old rules) - outline/script/scenes restored, work/ gone |
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
 | 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **delivered + posted 2026-12-06** (57.5 s); retrospective done; cleaned (work/ removed, reusable kept) (branch ep06-work) |
-| 7 | ep07-how-your-phone-knows-which-way-is-up-vertical-shor | **script + fact-check ready (115 words, 0 errors, 2 CHECK); waiting for owner `script` gate** (vertical Short ~50 s, am_adam 0.85, map+cartoon look, CTA end card); branch `ep07-work` |
+| 7 | ep07-how-your-phone-knows-which-way-is-up-vertical-shor | **script approved 2026-12-07 ("Approve, keep combs"); voiceover next** (vertical Short ~50 s, am_adam 0.85, map+cartoon look, CTA end card); branch `ep07-work` |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.

@@ -7,7 +7,7 @@
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "running",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -21,7 +21,10 @@
       "at": "2026-12-07T09:20:10+00:00",
       "note": "Owner: 'Approve' (AskUserQuestion: title 'Your Phone Can't Feel Gravity', 'Many people think' hook, push-not-gravity twist, free-fall ~0, CTA end card, 7 paras 114 words ~48 s; defaults: unnamed orange weight, astronaut as caption only, free NASA astronaut photo)"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-07T09:30:57+00:00",
+      "note": "Owner: 'Approve, keep combs' (AskUserQuestion; 7 paras, 115 words incl. CTA, ~49 s; fact-check 16 claims 0 errors; p3 keeps 'combs')"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -49,7 +52,15 @@
     {
       "t": "2026-12-07T09:21:15+00:00",
       "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-07T09:30:57+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-07T09:30:57+00:00",
+      "msg": "step script -> done"
     }
   ],
-  "updated": "2026-12-07T09:21:15+00:00"
+  "updated": "2026-12-07T09:30:57+00:00"
 }
