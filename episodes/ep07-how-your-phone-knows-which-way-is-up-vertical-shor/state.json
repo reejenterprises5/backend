@@ -3,12 +3,12 @@
   "topic": "how your phone knows which way is up (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-06T18:34:54+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "done",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -60,7 +60,23 @@
     {
       "t": "2026-12-07T09:30:57+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-07T09:31:21+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-07T09:31:23+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-07T09:31:49+00:00",
+      "msg": "generate_voice: 7 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-07T09:31:50+00:00",
+      "msg": "step voiceover -> done"
     }
   ],
-  "updated": "2026-12-07T09:30:57+00:00"
+  "updated": "2026-12-07T09:31:50+00:00"
 }
