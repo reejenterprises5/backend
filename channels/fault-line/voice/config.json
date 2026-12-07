@@ -1,11 +1,25 @@
 {
   "engine": "kokoro",
-  "status": "candidates - owner picks by listening (Claude cannot hear audio)",
+  "status": "candidates verified against installed Kokoro voices; samples in samples/ - owner picks by listening (Claude cannot hear audio)",
   "kokoro": {
     "voice": null,
-    "candidates_to_test": ["am_michael", "bm_george", "am_adam", "bm_lewis"],
-    "speed_to_test": [0.85, 0.9, 1.0],
+    "candidates_to_test": [
+      "am_michael",
+      "bm_george",
+      "am_adam",
+      "bm_lewis"
+    ],
+    "speed_to_test": [
+      0.85,
+      0.9
+    ],
     "lang": "en-us",
-    "_note": "Candidate voice names are from memory; confirm against the installed Kokoro voice list."
+    "_note": "Candidate names verified present in voices-v1.0.bin (54 voices). Samples: samples/<voice>_<speed>.wav",
+    "lang_by_voice": {
+      "am_michael": "en-us",
+      "am_adam": "en-us",
+      "bm_george": "en-gb",
+      "bm_lewis": "en-gb"
+    }
   }
 }
