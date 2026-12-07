@@ -1249,11 +1249,204 @@ def button_bbox(el):
     return el["x"] - w / 2, el["y"] - h / 2, el["x"] + w / 2, el["y"] + h / 2 + 10
 
 
+# ---------- phone + hand + accelerometer chip (added for Ep 7, "how your phone knows which way is up")
+def _rrect(cv, box, r, fill=None, outline="ink", width=0):
+    cv.d.rounded_rectangle([cv.s(v) for v in box], int(cv.s(r)), fill=color(fill) if fill else None,
+                           outline=color(outline) if width else None, width=int(cv.s(width)) if width else 0)
+
+
+def draw_phone(cv: Canvas, el: dict, p: float, t: float):
+    """Cartoon smartphone, portrait: x, y = centre, w (200), h (2 x w). case (#2B2D42), screen (#DDEBF7), outline
+    width. content: none / "up" (tiny upright picture: sky, sun, ground, UP arrow) / "chip" (orange weight on
+    springs); content_scale (1.0). body: false = draw only the screen content (give it its own `rotate`, e.g. to snap upright after the
+    phone turns). Pops in."""
+    k = pop_scale(p)
+    if k <= 0.01:
+        return
+    w0 = el.get("w", 200)
+    w, h = w0 * k, el.get("h", w0 * 2) * k
+    x, y = el["x"], el["y"]
+    ow = max(3, w0 * 0.03)
+    bez = w * 0.07
+    sx0, sy0, sx1, sy1 = x - w / 2 + bez, y - h / 2 + bez * 1.6, x + w / 2 - bez, y + h / 2 - bez * 1.6
+    if el.get("body", True):
+        _rrect(cv, (x - w / 2, y - h / 2, x + w / 2, y + h / 2), w * 0.16, el.get("case", "#2B2D42"), "ink", ow)
+        _rrect(cv, (sx0, sy0, sx1, sy1), w * 0.08, el.get("screen", "#DDEBF7"))
+        _rrect(cv, (x - w * 0.14, y - h / 2 + bez * 0.45, x + w * 0.14, y - h / 2 + bez * 1.05), bez * 0.3, "#111111")
+    c = el.get("content")
+    if not c:
+        return
+    # content is laid out in a w x w square centred on the phone, so it reads the same in portrait or landscape
+    s = w * 0.86 * float(el.get("content_scale", 1.0))
+    cx, cy = x, y
+    if c == "up":
+        _rrect(cv, (cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2), s * 0.08, "#8FD3FF")
+        _rrect(cv, (cx - s / 2, cy + s * 0.18, cx + s / 2, cy + s / 2), s * 0.08, "#6CC24A")
+        cv.d.rectangle([cv.s(cx - s / 2), cv.s(cy + s * 0.18), cv.s(cx + s / 2), cv.s(cy + s * 0.3)],
+                       fill=color("#6CC24A"))
+        _oval(cv, cx + s * 0.27, cy - s * 0.27, s * 0.1, s * 0.1, "#FFC83D", "ink", ow * 0.6)
+        a = [(cx, cy - s * 0.36), (cx + s * 0.2, cy - s * 0.1), (cx + s * 0.08, cy - s * 0.1), (cx + s * 0.08, cy + s * 0.14),
+             (cx - s * 0.08, cy + s * 0.14), (cx - s * 0.08, cy - s * 0.1), (cx - s * 0.2, cy - s * 0.1)]
+        _poly(cv, a, "#FFFFFF", "ink", ow * 0.7)
+    elif c == "chip":
+        ww, wh = s * 0.42, s * 0.34
+        _rrect(cv, (cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2), s * 0.06, "#0B1426")
+        cv.line(_zigzag((cx, cy - s * 0.46), (cx, cy - wh / 2), 3, s * 0.06), "#FFFFFF", ow * 0.7)
+        cv.line(_zigzag((cx, cy + wh / 2), (cx, cy + s * 0.46), 3, s * 0.06), "#FFFFFF", ow * 0.7)
+        _rrect(cv, (cx - ww / 2, cy - wh / 2, cx + ww / 2, cy + wh / 2), s * 0.04, "accent", "ink", ow * 0.6)
+
+
+def phone_bbox(el):
+    w = el.get("w", 200)
+    h = el.get("h", w * 2)
+    return el["x"] - w / 2, el["y"] - h / 2, el["x"] + w / 2, el["y"] + h / 2
+
+
+def draw_hand(cv: Canvas, el: dict, p: float, t: float):
+    """Flat cartoon hand, palm up, holding something from below: x, y = top of the palm (where the held thing
+    rests), w (220 = palm width), arm (length of the forearm/sleeve going down, 1.4 x w), skin, sleeve (shirt colour,
+    e.g. the episode's "you" colour), cuff (lighter band). Draw it BEFORE the phone, then `thumb: true` copy AFTER the
+    phone to put the thumb in front. Pops in."""
+    k = pop_scale(p)
+    if k <= 0.01:
+        return
+    w = el.get("w", 220) * (0.85 + 0.15 * k)
+    x, y = el["x"], el["y"]
+    ow = max(3, w * 0.025)
+    skin = ccol(el.get("skin"), "skin")
+    if el.get("thumb"):
+        _poly(cv, ellipse_pts(x - w * 0.46, y + w * 0.02, w * 0.11, w * 0.2, 30, rot=-18), skin, "ink", ow)
+        return
+    arm = el.get("arm", w * 1.4)
+    sl = ccol(el.get("sleeve"), "#27AE60")
+    # sleeve (forearm) going down
+    _rrect(cv, (x - w * 0.3, y + w * 0.3, x + w * 0.3, y + w * 0.3 + arm), w * 0.12, sl, "ink", ow)
+    _rrect(cv, (x - w * 0.33, y + w * 0.3, x + w * 0.33, y + w * 0.44), w * 0.06,
+           blend(sl if sl.startswith("#") else "#27AE60", "#FFFFFF", 0.65), "ink", ow)
+    # palm: a cupped bowl shape with four finger bumps along the far edge
+    bowl = ellipse_pts(x, y, w / 2, w * 0.34, 30, 0, 180)  # lower half-ellipse
+    for i in range(4):  # fingertips peeking above the palm edge
+        fx = x + w * (0.33 - i * 0.2)
+        _oval(cv, fx, y - w * 0.02, w * 0.1, w * 0.09, skin, "ink", ow)
+    _poly(cv, [(x - w / 2, y)] + bowl + [(x + w / 2, y)], skin, "ink", ow)
+    cv.line([(x - w / 2 + ow, y), (x + w / 2 - ow, y)], skin, ow * 1.2)
+
+
+def hand_bbox(el):
+    w = el.get("w", 220)
+    if el.get("thumb"):
+        return el["x"] - w * 0.6, el["y"] - w * 0.22, el["x"] - w * 0.32, el["y"] + w * 0.24
+    return el["x"] - w / 2 - w * 0.1, el["y"] - w * 0.2, el["x"] + w / 2, el["y"] + w * 0.3 + el.get("arm", w * 1.4)
+
+
+def _zigzag(a, b, n=6, amp=12.0):
+    """Spring: zig-zag from a to b with n teeth, amp px to each side."""
+    (ax, ay), (bx, by) = a, b
+    L = math.hypot(bx - ax, by - ay) or 1
+    ux, uy = (bx - ax) / L, (by - ay) / L
+    nx, ny = -uy, ux
+    pts = [a, (ax + ux * L * 0.1, ay + uy * L * 0.1)]
+    m = 2 * n
+    for i in range(1, m):
+        f = 0.1 + 0.8 * i / m
+        s = amp if i % 2 else -amp
+        pts.append((ax + ux * L * f + nx * s, ay + uy * L * f + ny * s))
+    pts += [(ax + ux * L * 0.9, ay + uy * L * 0.9), b]
+    return pts
+
+
+def accel_geom(el):
+    w = el.get("w", 760)
+    h = el.get("h", w * 0.8)
+    return el["x"], el["y"], w, h
+
+
+def draw_accel(cv: Canvas, el: dict, p: float, t: float):
+    """Accelerometer chip cutaway (MEMS): grey frame, an orange proof-mass "weight" with two eyes, hung on four
+    zig-zag springs (two above, two below), optional comb fingers left and right. x, y = centre, w (760), h (0.8 w),
+    frame (#8A94A6), fill (frame inside, none), spring (#FFFFFF), eyes (true), combs (false) + combs_at (time: fixed
+    fingers slide in from the frame), glow (true: narrowed comb gaps light up white in proportion to the sag).
+    Animated offsets of the weight (time formats like `rotate`): sag (+ = down, px) and slide (+ = right, px):
+    a number or {"from", "to", "at", "dur", "ease"} (a list = several steps)."""
+    k = ease(p)
+    if k <= 0.01:
+        return
+    x, y, w, h = accel_geom(el)
+    sag, slide = el.get("_sag", el.get("sag", 0) if isinstance(el.get("sag", 0), (int, float)) else 0), \
+        el.get("_slide", el.get("slide", 0) if isinstance(el.get("slide", 0), (int, float)) else 0)
+    ow = max(3, w * 0.008)
+    fr = el.get("frame", "#8A94A6")
+    if fr or el.get("fill"):  # frame: false = no outline
+        _rrect(cv, (x - w / 2, y - h / 2, x + w / 2, y + h / 2), w * 0.04, el.get("fill"), fr or "ink",
+               ow * 1.6 if fr else 0)
+    pk = pop_scale(p)  # the weight pops in, the springs follow
+    ww, wh = w * 0.34 * pk, h * 0.32 * pk
+    if pk < 0.05:
+        return
+    mx, my = x + slide, y + sag
+    sp = el.get("spring", "#FFFFFF")
+    for sd in (-1, 1):  # springs: frame top -> weight top, weight bottom -> frame bottom
+        ax = x + sd * ww * 0.3
+        cv.line(_zigzag((ax, y - h / 2), (mx + sd * ww * 0.3, my - wh / 2), 6, w * 0.022), sp, ow)
+        cv.line(_zigzag((mx + sd * ww * 0.3, my + wh / 2), (ax, y + h / 2), 6, w * 0.022), sp, ow)
+    # comb fingers (fixed ones from the frame sides, moving ones from the weight), horizontal, interleaved
+    combs_k = 0.0
+    if el.get("combs"):
+        t0 = el.get("_combs_t")
+        combs_k = 1.0 if t0 is None else ease(max(0.0, min(1.0, (t - t0) / 0.6)))
+    if combs_k > 0:
+        n, pitch = 4, wh / 4
+        fl = (w / 2 - ww / 2) * 0.8  # finger length (fixed and moving fingers overlap)
+        fw = max(4, pitch * 0.16)
+        glow = el.get("glow", True)
+        for sd in (-1, 1):
+            edge = mx + sd * ww / 2
+            wall = x + sd * w / 2
+            x_in = wall - sd * (fl + ow) * combs_k
+            for i in range(n):
+                fy = my - wh / 2 + pitch * (i + 0.5)       # moving finger (on the weight)
+                gy = y - wh / 2 + pitch * (i + 1.0)        # fixed finger (rest gap = pitch / 2)
+                if glow and abs(sag) > 0.5:  # the gap that narrows lights up (sag > 0: the one below each finger)
+                    a = min(1.0, abs(sag) / (pitch * 0.25)) * combs_k
+                    cyg = (fy + gy) / 2 if sag > 0 else (fy + gy - pitch) / 2  # sag < 0: the gap above
+                    xa, xb = sorted((x_in, edge + sd * fl))
+                    _glow_rect(cv, (xa, cyg - pitch * 0.3, xb, cyg + pitch * 0.3), "#FFFFFF", 0.45 * a)
+                    _glow_rect(cv, (xa, cyg - pitch * 0.14, xb, cyg + pitch * 0.14), "#FFFFFF", 0.8 * a)
+                cv.line([(edge, fy), (edge + sd * fl, fy)], "accent", fw)
+                cv.line([(wall - sd * ow, gy), (x_in, gy)], "#E8ECF3", fw)
+    _rrect(cv, (mx - ww / 2, my - wh / 2, mx + ww / 2, my + wh / 2), w * 0.02, "accent", "ink", ow)
+    if el.get("eyes", True):
+        for dx in (-ww * 0.17, ww * 0.17):
+            _oval(cv, mx + dx, my - wh * 0.08, ww * 0.075, ww * 0.075, "#FFFFFF", "ink", ow * 0.6)
+            _oval(cv, mx + dx + ww * 0.012, my - wh * 0.06, ww * 0.035, ww * 0.035, "ink")
+
+
+def _glow_rect(cv, box, col, alpha):
+    if alpha <= 0:
+        return
+    b = [round(cv.s(v)) for v in box]
+    bw, bh = b[2] - b[0], b[3] - b[1]
+    if bw < 1 or bh < 1:
+        return
+    if cv.img.mode == "RGBA":
+        h = color(col)
+        cv.d.rectangle(b, fill=tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (int(255 * alpha),))
+        return
+    m = Image.new("L", (bw, bh), int(255 * min(1.0, alpha)))
+    cv.img.paste(Image.new(cv.img.mode, (bw, bh), color(col)), (b[0], b[1]), m)
+
+
+def accel_bbox(el):
+    x, y, w, h = accel_geom(el)
+    return x - w / 2, y - h / 2, x + w / 2, y + h / 2
+
+
 DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
         "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image,
         "airfoil": draw_airfoil, "flow": draw_flow, "force_arrow": draw_force_arrow, "counter": draw_counter,
         "car": draw_car, "cartoon_person": draw_cartoon_person, "sun": draw_sun, "poly": draw_poly, "pin": draw_pin,
-        "snow": draw_snow, "icon": draw_icon, "button": draw_button}
+        "snow": draw_snow, "icon": draw_icon, "button": draw_button,
+        "phone": draw_phone, "hand": draw_hand, "accel": draw_accel}
 CONTINUOUS = {"spark", "flow", "snow"}  # always animating
 
 

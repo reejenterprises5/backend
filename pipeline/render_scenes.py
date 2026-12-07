@@ -35,7 +35,7 @@ if "--vertical" in sys.argv:  # 1080x1920 Short; must be set before common/stick
 from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
-from stickman import (SUB_BOX, H, W, Canvas, _el_text_bbox, airfoil_params, airfoil_points, anchor, button_bbox,
+from stickman import (SUB_BOX, H, W, Canvas, _el_text_bbox, accel_bbox, hand_bbox, phone_bbox, airfoil_params, airfoil_points, anchor, button_bbox,
                       cam_point, car_bbox, cartoon_person_bbox, counter_text, draw_element, ease_by, force_arrow_geom,
                       force_label_pos, icon_bbox, is_continuous, pin_bbox, shift_el, sun_bbox, text_bbox)
 
@@ -93,6 +93,12 @@ def element_bbox(el):
         return (min(q[0] for q in pts), min(q[1] for q in pts), max(q[0] for q in pts), max(q[1] for q in pts))
     if t == "car":
         return car_bbox(el)
+    if t == "phone":
+        return phone_bbox(el)
+    if t == "accel":
+        return accel_bbox(el)
+    if t == "hand":
+        return hand_bbox(el)
     if t == "force_arrow":
         poly, tip, u = force_arrow_geom(dict(el, pulse=False))
         xs, ys = [q[0] for q in poly], [q[1] for q in poly]
@@ -184,7 +190,7 @@ def _steps(spec):
 
 def animate(el, t, seg, words):
     """Apply `move` / `rotate` / `kenburns` timing. Returns (element to draw, still moving?)."""
-    if not any(k in el for k in ("move", "rotate", "kenburns", "press_at", "ring")):
+    if not any(k in el for k in ("move", "rotate", "kenburns", "press_at", "ring", "sag", "slide", "combs_at")):
         return el, False
     e, moving = dict(el), False
     t_el = resolve_time(el.get("at"), seg, words)
@@ -221,6 +227,22 @@ def animate(el, t, seg, words):
                 moving |= t0 <= t < t0 + d
             e["_rot"] = a
         e["_pivot"] = tuple(e["pivot"]) if "pivot" in e else anchor(e)
+    for key in ("sag", "slide"):  # accel: animated weight offsets (px), same step format as rotate
+        spec = el.get(key)
+        if spec is None or isinstance(spec, (int, float)):
+            continue
+        v = 0.0
+        for i, m in enumerate(_steps(spec)):
+            t0, d = window(m)
+            if t < t0 and i:
+                break
+            v0 = float(m.get("from", v))
+            v = v0 + (float(m.get("to", v0)) - v0) * ease_by(m.get("ease"), (t - t0) / d)
+            moving |= t0 <= t < t0 + d
+        e["_" + key] = v
+    if "combs_at" in el:  # accel: comb fingers slide in (0.6 s)
+        e["_combs_t"] = resolve_time(el["combs_at"], seg, words)
+        moving |= e["_combs_t"] <= t < e["_combs_t"] + 0.6
     if el.get("ring"):  # bell icon wobble starts when it appears
         e["_t0"] = t_el
     if "press_at" in el:  # button press (scales down and back over 0.35 s)

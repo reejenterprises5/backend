@@ -1,0 +1,1502 @@
+{
+ "p001": {
+  "elements": [
+   {
+    "type": "image",
+    "path": "channel/library/photos/blue_marble_apollo17.jpg",
+    "fit": "cover",
+    "tint": {
+     "color": "#0B1426",
+     "amount": 0.5
+    },
+    "kenburns": {
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "focus": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.5,
+       0.42
+      ]
+     ]
+    },
+    "credit": "Photo: NASA",
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "phone",
+    "x": 627,
+    "y": 1116,
+    "w": 200,
+    "h": 380,
+    "at": 0.55,
+    "dur": 0.4,
+    "move": {
+     "to": [
+      717,
+      1206
+     ],
+     "at": 3.85,
+     "dur": 0.6
+    },
+    "rotate": {
+     "from": 0,
+     "to": -90,
+     "at": 3.85,
+     "dur": 0.6
+    }
+   },
+   {
+    "type": "phone",
+    "x": 627,
+    "y": 1116,
+    "w": 200,
+    "h": 380,
+    "at": 0.55,
+    "dur": 0.4,
+    "move": {
+     "to": [
+      717,
+      1206
+     ],
+     "at": 3.85,
+     "dur": 0.6
+    },
+    "rotate": [
+     {
+      "from": 0,
+      "to": -90,
+      "at": 3.85,
+      "dur": 0.6
+     },
+     {
+      "to": 0,
+      "at": 4.6,
+      "dur": 0.35,
+      "ease": "out"
+     }
+    ],
+    "body": false,
+    "content": "up"
+   },
+   {
+    "type": "cartoon_person",
+    "x": 300,
+    "y": 1560,
+    "h": 560,
+    "pose": "point_right",
+    "mood": "happy",
+    "at": 0.1,
+    "until": 8.55,
+    "shirt": "#27AE60",
+    "pants": "#4A4E69",
+    "hat": "cap",
+    "hat_color": "#2E86DE"
+   },
+   {
+    "type": "cartoon_person",
+    "x": 300,
+    "y": 1560,
+    "h": 560,
+    "pose": "point_right",
+    "mood": "surprised",
+    "at": 8.55,
+    "dur": 0.01,
+    "shirt": "#27AE60",
+    "pants": "#4A4E69",
+    "hat": "cap",
+    "hat_color": "#2E86DE"
+   },
+   {
+    "type": "text",
+    "text": "Which way\nis up?",
+    "x": 540,
+    "y": 560,
+    "size": 104,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 3.0,
+    "until": 5.2,
+    "fade_out": 0.25
+   },
+   {
+    "type": "force_arrow",
+    "from": [
+     717,
+     1330
+    ],
+    "to": [
+     717,
+     1585
+    ],
+    "color": "#FFFFFF",
+    "width": 40,
+    "at": 5.5,
+    "dur": 0.6
+   },
+   {
+    "type": "text",
+    "text": "feels gravity?",
+    "x": 540,
+    "y": 600,
+    "size": 100,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 6.25
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      560,
+      1290
+     ],
+     [
+      880,
+      1600
+     ]
+    ],
+    "color": "ink",
+    "width": 54,
+    "at": 8.6,
+    "dur": 0.15
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      880,
+      1290
+     ],
+     [
+      560,
+      1600
+     ]
+    ],
+    "color": "ink",
+    "width": 54,
+    "at": 8.75,
+    "dur": 0.15
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      560,
+      1290
+     ],
+     [
+      880,
+      1600
+     ]
+    ],
+    "color": "#FFFFFF",
+    "width": 36,
+    "at": 8.6,
+    "dur": 0.15
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      880,
+      1290
+     ],
+     [
+      560,
+      1600
+     ]
+    ],
+    "color": "#FFFFFF",
+    "width": 36,
+    "at": 8.75,
+    "dur": 0.15
+   }
+  ]
+ },
+ "p002": {
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 1
+   },
+   {
+    "t": 0.6,
+    "zoom": 2.0,
+    "x": 717,
+    "y": 1206,
+    "ease": "inout"
+   },
+   {
+    "t": 0.61,
+    "zoom": 1
+   }
+  ],
+  "elements": [
+   {
+    "type": "image",
+    "path": "channel/library/photos/blue_marble_apollo17.jpg",
+    "fit": "cover",
+    "tint": {
+     "color": "#0B1426",
+     "amount": 0.5
+    },
+    "kenburns": {
+     "zoom": [
+      1.15,
+      1.15
+     ],
+     "focus": [
+      [
+       0.5,
+       0.42
+      ],
+      [
+       0.5,
+       0.42
+      ]
+     ]
+    },
+    "credit": "Photo: NASA",
+    "at": 0,
+    "dur": 0.01,
+    "until": 0.62
+   },
+   {
+    "type": "cartoon_person",
+    "x": 300,
+    "y": 1560,
+    "h": 560,
+    "pose": "point_right",
+    "mood": "surprised",
+    "at": 0,
+    "dur": 0.01,
+    "until": 0.62,
+    "shirt": "#27AE60",
+    "pants": "#4A4E69",
+    "hat": "cap",
+    "hat_color": "#2E86DE"
+   },
+   {
+    "type": "phone",
+    "x": 717,
+    "y": 1206,
+    "w": 200,
+    "h": 380,
+    "rotate": -90,
+    "at": 0,
+    "dur": 0.01,
+    "until": 0.62
+   },
+   {
+    "type": "phone",
+    "x": 717,
+    "y": 1206,
+    "w": 200,
+    "h": 380,
+    "body": false,
+    "content": "up",
+    "at": 0,
+    "dur": 0.01,
+    "until": 0.62
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1080,
+      0
+     ],
+     [
+      1080,
+      1920
+     ],
+     [
+      0,
+      1920
+     ]
+    ],
+    "fill": "#0B1426",
+    "at": 0.5,
+    "dur": 0.12
+   },
+   {
+    "type": "snow",
+    "xy": [
+     0,
+     0,
+     1080,
+     1920
+    ],
+    "n": 70,
+    "size": 2.6,
+    "speed": 0,
+    "outline": false,
+    "seed": 3,
+    "at": 0.5,
+    "dur": 0.12
+   },
+   {
+    "type": "text",
+    "text": "accelerometer",
+    "x": 540,
+    "y": 380,
+    "size": 70,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "at": 0.65
+   },
+   {
+    "type": "box",
+    "xy": [
+     130,
+     500,
+     950,
+     1156
+    ],
+    "color": "#8A94A6",
+    "width": 10,
+    "radius": 34,
+    "fill": "#14203A",
+    "at": 0.65,
+    "dur": 0.5
+   },
+   {
+    "type": "accel",
+    "x": 540,
+    "y": 828,
+    "w": 820,
+    "frame": false,
+    "at": 1.05,
+    "dur": 0.5,
+    "sag": {
+     "from": 0,
+     "to": 22,
+     "at": 4.4,
+     "dur": 0.45,
+     "ease": "out"
+    }
+   },
+   {
+    "type": "arrow",
+    "from": [
+     760,
+     790
+    ],
+    "to": [
+     760,
+     880
+    ],
+    "color": "#FFFFFF",
+    "width": 8,
+    "at": 4.4,
+    "dur": 0.4
+   },
+   {
+    "type": "box",
+    "xy": [
+     80,
+     1210,
+     440,
+     1612
+    ],
+    "fill": "#1C2A48",
+    "fill_opacity": 0.95,
+    "radius": 30,
+    "color": "#8A94A6",
+    "width": 5,
+    "at": 3.1,
+    "dur": 0.3
+   },
+   {
+    "type": "hand",
+    "x": 260,
+    "y": 1500,
+    "w": 170,
+    "arm": 50,
+    "sleeve": "#27AE60",
+    "at": 3.2,
+    "dur": 0.35
+   },
+   {
+    "type": "phone",
+    "x": 260,
+    "y": 1380,
+    "w": 130,
+    "h": 250,
+    "content": "chip",
+    "at": 3.25,
+    "dur": 0.35
+   },
+   {
+    "type": "hand",
+    "x": 260,
+    "y": 1500,
+    "w": 170,
+    "thumb": true,
+    "at": 3.2,
+    "dur": 0.35
+   },
+   {
+    "type": "text",
+    "text": "hold still...\nit sags",
+    "x": 745,
+    "y": 1410,
+    "size": 76,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 4.4
+   }
+  ]
+ },
+ "p003": {
+  "elements": [
+   {
+    "type": "poly",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1080,
+      0
+     ],
+     [
+      1080,
+      1920
+     ],
+     [
+      0,
+      1920
+     ]
+    ],
+    "fill": "#0B1426",
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "snow",
+    "xy": [
+     0,
+     0,
+     1080,
+     1920
+    ],
+    "n": 70,
+    "size": 2.6,
+    "speed": 0,
+    "outline": false,
+    "seed": 3,
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "accel",
+    "x": 540,
+    "y": 840,
+    "w": 960,
+    "h": 720,
+    "sag": [
+     {
+      "from": 16,
+      "to": 16,
+      "at": 0,
+      "dur": 0.01
+     },
+     {
+      "to": 2,
+      "at": 0.9,
+      "dur": 0.5
+     },
+     {
+      "to": 18,
+      "at": 1.6,
+      "dur": 0.5
+     }
+    ],
+    "combs": true,
+    "combs_at": 0.15,
+    "frame": "#8A94A6",
+    "at": 0,
+    "dur": 0.01,
+    "until": 3.2,
+    "fade_out": 0.2
+   },
+   {
+    "type": "text",
+    "text": "measures the gaps",
+    "x": 540,
+    "y": 330,
+    "size": 84,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 0.9,
+    "until": 3.2,
+    "fade_out": 0.25
+   },
+   {
+    "type": "arrow",
+    "from": [
+     200,
+     1510
+    ],
+    "to": [
+     430,
+     1510
+    ],
+    "color": "#FFFFFF",
+    "width": 8,
+    "at": 1.9,
+    "dur": 0.3,
+    "until": 3.2
+   },
+   {
+    "type": "arrow",
+    "from": [
+     200,
+     1510
+    ],
+    "to": [
+     200,
+     1295
+    ],
+    "color": "#FFFFFF",
+    "width": 8,
+    "at": 2.05,
+    "dur": 0.3,
+    "until": 3.2
+   },
+   {
+    "type": "arrow",
+    "from": [
+     200,
+     1510
+    ],
+    "to": [
+     105,
+     1600
+    ],
+    "color": "#FFFFFF",
+    "width": 8,
+    "at": 2.2,
+    "dur": 0.3,
+    "until": 3.2
+   },
+   {
+    "type": "label",
+    "text": "X",
+    "x": 470,
+    "y": 1510,
+    "size": 54,
+    "color": "#FFFFFF",
+    "at": 2.0,
+    "until": 3.2
+   },
+   {
+    "type": "label",
+    "text": "Y",
+    "x": 200,
+    "y": 1252,
+    "size": 54,
+    "color": "#FFFFFF",
+    "at": 2.15,
+    "until": 3.2
+   },
+   {
+    "type": "label",
+    "text": "Z",
+    "x": 68,
+    "y": 1560,
+    "size": 54,
+    "color": "#FFFFFF",
+    "at": 2.3,
+    "until": 3.2
+   },
+   {
+    "type": "accel",
+    "x": 540,
+    "y": 470,
+    "w": 520,
+    "h": 400,
+    "fill": "#14203A",
+    "sag": 14,
+    "slide": {
+     "from": 0,
+     "to": 60,
+     "at": 3.45,
+     "dur": 0.6
+    },
+    "at": 3.25,
+    "dur": 0.4
+   },
+   {
+    "type": "hand",
+    "x": 540,
+    "y": 1400,
+    "w": 300,
+    "arm": 150,
+    "sleeve": "#27AE60",
+    "at": 3.25,
+    "dur": 0.3,
+    "rotate": {
+     "from": 0,
+     "to": -30,
+     "at": 3.45,
+     "dur": 0.6
+    },
+    "pivot": [
+     540,
+     1640
+    ]
+   },
+   {
+    "type": "phone",
+    "x": 540,
+    "y": 1184,
+    "w": 240,
+    "h": 460,
+    "at": 3.25,
+    "dur": 0.3,
+    "rotate": {
+     "from": 0,
+     "to": -30,
+     "at": 3.45,
+     "dur": 0.6
+    },
+    "pivot": [
+     540,
+     1640
+    ]
+   },
+   {
+    "type": "phone",
+    "x": 540,
+    "y": 1184,
+    "w": 240,
+    "h": 460,
+    "body": false,
+    "content": "up",
+    "content_scale": 0.8,
+    "at": 3.25,
+    "dur": 0.3,
+    "move": {
+     "to": [
+      768.0,
+      1245.1
+     ],
+     "at": 3.45,
+     "dur": 0.6
+    },
+    "rotate": [
+     {
+      "from": 0,
+      "to": -30,
+      "at": 3.45,
+      "dur": 0.6
+     },
+     {
+      "to": 0,
+      "at": 4.2,
+      "dur": 0.35,
+      "ease": "out"
+     }
+    ]
+   },
+   {
+    "type": "hand",
+    "x": 540,
+    "y": 1400,
+    "w": 300,
+    "thumb": true,
+    "at": 3.25,
+    "dur": 0.3,
+    "rotate": {
+     "from": 0,
+     "to": -30,
+     "at": 3.45,
+     "dur": 0.6
+    },
+    "pivot": [
+     540,
+     1640
+    ]
+   },
+   {
+    "type": "text",
+    "text": "which way\nis down",
+    "x": 820,
+    "y": 790,
+    "size": 76,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 3.5,
+    "allow_overlap": true
+   }
+  ]
+ },
+ "p004": {
+  "elements": [
+   {
+    "type": "poly",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1080,
+      0
+     ],
+     [
+      1080,
+      1920
+     ],
+     [
+      0,
+      1920
+     ]
+    ],
+    "fill": "#0B1426",
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "snow",
+    "xy": [
+     0,
+     0,
+     1080,
+     1920
+    ],
+    "n": 70,
+    "size": 2.6,
+    "speed": 0,
+    "outline": false,
+    "seed": 5,
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "image",
+    "path": "channel/library/drawings/earth_disc.png",
+    "x": 540,
+    "y": 1560,
+    "w": 820,
+    "at": 0,
+    "dur": 0.4
+   },
+   {
+    "type": "pin",
+    "x": 540,
+    "y": 1560,
+    "size": 52,
+    "color": "#FFFFFF",
+    "at": 0.4
+   },
+   {
+    "type": "text",
+    "text": "Here's the twist",
+    "x": 540,
+    "y": 250,
+    "size": 92,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 0,
+    "until": 1.6,
+    "fade_out": 0.25
+   },
+   {
+    "type": "hand",
+    "x": 540,
+    "y": 1050,
+    "w": 300,
+    "arm": 110,
+    "sleeve": "#27AE60",
+    "at": 0.2,
+    "dur": 0.4,
+    "move": {
+     "by": [
+      0,
+      -26
+     ],
+     "at": 5.2,
+     "dur": 0.5
+    }
+   },
+   {
+    "type": "phone",
+    "x": 540,
+    "y": 720,
+    "w": 360,
+    "h": 660,
+    "at": 0.2,
+    "dur": 0.4,
+    "move": {
+     "by": [
+      0,
+      -26
+     ],
+     "at": 5.2,
+     "dur": 0.5
+    }
+   },
+   {
+    "type": "accel",
+    "x": 540,
+    "y": 720,
+    "w": 290,
+    "h": 500,
+    "fill": "#0B1426",
+    "frame": "#8A94A6",
+    "at": 0.2,
+    "dur": 0.4,
+    "sag": {
+     "from": 0,
+     "to": 24,
+     "at": 5.2,
+     "dur": 0.5
+    },
+    "move": {
+     "by": [
+      0,
+      -26
+     ],
+     "at": 5.2,
+     "dur": 0.5
+    }
+   },
+   {
+    "type": "hand",
+    "x": 540,
+    "y": 1050,
+    "w": 300,
+    "thumb": true,
+    "at": 0.2,
+    "dur": 0.4,
+    "move": {
+     "by": [
+      0,
+      -26
+     ],
+     "at": 5.2,
+     "dur": 0.5
+    }
+   },
+   {
+    "type": "arrow",
+    "from": [
+     255,
+     560
+    ],
+    "to": [
+     255,
+     800
+    ],
+    "color": "#FFFFFF",
+    "width": 16,
+    "at": 1.4,
+    "dur": 0.4,
+    "until": 4.2
+   },
+   {
+    "type": "arrow",
+    "from": [
+     540,
+     720
+    ],
+    "to": [
+     540,
+     960
+    ],
+    "color": "#FFFFFF",
+    "width": 16,
+    "at": 1.9,
+    "dur": 0.4,
+    "until": 4.2
+   },
+   {
+    "type": "label",
+    "text": "gravity",
+    "x": 210,
+    "y": 860,
+    "size": 46,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "at": 1.4,
+    "until": 4.2
+   },
+   {
+    "type": "text",
+    "text": "same pull",
+    "x": 540,
+    "y": 250,
+    "size": 92,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 1.9,
+    "until": 4.4,
+    "fade_out": 0.25
+   },
+   {
+    "type": "force_arrow",
+    "from": [
+     540,
+     1340
+    ],
+    "to": [
+     540,
+     1090
+    ],
+    "color": "accent",
+    "width": 50,
+    "at": 4.75,
+    "dur": 0.45,
+    "move": {
+     "by": [
+      0,
+      -26
+     ],
+     "at": 5.2,
+     "dur": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "text": "it feels the PUSH",
+    "x": 540,
+    "y": 250,
+    "size": 92,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 5.2
+   }
+  ]
+ },
+ "p005": {
+  "elements": [
+   {
+    "type": "poly",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1080,
+      0
+     ],
+     [
+      1080,
+      1920
+     ],
+     [
+      0,
+      1920
+     ]
+    ],
+    "fill": "#0B1426",
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "snow",
+    "xy": [
+     0,
+     0,
+     1080,
+     1920
+    ],
+    "n": 70,
+    "size": 2.6,
+    "speed": 0,
+    "outline": false,
+    "seed": 9,
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "text",
+    "text": "Drop it!",
+    "x": 540,
+    "y": 250,
+    "size": 92,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 0,
+    "until": 0.6,
+    "fade_out": 0.25
+   },
+   {
+    "type": "text",
+    "text": "nothing pushes",
+    "x": 540,
+    "y": 250,
+    "size": 92,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 0.66,
+    "until": 1.95,
+    "fade_out": 0.25
+   },
+   {
+    "type": "box",
+    "xy": [
+     300,
+     1430,
+     780,
+     1560
+    ],
+    "fill": "#A9CCE3",
+    "radius": 60,
+    "color": "ink",
+    "width": 6,
+    "at": 0,
+    "dur": 0.3,
+    "until": 1.95,
+    "fade_out": 0.25
+   },
+   {
+    "type": "phone",
+    "x": 540,
+    "y": 600,
+    "w": 180,
+    "h": 340,
+    "content": "up",
+    "at": 0,
+    "dur": 0.01,
+    "move": {
+     "to": [
+      540,
+      1268
+     ],
+     "at": 0.15,
+     "dur": 1.1,
+     "ease": "in"
+    },
+    "until": 1.95,
+    "fade_out": 0.25
+   },
+   {
+    "type": "accel",
+    "x": 540,
+    "y": 660,
+    "w": 680,
+    "h": 540,
+    "frame": "#8A94A6",
+    "sag": [
+     {
+      "from": 16,
+      "to": 16,
+      "at": 2.0,
+      "dur": 0.01
+     },
+     {
+      "to": 0,
+      "at": 2.05,
+      "dur": 0.9,
+      "ease": "out"
+     }
+    ],
+    "slide": [
+     {
+      "from": 0,
+      "to": 0,
+      "at": 2.0,
+      "dur": 0.01
+     },
+     {
+      "to": -5,
+      "at": 3.0,
+      "dur": 1.0
+     },
+     {
+      "to": 4,
+      "at": 4.0,
+      "dur": 1.2
+     }
+    ],
+    "at": 1.95,
+    "dur": 0.3
+   },
+   {
+    "type": "text",
+    "text": "weight floats",
+    "x": 540,
+    "y": 250,
+    "size": 84,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 2.0
+   },
+   {
+    "type": "counter",
+    "x": 290,
+    "y": 1210,
+    "from": 1,
+    "to": 0,
+    "decimals": 1,
+    "suffix": " g",
+    "size": 120,
+    "color": "#FFFFFF",
+    "at": 3.1,
+    "dur": 1.3
+   },
+   {
+    "type": "text",
+    "text": "close to 0",
+    "x": 290,
+    "y": 1340,
+    "size": 58,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "at": 3.9
+   },
+   {
+    "type": "image",
+    "path": "channel/library/photos/astronaut_mccandless_eva_1984.jpg",
+    "fit": "cover",
+    "xy": [
+     560,
+     1010,
+     1010,
+     1460
+    ],
+    "frame": {
+     "width": 6,
+     "radius": 28,
+     "color": "#FFFFFF"
+    },
+    "kenburns": {
+     "zoom": [
+      1.15,
+      1.3
+     ],
+     "focus": [
+      [
+       0.52,
+       0.32
+      ],
+      [
+       0.52,
+       0.32
+      ]
+     ]
+    },
+    "credit": "Photo: NASA",
+    "credit_pos": "bl",
+    "at": 2.1,
+    "dur": 0.35
+   },
+   {
+    "type": "text",
+    "text": "like an astronaut",
+    "x": 785,
+    "y": 1525,
+    "size": 58,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 2.3
+   }
+  ]
+ },
+ "p006": {
+  "elements": [
+   {
+    "type": "image",
+    "path": "channel/library/photos/blue_marble_apollo17.jpg",
+    "fit": "cover",
+    "tint": {
+     "color": "#0B1426",
+     "amount": 0.5
+    },
+    "kenburns": {
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    },
+    "credit": "Photo: NASA",
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "hand",
+    "x": 540,
+    "y": 1050,
+    "w": 300,
+    "arm": 110,
+    "sleeve": "#27AE60",
+    "at": 0,
+    "dur": 0.01,
+    "move": {
+     "by": [
+      0,
+      -26
+     ],
+     "at": 2.2,
+     "dur": 0.5
+    }
+   },
+   {
+    "type": "phone",
+    "x": 540,
+    "y": 720,
+    "w": 360,
+    "h": 660,
+    "at": 0,
+    "dur": 0.01,
+    "move": {
+     "by": [
+      0,
+      -26
+     ],
+     "at": 2.2,
+     "dur": 0.5
+    }
+   },
+   {
+    "type": "accel",
+    "x": 540,
+    "y": 720,
+    "w": 290,
+    "h": 500,
+    "fill": "#0B1426",
+    "frame": "#8A94A6",
+    "at": 0,
+    "dur": 0.01,
+    "sag": {
+     "from": 0,
+     "to": 24,
+     "at": 2.2,
+     "dur": 0.5
+    },
+    "move": {
+     "by": [
+      0,
+      -26
+     ],
+     "at": 2.2,
+     "dur": 0.5
+    }
+   },
+   {
+    "type": "hand",
+    "x": 540,
+    "y": 1050,
+    "w": 300,
+    "thumb": true,
+    "at": 0,
+    "dur": 0.01,
+    "move": {
+     "by": [
+      0,
+      -26
+     ],
+     "at": 2.2,
+     "dur": 0.5
+    }
+   },
+   {
+    "type": "arrow",
+    "from": [
+     255,
+     560
+    ],
+    "to": [
+     255,
+     800
+    ],
+    "color": "#FFFFFF",
+    "width": 16,
+    "at": 0,
+    "dur": 0.01,
+    "until": 1.3,
+    "fade_out": 0.4
+   },
+   {
+    "type": "label",
+    "text": "gravity",
+    "x": 210,
+    "y": 860,
+    "size": 46,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "at": 0,
+    "dur": 0.01,
+    "until": 1.3,
+    "fade_out": 0.4
+   },
+   {
+    "type": "text",
+    "text": "can't feel gravity",
+    "x": 540,
+    "y": 250,
+    "size": 88,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 0.45,
+    "until": 1.9,
+    "fade_out": 0.25
+   },
+   {
+    "type": "force_arrow",
+    "from": [
+     540,
+     1420
+    ],
+    "to": [
+     540,
+     1090
+    ],
+    "color": "accent",
+    "width": 64,
+    "at": 2.0,
+    "dur": 0.5,
+    "move": {
+     "by": [
+      0,
+      -26
+     ],
+     "at": 2.2,
+     "dur": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "text": "It feels the PUSH,\nnot gravity.",
+    "x": 540,
+    "y": 270,
+    "size": 84,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 2.0
+   }
+  ]
+ },
+ "p007": {
+  "elements": [
+   {
+    "type": "image",
+    "path": "channel/library/photos/blue_marble_apollo17.jpg",
+    "fit": "cover",
+    "tint": {
+     "color": "#0B1426",
+     "amount": 0.55
+    },
+    "kenburns": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "dur": 6
+    },
+    "credit": "Photo: NASA",
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "cartoon_person",
+    "x": 540,
+    "y": 1600,
+    "h": 380,
+    "at": 0,
+    "shirt": "#27AE60",
+    "pants": "#4A4E69",
+    "hat": "cap",
+    "hat_color": "#2E86DE",
+    "mood": "happy",
+    "pose": "wave",
+    "dur": 0.3
+   },
+   {
+    "type": "button",
+    "x": 540,
+    "y": 620,
+    "w": 640,
+    "h": 140,
+    "text": "LIKE",
+    "icon": "like",
+    "size": 64,
+    "at": 1.1,
+    "dur": 0.45
+   },
+   {
+    "type": "button",
+    "x": 540,
+    "y": 820,
+    "w": 640,
+    "h": 140,
+    "text": "COMMENT",
+    "icon": "comment",
+    "size": 64,
+    "at": 1.7,
+    "dur": 0.45
+   },
+   {
+    "type": "button",
+    "x": 540,
+    "y": 1020,
+    "w": 640,
+    "h": 140,
+    "text": "SUBSCRIBE",
+    "fill": "accent",
+    "text_color": "#FFFFFF",
+    "size": 64,
+    "at": 2.3,
+    "dur": 0.45,
+    "press_at": 2.95
+   },
+   {
+    "type": "icon",
+    "kind": "bell",
+    "x": 950,
+    "y": 1020,
+    "size": 110,
+    "ring": true,
+    "at": 2.95,
+    "dur": 0.3
+   }
+  ]
+ }
+}

@@ -62,6 +62,10 @@ video ends with), and `episodes/ep06-*/scenes.json`.
 | button | end-card pill: x, y, w, h, text, icon `like`/`comment`/`bell`, fill, text_color, size; pops in; `press_at` (time formats) = pressed (scales down and back); `pressed_fill` |
 | icon | like / comment / bell: x, y, size, fill, `ring: true` (bell wobble from when it appears) |
 
+| phone | (Ep 7) cartoon smartphone: x, y (centre), w (200), h (2w), case, screen, content `up` (tiny upright picture + UP arrow) / `chip` (weight on springs), content_scale; `body: false` = only the screen content (give it its own `rotate` so the picture snaps upright after the phone turns). Pops in |
+| hand | (Ep 7) flat cartoon hand, palm up, holding from below: x, y = top of the palm, w (220), arm (forearm length), sleeve (the "you" colour), skin. Draw hand, then the held thing, then the same hand with `thumb: true` |
+| accel | (Ep 7) accelerometer (MEMS) cutaway: x, y, w (760), h (0.8w), frame (grey; false = none), fill, orange weight with eyes on 4 zig-zag springs; `combs` + `combs_at` (comb fingers slide in), `glow` (narrowed gaps light up); `sag` (+ down) / `slide` (+ right) px, a number or keyframes like `rotate`. Template: `scene-templates/accelerometer-chip.json` |
+
 New keys on existing types: text/label `font: "serif"|"sans"`, `stroke` (outline colour, e.g. "ink") +
 `stroke_width` - real alpha fade, reads on photos (white text + ink stroke = the reference look);
 path `dash: [on, off]` (dashed travel lines / orbits), `march` (px/s, dashes crawl).

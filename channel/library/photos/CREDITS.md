@@ -48,3 +48,8 @@ rewrite the host to upload.wikimedia.org). Checked with `file` + PIL and viewed.
 Derived drawing: `channel/library/drawings/earth_disc.png` (1200x1200 RGBA) - the Earth disc cut out of
 `blue_marble_apollo17.jpg` with a transparent background (for orbits/tilt diagrams; `image` + `rotate` works).
 Credit "Photo: NASA".
+
+## Added for Episode 7 (2026-12-07, visual-artist)
+| File | Size | Title / source page | Author | Licence | Notes |
+|---|---|---|---|---|---|
+| `astronaut_mccandless_eva_1984.jpg` | 1920x1920 | "Bruce McCandless II during EVA in 1984" (STS-41-B, NASA photo S84-27017, first untethered spacewalk with the MMU, 1984-02-07) https://commons.wikimedia.org/wiki/File:Bruce_McCandless_II_during_EVA_in_1984.jpg | NASA | Public domain - PD-USGov-NASA (NASA work; owner approved this free PD photo for Ep 7). Note: the Commons API returned no JSON on 2026-12-07, so the tag was not re-read live; it is the well-known NASA PD image | Floating astronaut over Earth, black space top half. Downloaded as the 1920 px standard thumb https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Bruce_McCandless_II_during_EVA_in_1984.jpg/1920px-Bruce_McCandless_II_during_EVA_in_1984.jpg (the original URL gave 429). Credit "Photo: NASA" |
