@@ -9,7 +9,7 @@
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-07T09:30:57+00:00",
       "note": "Owner: 'Approve, keep combs' (AskUserQuestion; 7 paras, 115 words incl. CTA, ~49 s; fact-check 16 claims 0 errors; p3 keeps 'combs')"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-07T09:51:44+00:00",
+      "note": "Owner: 'Yes, approve voice' (full 48.6 s preview, am_adam 0.85, 7/7 lines 0% error, raw -17.9 LUFS)"
+    },
     "final_watch": null
   },
   "log": [
@@ -88,7 +91,15 @@
     {
       "t": "2026-12-07T09:32:48+00:00",
       "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-07T09:51:44+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-07T09:51:44+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-07T09:32:48+00:00"
+  "updated": "2026-12-07T09:51:44+00:00"
 }
