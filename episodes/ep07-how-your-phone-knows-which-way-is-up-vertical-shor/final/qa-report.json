@@ -1,0 +1,87 @@
+{
+  "checked": "2026-12-07T10:10:10+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 48.53s audio 48.53s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "48.53s vs plan 48.54s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 48.53s audio 48.53s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "48.53s vs plan 48.54s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 47.0s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "7 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.0 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "format": "vertical 1080x1920 Short, 48.53 s (< 60 s)",
+  "claude_notes": [
+    "Automated checks: all 13 PASS (video=audio 48.53 s, plan 48.54 s, -14.0 LUFS, last cue 47.0 s, 7 chapters from 0:00). final_check.py printed no 'chapter < 10 s' warnings this run; chapters are ignored on Shorts anyway.",
+    "Contact sheet tiles are 16:9-cropped; reviewed full 1080x1920 frames p001-p007 in work/frames/final-check/ plus extra frames at 3.5-48.3 s.",
+    "p001 @6.4s: Blue Marble, green-hoodie 'you' character, phone landscape with screen content UPRIGHT, down arrow; sub 'ever wondered how it knows which way is up?' matches cue. Rotation seen 4.5->5.0 (content sideways mid-turn)->5.5 upright; stays upright through 11 s. 'feels gravity?' + down arrow at 7.5 s, white X at 9.5 s. OK.",
+    "p002 @14.9s: accelerometer cutaway, orange weight with eyes between springs, sub 'Hold it still, and the weight sags.' OK. Minor: corner inset frame shows EMPTY (border only) for ~0.3 s around 14.9 s before the phone-in-hand drawing appears at ~15.2 s. Cosmetic pop-in, non-blocking; fix (if owner wants) = visual-artist/scene timing: fade inset frame and content together.",
+    "p003 @21.4s: comb fingers, X/Y/Z axes, caption 'measures the gaps', sub 'directions, so it knows which way is down.' OK. Tilted-phone callback with inset at 22.5-23.8 s. OK.",
+    "p004 @28.5s: Blue Marble low with pin, two equal down arrows (gravity + on weight), caption 'same pull', sub 'Here's the twist: gravity pulls phone and weight the same way.' OK. 30-31.5 s: orange up arrow from hand, 'it feels the PUSH'. OK.",
+    "p005 @35.3s: weight floats centred, NASA astronaut inset with credit, 'like an astronaut', sub matches. Drop + cushion at 32.8 s, '0.0 g close to 0' counter by 37 s. OK.",
+    "p006 @40.6s: phone in hand over Blue Marble, orange up arrow rising, sub 'Your phone can't feel gravity, only what holds it up.' Caption 'It feels the PUSH, not gravity.' fading in (fully readable at 42.5 s). OK.",
+    "p007 @45.6s: end card, waving character, LIKE + COMMENT; SUBSCRIBE (orange) + bell present by 46.6 s. Sub matches. OK.",
+    "Subtitles readable everywhere (dark text on light box, ~y 1650-1745), none cover key drawing; bottom 140 px clear. No black/frozen frames seen.",
+    "Claude cannot hear audio: owner must watch once (final_watch gate) to judge voice, sync and sound."
+  ]
+}
