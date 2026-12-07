@@ -36,3 +36,12 @@ explainers voiced by an AI voice (Kokoro "af_heart"). The process follows the
 - `pipeline/` - the tools (python3 pipeline/<tool>.py --help)
 - `episodes/epNN-slug/` - one folder per episode; `work/` is temporary, `final/` is kept
 - `channel/` - voice settings, style guide, lessons, ideas, analytics, improvement log
+
+## Multiple channels
+The owner runs three channels. This repo's original pipeline (`channel/`, `episodes/`)
+serves the stickman explainer channel. The other short-video channels are made in
+separate sessions. **Fault Line** (documentary, long-form) lives in
+`channels/fault-line/` with its own style guide, voice and ideas - read its
+`README.md` and `style-guide.md` before working on it. Never apply one channel's
+style or voice to another. Fault Line needs an image-based scene renderer (not
+`stickman.py`) - not built yet.

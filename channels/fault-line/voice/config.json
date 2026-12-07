@@ -1,0 +1,11 @@
+{
+  "engine": "kokoro",
+  "status": "candidates - owner picks by listening (Claude cannot hear audio)",
+  "kokoro": {
+    "voice": null,
+    "candidates_to_test": ["am_michael", "bm_george", "am_adam", "bm_lewis"],
+    "speed_to_test": [0.85, 0.9, 1.0],
+    "lang": "en-us",
+    "_note": "Candidate voice names are from memory; confirm against the installed Kokoro voice list."
+  }
+}
