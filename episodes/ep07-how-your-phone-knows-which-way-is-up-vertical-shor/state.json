@@ -12,8 +12,8 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
-    "delivered": "pending",
+    "final_check": "done",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -29,7 +29,10 @@
       "at": "2026-12-07T09:51:44+00:00",
       "note": "Owner: 'Yes, approve voice' (full 48.6 s preview, am_adam 0.85, 7/7 lines 0% error, raw -17.9 LUFS)"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-07T13:36:29+00:00",
+      "note": "Owner: 'Approve as is' (episode.mp4 48.5 s; 0:15 inset-box fade left as is)"
+    }
   },
   "log": [
     {
@@ -131,7 +134,19 @@
     {
       "t": "2026-12-07T10:10:03+00:00",
       "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-07T13:36:29+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-07T13:36:29+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-07T13:36:29+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-12-07T10:10:03+00:00"
+  "updated": "2026-12-07T13:36:29+00:00"
 }
