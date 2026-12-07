@@ -1,7 +1,7 @@
 # Outline: The Teton Dam failure, 1976 (12 min)
 
 Channel: Fault Line. Style: `channels/fault-line/style-guide.md` (documentary, serious, ~140 wpm, so about 1,680 spoken words).
-Status: DRAFT for owner `outline` approval. Fact status is based on web-search snippets only (see "Facts to verify").
+Status: DRAFT for owner `outline` approval. [FC] Facts checked 2026-12-07 against the Independent Panel report (Dec 1976) and the Interior Review Group report (Apr 1977). See `01-factcheck.md`. Reclamation/USGS pages are still unreachable.
 
 ## Title options
 1. **They Knew the Teton Dam Was Leaking. Then What?** (50 chars) - recommended. It carries the backlog hook question and promises an answer. The "then what" avoids implying a cover-up.
@@ -18,12 +18,12 @@ Adapted from the owner's 3-beat pattern in `channel/hook-examples.md` (familiar,
 About 11 s at 140 wpm. The myth is "they knew and kept filling anyway". The episode tests it against the record. It is partly true, because the springs were seen. But the springs looked harmless, and that is the real story.
 
 ## The one thing we follow
-**The first spring below the dam's right abutment.** In spring 1976, small springs appeared downstream of the right abutment. We track one spring from its first sighting, through the days it ran clear and was judged acceptable, to the morning of 5 June 1976 when it ran muddy and grew. We watch what it looked like, who saw it, what they measured, and what it was actually carrying.
+**The water on the right side of the canyon.** [FC] On 3 June 1976, clear springs appeared in the right canyon wall, 1,300-2,000 ft downstream. The Panel found no record of seepage before 3 June. On 4 June a small clear seep was seen 160-200 ft below the toe. At 9 p.m. on 4 June there was no visible leak at the dam. On the morning of 5 June, new muddy leaks broke out at the right toe and on the face, and grew. We watch what it looked like, who saw it, what they measured, and what it was actually carrying.
 
 Note: sources describe several small springs and seepages (3-4 June), not one single named leak. Narration must say "the springs on the right side", then pick the right-abutment seepage as our thread. The script must match the Reclamation failure timeline exactly. Do not invent a single "first leak" that the record does not show.
 
 ## Twist (~62% in, start of chapter 6)
-The warning that mattered did not look like a warning. For weeks the seepage ran clear. Clear water at a new reservoir's edge is common, and engineers read it as reassuring. The change that counted was the colour. On the morning of 5 June the flow turned muddy, which means the water was carrying away the dam's own earth. About four hours later the dam failed. By then the reservoir could not be lowered fast enough. (One source says there was no operable low-level outlet works while the reservoir filled fast. This is a key claim and must be verified before it is used.)
+The warning that mattered did not look like a warning. [FC] For two days the springs ran clear. Clear water at a new reservoir's edge is common, and engineers read it as reassuring. The change that counted was the colour. On the morning of 5 June the flow turned muddy, which means the water was carrying away the dam's own earth. [FC] About five hours later the dam failed. [FC] The main river outlet works were unfinished (the liner was still being painted), so only the small auxiliary outlet (850 cfs) was running and the reservoir could not be lowered quickly. Caution: Panel Conclusion 6 says faster filling did not materially cause the piping and that "a similar failure would have occurred at some later date". The script must not imply that a finished outlet would have saved the dam.
 
 ## Payoff
 "They did not ignore the leak. They watched it, measured it, and read it as harmless, until the water showed them that it was the dam itself escaping."
@@ -36,10 +36,10 @@ Honest limit for the script: the Independent Panel and the later Interior review
 | 1 | Cold open: the morning of 5 June | Hook. Teton River canyon, Idaho. A muddy leak is reported. Promise: we follow one spring back to its beginning. | 0.75 |
 | 2 | The promise of the valley | Why Reclamation built Teton: irrigation, flood control, power in the upper Snake River region. Dam type and size. The first dam failure in Reclamation's roughly 75-year history, framed as a point of pride before the fall. | 1.75 |
 | 3 | The ground beneath | Canyon geology: fractured volcanic rock, the key trench and grouting under the dam's core. What an earthfill dam depends on. Diagram chapter. | 1.5 |
-| 4 | Filling begins | Filling starts winter 1975-76 at the planned slow rate. The spring runoff arrives. Rate is raised (about 2 ft/day from 23 March, up to 4.3 ft/day on 18 May, per sources). First small springs below the right abutment. THE ONE THING first appears. | 2.0 |
-| 5 | Watching the spring | 3-4 June: seepages noted, clear water, extra monitoring. What a monitored, apparently stable leak looks like to the people responsible. Why clear water reassured them. Muddy seeps found at El. 5045 and 5200 on 4 June. | 1.5 |
-| 6 | The morning of 5 June (TWIST) | About 7:00-8:30 a.m.: turbid flow at the abutment, growing to roughly 40-50 cfs by 9 a.m. Equipment sent in. A sinkhole and a widening tunnel of water. Why muddy changes everything. Limits of the outlet works. | 2.0 |
-| 7 | The collapse and the valley | About 11:57 a.m.: breach and emptying of the reservoir in under six hours. Warnings, roughly 20 minutes to reach Sugar City and Rexburg, evacuation. Human cost stated factually and with restraint. | 1.25 |
+| 4 | Filling begins | [FC] Filling starts 3 October 1975 (unrestricted up to El. 5200, then 1 ft/day planned). The spring runoff arrives. Rate is raised (about 2 ft/day approved 23 March, up to 4.3 ft/day on 18 May). Only the auxiliary outlet is running. | 2.0 |
+| 5 | Watching the spring | 3-4 June: clear springs far downstream, then a small clear seep below the toe. What apparently harmless seepage looks like to the people responsible. Why clear water reassured them. [FC] No muddy flow recorded on 4 June. No visible leak at the dam at 9 p.m. on 4 June. THE ONE THING first appears. | 1.5 |
+| 6 | The morning of 5 June (TWIST) | [FC] About 7:00 a.m.: slightly turbid leakage near El. 5200. 7:30-8:30: muddy flow at the right toe (El. 5045), 40-50 cfs by about 9:20. Equipment sent in. A sinkhole and a widening tunnel of water. Why muddy changes everything. Limits of the outlet works. | 2.0 |
+| 7 | The collapse and the valley | [FC] 10:43 a.m.: sheriff called and evacuation notice given. 11:55 a.m.: crest collapses. 11:57 a.m.: breach. Reservoir essentially empty by 5-6 p.m. Water reaches Wilford in about 20 minutes, Rexburg in about two and a half hours (times to confirm). Human cost stated factually and with restraint. | 1.25 |
 | 8 | What the investigators found | Independent Panel (Chadwick, report December 1976) and the Interior/Idaho Teton Dam Failure Review Group (1980). Claims paid, dam safety changes. Payoff line. | 1.25 |
 | | **Total** | | **12.0** |
 
@@ -67,40 +67,41 @@ Signature visuals that carry the episode (3-5):
 5. Flood-path map downstream with arrival times.
 
 ## Risks / open decisions
-- **Source access:** page fetches to usbr.gov, damfailures.org, wikipedia.org and archives.gov failed in this session (hosts not in the allowed network list). Facts below come from web-search result summaries only. All figures need checking against the primary documents before the script is written. To fetch the primary PDFs, `usbr.gov`, `damfailures.org`, `archive.org` and `pubs.usgs.gov` need to be added to the session's allowed domains.
+- **Source access:** [FC] archive.org now works. The Panel (1976) and IRG (1977) reports were read there. www.usbr.gov, usbr.gov, pubs.usgs.gov and damfailures.org still fail DNS (retried once). The 1980 final report, the Reclamation PDFs and USGS OFR 77-507 remain unopened.
 - **Hook premise:** the record suggests officials did see and monitor the seepage, and it was judged acceptable while clear. We are not claiming a cover-up. Say what the reports say, nothing more.
 - **Disputed cause:** the Independent Panel and the later Interior review group put the emphasis differently. Present both. Do not pick a villain.
-- **Death toll:** 11 (Reclamation, most sources) versus 14 (the Panel's report). Script must state the discrepancy or use the official Reclamation figure with attribution.
+- **Death toll:** 11 (Interior Review Group Apr 1977, Reclamation) versus 14 (Independent Panel Dec 1976; also USGS OFR 77-507). [FC] Neither document explains how it counted. Script must state both with attribution.
 - **Sensitivity:** real victims and a real community still living. No dramatic music or language, no victim photos beyond official archive material.
 - **Hook format:** the owner's 3-beat hook is a stickman channel rule. Confirm it applies here.
 
 ## Facts to verify
-Legend: OK-search = consistent across several search results but the primary page was not opened; UNSURE = sources disagree or only one source; NOT FOUND = not confirmed.
+[FC] Updated 2026-12-07. Full detail, page numbers and suggested wording are in `01-factcheck.md`. Legend: VERIFIED = confirmed in a primary report; CONFLICT = sources disagree, or the original wording was contradicted (wording now corrected); UNVERIFIED = primary source still unreachable.
+PANEL = Independent Panel report, Dec 1976, https://archive.org/details/reporttousdepart00inde . IRG77 = Interior Teton Dam Failure Review Group, *Failure of Teton Dam: A Report of Findings*, Apr 1977, https://archive.org/details/failureoftetonda00teto
 
 | # | Fact | Status | Source |
 |---|------|--------|--------|
-| 1 | Dam failed on 5 June 1976 | OK-search | https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/index.html |
-| 2 | Reservoir at El. 5301.7 ft, 3.3 ft below the spillway sill, at the time of failure | OK-search | https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/7_Failure Demands Action_508.pdf ; https://damfailures.org/case-study/teton-dam-idaho-1976/ |
-| 3 | First dam failure in Reclamation's nearly 75-year history | OK-search | https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/7_Failure Demands Action_508.pdf |
-| 4 | Reservoir filling began winter 1975-76 (an "October 1975" date was NOT confirmed) | UNSURE | https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/3_Failure Timeline_508.pdf |
-| 5 | Fill rate raised to about 2 ft/day on 23 March 1976, later up to 4.3 ft/day (peak 18 May); original plan was about 1 ft/day | UNSURE (sources differ on the exact schedule) | https://www.gao.gov/assets/ced-77-85.pdf ; https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/3_Failure Timeline_508.pdf ; https://en.wikipedia.org/wiki/Teton_Dam |
-| 6 | Small springs seen below the right abutment in spring 1976; clear water, not initially seen as threatening | OK-search | https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/3_Failure Timeline_508.pdf |
-| 7 | Seepages noted on 3 June; wetness and small springs on 4 June; muddy seeps at El. 5045 and 5200 on 4 June | UNSURE (the search summary mixes sources) | https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/3_Failure Timeline_508.pdf ; https://faculty.washington.edu/kramer/521/TetonDamDescription.pdf |
-| 8 | 5 June: turbid leakage first noted at about 7:00 a.m. (El. 5200) and about 7:30-8:30 a.m. (El. 5045); about 40-50 cfs by 9 a.m. | UNSURE (times differ between accounts) | https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/3_Failure Timeline_508.pdf ; https://sylvester.faculty.geol.ucsb.edu/Teton_Dam/narrative.html |
-| 9 | Dam breached at about 11:57 a.m. | UNSURE (one source) | https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/3_Failure Timeline_508.pdf |
-| 10 | Reservoir (270 ft deep at the dam) drained in under six hours | OK-search (one Reclamation page) | https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/ |
-| 11 | No operable low-level outlet works to lower the reservoir during rapid filling | UNSURE (one source, key to the twist) | https://damfailures.org/case-study/teton-dam-idaho-1976/ ; https://www.gao.gov/assets/ced-77-85.pdf |
-| 12 | Independent Panel (chair Wallace L. Chadwick; members include Arthur Casagrande, Howard A. Coombs) formed 11 June 1976; report December 1976 | OK-search | https://archive.org/details/reporttousdepart00inde ; https://damsafety.org/content/failure-teton-dam-report-us-department-interior-and-state-idaho |
-| 13 | Panel finding: failure from internal erosion (piping) of the core in the foundation trench near the right abutment; highly permeable foundation not properly treated; right abutment rock surface not adequately sealed under the core | OK-search (wording must come from the report itself) | https://damfailures.org/sites/default/files/wp-pdf/IR_Independent-Investigation_Teton.pdf |
-| 14 | Interior Department Teton Dam Failure Review Group (final report January 1980) emphasised inadequate protection of dam material from erosion by seepage | UNSURE (one summary) | https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/ ; search summary only |
-| 15 | Deaths: 11 (Reclamation and most sources); the Panel's report refers to 14 | UNSURE: discrepancy | https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/projhistory.pdf ; https://damfailures.org/sites/default/files/wp-pdf/IR_Independent-Investigation_Teton.pdf |
-| 16 | About 16,000 livestock killed | UNSURE (Wikipedia only) | https://en.wikipedia.org/wiki/Teton_Dam |
-| 17 | Homes: almost 800 destroyed and about 3,000 damaged (USGS-based); other local counts differ | UNSURE | https://pubs.usgs.gov/of/1977/0507/report.pdf |
-| 18 | Water reached populated areas in about 20 minutes; evacuation warnings went out shortly before the collapse | UNSURE | https://ioem.idaho.gov/news/a-history-of-idaho-disasters/dam-collapse/ |
-| 19 | Damage estimates range from about $400 million to over $1 billion; the federal government paid about $322 million in claims by the end of the program in 1987 | UNSURE (wide range) | https://ebsco.com/research-starters/environmental-sciences/teton-dam-collapses ; https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/afterteton.pdf ; https://fordlibrarymuseum.gov/Library/document/0055/1669486.pdf |
-| 20 | Congress authorised compensation (S. 3542, introduced 9 June 1976; attached to the Public Works Appropriation Bill signed 12 July 1976). The official statute name was NOT confirmed | UNSURE | https://fordlibrarymuseum.gov/Library/document/0055/1669486.pdf |
-| 21 | Dam dimensions (about 305 ft high, about 3,000 ft long), project cost, construction start and finish dates, and the reservoir capacity | NOT FOUND | https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/Teton Dam Fact Sheet 508C_approved.pdf ; https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/2_Construction and Geology_508.pdf |
-| 22 | Reforms after Teton (dam safety programme changes) | NOT FOUND (only "increased attention on dam safety") | https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/7_Failure Demands Action_508.pdf |
+| 1 | Dam failed on 5 June 1976 | VERIFIED | PANEL p. v; IRG77 p. 42 |
+| 2 | Reservoir at El. 5301.7 ft, 3.3 ft below the spillway sill, at the time of failure | VERIFIED | PANEL p. v |
+| 3 | First dam failure in Reclamation's nearly 75-year history | UNVERIFIED (Reclamation wording via search only; attribute it to Reclamation) | https://usbr.gov/pn/snakeriver/dams/uppersnake/teton/7_Failure Demands Action_508.pdf (blocked) |
+| 4 | [FC] Reservoir filling began **3 October 1975** | VERIFIED | PANEL p. v; IRG77 p. 32 |
+| 5 | Plan: unrestricted to El. 5200, then 1 ft/day. About 2 ft/day approved 23 March 1976. Max 4.3 ft/day on 18 May. Average 3.0 ft/day from 11 May to 5 June | VERIFIED | PANEL pp. 10-7, 10-11, 10-12 |
+| 6 | [FC] No seepage recorded before **3 June**. Clear springs 3-4 June, not seen as threatening (outline said "spring 1976") | CONFLICT (corrected) | PANEL ch. 2, pp. 2-1 to 2-6 |
+| 7 | [FC] 3 June: two clear seeps 1,300-1,500 ft downstream (40 and 60 gpm). 4 June: one clear seep 160-200 ft below the toe (20 gpm). **No muddy seeps on 4 June.** No visible leak at 9 p.m. on 4 June | CONFLICT (corrected) | IRG77 Table 1 p. 47, pp. 41-42; PANEL pp. 2-1, 2-5, 2-6 |
+| 8 | 5 June: slightly turbid at about 7:00 near El. 5200 (IRG77; the Panel puts the first El. 5200 report at about 9:00). Turbid at El. 5045 at 7:30-8:00. 20-30 cfs at 8:30. 40-50 cfs at 9:20 | CONFLICT (minor: the reports differ on the El. 5200 time) | IRG77 Table 1 p. 47; PANEL pp. 2-7, 2-8 |
+| 9 | Crest collapsed 11:55 a.m.; dam breached 11:57 a.m. | VERIFIED | IRG77 Table 1 p. 47; PANEL Fig. 2-14, p. 2-20 |
+| 10 | Reservoir essentially empty 5-6 p.m. (under six hours). "270 ft deep" is via search only | VERIFIED (time) / UNVERIFIED (depth) | IRG77 Table 1 p. 47 |
+| 11 | [FC] River outlet works (3,400 cfs) unfinished, with the liner still being painted. Only the auxiliary outlet (850 cfs) operated. The Panel calls this "virtual non-control" of filling, but Conclusion 6 says the filling rate did not materially cause the failure | CONFLICT (nuanced; corrected) | PANEL pp. 9-13, 9-14, 10-12, 10-15, Concl. 6; IRG77 p. 86 |
+| 12 | Panel of 9 (chair Wallace L. Chadwick; incl. Casagrande, Coombs, Peck, Seed). Appointed by letters of 11, 23 and 30 June 1976. Report transmitted 31 Dec 1976 | VERIFIED | PANEL p. iii, p. 1-9 |
+| 13 | Panel: piping of the core deep in the right key trench; "combination of geological factors and design decisions"; "too much was expected of the grout curtain"; exact initiating cause may never be known | VERIFIED | PANEL Letter p. iv; Conclusions pp. vii-ix |
+| 14 | Review Group: "inadequate protection of the impervious core material from internal erosion". Most probable mode: core cracking (hydraulic fracturing / differential settlement). The Jan 1980 final report was not opened | VERIFIED (1977) / UNVERIFIED (1980) | IRG77 Abstract p. v |
+| 15 | Deaths: 14 (Panel, Dec 1976) versus 11 (IRG77, Reclamation). Neither explains its count | CONFLICT | PANEL p. v; IRG77 p. 42 |
+| 16 | [FC] 16,000-20,000 head of livestock lost | VERIFIED | IRG77 p. 42 |
+| 17 | Homes: ~800 destroyed / ~3,000 damaged (USGS citing local newspapers, via search). About 25,000 people homeless | UNVERIFIED (homes) / VERIFIED (25,000 homeless) | IRG77 p. 42; USGS OFR 77-507 (blocked) |
+| 18 | [FC] Evacuation notice at 10:43 a.m., more than an hour before the breach. The Panel calls the warnings "timely". About 20 min applies to **Wilford**, not Sugar City or Rexburg (Rexburg about 2:30 p.m., per Reclamation via search) | CONFLICT (corrected) | IRG77 Table 1 p. 47; PANEL p. v; Reclamation Flood Travel Time PDF (blocked) |
+| 19 | Damage $400M-$1B (best estimate then $400M): VERIFIED. $322M claims paid by 1987: UNVERIFIED (IRG77 snapshot: >$138M paid by 16 Mar 1977) | VERIFIED / UNVERIFIED | PANEL p. v, p. 1-1; IRG77 p. 48 |
+| 20 | S. 3542 became the Teton Dam Disaster Assistance Act, P.L. 94-400, signed 7 Sept 1976 (search). The 12 July date is unresolved | CONFLICT / UNVERIFIED | congress.gov 90 Stat. 1211 (not opened) |
+| 21 | [FC] 305 ft above riverbed; crest **~3,100 ft**; ~10 million cu yd; 288,000-288,250 acre-feet. Authorised 1964; contract Dec 1971; work began Feb 1972; topped out 26 Nov 1975. Cost: sources disagree (IRG77 gives $85.7M for the first-phase *project*) | VERIFIED (dimensions, dates) / CONFLICT (cost) | PANEL p. v, p. 1-1; IRG77 pp. 3, 19, 20, 42 |
+| 22 | Reforms after Teton (Reclamation Dam Safety program) | UNVERIFIED | usbr.gov "Catalyst for Change" PDF (blocked) |
 
 Image sources to check (licence per file, log in `sources.md`):
 - https://commons.wikimedia.org/wiki/File:Teton_Dam_Sequence_00.jpg (and the rest of the sequence)
