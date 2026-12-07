@@ -42,7 +42,7 @@ Step names: setup idea script voiceover voice_check visuals assembly final_check
 Ask the owner in one short message with exactly what to decide:
 - **outline**: show title options, hook, chapter list. "Approve or change?"
 - **script**: link the script + fact-check CHECK items. Nothing is recorded before this.
-- **voice_preview**: give `work/voice/preview.mp3` (~30 s). "Does the tone sound right?"
+- **voice_preview**: give `work/voice/preview.mp3` (Shorts: full length with real pauses; long-form: ~30 s sample) + the predicted final length it prints. "Does the tone sound right?"
 - **final_watch**: give `final/episode.mp4`. "Please watch once - I can't hear audio."
 
 Record: `python3 pipeline/state.py EP approve <gate> --note "<what they said>"`.

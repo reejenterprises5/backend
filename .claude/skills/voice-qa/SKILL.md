@@ -26,7 +26,11 @@ Output: `work/voice/qa.json` (expected vs heard, error, pace) and a
 
 ## Preview for the owner
 ```bash
-python3 pipeline/voice_preview.py EP      # -> work/voice/preview.mp3 (~30 s)
+python3 pipeline/voice_preview.py EP      # -> work/voice/preview.mp3
 ```
+Plans under 90 s (every Short): every line with the real `pause_after` gaps and the
+0.5 s lead-in, so the preview length = the final video length. Long plans: a ~30 s
+sample with real gaps (`--full` for every line). It prints the predicted final length;
+pass that number to the manager with the preview.
 Send it to the manager for the **voice_preview** gate. Claude cannot hear audio:
 the owner judges tone. Only after approval: `pipeline/state.py EP step voice_check done`.
