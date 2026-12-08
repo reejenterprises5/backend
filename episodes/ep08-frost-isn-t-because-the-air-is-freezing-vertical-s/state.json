@@ -1,0 +1,36 @@
+{
+  "episode": 8,
+  "topic": "frost isn't because the air is freezing (vertical short)",
+  "target_minutes": 1.0,
+  "created": "2026-12-08T05:02:56+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "done",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-08T05:02:58+00:00",
+      "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-08T05:04:48+00:00",
+      "msg": "step idea -> done"
+    }
+  ],
+  "updated": "2026-12-08T05:04:48+00:00"
+}
