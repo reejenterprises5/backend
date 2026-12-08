@@ -12,16 +12,16 @@
     {
       "id": "p002",
       "chapter": "The water on the right side",
-      "text": "Idaho, the fifth of June, nineteen seventy-six. Shortly after seven in the morning, muddy water is reported on the right side of the brand-new Teton Dam. At nine o'clock the night before, an inspection had found no visible leak at the dam at all.",
-      "tts_text": "Idaho, the fifth of June, nineteen seventy-six. Shortly after seven in the morning, muddy water is reported on the right side of the brand-new Teton Dam. At nine o'clock the night before, an inspection had found no visible leak at the dam at all.",
+      "text": "Idaho, the fifth of June, nineteen seventy-six. At about seven in the morning, cloudy water is reported on the right side of the brand-new Teton Dam. At nine o'clock the night before, an inspection had found no visible leak at the dam at all.",
+      "tts_text": "Idaho, the fifth of June, nineteen seventy-six. At about seven in the morning, cloudy water is reported on the right side of the brand-new Teton Dam. At nine o'clock the night before, an inspection had found no visible leak at the dam at all.",
       "visual": "Dark map of eastern Idaho, Teton River drawn as a thin line, amber marker pulses on the dam site; lower third \"Teton Dam, Idaho\" / \"5 June 1976\". Small number callout \"7:00 a.m.\" top right, then \"9:00 p.m., 4 June - no visible leak\" as muted text.",
       "pause_after": 0.35
     },
     {
       "id": "p003",
       "chapter": "The water on the right side",
-      "text": "About five hours later, the dam was breached. This is the story of the water on the right side of that canyon, what the people watching it saw, and why the engineers who investigated concluded the failure had begun years before anyone saw a drop.",
-      "tts_text": "About five hours later, the dam was breached. This is the story of the water on the right side of that canyon, what the people watching it saw, and why the engineers who investigated concluded the failure had begun years before anyone saw a drop.",
+      "text": "About five hours later, the dam was breached. This is the story of the water on the right side of that canyon, what the people watching it saw, and why the engineers who investigated traced its causes to decisions made years before anyone saw a drop.",
+      "tts_text": "About five hours later, the dam was breached. This is the story of the water on the right side of that canyon, what the people watching it saw, and why the engineers who investigated traced its causes to decisions made years before anyone saw a drop.",
       "visual": "Title card \"THE LEAK BELOW TETON DAM\" with kicker \"FAULT LINE\"; behind it the archive leak photo fades to near black. Amber accent line under the title.",
       "pause_after": 1.4
     },
@@ -84,16 +84,16 @@
     {
       "id": "p011",
       "chapter": "The ground beneath",
-      "text": "And the core does not sit on smooth ground. The canyon walls are jointed rock, split by cracks that water can travel through. So the builders cut deep key trenches into the rock and filled them with core soil, locking the dam into the walls.",
-      "tts_text": "And the core does not sit on smooth ground. The canyon walls are jointed rock, split by cracks that water can travel through. So the builders cut deep key trenches into the rock and filled them with core soil, locking the dam into the walls.",
+      "text": "And the core does not sit on smooth ground. The canyon walls are jointed rock, split by cracks that water can travel through. So the builders cut deep key trenches into the rock and filled them with core soil, so water could not simply flow around the core through the upper rock.",
+      "tts_text": "And the core does not sit on smooth ground. The canyon walls are jointed rock, split by cracks that water can travel through. So the builders cut deep key trenches into the rock and filled them with core soil, so water could not simply flow around the core through the upper rock.",
       "visual": "Diagram view turns to look along the dam axis: canyon walls of rock with dark crack lines; a trench cut into the right wall fills with core material. Labels \"jointed rock\", \"key trench\".",
       "pause_after": 0.35
     },
     {
       "id": "p012",
       "chapter": "The ground beneath",
-      "text": "Beneath the trenches, they pumped cement grout into the rock to seal the cracks, forming what engineers call a grout curtain. Keep three things in mind: the cracked rock, the erodible core, and the curtain meant to seal one from the other.",
-      "tts_text": "Beneath the trenches, they pumped cement grout into the rock to seal the cracks, forming what engineers call a grout curtain. Keep three things in mind: the cracked rock, the erodible core, and the curtain meant to seal one from the other.",
+      "text": "Beneath the trenches, they pumped cement grout into the rock to seal the cracks, forming what engineers call a grout curtain. Keep three things in mind: the cracked rock, the erodible core, and the curtain meant to seal the rock.",
+      "tts_text": "Beneath the trenches, they pumped cement grout into the rock to seal the cracks, forming what engineers call a grout curtain. Keep three things in mind: the cracked rock, the erodible core, and the curtain meant to seal the rock.",
       "visual": "Grout lines inject downward under the trench, forming a pale curtain in the rock. Then three short text lines appear one by one at left: \"Cracked rock\", \"Erodible core\", \"Grout curtain\" - the last one in amber.",
       "pause_after": 1.4
     },
@@ -180,9 +180,9 @@
     {
       "id": "p023",
       "chapter": "The morning of the fifth",
-      "text": "Then, on the morning of the fifth of June, the water changed. Shortly after seven, slightly cloudy water was reported high on the right side of the dam's downstream face. The two investigations disagree about the exact time of that first report, but not about what followed.",
-      "tts_text": "Then, on the morning of the fifth of June, the water changed. Shortly after seven, slightly cloudy water was reported high on the right side of the dam's downstream face. The two investigations disagree about the exact time of that first report, but not about what followed.",
-      "visual": "Chapter card \"CHAPTER 5 - The morning of the fifth\". Then the 5 June timeline strip from 7:00 a.m. to noon; first event \"~7:00 a.m. - turbid water on the face\" lights amber; small muted note \"time differs between reports\".",
+      "text": "Then, on the morning of the fifth of June, the water changed. At about seven, slightly cloudy water was reported high on the right side of the dam's downstream face. Both investigations put the first sign of trouble at about that hour.",
+      "tts_text": "Then, on the morning of the fifth of June, the water changed. At about seven, slightly cloudy water was reported high on the right side of the dam's downstream face. Both investigations put the first sign of trouble at about that hour.",
+      "visual": "Chapter card \"CHAPTER 5 - The morning of the fifth\". Then the 5 June timeline strip from 7:00 a.m. to noon; first event \"~7:00 a.m. - turbid water on the face\" lights amber.",
       "pause_after": 0.35
     },
     {
@@ -220,8 +220,8 @@
     {
       "id": "p028",
       "chapter": "The morning of the fifth",
-      "text": "The independent panel concluded that the speed of filling did not materially cause the failure. Filling more slowly would have delayed it, the panel wrote, but a similar failure would have occurred at some later date. Interior's review group reached the same view: the faster rate is not believed to have affected Teton Dam.",
-      "tts_text": "The independent panel concluded that the speed of filling did not materially cause the failure. Filling more slowly would have delayed it, the panel wrote, but a similar failure would have occurred at some later date. Interior's review group reached the same view: the faster rate is not believed to have affected Teton Dam.",
+      "text": "The independent panel concluded that the faster filling did not materially affect the conditions that caused the failure. Filling more slowly would have delayed it, the panel wrote, but a similar failure would have occurred at some later date. Interior's review group reached the same view: the faster rate is not believed to have affected Teton Dam.",
+      "tts_text": "The independent panel concluded that the faster filling did not materially affect the conditions that caused the failure. Filling more slowly would have delayed it, the panel wrote, but a similar failure would have occurred at some later date. Interior's review group reached the same view: the faster rate is not believed to have affected Teton Dam.",
       "visual": "Quote callout in amber quote mark: \"a similar failure would have occurred at some later date\" - attribution \"Independent Panel, Conclusion 6, December 1976\". Then a second, smaller quote: \"not believed to have affected Teton Dam\" - \"Interior Review Group, April 1977\".",
       "pause_after": 0.35
     },
@@ -230,14 +230,14 @@
       "chapter": "The morning of the fifth",
       "text": "And the leak was not ignored. The muddy water had existed for only a few hours, and it was being watched and measured. Whatever destroyed the Teton Dam was not decided on the fifth of June. It had been built in, years before the water arrived.",
       "tts_text": "And the leak was not ignored. The muddy water had existed for only a few hours, and it was being watched and measured. Whatever destroyed the Teton Dam was not decided on the fifth of June. It had been built in, years before the water arrived.",
-      "visual": "The 5 June timeline slides away to the right; the earlier construction timeline (1964-1975) slides in and the amber highlight moves back to \"Dec 1971 contract\" and the design years. Slow fade.",
+      "visual": "The 5 June timeline slides away to the right; the earlier construction timeline (1964-1975) slides in and the amber highlight moves back to the design years before construction. Slow fade.",
       "pause_after": 1.6
     },
     {
       "id": "p030",
       "chapter": "The collapse and the valley",
-      "text": "At ten forty-three that morning, the county sheriff was called and notice was given to begin evacuating the areas downstream, more than an hour before the dam broke. The independent panel later described the downstream warnings as timely.",
-      "tts_text": "At ten forty-three that morning, the county sheriff was called and notice was given to begin evacuating the areas downstream, more than an hour before the dam broke. The independent panel later described the downstream warnings as timely.",
+      "text": "At ten forty-three that morning, the county sheriff was called and notice was given to begin evacuating the areas downstream, more than an hour before the dam broke. The independent panel later wrote that the downstream warnings were believed to have been timely.",
+      "tts_text": "At ten forty-three that morning, the county sheriff was called and notice was given to begin evacuating the areas downstream, more than an hour before the dam broke. The independent panel later wrote that the downstream warnings were believed to have been timely.",
       "visual": "Chapter card \"CHAPTER 6 - The collapse and the valley\". Then the 5 June timeline returns: event \"10:43 a.m. - sheriff called, evacuation begins\" lights amber.",
       "pause_after": 0.35
     },
@@ -254,7 +254,7 @@
       "chapter": "The collapse and the valley",
       "text": "The water that had taken eight months to gather left in an afternoon. By five or six that evening, the reservoir was essentially empty, and the flood had spread across the farms and towns of the valley below.",
       "tts_text": "The water that had taken eight months to gather left in an afternoon. By five or six that evening, the reservoir was essentially empty, and the flood had spread across the farms and towns of the valley below.",
-      "visual": "Downstream flood-path map: dam marker, river line, the flooded area drawn as a growing water-tone region along the valley. Towns labeled only after the fact-checker confirms them; no arrival times on screen.",
+      "visual": "Downstream flood-path map: dam marker, river line, the flooded area drawn as a growing water-tone region along the valley. Towns labeled: Wilford, Sugar City, Rexburg (confirmed flooded, 02-factcheck.md); no arrival times on screen.",
       "pause_after": 0.35
     },
     {
@@ -322,6 +322,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 1682,
-  "estimated_minutes": 11.2
+  "word_count": 1691,
+  "estimated_minutes": 11.3
 }

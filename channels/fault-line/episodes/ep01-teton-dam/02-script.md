@@ -7,11 +7,11 @@
 Every dam you have ever driven past was built to hold. But have you ever wondered how one can fail the very first time it is filled? Most people think someone made a mistake that week, filled it too fast or missed a leak. The record shows something harder to accept.
 Visual: Cold open on image "Teton Dam Embankment Leak", 5 June 1976 (assets/teton-dam-embankment-leak-1976.jpg, USBR / National Archives, public domain), graded dark, slow Ken Burns push toward the water on the right side of the face; credit bottom right. At "harder to accept" a thin amber line draws under the frame centre.
 
-Idaho, the fifth of June, nineteen seventy-six. Shortly after seven in the morning, muddy water is reported on the right side of the brand-new Teton Dam. At nine o'clock the night before, an inspection had found no visible leak at the dam at all.
+Idaho, the fifth of June, nineteen seventy-six. At about seven in the morning, cloudy water is reported on the right side of the brand-new Teton Dam. At nine o'clock the night before, an inspection had found no visible leak at the dam at all.
 Visual: Dark map of eastern Idaho, Teton River drawn as a thin line, amber marker pulses on the dam site; lower third "Teton Dam, Idaho" / "5 June 1976". Small number callout "7:00 a.m." top right, then "9:00 p.m., 4 June - no visible leak" as muted text.
-<!-- IRG77 Table 1 p. 47 (7:00 a.m. turbid near El. 5200; 9:00 p.m. 4 June no visible leakage). PANEL puts the El. 5200 report near 9:00 - attributed in chapter 5 below. -->
+<!-- IRG77 Table 1 p. 47 (7:00 a.m. slightly turbid near El. 5200); IRG77 p. 42 (9:00 p.m. 4 June no visible leakage). PANEL p. 2-1 / 2-8: first indication about 7:00 a.m.; seeps at El. 5045 and 5200 "both active as early as 7:00 a.m." [FC 02] -->
 
-About five hours later, the dam was breached. This is the story of the water on the right side of that canyon, what the people watching it saw, and why the engineers who investigated concluded the failure had begun years before anyone saw a drop.
+About five hours later, the dam was breached. This is the story of the water on the right side of that canyon, what the people watching it saw, and why the engineers who investigated traced its causes to decisions made years before anyone saw a drop.
 Visual: Title card "THE LEAK BELOW TETON DAM" with kicker "FAULT LINE"; behind it the archive leak photo fades to near black. Amber accent line under the title.
 
 ## The promise of the valley
@@ -37,10 +37,10 @@ Visual: Chapter card "CHAPTER 2 - The ground beneath". Then cross-section diagra
 At Teton, that core was built with windblown silt, a fine soil the investigators would later describe as erodible. It is good at slowing water down, but if water ever finds a path through it, the silt can be carried away.
 Visual: Close-up diagram inset of the core: fine particles packed tightly, then a few grains loosen and drift right. Label "windblown silt". Number of labels on screen kept to two.
 
-And the core does not sit on smooth ground. The canyon walls are jointed rock, split by cracks that water can travel through. So the builders cut deep key trenches into the rock and filled them with core soil, locking the dam into the walls.
+And the core does not sit on smooth ground. The canyon walls are jointed rock, split by cracks that water can travel through. So the builders cut deep key trenches into the rock and filled them with core soil, so water could not simply flow around the core through the upper rock.
 Visual: Diagram view turns to look along the dam axis: canyon walls of rock with dark crack lines; a trench cut into the right wall fills with core material. Labels "jointed rock", "key trench".
 
-Beneath the trenches, they pumped cement grout into the rock to seal the cracks, forming what engineers call a grout curtain. Keep three things in mind: the cracked rock, the erodible core, and the curtain meant to seal one from the other.
+Beneath the trenches, they pumped cement grout into the rock to seal the cracks, forming what engineers call a grout curtain. Keep three things in mind: the cracked rock, the erodible core, and the curtain meant to seal the rock.
 Visual: Grout lines inject downward under the trench, forming a pale curtain in the rock. Then three short text lines appear one by one at left: "Cracked rock", "Erodible core", "Grout curtain" - the last one in amber.
 
 ## Filling begins
@@ -77,8 +77,8 @@ Clear is the word that matters. Water seeping out near a new reservoir is not un
 Visual: Animated text table of observations: "3 June - clear", "4 June - clear", then an empty third row "5 June" left blank. The three dots on the map stay a pale, clear blue rather than amber.
 
 ## The morning of the fifth
-Then, on the morning of the fifth of June, the water changed. Shortly after seven, slightly cloudy water was reported high on the right side of the dam's downstream face. The two investigations disagree about the exact time of that first report, but not about what followed.
-Visual: Chapter card "CHAPTER 5 - The morning of the fifth". Then the 5 June timeline strip from 7:00 a.m. to noon; first event "~7:00 a.m. - turbid water on the face" lights amber; small muted note "time differs between reports".
+Then, on the morning of the fifth of June, the water changed. At about seven, slightly cloudy water was reported high on the right side of the dam's downstream face. Both investigations put the first sign of trouble at about that hour.
+Visual: Chapter card "CHAPTER 5 - The morning of the fifth". Then the 5 June timeline strip from 7:00 a.m. to noon; first event "~7:00 a.m. - turbid water on the face" lights amber.
 
 Between about seven thirty and eight, muddy water was coming out at the right foot of the dam. By eight thirty it was flowing at twenty to thirty cubic feet a second, and by nine twenty, forty to fifty cubic feet a second.
 Visual: Timeline adds events "7:30-8:00 muddy at right toe", "8:30 - 20-30 cfs", "9:20 - 40-50 cfs"; behind it the archive leak photo (USBR / National Archives) with a slow push toward the brown water.
@@ -92,22 +92,22 @@ Visual: Diagram of the two outlets again, the greyed main outlet flickering; wat
 This is the moment most retellings focus on. Was it filled too fast? Should the leak have been caught sooner? Would a finished outlet have changed the ending? The investigators asked those questions too, and their answers are the hardest part of this story.
 Visual: Three questions appear one by one as text on a dark background, each fading to grey as the next appears: "Filled too fast?", "Leak missed?", "Outlet unfinished?".
 
-The independent panel concluded that the speed of filling did not materially cause the failure. Filling more slowly would have delayed it, the panel wrote, but a similar failure would have occurred at some later date. Interior's review group reached the same view: the faster rate is not believed to have affected Teton Dam.
+The independent panel concluded that the faster filling did not materially affect the conditions that caused the failure. Filling more slowly would have delayed it, the panel wrote, but a similar failure would have occurred at some later date. Interior's review group reached the same view: the faster rate is not believed to have affected Teton Dam.
 Visual: Quote callout in amber quote mark: "a similar failure would have occurred at some later date" - attribution "Independent Panel, Conclusion 6, December 1976". Then a second, smaller quote: "not believed to have affected Teton Dam" - "Interior Review Group, April 1977".
 
 And the leak was not ignored. The muddy water had existed for only a few hours, and it was being watched and measured. Whatever destroyed the Teton Dam was not decided on the fifth of June. It had been built in, years before the water arrived.
-Visual: The 5 June timeline slides away to the right; the earlier construction timeline (1964-1975) slides in and the amber highlight moves back to "Dec 1971 contract" and the design years. Slow fade.
+Visual: The 5 June timeline slides away to the right; the earlier construction timeline (1964-1975) slides in and the amber highlight moves back to the design years before construction. Slow fade.
 Pause: 1.6
 
 ## The collapse and the valley
-At ten forty-three that morning, the county sheriff was called and notice was given to begin evacuating the areas downstream, more than an hour before the dam broke. The independent panel later described the downstream warnings as timely.
+At ten forty-three that morning, the county sheriff was called and notice was given to begin evacuating the areas downstream, more than an hour before the dam broke. The independent panel later wrote that the downstream warnings were believed to have been timely.
 Visual: Chapter card "CHAPTER 6 - The collapse and the valley". Then the 5 June timeline returns: event "10:43 a.m. - sheriff called, evacuation begins" lights amber.
 
 Through the late morning, the flow kept growing. At eleven fifty-five, the crest of the dam collapsed. At eleven fifty-seven, the Teton Dam was breached, with the reservoir behind it nearly full.
 Visual: Archive photo sequence of the failing dam (Wikimedia Commons "Teton Dam Sequence", USBR origin - verify licence per file), each frame held with a slow push; timeline events "11:55 crest collapses" and "11:57 breach" appear as large numbers.
 
 The water that had taken eight months to gather left in an afternoon. By five or six that evening, the reservoir was essentially empty, and the flood had spread across the farms and towns of the valley below.
-Visual: Downstream flood-path map: dam marker, river line, the flooded area drawn as a growing water-tone region along the valley. Towns labeled only after the fact-checker confirms them; no arrival times on screen.
+Visual: Downstream flood-path map: dam marker, river line, the flooded area drawn as a growing water-tone region along the valley. Towns labeled: Wilford, Sugar City, Rexburg (confirmed flooded, 02-factcheck.md); no arrival times on screen.
 
 Eleven to fourteen people died, depending on the official report: Interior's review group counted eleven, and the independent panel's report gave fourteen. About twenty-five thousand people were left homeless, and between sixteen and twenty thousand head of livestock were lost.
 Visual: Respectful, plain number cards on dark background, no photos of victims: "11 - 14 lives lost" with sub "Interior Review Group: 11 - Independent Panel: 14", then "~25,000 people homeless", then "16,000 - 20,000 livestock". No music sting.
