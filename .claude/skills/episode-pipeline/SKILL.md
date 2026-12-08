@@ -12,6 +12,8 @@ folder, e.g. `episodes/ep02-how-batteries-work`.
 ## Start / resume
 ```bash
 python3 pipeline/new_episode.py "how batteries work" --minutes 10   # prints EP
+python3 pipeline/new_episode.py "why the sky is blue" --minutes 1 --vertical   # Short: state.json vertical=true
+python3 pipeline/state.py EP set vertical true|false                # fix the flag later
 python3 pipeline/state.py EP show                                   # resume: where are we?
 ```
 If `setup` isn't done in this environment, run `setup-engineer` first.
