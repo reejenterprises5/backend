@@ -60,7 +60,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 4 | ep04-how-gps-knows-where-you-are-vertical-short | delivered, approved (Adam, 49.2 s); cleaned 2026-12-05 by another session (old rules) - outline/script/scenes restored, work/ gone |
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
 | 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **delivered + posted 2026-12-06** (57.5 s); retrospective done; cleaned (work/ removed, reusable kept) (branch ep06-work) |
-| 7 | ep07-how-your-phone-knows-which-way-is-up-vertical-shor | **delivered; owner approved final 2026-12-07 ("Approve as is"); retrospective + cleanup next** (vertical Short ~50 s, am_adam 0.85, map+cartoon look, CTA end card); branch `ep07-work` |
+| 7 | ep07-how-your-phone-knows-which-way-is-up-vertical-shor | **delivered + owner POSTED it (by 2026-12-08); owner: "didn't do as well as last one" (Ep 6); retrospective done; pipeline-optimizer running, cleanup after** (vertical Short ~50 s, am_adam 0.85, map+cartoon look, CTA end card); branch `ep07-work` |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
@@ -102,3 +102,5 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - 2026-12-06: owner picked topic in the Ep 6 session; new rules: <=115 words incl. CTA (Ep 6 lesson: 130 words -> 57.5 s), hook "Many people think", am_adam 0.85, map + cartoon look, end-cta card.
 - An older session made a 10-min long-form Ep 7 on the same topic on branch `ccr-bbd0266f-6gkcb0` (af_heart, old rules; delivered there). This session replaces it as the Ep 7 Short; its script was used only for myth/twist ideas.
 - Next: idea-strategist outline -> owner `outline` gate.
+- 2026-12-08: owner uploaded Ep 7; it is doing worse than Ep 6 (owner's words, no numbers yet). performance-analyst should compare Ep 6 vs Ep 7 once 48 h of data exist (free tools only).
+- Ep 8 started in a SEPARATE session (owner request 2026-12-08) on branch `ep08-work`, based on `ep07-work`. Note: the old branch `ccr-bbd0266f-6gkcb0` also has an unrelated "ep08" (bank card) - different branch, old rules.
