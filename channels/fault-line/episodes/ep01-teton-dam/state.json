@@ -1,0 +1,32 @@
+{
+  "channel": "fault-line",
+  "episode": 1,
+  "topic": "Teton Dam failure (1976)",
+  "target_minutes": 12.0,
+  "created": "2026-12-08T04:20:09+00:00",
+  "step": "script",
+  "steps": {
+    "setup": "done",
+    "idea": "done",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": {
+      "at": "2026-12-08T04:20:09+00:00",
+      "note": "Owner approved fact-checked outline with new twist (failure was built into design/geology; panel: similar failure would have occurred later) and death toll wording 'eleven to fourteen people, depending on the official report'."
+    }
+  },
+  "log": [
+    {
+      "t": "2026-12-08T04:20:09+00:00",
+      "msg": "outline approved by owner"
+    }
+  ]
+}
