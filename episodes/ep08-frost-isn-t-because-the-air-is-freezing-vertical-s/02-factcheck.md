@@ -39,3 +39,6 @@ Not checkable or rhetorical: "You've scraped frosty windshields your whole life"
 3. **P5 "The leaves send heat back"**: correct for an evergreen, as drawn. Option with the same 5 words that also covers bare trees: "The tree sends heat back." Recommend: "The tree sends heat back." Do not use "branches", because bare branches block little sky.
 
 Hook wording, title and the "+3 °C / 37 °F" label are all OK; no owner action is needed.
+
+## Owner decision (2026-12-08)
+- Script approved "as is": P3 fix kept ("Not enough comes back"); P4 "Water from the air freezes on it." and P5 "The leaves send heat back." kept.
