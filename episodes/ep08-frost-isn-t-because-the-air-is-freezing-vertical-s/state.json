@@ -13,7 +13,7 @@
     "visuals": "done",
     "assembly": "done",
     "final_check": "done",
-    "delivered": "pending",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -29,7 +29,10 @@
       "at": "2026-12-08T06:47:59+00:00",
       "note": ""
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-08T15:30:01+00:00",
+      "note": ""
+    }
   },
   "log": [
     {
@@ -135,7 +138,15 @@
     {
       "t": "2026-12-08T07:10:46+00:00",
       "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-08T15:30:01+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-08T15:30:01+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-12-08T07:10:46+00:00"
+  "updated": "2026-12-08T15:30:01+00:00"
 }
