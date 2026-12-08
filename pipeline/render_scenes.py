@@ -36,7 +36,7 @@ from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
 from stickman import (SUB_BOX, H, W, Canvas, _el_text_bbox, accel_bbox, hand_bbox, phone_bbox, airfoil_params, airfoil_points, anchor, button_bbox,
-                      cam_point, car_bbox, cartoon_person_bbox, counter_text, draw_element, ease_by, force_arrow_geom,
+                      cam_point, car_bbox, cartoon_person_bbox, heat_bbox, thermometer_bbox, tree_bbox, counter_text, draw_element, ease_by, force_arrow_geom,
                       force_label_pos, icon_bbox, is_continuous, pin_bbox, shift_el, sun_bbox, text_bbox)
 
 FPS = VIDEO["fps"]
@@ -99,6 +99,12 @@ def element_bbox(el):
         return accel_bbox(el)
     if t == "hand":
         return hand_bbox(el)
+    if t == "thermometer":
+        return thermometer_bbox(el)
+    if t == "tree" and el.get("check"):  # (Ep 8) trees are scenery; opt in to the layout check
+        return tree_bbox(el)
+    if t == "heat" and el.get("check"):
+        return heat_bbox(el)
     if t == "force_arrow":
         poly, tip, u = force_arrow_geom(dict(el, pulse=False))
         xs, ys = [q[0] for q in poly], [q[1] for q in poly]

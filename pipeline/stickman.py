@@ -872,6 +872,20 @@ def draw_plate(cv: Canvas, bb, plate, k=1.0):
 
 def draw_counter(cv: Canvas, el: dict, p: float, t: float):
     txt = counter_text(el, ease_by(el.get("ease", "out"), p))
+    if el.get("sign") or el.get("stroke") or el.get("font"):  # (Ep 8) "+3 °C" -> "-2 °C", outlined text on photos
+        v = el.get("from", 0) + (el.get("to", 0) - el.get("from", 0)) * ease_by(el.get("ease", "out"), p)
+        d = int(el.get("decimals", 0))
+        v = round(v, d) + 0.0
+        num = f"{v:.{d}f}"
+        if num.lstrip("-").strip("0.") == "":
+            num = f"{0:.{d}f}"
+        elif el.get("sign") and v > 0:
+            num = "+" + num
+        txt = f"{el.get('prefix', '')}{num}{el.get('suffix', '')}"
+        size = el.get("size", 96)
+        styled_text(cv, txt, el["x"], el["y"], size, el.get("color", "ink"), min(1.0, ease(p * 4)), el.get("font"),
+                    el.get("stroke"), el.get("stroke_width", max(2, round(size * 0.07))) if el.get("stroke") else 0)
+        return
     if el.get("plate"):
         draw_plate(cv, text_bbox(counter_text(el, 1.0), el["x"], el["y"], el.get("size", 96)), el["plate"])
     cv.text(txt, el["x"], el["y"], el.get("size", 96),
@@ -957,6 +971,10 @@ def draw_cartoon_person(cv: Canvas, el: dict, p: float, t: float):
     if el.get("pose") == "walk":
         sw = math.sin(t * 6) * 25
         pose.update(lleg=-sw, rleg=sw, lu=sw * 0.8, ru=-sw * 0.8)
+    if el.get("arms"):  # (Ep 8) per-limb angle overrides, e.g. {"lu": -150, "ll": -175} (0 = down, 90 = right)
+        pose.update(el["arms"])
+    if el.get("scrub"):  # (Ep 8) holding forearm scrubs back and forth (degrees)
+        pose["ll" if el.get("hold_hand", "left") == "left" else "rl"] += math.sin(t * 13) * float(el["scrub"])
     if el.get("flip"):
         pose = {kk: -v for kk, v in pose.items()}
     # legs
@@ -968,13 +986,14 @@ def draw_cartoon_person(cv: Canvas, el: dict, p: float, t: float):
         _oval(cv, foot[0] + side * h * 0.02, foot[1], h * 0.055, h * 0.03, ccol(el.get("shoe"), "shoe"), "ink", ow)
     # arms (drawn before the body so the shoulders tuck under the tunic)
     sh_y = y - h * 0.58
-    hands = []
+    hands, elbows = [], []
     for side, up, low in ((-1, "lu", "ll"), (1, "ru", "rl")):
         s0 = (x + side * h * 0.13, sh_y + h * 0.03)
         e = _pt(s0, pose[up], h * 0.16)
         hnd = _pt(e, pose[low], h * 0.14)
         _limb(cv, [s0, e, hnd], shirt, h * 0.07, ow)
         hands.append(hnd)
+        elbows.append(e)
     # body / tunic
     tunic = ellipse_pts(x, sh_y + h * 0.05, h * 0.15, h * 0.06, 16, 180, 360) + \
         [(x + h * 0.19, y - h * 0.22)] + ellipse_pts(x, y - h * 0.22, h * 0.19, h * 0.025, 12, 0, 180)[1:-1] + \
@@ -984,6 +1003,20 @@ def draw_cartoon_person(cv: Canvas, el: dict, p: float, t: float):
         by = y - h * 0.3
         cv.d.rectangle([cv.s(x - h * 0.18 + ow), cv.s(by - h * 0.02), cv.s(x + h * 0.18 - ow), cv.s(by + h * 0.02)],
                        fill=ccol(el["belt"], "white"))
+    if el.get("hold") == "scraper":  # (Ep 8) ice scraper in one hand: handle along the forearm, blade at the tip
+        i = 0 if el.get("hold_hand", "left") == "left" else 1
+        (ex, ey), (hx, hy) = elbows[i], hands[i]
+        L = math.hypot(hx - ex, hy - ey) or 1
+        ux, uy = (hx - ex) / L, (hy - ey) / L
+        tip = (hx + ux * h * 0.12, hy + uy * h * 0.12)
+        cv.line([(hx - ux * h * 0.02, hy - uy * h * 0.02), tip], "ink", h * 0.03 + 2 * ow)
+        cv.line([(hx - ux * h * 0.02, hy - uy * h * 0.02), tip], ccol(el.get("hold_color"), "#F4D03F"), h * 0.03)
+        nx, ny = -uy, ux
+        bw, bd = h * 0.06, h * 0.035
+        _poly(cv, [(tip[0] + nx * bw, tip[1] + ny * bw), (tip[0] - nx * bw, tip[1] - ny * bw),
+                   (tip[0] - nx * bw * 0.8 + ux * bd, tip[1] - ny * bw * 0.8 + uy * bd),
+                   (tip[0] + nx * bw * 0.8 + ux * bd, tip[1] + ny * bw * 0.8 + uy * bd)],
+              ccol(el.get("hold_color"), "#F4D03F"), "ink", ow)
     for hx, hy in hands:
         _oval(cv, hx, hy, h * 0.042, h * 0.042, skin, "ink", ow)
     # head
@@ -1103,7 +1136,14 @@ def draw_pin(cv: Canvas, el: dict, p: float, t: float):
     _poly(cv, [(x, y), (x - r * 0.86, cy + r * 0.5), (x + r * 0.86, cy + r * 0.5)], col)
     _oval(cv, x, cy, r, r, col, "ink", max(2, s * 0.06))
     cv.line([(x - r * 0.62, cy + r * 0.78), (x, y), (x + r * 0.62, cy + r * 0.78)], "ink", max(2, s * 0.06))
-    _oval(cv, x, cy, r * 0.38, r * 0.38, "#FFFFFF")
+    if el.get("icon") == "thermo":  # (Ep 8) mini thermometer in the pin head instead of the white dot
+        tw = r * 0.26
+        _rrect(cv, (x - tw / 2, cy - r * 0.68, x + tw / 2, cy + r * 0.3), tw / 2, "#FFFFFF", "ink", max(2, s * 0.04))
+        _oval(cv, x, cy + r * 0.36, r * 0.24, r * 0.24, "#E53935", "ink", max(2, s * 0.04))
+        cv.d.rectangle([cv.s(x - tw * 0.22), cv.s(cy - r * 0.2), cv.s(x + tw * 0.22), cv.s(cy + r * 0.3)],
+                       fill=color("#E53935"))
+    else:
+        _oval(cv, x, cy, r * 0.38, r * 0.38, "#FFFFFF")
     if el.get("label"):
         lx, ly = pin_label_pos(el)
         sz = el.get("label_size", 46)
@@ -1441,12 +1481,226 @@ def accel_bbox(el):
     return x - w / 2, y - h / 2, x + w / 2, y + h / 2
 
 
+
+# ---------- frost, heat dots, trees, thermometers (added for Ep 8, "frost isn't the air freezing")
+def draw_heat(cv: Canvas, el: dict, p: float, t: float):
+    """Orange heat-glow dot (the thing we follow): x, y, r (24), color (accent), opacity (1; e.g. 0.5 = faint
+    returning heat), halo (true: soft glow rings), pulse (true). Pops in; use `move` to send it along a path."""
+    k = pop_scale(p)
+    if k <= 0.01:
+        return
+    a = float(el.get("opacity", 1.0))
+    pulse = 1 + 0.1 * math.sin(t * 7) if el.get("pulse", True) else 1
+    r = el.get("r", 24) * k * pulse
+    x, y = el["x"], el["y"]
+    col = el.get("color", "accent")
+    if el.get("halo", True):
+        _poly(cv, ellipse_pts(x, y, r * 2.3, r * 2.3, 40), col, None, 0, 0.18 * a)
+        _poly(cv, ellipse_pts(x, y, r * 1.6, r * 1.6, 40), col, None, 0, 0.32 * a)
+    if a >= 0.99:
+        _oval(cv, x, y, r, r, col, "ink", max(2, r * 0.12))
+        _oval(cv, x - r * 0.3, y - r * 0.3, r * 0.28, r * 0.28, "#FFD2A8")
+    else:
+        _poly(cv, ellipse_pts(x, y, r, r, 40), col, None, 0, a)
+
+
+def heat_bbox(el):
+    r = el.get("r", 24) * 1.1
+    return el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r
+
+
+def _frost_ferns(key):
+    """Fern crystal segments [(x0, y0, x1, y1, order 0-1, width scale)] for a frost region (cached per element)."""
+    import random
+    pts, n, seed, scale = key
+    rnd = random.Random(seed)
+    xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+    cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+    size = max(max(xs) - min(xs), max(ys) - min(ys)) * scale
+    per = [(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))]
+    lens = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in per]
+    tot = sum(lens)
+    segs = []
+
+    def fern(x, y, ang, L, depth, t0):
+        steps = 6
+        for i in range(steps):
+            nx_, ny_ = x + math.cos(ang) * L / steps, y + math.sin(ang) * L / steps
+            o = t0 + (1 - t0) * i / steps * (0.6 if depth else 1.0)
+            segs.append((x, y, nx_, ny_, min(1.0, o), 1.0 if depth == 0 else 0.6))
+            if depth < 2 and i in (1, 2, 3, 4):
+                for sd in (-1, 1):
+                    fern(nx_, ny_, ang + sd * math.radians(55 + rnd.uniform(-10, 10)),
+                         L * (0.42 - 0.06 * i) * (1 if depth == 0 else 0.6), depth + 1, o)
+            x, y = nx_, ny_
+            ang += rnd.uniform(-0.12, 0.12)
+
+    for j in range(n):
+        d = rnd.random() * tot
+        for (a, b), ln in zip(per, lens):
+            if d <= ln:
+                f = d / ln if ln else 0
+                sx, sy = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+                break
+            d -= ln
+        ang = math.atan2(cy - sy, cx - sx) + rnd.uniform(-0.6, 0.6)
+        fern(sx, sy, ang, size * rnd.uniform(0.25, 0.5), 0, rnd.uniform(0, 0.35))
+    return segs
+
+
+_FERN_CACHE: dict = {}
+
+
+def draw_frost(cv: Canvas, el: dict, p: float, t: float):
+    """White frost crystal ferns growing inside a region (a windshield): points [[x,y],...] (the glass polygon),
+    n (ferns, 12), seed, color (white), width (3.5), haze (0-1: frosted-white fill under the ferns, 0.55),
+    scale (fern length vs region size, 1). The ferns grow in over `dur` (e.g. 1.5)."""
+    k = ease(p)
+    if k <= 0.01:
+        return
+    pts = [tuple(q) for q in el["points"]]
+    key = (tuple(pts), int(el.get("n", 12)), el.get("seed", 5), float(el.get("scale", 1.0)))
+    if key not in _FERN_CACHE:
+        _FERN_CACHE[key] = _frost_ferns(key)
+    segs = _FERN_CACHE[key]
+    P = [(cv.s(a), cv.s(b)) for a, b in pts]
+    x0, y0 = max(0, int(min(q[0] for q in P)) - 2), max(0, int(min(q[1] for q in P)) - 2)
+    x1, y1 = min(cv.img.width, int(max(q[0] for q in P)) + 3), min(cv.img.height, int(max(q[1] for q in P)) + 3)
+    if x1 <= x0 or y1 <= y0:
+        return
+    lay = Image.new("L", (x1 - x0, y1 - y0), 0)
+    d = ImageDraw.Draw(lay)
+    hz = float(el.get("haze", 0.55)) * k
+    if hz > 0:
+        d.polygon([(a - x0, b - y0) for a, b in P], fill=int(255 * min(1.0, hz)))
+    w = el.get("width", 3.5)
+    for sx, sy, ex, ey, o, ws in segs:
+        if o > k:
+            continue
+        d.line([(cv.s(sx) - x0, cv.s(sy) - y0), (cv.s(ex) - x0, cv.s(ey) - y0)], fill=255,
+               width=max(1, int(cv.s(w * ws))))
+    mask = Image.new("L", lay.size, 0)
+    ImageDraw.Draw(mask).polygon([(a - x0, b - y0) for a, b in P], fill=255)
+    lay = ImageChops.multiply(lay, mask)
+    cv.img.paste(Image.new(cv.img.mode, lay.size, color(ccol(el.get("color"), "white"))), (x0, y0), lay)
+
+
+def tree_geom(el):
+    h = el.get("h", 700)
+    return el["x"], el["y"], h, el.get("w", h * 0.62), el.get("trunk", 0.25)
+
+
+def draw_tree(cv: Canvas, el: dict, p: float, t: float):
+    """Flat cartoon evergreen tree (green tiers, brown trunk, ink outline): x, y = ground at the trunk, h (700),
+    w (crown width, 0.62 h), trunk (share of h below the crown, 0.25), tiers (3), fill (#2E9E5B), shade (#1F7A45),
+    trunk_color (#8B5A2B), snow (false: white caps), crown "round" (leafy puffy canopy instead of a fir; light =
+    highlight colour). Pops in (grows up from the ground)."""
+    k = pop_scale(p)
+    if k <= 0.01:
+        return
+    x, y, h, w, tr = tree_geom(el)
+    h, w = h * k, w * k
+    ow = max(3, h * 0.008)
+    fill, shade = el.get("fill", "#2E9E5B"), el.get("shade", "#1F7A45")
+    if el.get("crown") == "round":  # leafy evergreen: a puffy round canopy on a trunk with two branches
+        ch = h * (1 - tr)
+        cy = y - h * tr - ch * 0.42
+        tw = w * 0.12
+        brown = el.get("trunk_color", "#8B5A2B")
+        _poly(cv, [(x - tw / 2, y), (x - tw * 0.4, cy), (x + tw * 0.4, cy), (x + tw / 2, y)], brown, "ink", ow)
+        for sd in (-1, 1):
+            _limb(cv, [(x, y - h * tr * 0.9), (x + sd * w * 0.18, cy + ch * 0.05)], brown, tw * 0.45, ow)
+        puffs = [(-0.30, 0.20, 0.25), (0.30, 0.20, 0.25), (0.0, 0.26, 0.27), (-0.22, -0.12, 0.26),
+                 (0.22, -0.12, 0.26), (0.0, -0.30, 0.25), (0.0, 0.0, 0.3), (-0.38, 0.02, 0.18), (0.38, 0.02, 0.18)]
+        P = [(x + dx * w, cy + dy * ch, r * w) for dx, dy, r in puffs]
+        for px, py, r in P:
+            _oval(cv, px, py, r + ow, r + ow, "ink")
+        for px, py, r in P:
+            _oval(cv, px, py, r, r, fill)
+        for px, py, r in P:  # flat shading on the lower right of each puff
+            if px >= x - w * 0.05:
+                _poly(cv, ellipse_pts(px + r * 0.18, py + r * 0.22, r * 0.72, r * 0.62, 24, -20, 160), shade, None, 0)
+        for px, py, r in P[3:6]:  # leaf highlights
+            _oval(cv, px - r * 0.35, py - r * 0.35, r * 0.16, r * 0.11, el.get("light", "#5CC07F"))
+        return
+    tw = w * 0.16
+    _poly(cv, [(x - tw / 2, y), (x - tw / 2, y - h * (tr + 0.1)), (x + tw / 2, y - h * (tr + 0.1)), (x + tw / 2, y)],
+          el.get("trunk_color", "#8B5A2B"), "ink", ow)
+    n = int(el.get("tiers", 3))
+    crown = h * (1 - tr)
+    for i in range(n):  # bottom tier first
+        base = y - h * tr - crown * i * 0.27
+        top = base - crown * (0.5 if i < n - 1 else 0.46) - crown * 0.04 * i
+        hw = w / 2 * (1 - 0.22 * i)
+        tri = [(x - hw, base), (x, top), (x + hw, base)]
+        _poly(cv, tri, fill, None, 0)
+        _poly(cv, [(x, top), (x + hw, base), (x + hw * 0.15, base)], shade, None, 0)
+        # scalloped bottom edge
+        m = 4 + (n - i)
+        for j in range(m):
+            bx = x - hw + (j + 0.5) * 2 * hw / m
+            _poly(cv, ellipse_pts(bx, base, hw / m * 1.02, hw / m * 0.55, 16, 0, 180), fill if bx < x + hw * 0.15 else shade,
+                  None, 0)
+        cv.line(tri, "ink", ow)
+        if el.get("snow"):
+            _poly(cv, [(x - hw * 0.25, top + (base - top) * 0.25), (x, top), (x + hw * 0.25, top + (base - top) * 0.25)],
+                  "#FFFFFF", "ink", ow * 0.6)
+
+
+def tree_bbox(el):
+    x, y, h, w, tr = tree_geom(el)
+    if el.get("crown") == "round":
+        return x - w * 0.6, y - h * 1.0, x + w * 0.6, y
+    return x - w / 2, y - h * 1.02, x + w / 2, y
+
+
+def thermo_geom(el):
+    h = el.get("h", 300)
+    return el["x"], el["y"], h, el.get("w", h * 0.16), el.get("post", 0)
+
+
+def draw_thermometer(cv: Canvas, el: dict, p: float, t: float):
+    """Cartoon thermometer: x, y = centre of the bulb, h (300, bulb to tube top), w (tube width 0.16 h), level
+    (0-1 red column, 0.45), fill (#E53935), ticks (6), post (px: wooden post below the bulb down to the ground,
+    weather-station look), post_color (#8D6E63), roof (true with a post: little white hood on top). Pops in."""
+    k = pop_scale(p)
+    if k <= 0.01:
+        return
+    x, y, h, w, post = thermo_geom(el)
+    ow = max(3, h * 0.018)
+    red = el.get("fill", "#E53935")
+    if post:
+        pw = w * 0.9
+        _rrect(cv, (x - pw / 2, y, x + pw / 2, y + post), pw * 0.15, el.get("post_color", "#8D6E63"), "ink", ow)
+        _rrect(cv, (x - w * 1.5, y + w * 0.3, x + w * 1.5, y + w * 0.9), w * 0.15, el.get("post_color", "#8D6E63"),
+               "ink", ow)  # mount plate
+    hk = h * k
+    br = w * 0.95
+    top = y - hk
+    _rrect(cv, (x - w / 2, top, x + w / 2, y), w / 2, "#FFFFFF", "ink", ow)
+    lv = float(el.get("level", 0.45))
+    col_top = y - (hk - w * 0.5) * lv
+    cv.d.rectangle([cv.s(x - w * 0.2), cv.s(col_top), cv.s(x + w * 0.2), cv.s(y)], fill=color(red))
+    _oval(cv, x, y + br * 0.4, br, br, red, "ink", ow)
+    _oval(cv, x - br * 0.35, y + br * 0.05, br * 0.22, br * 0.22, "#FF8A80")
+    for i in range(1, int(el.get("ticks", 6)) + 1):
+        ty = y - br * 0.4 - (hk - w - br * 0.4) * i / (int(el.get("ticks", 6)) + 1)
+        cv.line([(x + w / 2 - ow * 0.5, ty), (x + w / 2 + w * (0.45 if i % 2 else 0.3), ty)], "ink", ow * 0.7)
+    if post and el.get("roof", True):
+        _poly(cv, [(x - w * 1.3, top + w * 0.25), (x, top - w * 0.7), (x + w * 1.3, top + w * 0.25)], "#FFFFFF", "ink", ow)
+
+
+def thermometer_bbox(el):
+    x, y, h, w, post = thermo_geom(el)
+    return x - w * 1.5, y - h - (w * 1.1 if post else 0), x + w * 1.5, y + max(post, w * 1.4)
+
 DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
         "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image,
         "airfoil": draw_airfoil, "flow": draw_flow, "force_arrow": draw_force_arrow, "counter": draw_counter,
         "car": draw_car, "cartoon_person": draw_cartoon_person, "sun": draw_sun, "poly": draw_poly, "pin": draw_pin,
         "snow": draw_snow, "icon": draw_icon, "button": draw_button,
-        "phone": draw_phone, "hand": draw_hand, "accel": draw_accel}
+        "phone": draw_phone, "hand": draw_hand, "accel": draw_accel,
+        "heat": draw_heat, "frost": draw_frost, "tree": draw_tree, "thermometer": draw_thermometer}
 CONTINUOUS = {"spark", "flow", "snow"}  # always animating
 
 
@@ -1458,7 +1712,9 @@ def is_continuous(el) -> bool:
     if el["type"] == "sun":
         return el.get("spin", 1) != 0
     if el["type"] == "cartoon_person":
-        return bool(el.get("shiver"))
+        return bool(el.get("shiver")) or bool(el.get("scrub"))
+    if el["type"] == "heat":
+        return el.get("pulse", True) is not False
     if el["type"] == "icon":
         return bool(el.get("ring"))
     return el["type"] == "force_arrow" and el.get("pulse", True) is not False

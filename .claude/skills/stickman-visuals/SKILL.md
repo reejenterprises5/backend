@@ -66,6 +66,13 @@ video ends with), and `episodes/ep06-*/scenes.json`.
 | hand | (Ep 7) flat cartoon hand, palm up, holding from below: x, y = top of the palm, w (220), arm (forearm length), sleeve (the "you" colour), skin. Draw hand, then the held thing, then the same hand with `thumb: true` |
 | accel | (Ep 7) accelerometer (MEMS) cutaway: x, y, w (760), h (0.8w), frame (grey; false = none), fill, orange weight with eyes on 4 zig-zag springs; `combs` + `combs_at` (comb fingers slide in), `glow` (narrowed gaps light up); `sag` (+ down) / `slide` (+ right) px, a number or keyframes like `rotate`. Template: `scene-templates/accelerometer-chip.json` |
 
+| heat | (Ep 8) orange heat-glow dot: x, y, r (24), opacity (faint returning heat e.g. 0.6, no outline), halo (true), pulse (true), color. Pops in; send it with `move` (add `until` + `fade_out` to let it fade at the top) |
+| frost | (Ep 8) white frost crystal ferns growing inside a glass polygon: points, n (12), seed, haze (0.55 white fill), width (3.5), scale (fern length, 1; 0.55 = many short ferns), color. Grows over `dur`. Car glass polygon = the `car` cabin (see `car_glass()` in ep08 `work/make_scenes.py`) |
+| tree | (Ep 8) flat cartoon tree: x, y (ground), h (700), w (crown width), trunk (share below crown, 0.25), crown `round` (leafy evergreen) or fir tiers (default), fill/shade/trunk_color. Pops in. Not layout-checked unless `check: true`. PNGs: `drawings/tree.png`, `tree-fir.png` |
+| thermometer | (Ep 8) cartoon thermometer: x, y = bulb centre, h (300), w, level (0-1), fill (red), ticks, post (px post below = weather station, + roof). PNG: `drawings/thermometer-post.png` |
+
+New keys (Ep 8): cartoon_person `arms` (limb angle overrides, e.g. {"lu": -120, "ll": -62}; 0 = down, 90 = right, 180 = up), `hold: "scraper"` + `hold_hand` left/right + `hold_color`, `scrub` (deg, holding forearm wiggles); pin `icon: "thermo"` (thermometer in the pin head); counter `sign` (+3 / 0 / -2, no "-0"), `font`, `stroke` (outlined text on photos). Template: `scene-templates/heat-to-sky.json`. Elements visible at frame 0.0 need `at` a bit before the first frame (p001: at -0.6 with the 0.5 s lead-in; others -0.05), else they pop in on frame 1.
+
 New keys on existing types: text/label `font: "serif"|"sans"`, `stroke` (outline colour, e.g. "ink") +
 `stroke_width` - real alpha fade, reads on photos (white text + ink stroke = the reference look);
 path `dash: [on, off]` (dashed travel lines / orbits), `march` (px/s, dashes crawl).

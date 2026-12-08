@@ -53,3 +53,13 @@ Credit "Photo: NASA".
 | File | Size | Title / source page | Author | Licence | Notes |
 |---|---|---|---|---|---|
 | `astronaut_mccandless_eva_1984.jpg` | 1920x1920 | "Bruce McCandless II during EVA in 1984" (STS-41-B, NASA photo S84-27017, first untethered spacewalk with the MMU, 1984-02-07) https://commons.wikimedia.org/wiki/File:Bruce_McCandless_II_during_EVA_in_1984.jpg | NASA | Public domain - PD-USGov-NASA (NASA work; owner approved this free PD photo for Ep 7). Note: the Commons API returned no JSON on 2026-12-07, so the tag was not re-read live; it is the well-known NASA PD image | Floating astronaut over Earth, black space top half. Downloaded as the 1920 px standard thumb https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Bruce_McCandless_II_during_EVA_in_1984.jpg/1920px-Bruce_McCandless_II_during_EVA_in_1984.jpg (the original URL gave 429). Credit "Photo: NASA" |
+
+## Added for Episode 8 (2026-12-08, visual-artist)
+| File | Size | Title / source page | Author | Licence | Notes |
+|---|---|---|---|---|---|
+| `black_marble_americas_night.jpg` | 1920x1920 | "Black Marble Americas" (Earth at night, Suomi NPP VIIRS, 2012) https://commons.wikimedia.org/wiki/File:Black_Marble_Americas.jpg | NASA Earth Observatory / NOAA NGDC (Suomi NPP VIIRS) | Public domain - PD-USGov-NASA (NASA work). Note: the Commons API was rate-limited (429) on 2026-12-08, so the tag was NOT re-read live; it is the well-known NASA Black Marble 2012 release | Night-side globe with North/South America city lights, black space around it. Downloaded as the 1920 px standard thumb https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Black_Marble_Americas.jpg/1920px-Black_Marble_Americas.jpg (first try 429, retry after 60 s worked). Used with tint {"color": "#2B4FB0", "amount": 0.32} to lift the blacks to a readable blue. Credit "Image: NASA" |
+
+Drawings added for Ep 8 (made with our own renderer, no outside source; `channel/library/drawings/`, transparent PNG):
+`tree.png` (leafy round evergreen, `tree` type with `crown: "round"`), `tree-fir.png` (fir, `tree` type default),
+`thermometer-post.png` (weather-station thermometer on a post, `thermometer` type with `post`),
+`car-frosty.png` (red car with frost ferns on the glass, `car` + `frost` types).
