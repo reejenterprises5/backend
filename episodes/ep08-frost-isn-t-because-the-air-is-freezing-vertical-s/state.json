@@ -3,12 +3,12 @@
   "topic": "frost isn't because the air is freezing (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-08T05:02:56+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "done",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -60,7 +60,27 @@
     {
       "t": "2026-12-08T06:43:04+00:00",
       "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-08T06:43:19+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-08T06:43:22+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-08T06:43:48+00:00",
+      "msg": "generate_voice: 7 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-08T06:43:51+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-08T06:44:22+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
     }
   ],
-  "updated": "2026-12-08T06:43:04+00:00"
+  "updated": "2026-12-08T06:44:22+00:00"
 }
