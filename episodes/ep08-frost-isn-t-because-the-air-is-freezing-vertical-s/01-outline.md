@@ -89,3 +89,6 @@ Bold white captions centred mid-screen (max ~3 labels), nothing in the bottom 14
 2. **Units** - spoken "three degrees" (Celsius), on screen "+3 °C" only. Alternative: "+3 °C / 37 °F" on screen (no extra words).
 3. **Clouds** - the cloudy-night version of the twist is on screen only (small NASA cloud inset); speaking "So do clouds" adds 3 words (116, over the cap unless P3 is trimmed).
 4. **Night background** - fetch a new free NASA Black Marble night image (plus an optional NASA cloud image); fallback = library `britain_snow_modis.jpg` tinted night-blue.
+
+## Owner decision (2026-12-08)
+- Outline approved: "Approve + show °F too" -> on-screen thermometer label "+3 °C / 37 °F" (spoken stays "three degrees"). Other defaults accepted.
