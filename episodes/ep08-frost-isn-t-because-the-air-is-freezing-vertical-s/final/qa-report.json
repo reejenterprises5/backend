@@ -1,0 +1,87 @@
+{
+  "checked": "2026-12-08T07:09:48+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 48.50s audio 48.52s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "48.50s vs plan 48.52s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 48.50s audio 48.52s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "48.50s vs plan 48.52s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 47.0s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "7 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.0 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Automated checks 13/13 PASS (48.50 s video / 48.52 s audio, plan 48.52 s, -14.0 LUFS, 7 chapters).",
+    "Contact sheet tiles are squashed/cropped for 9:16 (known issue); reviewed full 1080x1920 frames at 0.0, 5.98, 15.27, 21.37, 27.44, 33.65, 39.71, 45.18, 47.0 s plus extras at 8.5-47.8 s.",
+    "p001: NASA night image + 'Image: NASA' credit top-right, red-beanie person scraping frosty car, +3 C / 37 F pin; caption FROST at +3 C/37 F? -> 'the air froze?' -> white X stamp. Matches.",
+    "p002: car small, starry sky, orange heat dot on dashed line, 'invisible heat glow' caption. Matches. Windshield turns fully orange while glowing (intended glow, looks fine).",
+    "p003: small dot returns, counter +3 -> -1 -> -2 C, 'air +3 C/37 F' pin, 'glass colder than air'. Matches.",
+    "p004: close-up frost on glass 'ice on the cold glass', then thermometer post, 'about 1.5 m' marker, +3 C pin, 'measures the AIR up here'. Matches.",
+    "p005: split frame, frost/no frost pins and labels, heat dot returned by tree. Optional cloud inset not used (allowed).",
+    "p006: hook scene, 'Frost = heat lost to the SKY' with SKY in orange (fades in word by word), dot leaves along dashed line. Matches.",
+    "p007: end card on NASA background, LIKE/COMMENT/SUBSCRIBE pop in on cue, bell, waving person, NASA credit. Matches.",
+    "Subtitles: dark text on cream per-word boxes, readable, centred at y~1655-1750, never over the drawing; burned text matches captions.srt cue at each sampled time. No black/frozen frames or cut-off text seen.",
+    "Advisory: burned subs sit ~170-265 px above the bottom; the YouTube Shorts title/channel overlay can cover that band on phones. Not blocking; consider raising subs ~200 px for future Shorts (video-assembler).",
+    "Claude cannot hear audio: voice, sync by ear and mix must be checked by the owner (final_watch gate)."
+  ]
+}
