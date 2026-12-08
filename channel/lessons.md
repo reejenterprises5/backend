@@ -95,7 +95,16 @@ Newest first. `retrospective-coach` adds a section after every episode;
 - Whisper writes numbers as digits - the voice checker converts them before comparing.
 
 ## Audience
-_(filled in from analytics)_
+- 2026-12-08 (TENTATIVE - no numbers, Ep 7 under 48 h old; owner's impression only): Ep 6
+  (seasons, universal + timely myth, topic word in the first second, matching Earth photo)
+  did better than Ep 7 (phone accelerometer, niche tech, question lands at about 4-6 s over
+  an Earth photo, jargon-heavy middle). Working rule until data says otherwise: prefer
+  topics everyone has felt with a myth most people hold; name the topic in the first 3 s
+  and show it in the first frame. Confirm with Studio numbers (see
+  `channel/analytics/2026-12-08-ep06-vs-ep07.md`).
+- 2026-12-08: vidIQ has no YouTube channel connected (`vidiq_user_channels` empty), and all
+  per-video/own-channel vidIQ reads cost 5 credits. Free data path = owner pastes YouTube
+  Studio numbers; otherwise owner connects the channel and approves the credit cost.
 
 ## Episode 1 (from the production guide; the voice notes apply to the cloned voice, no longer used)
 - **Voice sample sets the tone.** A sample read from a script gave a flat clone;
