@@ -1,0 +1,92 @@
+{
+  "total": 48.523,
+  "lead_in": 0.5,
+  "segments": [
+    {
+      "id": "p001",
+      "start": 0.0,
+      "speech_start": 0.5,
+      "speech": 10.965,
+      "end": 12.865,
+      "duration": 12.865
+    },
+    {
+      "id": "p002",
+      "start": 12.865,
+      "speech_start": 12.865,
+      "speech": 4.8,
+      "end": 19.065,
+      "duration": 6.2
+    },
+    {
+      "id": "p003",
+      "start": 19.065,
+      "speech_start": 19.065,
+      "speech": 4.608,
+      "end": 25.073,
+      "duration": 6.008
+    },
+    {
+      "id": "p004",
+      "start": 25.073,
+      "speech_start": 25.073,
+      "speech": 4.736,
+      "end": 31.209,
+      "duration": 6.136
+    },
+    {
+      "id": "p005",
+      "start": 31.209,
+      "speech_start": 31.209,
+      "speech": 4.885,
+      "end": 37.495,
+      "duration": 6.285
+    },
+    {
+      "id": "p006",
+      "start": 37.495,
+      "speech_start": 37.495,
+      "speech": 4.437,
+      "end": 43.332,
+      "duration": 5.837
+    },
+    {
+      "id": "p007",
+      "start": 43.332,
+      "speech_start": 43.332,
+      "speech": 3.691,
+      "end": 48.523,
+      "duration": 5.191
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Hook",
+      "start": 0.0
+    },
+    {
+      "title": "Heat leaves",
+      "start": 12.865
+    },
+    {
+      "title": "Colder than air",
+      "start": 19.065
+    },
+    {
+      "title": "Frost forms",
+      "start": 25.073
+    },
+    {
+      "title": "Twist",
+      "start": 31.209
+    },
+    {
+      "title": "Payoff",
+      "start": 37.495
+    },
+    {
+      "title": "Subscribe",
+      "start": 43.332
+    }
+  ]
+}

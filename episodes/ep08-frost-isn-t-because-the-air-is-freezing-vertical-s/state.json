@@ -14,7 +14,7 @@
     "assembly": "done",
     "final_check": "done",
     "delivered": "done",
-    "cleaned": "pending"
+    "cleaned": "done"
   },
   "approvals": {
     "outline": {
@@ -146,7 +146,27 @@
     {
       "t": "2026-12-08T15:30:01+00:00",
       "msg": "step delivered -> done"
+    },
+    {
+      "t": "2026-12-08T15:31:48+00:00",
+      "msg": "cleanup: deleted 2 items, freed 54.5 MB"
+    },
+    {
+      "t": "2026-12-08T15:31:48+00:00",
+      "msg": "step cleaned -> done"
+    },
+    {
+      "t": "2026-12-08T15:32:01+00:00",
+      "msg": "step cleaned -> done"
     }
   ],
-  "updated": "2026-12-08T15:30:01+00:00"
+  "updated": "2026-12-08T15:32:01+00:00",
+  "cleaned": {
+    "at": "2026-12-08T15:31:48+00:00",
+    "freed_mb": 54.5,
+    "deleted": [
+      "make_scenes.py",
+      "work"
+    ]
+  }
 }
