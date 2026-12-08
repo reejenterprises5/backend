@@ -8,7 +8,8 @@ the preview. Every scene is then rendered to exactly its segment length.
 import argparse
 import sys
 
-from common import episode_dir, ffprobe_duration, fmt_ts, load_script, log_event, save_json, voice_path
+from common import (SHORT_MAX_SECONDS, SHORT_MAX_WORDS, episode_dir, ffprobe_duration, fmt_ts, is_vertical, load_script,
+                    log_event, save_json, voice_path)
 
 
 def main():
@@ -37,6 +38,12 @@ def main():
     save_json(ep / "work" / "timing.json", {"total": round(t, 3), "lead_in": a.lead_in,
                                             "segments": segs, "chapters": chapters})
     print(f"{len(segs)} segments, total {fmt_ts(t)} ({t:.1f}s), {len(chapters)} chapters")
+    if is_vertical(ep):
+        words = sum(len(p["tts_text"].split()) for p in script["paragraphs"])
+        if t > SHORT_MAX_SECONDS:
+            print(f"WARN vertical Short is {t:.1f}s > {SHORT_MAX_SECONDS:.0f}s (Shorts limit 60 s) - shorten the script or pauses")
+        if words > SHORT_MAX_WORDS:
+            print(f"WARN vertical Short has {words} words > {SHORT_MAX_WORDS} (incl. CTA)")
     log_event(ep, f"timing built: {t:.1f}s")
 
 

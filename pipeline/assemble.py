@@ -239,6 +239,11 @@ def main():
         except Exception:
             vertical = False
 
+    flag = load_json(ep / "state.json", {}).get("vertical")
+    if flag is not None and bool(flag) != vertical:
+        print(f"WARN state.json vertical={flag} but the scenes are {'9:16' if vertical else '16:9'}; "
+              "subtitles follow the scenes", flush=True)
+
     # 3. captions (vertical: sentence-aligned cues, 2 lines of <= ~34 chars, so the widest line stays ~x 230-850 on a 1080 frame
     # and clears bottom-corner photo credits; Ep 5 p001 'Photo: NASA' at x ~888)
     max_chars, line_chars = (68, 34) if vertical else (84, 42)
@@ -279,6 +284,8 @@ def main():
     if len(ch) < 3:
         warn.append("YouTube needs at least 3 chapters for chapter markers")
     for c1, c2 in zip(ch, ch[1:]):
+        if vertical or flag:  # Shorts have no chapter markers; the 10 s rule means nothing there (Ep 6/7)
+            break
         if c2["start"] - c1["start"] < 10:
             warn.append(f"chapter '{c1['title']}' is shorter than 10 s (YouTube minimum)")
     (final / "chapters.txt").write_text("\n".join(f"{fmt_ts(0 if i == 0 else c['start'])} {c['title']}"
