@@ -694,7 +694,7 @@ def build_title(spec, ctx, chapter=False):
     top = y - lh * len(lines) / 2
     if spec.get("scrim"):
         s = float(spec["scrim"]) if not isinstance(spec["scrim"], bool) else 0.55
-        e.add(lambda L, t, p: L.rect((0, 0, W, H), "black", s * ease(p)), a, 0.6)
+        e.add(lambda L, t, p: L.rect((0, 0, W, H), "black", s * ease(p)), a, 0.6, bleed=True)
     if kicker:
         text_part(e, [kicker], x, top - 70, spec.get("kicker_size", 30), a, d * 0.5, "semibold", "accent", align,
                   track=8, anim="fade")

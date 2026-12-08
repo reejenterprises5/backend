@@ -1,0 +1,69 @@
+{
+  "_note": "doc_render.py test only (not episode content). Geometry is approximate. Render: pipeline/heavy.sh python3 pipeline/doc_render.py channels/fault-line/episodes/ep01-teton-dam --scenes channels/fault-line/episodes/ep01-teton-dam/work/test-scenes.json --standalone --preview",
+  "t01-title": {"duration": 6, "fade_in": 0.6, "elements": [
+    {"type": "title", "text": "FAULT LINE", "sub": "Episode 1 - The Teton Dam", "at": 0.3}
+  ]},
+  "t02-map": {"duration": 9, "elements": [
+    {"type": "map", "bounds": [-117.4, 41.8, -110.8, 49.2], "area": [140, 70, 760, 900], "at": 0, "features": [
+      {"kind": "region", "label": "IDAHO", "label_point": [-114.6, 44.2], "points": [
+        [-117.03, 49.0], [-116.05, 49.0], [-116.05, 47.98], [-115.72, 47.7], [-115.73, 47.43], [-115.53, 47.3],
+        [-115.31, 47.26], [-114.93, 46.92], [-114.56, 46.64], [-114.33, 46.66], [-114.47, 46.27], [-114.45, 45.89],
+        [-114.54, 45.77], [-114.33, 45.46], [-114.01, 45.65], [-113.8, 45.52], [-113.46, 45.06], [-113.24, 44.81],
+        [-113.0, 44.45], [-112.83, 44.36], [-112.37, 44.47], [-111.89, 44.56], [-111.47, 44.67], [-111.38, 44.75],
+        [-111.05, 44.48], [-111.05, 42.0], [-117.03, 42.0], [-117.03, 43.83], [-116.92, 44.1], [-117.21, 44.3],
+        [-117.14, 44.55], [-116.46, 45.57], [-116.68, 45.81], [-116.92, 45.99], [-117.04, 46.43]]},
+      {"kind": "box", "rect": [-111.95, 43.55, -110.95, 44.15], "to": [880, 150, 1780, 830], "at": 1.4}
+    ]},
+    {"type": "text", "text": "EASTERN IDAHO", "x": 880, "y": 112, "align": "left", "size": 30, "tracking": 6,
+     "color": "muted", "anim": "fade", "at": 1.8},
+    {"type": "map", "bounds": [-111.95, 43.55, -110.95, 44.15], "area": [880, 150, 1780, 830], "frame": true,
+     "at": 1.8, "drift": {"zoom": [1.0, 1.04], "focus": [1250, 470]}, "features": [
+      {"kind": "region", "fill": "land", "points": [
+        [-112.5, 44.6], [-111.47, 44.67], [-111.38, 44.75], [-111.05, 44.48], [-111.05, 43.0], [-112.5, 43.0]]},
+      {"kind": "line", "label": "Teton River", "label_point": [-111.78, 43.872], "label_offset": [0, 46], "at": 2.6,
+       "dur": 2.2, "points": [[-111.1, 43.58], [-111.12, 43.72], [-111.2, 43.84], [-111.33, 43.92], [-111.45, 43.92],
+       [-111.54, 43.907], [-111.68, 43.9], [-111.8, 43.86], [-111.95, 43.83]]},
+      {"kind": "marker", "point": [-111.54, 43.907], "label": "Teton Dam", "label_offset": [0, -46], "at": 5.0}
+    ]}
+  ]},
+  "t03-diagram": {"duration": 9, "elements": [
+    {"type": "diagram", "at": 0, "shapes": [
+      {"kind": "polygon", "fill": "rock", "points": [[100, 760], [1820, 760], [1820, 900], [100, 900]]},
+      {"kind": "polygon", "fill": "earth", "points": [[560, 760], [880, 330], [1040, 330], [1360, 760]]},
+      {"kind": "polygon", "fill": "core", "points": [[800, 760], [918, 345], [1002, 345], [1120, 760]], "at": 0.3},
+      {"kind": "polygon", "fill": "water_dark", "anim": "rise", "dur": 1.5, "at": 0.4,
+       "points": [[100, 400], [828, 400], [560, 760], [100, 760]]},
+      {"kind": "line", "color": "water_light", "width": 3, "anim": "grow", "at": 1.9, "points": [[100, 400], [828, 400]]},
+      {"kind": "label", "text": "Reservoir", "x": 330, "y": 355, "at": 1.9},
+      {"kind": "label", "text": "Embankment", "x": 960, "y": 285, "at": 1.2},
+      {"kind": "label", "text": "Foundation rock", "x": 330, "y": 830, "at": 1.2},
+      {"kind": "arrow", "from": [200, 600], "to": [470, 600], "color": "water_light", "at": 2.4},
+      {"kind": "flow", "at": 3.0, "dur": 2.5, "width": [5, 14],
+       "points": [[640, 735], [820, 778], [1000, 790], [1180, 772], [1270, 728], [1309, 692], [1345, 730], [1380, 754], [1470, 760]]},
+      {"kind": "label", "text": "Seepage", "x": 1560, "y": 600, "to": [1330, 705], "color": "accent",
+       "weight": "semibold", "at": 5.6}
+    ]}
+  ]},
+  "t04-timeline": {"duration": 8, "elements": [
+    {"type": "text", "text": "JUNE 1976", "y": 300, "size": 34, "tracking": 8, "color": "muted", "anim": "fade", "at": 0.2},
+    {"type": "timeline", "x0": 260, "x1": 1660, "y": 540, "at": 0.4, "events": [
+      {"date": "June 3", "label": "(event text from the script)", "at": 1.4},
+      {"date": "June 4", "label": "(event text from the script)", "at": 3.0},
+      {"date": "June 5", "label": "Teton Dam fails", "at": 4.6}
+    ]}
+  ]},
+  "t05-photo": {"duration": 8, "elements": [
+    {"type": "image", "path": "assets/teton-dam-embankment-leak-1976.jpg", "zoom": [1.0, 1.22], "focus": [0.55, 0.62],
+     "desaturate": 0.4, "vignette": 0.6, "credit": "Photo: U.S. Bureau of Reclamation / National Archives (public domain)"},
+    {"type": "lower_third", "text": "Teton Dam, Idaho", "sub": "June 5, 1976", "at": 1.2}
+  ]},
+  "t06-chapter": {"duration": 5, "fade_in": 0.4, "elements": [
+    {"type": "chapter", "number": 1, "text": "The morning of June 5", "at": 0.3}
+  ]},
+  "t07-quote": {"duration": 6, "elements": [
+    {"type": "quote", "text": "Every dam you have ever driven past was built to hold.", "sub": "Narration line (test)", "at": 0.3}
+  ]},
+  "t08-number": {"duration": 5, "fade_out": 0.6, "elements": [
+    {"type": "number", "text": "1976", "count": true, "count_dur": 1.4, "sub": "Teton Dam fails - June 5", "at": 0.3}
+  ]}
+}

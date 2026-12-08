@@ -57,7 +57,7 @@ water_dark earth earth_dark core rock rock2 concrete black white` + `accent`/`am
 | number | `text` (e.g. "1976", "3 days"), `sub`, `size` 220, `count` (true = counts up), `count_dur` 1.6 - amber big number |
 | callout | `style` quote/number + the keys above |
 | credit | `text`, `corner` br/bl/tr/tl (br sits just above the subtitle zone), `size` 22 |
-| map | `bounds` [lon_min, lat_min, lon_max, lat_max] (omit = plain pixel coords), `area` [x0, y0, x1, y1] screen box (160,80,1760,900), `frame` (panel + border + clip - for insets), `clip`, `base_image` (graded photo/map under the drawing), `grid` (degrees), `drift` {zoom [1, 1.05], focus [x, y]}, `features` [...] |
+| map | `bounds` [lon_min, lat_min, lon_max, lat_max] (omit = plain pixel coords), `area` [x0, y0, x1, y1] screen box (160,80,1760,900), `frame` (panel + border + clip - for insets), `clip`, `base_image` (graded photo/map under the drawing), `grid` (degrees; drawn inside `bounds` only), `drift` {zoom [1, 1.05], focus [x, y]}, `features` [...] |
 | diagram | `origin` [x, y], `scale` 1, `drift`, `shapes` [...] (pixel coords, scaled about origin) |
 | timeline | `x0` 200, `x1` 1720, `y` 520, `events` [{`date`, `label`, `at`, `pos` 0-1}], `axis_dur` 1, `current` (fixed index; default = latest revealed event is amber, earlier ones fade to grey), `date_size` 40, `label_size` 30 |
 
@@ -81,7 +81,8 @@ clip: a seep enlarging), `dur` 2 (grows along the path), then particles flow alo
 `spacing` 46, `particles` false = static line), `glow`.
 
 Example dam cross-section (water rises, then the amber seep grows under the dam and flows out):
-`channels/fault-line/episodes/ep01-teton-dam/work/test-scenes.json` scene `t03-diagram`
+`.claude/skills/documentary-visuals/example-scenes.json` scene `t03-diagram` (copy of the ep01 test file;
+image paths are relative to `channels/fault-line/episodes/ep01-teton-dam/`)
 (map with inset: `t02-map`; timeline: `t04-timeline`; photo: `t05-photo`).
 
 **Style rules**: amber ONLY for the thing we follow (seep, dam marker, current date, accent
@@ -104,7 +105,7 @@ without a new beat. It does NOT check text crossing lines/shapes - **Read the fr
 pipeline/heavy.sh python3 pipeline/doc_render.py $EP > $EP/work/renders/render.log 2>&1
 ```
 Resumable (skips finished clips; writes `*.part.mp4` first). Re-render one: `--only p007 --force`.
-Draft: `--ss 1` (no anti-aliasing, ~1.5x faster) - never for the final.
+Draft: `--ss 1` (no anti-aliasing on shapes; only a little faster - photo scaling and encoding dominate) - never for the final.
 Speed (4 cores, `--ss 2`): ~0.7 min render per minute of video on the mixed test; photo
 scenes and drifting maps ~1.1-1.2x real time, title/text scenes ~0.5x.
 Done: `python3 pipeline/state.py $EP step visuals done`, then `video-assembly`.
