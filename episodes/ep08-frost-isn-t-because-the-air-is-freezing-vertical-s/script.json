@@ -20,9 +20,9 @@
     {
       "id": "p003",
       "chapter": "Colder than air",
-      "text": "Almost nothing comes back, so the glass drops below zero, colder than the air.",
-      "tts_text": "Almost nothing comes back, so the glass drops below zero, colder than the air.",
-      "visual": "Vertical 9:16. Same night scene. On \"Almost nothing comes back\": a dotted grey \"?\" at the top of the dashed line, no arrow returns. On \"drops below zero\": a white counter on the windshield with a glass icon runs from +3 °C to -2 °C. A second pin \"air +3 °C / 37 °F\" stays put beside the car. Caption \"glass colder than air\". Nothing in the bottom 140 px.",
+      "text": "Not enough comes back, so the glass drops below zero, colder than the air.",
+      "tts_text": "Not enough comes back, so the glass drops below zero, colder than the air.",
+      "visual": "Vertical 9:16. Same night scene. On \"Not enough comes back\": a much smaller, faint orange dot drifts back down the dashed line (the clear sky returns some heat, just less than the glass sends up). On \"drops below zero\": a white counter on the windshield with a glass icon runs from +3 °C to -2 °C. A second pin \"air +3 °C / 37 °F\" stays put beside the car. Caption \"glass colder than air\". Nothing in the bottom 140 px.",
       "pause_after": 1.4
     },
     {

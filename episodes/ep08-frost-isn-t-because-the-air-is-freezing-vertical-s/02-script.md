@@ -11,8 +11,8 @@ On a clear, calm night, your windshield glows its heat straight up into the sky.
 Visual: Vertical 9:16. Camera pulls back and up: the car small near the bottom, a clear starry night sky above (dark navy with stars, or the NASA night image). On "glows its heat": one orange #FF7A1A heat dot rises from the windshield along a dashed orange travel line to the top of the frame. Bold white centred caption "invisible heat glow". Nothing in the bottom 140 px.
 
 ## Colder than air
-Almost nothing comes back, so the glass drops below zero, colder than the air.
-Visual: Vertical 9:16. Same night scene. On "Almost nothing comes back": a dotted grey "?" at the top of the dashed line, no arrow returns. On "drops below zero": a white counter on the windshield with a glass icon runs from +3 °C to -2 °C. A second pin "air +3 °C / 37 °F" stays put beside the car. Caption "glass colder than air". Nothing in the bottom 140 px.
+Not enough comes back, so the glass drops below zero, colder than the air.
+Visual: Vertical 9:16. Same night scene. On "Not enough comes back": a much smaller, faint orange dot drifts back down the dashed line (the clear sky returns some heat, just less than the glass sends up). On "drops below zero": a white counter on the windshield with a glass icon runs from +3 °C to -2 °C. A second pin "air +3 °C / 37 °F" stays put beside the car. Caption "glass colder than air". Nothing in the bottom 140 px.
 
 ## Frost forms
 Water from the air freezes on it. The thermometer, at head height, still says three.
