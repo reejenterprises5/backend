@@ -6,7 +6,7 @@
   "step": "idea",
   "steps": {
     "setup": "done",
-    "idea": "running",
+    "idea": "done",
     "script": "pending",
     "voiceover": "pending",
     "voice_check": "pending",
@@ -38,9 +38,17 @@
     {
       "t": "2026-12-08T04:22:07+00:00",
       "msg": "step idea -> running (attempt 2; previous status: running)"
+    },
+    {
+      "t": "2026-12-08T04:25:37+00:00",
+      "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-08T04:25:37+00:00",
+      "msg": "NOTE: outline v1 shown to owner"
     }
   ],
-  "updated": "2026-12-08T04:22:07+00:00",
+  "updated": "2026-12-08T04:25:37+00:00",
   "attempts": {
     "idea": 2
   }
