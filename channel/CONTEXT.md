@@ -61,6 +61,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
 | 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **delivered + posted 2026-12-06** (57.5 s); retrospective done; cleaned (work/ removed, reusable kept) (branch ep06-work) |
 | 7 | ep07-how-your-phone-knows-which-way-is-up-vertical-shor | **delivered + owner POSTED it (by 2026-12-08); owner: "didn't do as well as last one" (Ep 6); retrospective done; pipeline-optimizer running, cleanup after** (vertical Short ~50 s, am_adam 0.85, map+cartoon look, CTA end card); branch `ep07-work` |
+| 8 | ep08-frost-isn-t-because-the-air-is-freezing-vertical-s | **outline written, waiting for owner `outline` gate** (vertical Short ~48 s, 113 words, am_adam 0.85, map + cartoon look); branch `ep08-work` |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
@@ -104,3 +105,9 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - Next: idea-strategist outline -> owner `outline` gate.
 - 2026-12-08: owner uploaded Ep 7; it is doing worse than Ep 6 (owner's words, no numbers yet). performance-analyst should compare Ep 6 vs Ep 7 once 48 h of data exist (free tools only).
 - Ep 8 started in a SEPARATE session (owner request 2026-12-08) on branch `ep08-work`, based on `ep07-work`. Note: the old branch `ccr-bbd0266f-6gkcb0` also has an unrelated "ep08" (bank card) - different branch, old rules.
+
+### Ep 8 details (vertical Short, "Frost Isn't Because the Air Is Freezing"; branch `ep08-work`)
+- 2026-12-08: Ep 6 vs Ep 7 analysis (channel/analytics/2026-12-08-ep06-vs-ep07.md): no free numbers (vidIQ has no channel connected; per-video reads cost 5 credits, none spent). Hypotheses: topic pull, topic noun in first 3 s, jargon-free middle. Owner can paste YouTube Studio numbers ~2026-12-10.
+- ideas.md refreshed (winter/everyday myths). Owner picked **Frost** (recommended) and confirmed standard format (Short ~50 s, <=115 words incl. CTA, am_adam 0.85, map + cartoon).
+- Outline: 113 words, 7 beats, predicted 48.0 s. Next: owner `outline` gate -> scriptwriter -> fact-checker -> `script` gate.
+- ep07-work has later pipeline commits (5ebd934 tested?; fb39d94/e311319/a0b3696 WIP, untested per the Ep 7 manager). Not merged yet; check tools before relying on them.
