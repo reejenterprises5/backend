@@ -129,6 +129,15 @@ def is_vertical(ep: Path) -> bool | None:
     return None
 
 
+# Short length guard (Ep 6: 130 words -> 57.5 s; Ep 7: 115 words -> 48.5 s).
+# Predicted length = lead-in 0.5 + speech + sum(pause_after); before voicing, speech ~ words / 2.8
+# (am_adam 0.85 measured 2.7-3.0 words/s in Ep 4-7; 2.8 errs long).
+SHORT_MAX_SECONDS = 55.0
+SHORT_MAX_WORDS = 115
+SPEECH_WPS_ESTIMATE = 2.8
+LEAD_IN = 0.5
+
+
 def video_size(path: Path) -> tuple[int, int] | None:
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                           "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout.strip().split(",")
