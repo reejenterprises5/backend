@@ -61,7 +61,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 5 | ep05-how-airplanes-really-stay-up-vertical-short | **assembled, final check passed; waiting for owner final_watch** (49.4 s, -14.0 LUFS) |
 | 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **delivered + posted 2026-12-06** (57.5 s); retrospective done; cleaned (work/ removed, reusable kept) (branch ep06-work) |
 | 7 | ep07-how-your-phone-knows-which-way-is-up-vertical-shor | **delivered + owner POSTED it (by 2026-12-08); owner: "didn't do as well as last one" (Ep 6); retrospective done; pipeline-optimizer running, cleanup after** (vertical Short ~50 s, am_adam 0.85, map+cartoon look, CTA end card); branch `ep07-work` |
-| 8 | ep08-frost-isn-t-because-the-air-is-freezing-vertical-s | **outline + script approved; voice generated (7/7 QA pass), full preview 48.6 s sent; waiting for owner `voice_preview` gate** (vertical Short ~48 s, 113 words, am_adam 0.85, map + cartoon look); branch `ep08-work` |
+| 8 | ep08-frost-isn-t-because-the-air-is-freezing-vertical-s | **outline + script approved; voice generated (7/7 QA pass), full preview 48.6 s sent; voice approved ("Yes, approve voice"); visuals in progress** (vertical Short ~48 s, 113 words, am_adam 0.85, map + cartoon look); branch `ep08-work` |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
