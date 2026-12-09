@@ -3,7 +3,7 @@
 
     python3 pipeline/state.py EP show
     python3 pipeline/state.py EP step voiceover running|done|failed
-    python3 pipeline/state.py EP approve outline|script|voice_preview|final_watch [--note "..."]
+    python3 pipeline/state.py EP approve outline|script|voice_preview|final_watch --note "<owner's exact reply>"
     python3 pipeline/state.py EP require script        # exit 1 unless the gate is approved
     python3 pipeline/state.py EP log "message"
     python3 pipeline/state.py EP set vertical true|false   # 9:16 Short flag (final_check, assemble, length guard)
@@ -45,7 +45,10 @@ def main():
     elif a.cmd == "approve":
         st["approvals"][a.gate] = {"at": now(), "note": a.note}
         save_state(ep, st)
-        log_event(ep, f"owner approved {a.gate}")
+        log_event(ep, f"owner approved {a.gate}" + (f": {a.note!r}" if a.note else ""))
+        if not a.note.strip():  # Ep 4 #8 / Ep 8 #4: every Ep 8 note was empty
+            print(f'WARN no --note: re-run with --note "<owner\'s exact reply>" so their words stay with the episode',
+                  file=sys.stderr)
     elif a.cmd == "require":
         if not st.get("approvals", {}).get(a.gate):
             sys.exit(f"BLOCKED: owner has not approved '{a.gate}' yet")

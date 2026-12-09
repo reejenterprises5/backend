@@ -47,7 +47,10 @@ Ask the owner in one short message with exactly what to decide:
 - **voice_preview**: give `work/voice/preview.mp3` (Shorts: full length with real pauses; long-form: ~30 s sample) + the predicted final length it prints. "Does the tone sound right?"
 - **final_watch**: give `final/episode.mp4`. "Please watch once - I can't hear audio."
 
-Record: `python3 pipeline/state.py EP approve <gate> --note "<what they said>"`.
+Record: `python3 pipeline/state.py EP approve <gate> --note "<owner's exact reply>"`.
+Always pass `--note` with the owner's EXACT words, copied verbatim (e.g. `--note "Approve + show °F too"`),
+including any change they asked for; the tool warns when the note is empty. Forgot it? Do NOT re-run
+`approve` (that moves the approval time); add `state.py EP log "owner words for <gate>: <exact reply>"`.
 Downstream subagents verify with `pipeline/state.py EP require <gate>`.
 If the owner changes the script after voice exists: regenerate only changed
 paragraphs (`generate_voice.py --only ...`), then redo steps 4-7.
