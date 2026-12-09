@@ -111,3 +111,4 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - ideas.md refreshed (winter/everyday myths). Owner picked **Frost** (recommended) and confirmed standard format (Short ~50 s, <=115 words incl. CTA, am_adam 0.85, map + cartoon).
 - Outline: 113 words, 7 beats, predicted 48.0 s. Next: owner `outline` gate -> scriptwriter -> fact-checker -> `script` gate.
 - ep07-work has later pipeline commits (5ebd934 tested?; fb39d94/e311319/a0b3696 WIP, untested per the Ep 7 manager). Not merged yet; check tools before relying on them.
+- 2026-12-09: owner asked to plan the next episode in a separate session -> "Ep 9 – planning (new look, from ep08-work)", branch `ep09-work` (from ep08-work 86d1a85). Note: remote branch `ep09-noise-cancelling-outline` is an old-rules lineage "Ep9" (noise-cancelling outline) - numbering collision, ignore.
