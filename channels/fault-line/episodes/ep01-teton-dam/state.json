@@ -9,7 +9,7 @@
     "setup": "done",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -51,7 +51,11 @@
     {
       "t": "2026-12-09T17:16:35+00:00",
       "msg": "prep_script: 40 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-09T17:16:48+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-12-09T17:16:35+00:00"
+  "updated": "2026-12-09T17:16:48+00:00"
 }
