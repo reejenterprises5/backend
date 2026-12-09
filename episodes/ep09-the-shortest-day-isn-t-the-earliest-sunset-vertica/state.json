@@ -3,11 +3,11 @@
   "topic": "The Shortest Day Isn't the Earliest Sunset (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-09T10:17:53+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-09T16:42:08+00:00",
+      "note": "London"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -34,8 +37,16 @@
     {
       "t": "2026-12-09T16:30:11+00:00",
       "msg": "set vertical = True"
+    },
+    {
+      "t": "2026-12-09T16:42:08+00:00",
+      "msg": "owner approved outline: 'London'"
+    },
+    {
+      "t": "2026-12-09T16:42:08+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-09T16:30:11+00:00",
+  "updated": "2026-12-09T16:42:08+00:00",
   "vertical": true
 }
