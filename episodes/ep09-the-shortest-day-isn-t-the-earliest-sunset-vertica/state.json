@@ -3,14 +3,14 @@
   "topic": "The Shortest Day Isn't the Earliest Sunset (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-09T10:17:53+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -99,8 +99,16 @@
     {
       "t": "2026-12-09T16:53:33+00:00",
       "msg": "owner approved voice_preview: \"If it's Adams voice then approved (verified: work/voice/settings.json = kokoro am_adam 0.85 on all 7 lines; owner had not yet listened)\""
+    },
+    {
+      "t": "2026-12-09T16:53:58+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-09T16:53:59+00:00",
+      "msg": "timing built: 51.0s"
     }
   ],
-  "updated": "2026-12-09T16:53:33+00:00",
+  "updated": "2026-12-09T16:53:59+00:00",
   "vertical": true
 }
