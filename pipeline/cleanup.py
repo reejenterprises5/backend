@@ -6,9 +6,13 @@ Kept:     episodes/<ep>/final/   (videos, captions, chapters, script, metadata)
           REUSABLE material (owner rule 2026-12-05: never delete anything
           that other videos or channels might need): assets/ (photos,
           drawings, credits), outline, script, fact-check, script.json,
-          scenes.json and any other small text/spec files (*.md, *.json).
-Deleted:  work/ (voice clips, scene renders, frames, narration) and other
-          bulky generated media only.
+          scenes.json and every small text/spec/code file (*.md, *.json,
+          *.txt, *.srt, *.py, *.sh) ANYWHERE in the episode, including
+          inside work/ (Ep 8 lost work/make_scenes.py when work/ was
+          removed whole).
+Deleted:  the other files in work/ and the episode root (voice clips,
+          scene renders, frames, narration, previews: bulky generated
+          media), then any folders left empty.
 
 Never touches anything outside the episode folder, and never touches the
 voice sample in channel/voice/.
@@ -24,25 +28,33 @@ Dry run by default; pass --yes to actually delete.
     python3 pipeline/cleanup.py EP --yes      # delete
 """
 import argparse
-import shutil
 import subprocess
 import sys
 
 from common import EPISODES, REPO, episode_dir, load_json, load_state, log_event, now, save_state
 
 KEEP = {"final", "state.json", "assets"}
-KEEP_SUFFIXES = {".md", ".json", ".txt", ".srt"}  # small, reusable text: outline, script, fact-check, scene specs
+# small, reusable text/code: outline, script, fact-check, scene specs, helper scripts (kept at any depth)
+KEEP_SUFFIXES = {".md", ".json", ".txt", ".srt", ".py", ".sh"}
 
 
-def kept(p):
-    return p.name in KEEP or (p.is_file() and p.suffix.lower() in KEEP_SUFFIXES)
+def kept_file(p):
+    return p.suffix.lower() in KEEP_SUFFIXES
+
+
+def plan(ep):
+    """Files to delete and text/code files to keep, outside final/, state.json and assets/.
+    Folders are never removed whole: each file inside is judged on its own."""
+    delete, keep_text = [], []
+    for p in sorted(ep.iterdir()):
+        if p.name in KEEP:
+            continue
+        files = [p] if (p.is_symlink() or not p.is_dir()) else \
+            sorted(f for f in p.rglob("*") if f.is_symlink() or not f.is_dir())
+        for f in files:
+            (keep_text if kept_file(f) else delete).append(f)
+    return delete, keep_text
 REQUIRED_FINAL = ["episode.mp4", "captions.srt", "chapters.txt"]
-
-
-def size(p):
-    if p.is_file():
-        return p.stat().st_size
-    return sum(f.stat().st_size for f in p.rglob("*") if f.is_file())
 
 
 def git_clean(path) -> tuple[bool, str]:
@@ -92,12 +104,21 @@ def main():
     if not committed and not a.allow_uncommitted:
         blockers.append(why + " (or rerun with --allow-uncommitted once the owner confirms a backup)")
 
-    targets = [p for p in sorted(ep.iterdir()) if not kept(p)]
-    freed = sum(size(p) for p in targets)
+    targets, keep_text = plan(ep)
+    fsize = lambda p: 0 if p.is_symlink() else p.stat().st_size  # noqa: E731
+    freed = sum(fsize(p) for p in targets)
+    groups = {}  # top-level item -> [files, bytes]
+    for p in targets:
+        rel = p.relative_to(ep)
+        g = groups.setdefault(rel.parts[0] + ("/" if len(rel.parts) > 1 else ""), [0, 0])
+        g[0] += 1; g[1] += fsize(p)
     print(f"Episode: {ep.name}")
     print("KEEP:  final/ ->", ", ".join(sorted(f.name for f in final.iterdir())) if final.exists() else "(none)")
-    for p in targets:
-        print(f"DELETE {p.relative_to(ep)}{'/' if p.is_dir() else ''}  ({size(p) / 1e6:.1f} MB)")
+    for p in keep_text:
+        print(f"KEEP   {p.relative_to(ep)}  (text/code)")
+    for name, (n, b) in groups.items():
+        print(f"DELETE {name}  ({n} media file{'s' if n != 1 else ''}, {b / 1e6:.1f} MB)" if name.endswith("/")
+              else f"DELETE {name}  ({b / 1e6:.1f} MB)")
     print(f"Would free {freed / 1e6:.1f} MB")
 
     if blockers:
@@ -110,13 +131,23 @@ def main():
         return
 
     for p in targets:
-        shutil.rmtree(p) if p.is_dir() else p.unlink()
+        p.unlink()
+    for top in {p.relative_to(ep).parts[0] for p in targets}:  # prune folders left empty, deepest first
+        d = ep / top
+        if d.is_dir() and not d.is_symlink():
+            for sub in sorted((x for x in d.rglob("*") if x.is_dir() and not x.is_symlink()),
+                              key=lambda x: len(x.parts), reverse=True) + [d]:
+                if not any(sub.iterdir()):
+                    sub.rmdir()
     state = load_state(ep)
     state["steps"]["cleaned"] = "done"
-    state["cleaned"] = {"at": now(), "freed_mb": round(freed / 1e6, 1), "deleted": [p.name for p in targets]}
+    state["cleaned"] = {"at": now(), "freed_mb": round(freed / 1e6, 1),
+                        "deleted": [f"{k} ({v[0]} files)" if k.endswith("/") else k for k, v in groups.items()],
+                        "kept_text": [str(p.relative_to(ep)) for p in keep_text]}
     save_state(ep, state)
-    log_event(ep, f"cleanup: deleted {len(targets)} items, freed {freed / 1e6:.1f} MB")
-    print("Deleted. Final version and reusable material (assets, scripts, specs) remain.")
+    log_event(ep, f"cleanup: deleted {len(targets)} media files, kept {len(keep_text)} text/code files, "
+                  f"freed {freed / 1e6:.1f} MB")
+    print("Deleted. Final version and reusable material (assets, scripts, specs, helper code) remain.")
 
 
 if __name__ == "__main__":
