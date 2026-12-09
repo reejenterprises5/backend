@@ -52,8 +52,8 @@
     {
       "id": "p007",
       "chapter": "Sound is a wiggle",
-      "text": "When Zip's push reaches Wally, it presses his eardrum in. Then the air thins out, and the eardrum bows back out. In, out, in, out, hundreds of times every second. That is all hearing is.",
-      "tts_text": "When Zip's push reaches Wally, it presses his eardrum in. Then the air thins out, and the eardrum bows back out. In, out, in, out, hundreds of times every second. That is all hearing is.",
+      "text": "When Zip's push reaches Wally, it presses his eardrum in. Then the air thins out, and the eardrum bows back out. In, out, in, out, dozens or hundreds of times every second. That is all hearing is.",
+      "tts_text": "When Zip's push reaches Wally, it presses his eardrum in. Then the air thins out, and the eardrum bows back out. In, out, in, out, dozens or hundreds of times every second. That is all hearing is.",
       "visual": "[A1 cutaway] Side view of Wally's ear canal; the eardrum, a thin line, bows in and out in time with the dots; Wally listens with a hand cupped to his ear. Label: \"eardrum\". SFX: blip on each in-out.",
       "pause_after": 0.35
     },
@@ -92,8 +92,8 @@
     {
       "id": "p012",
       "chapter": "The upside-down twin",
-      "text": "So here is the plan. Inside each ear cup sits a tiny microphone. It listens to Zip as he arrives, and passes what it hears to a small chip.",
-      "tts_text": "So here is the plan. Inside each ear cup sits a tiny microphone. It listens to Zip as he arrives, and passes what it hears to a small chip.",
+      "text": "So here is the plan. Each ear cup has a tiny microphone, and we will meet its partner later. This one listens to Zip as he arrives, and passes what it hears to a small chip.",
+      "tts_text": "So here is the plan. Each ear cup has a tiny microphone, and we will meet its partner later. This one listens to Zip as he arrives, and passes what it hears to a small chip.",
       "visual": "[A1 cutaway of ear cup] Side view of one ear cup: a microphone with eyes (the lookout), a small chip box, a speaker, and the eardrum at the end; Zip enters from the left and the microphone swivels towards him. Labels: \"microphone\", \"chip\". SFX: blip when the microphone notices Zip.",
       "pause_after": 0.35
     },
@@ -220,8 +220,8 @@
     {
       "id": "p028",
       "chapter": "The race against the clock",
-      "text": "This is also why your headphones need a power source. A chip that does all this, thousands of times each second, needs electricity, so there is a small battery inside. Switch it off, and Zap simply stays home. You get plain padding and nothing else.",
-      "tts_text": "This is also why your headphones need a power source. A chip that does all this, thousands of times each second, needs electricity, so there is a small battery inside. Switch it off, and Zap simply stays home. You get plain padding and nothing else.",
+      "text": "This is also why your headphones need a power source. A chip that does all this, thousands of times each second, needs electricity, so there is a small battery inside. Switch it off, and Zap simply stays home. On most models, you get plain padding and nothing else.",
+      "tts_text": "This is also why your headphones need a power source. A chip that does all this, thousands of times each second, needs electricity, so there is a small battery inside. Switch it off, and Zap simply stays home. On most models, you get plain padding and nothing else.",
       "visual": "[A1 cutaway] A small battery icon glows in the ear cup; a power switch flips off and Zap curls up asleep beside the speaker; the meter rises a bit. Label: \"battery\". SFX: bzzt on switch-off.",
       "pause_after": 0.35
     },
@@ -252,8 +252,8 @@
     {
       "id": "p032",
       "chapter": "The twist - drones yes, claps no",
-      "text": "Now Wally claps. A clap is a sudden, sharp sound, short, and full of high pitches. It is much harder, because it does not repeat, and the chip has nothing to practise on. Zap sprints after the spike, but he is too late to match it well.",
-      "tts_text": "Now Wally claps. A clap is a sudden, sharp sound, short, and full of high pitches. It is much harder, because it does not repeat, and the chip has nothing to practise on. Zap sprints after the spike, but he is too late to match it well.",
+      "text": "Now Wally claps. A clap is a sudden, sharp sound, short, and full of high pitches. It is harder, because it does not repeat, and the chip has nothing to practise on. Zap sprints after the spike, but he is too late to match it well.",
+      "tts_text": "Now Wally claps. A clap is a sudden, sharp sound, short, and full of high pitches. It is harder, because it does not repeat, and the chip has nothing to practise on. Zap sprints after the spike, but he is too late to match it well.",
       "visual": "[RC3 rich clip, part 2] Wally claps (clap pose); a sharp spike appears; Zap sprints after it and arrives too late (comic run); caption word \"Too late.\"; the meter jumps up; Wally's \"wait, what?\" face. SFX: clap or snap (NEW), then wah (NEW) for Zap arriving late.",
       "pause_after": 0.35
     },
@@ -308,9 +308,9 @@
     {
       "id": "p039",
       "chapter": "Quiet only at your ear",
-      "text": "Take Wally through a day. On the bus, the rumble fades away. A dog barks, and he still hears it, only softer. In a cafe, voices are partly still there. And when he crosses a road, he switches on pass-through mode, so he can hear the traffic.",
-      "tts_text": "Take Wally through a day. On the bus, the rumble fades away. A dog barks, and he still hears it, only softer. In a cafe, voices are partly still there. And when he crosses a road, he switches on pass-through mode, so he can hear the traffic.",
-      "visual": "[RC4 rich clip, OPTIONAL, drop first; use one flat scene instead] Wally walks through three scenes with headphones on: bus with low-hum meter; dog bark spike, softened; cafe with speech bubbles partly there; then a zebra crossing with a small \"pass-through\" switch on the cup. SFX: hum, thud, blip.",
+      "text": "Take Wally through a day. On the bus, the rumble fades away. A dog barks, and he still hears it, only softer. In a cafe, voices are partly still there. And when he crosses a road, he switches on transparency mode, so he can hear the traffic.",
+      "tts_text": "Take Wally through a day. On the bus, the rumble fades away. A dog barks, and he still hears it, only softer. In a cafe, voices are partly still there. And when he crosses a road, he switches on transparency mode, so he can hear the traffic.",
+      "visual": "[RC4 rich clip, OPTIONAL, drop first; use one flat scene instead] Wally walks through three scenes with headphones on: bus with low-hum meter; dog bark spike, softened; cafe with speech bubbles partly there; then a zebra crossing with a small \"transparency\" switch on the cup. SFX: hum, thud, blip.",
       "pause_after": 0.35
     },
     {
@@ -330,13 +330,13 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 1605,
-  "estimated_minutes": 9.9,
+  "word_count": 1616,
+  "estimated_minutes": 10.0,
   "wpm_used": 168.4,
   "wpm_measured": true,
   "voice": "af_heart@0.85",
   "target_includes_intro_outro": true,
   "intro_seconds": 0.0,
   "outro_seconds": 12.0,
-  "estimated_total_minutes": 10.1
+  "estimated_total_minutes": 10.2
 }

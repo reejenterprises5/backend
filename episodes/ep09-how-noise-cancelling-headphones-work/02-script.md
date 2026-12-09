@@ -23,7 +23,7 @@ Pause: 1.4
 Sound is not a thing that flies through the air. It is a wiggle. The engine shoves the air, that air shoves the next bit of air, and a push travels along, like a nudge passing down a crowded line of people.
 Visual: [A1 mechanism] Row of small dots (air) in a long strip; the engine box on the left jerks, a ripple of push moves dot to dot to the right; Zip rides the front of the push. Label: "air". SFX: none.
 
-When Zip's push reaches Wally, it presses his eardrum in. Then the air thins out, and the eardrum bows back out. In, out, in, out, hundreds of times every second. That is all hearing is.
+When Zip's push reaches Wally, it presses his eardrum in. Then the air thins out, and the eardrum bows back out. In, out, in, out, dozens or hundreds of times every second. That is all hearing is.
 Visual: [A1 cutaway] Side view of Wally's ear canal; the eardrum, a thin line, bows in and out in time with the dots; Wally listens with a hand cupped to his ear. Label: "eardrum". SFX: blip on each in-out.
 
 Drawn as a line, Zip looks like a wave. The top of the wave is a push, called a crest. The bottom is a pull, called a trough. And the taller the wave, the louder the sound.
@@ -40,7 +40,7 @@ Visual: [STICKMAN] Wally at the tub with a lightbulb above his head; a big tick 
 Pause: 1.4
 
 ## The upside-down twin
-So here is the plan. Inside each ear cup sits a tiny microphone. It listens to Zip as he arrives, and passes what it hears to a small chip.
+So here is the plan. Each ear cup has a tiny microphone, and we will meet its partner later. This one listens to Zip as he arrives, and passes what it hears to a small chip.
 Visual: [A1 cutaway of ear cup] Side view of one ear cup: a microphone with eyes (the lookout), a small chip box, a speaker, and the eardrum at the end; Zip enters from the left and the microphone swivels towards him. Labels: "microphone", "chip". SFX: blip when the microphone notices Zip.
 
 The chip does one simple job. It flips the wave upside down. Every crest becomes a trough, and every trough becomes a crest. Out comes Zip's twin. Meet Zap. Zap is grumpy, and he disagrees with Zip about everything.
@@ -92,7 +92,7 @@ Visual: [A3 race] Both microphones link to the chip with orange dotted lines; Za
 But what happens if Zap arrives late? For a slow, deep rumble, a small delay hardly matters, because the wave is so long that it barely changes in that time. For a high, fast wiggle, though, the same delay is a disaster.
 Visual: [A3 ruler chart] Two waves side by side: a long slow wave where Zap is a hair behind and still cancels nicely; a short fast wave where Zap is far behind and clearly out of step. Labels: "slow rumble", "fast wiggle". SFX: bzzt on the fast wave.
 
-This is also why your headphones need a power source. A chip that does all this, thousands of times each second, needs electricity, so there is a small battery inside. Switch it off, and Zap simply stays home. You get plain padding and nothing else.
+This is also why your headphones need a power source. A chip that does all this, thousands of times each second, needs electricity, so there is a small battery inside. Switch it off, and Zap simply stays home. On most models, you get plain padding and nothing else.
 Visual: [A1 cutaway] A small battery icon glows in the ear cup; a power switch flips off and Zap curls up asleep beside the speaker; the meter rises a bit. Label: "battery". SFX: bzzt on switch-off.
 
 If Zap is late by half a wiggle, he lands the wrong way up. Then crest meets crest, and the sound gets louder, not quieter. A late twin turns cancel into boost, and Zap really hates being late.
@@ -106,7 +106,7 @@ Visual: [STICKMAN] Wally strikes a confident pose then spots a big question mark
 The best case is a steady drone. An engine, a fan, the rumble of a train. A drone repeats the same wave again and again, so the chip can predict the next hump, and have Zap ready on time. This is the sound the headphones were made for.
 Visual: [RC3 rich clip, part 1] Cabin background again. Steady engine hum as a smooth repeating sine; Zap flips Zip flat on cue; the silence meter drops to near zero (a satisfying beat); Wally relaxes with closed eyes. SFX: hum fades to nothing.
 
-Now Wally claps. A clap is a sudden, sharp sound, short, and full of high pitches. It is much harder, because it does not repeat, and the chip has nothing to practise on. Zap sprints after the spike, but he is too late to match it well.
+Now Wally claps. A clap is a sudden, sharp sound, short, and full of high pitches. It is harder, because it does not repeat, and the chip has nothing to practise on. Zap sprints after the spike, but he is too late to match it well.
 Visual: [RC3 rich clip, part 2] Wally claps (clap pose); a sharp spike appears; Zap sprints after it and arrives too late (comic run); caption word "Too late."; the meter jumps up; Wally's "wait, what?" face. SFX: clap or snap (NEW), then wah (NEW) for Zap arriving late.
 
 High pitches have the same trouble, because they are very short wiggles and delay hurts them the most. So there, the headphones lean on something much simpler. Plain padding. The soft cushion around the cup squashes the high sounds, just the way earmuffs do.
@@ -129,8 +129,8 @@ Visual: [S3 meters] Wally lifts the earmuffs off; the meter jumps from quiet to 
 That also explains why it is hard to make a whole room quiet this way. You would need a speaker for every spot, all lined up perfectly, for every listener. Headphones cheat. They sit right next to the one ear they have to care about.
 Visual: [A1 top view] A large room drawn with many tiny speakers around it, all tangled in wave lines, crossed out; then a single ear cup close to one ear with a clean small bubble; Wally approves with a thumbs-up. SFX: bzzt on the crossed-out room, ding on the ear cup.
 
-Take Wally through a day. On the bus, the rumble fades away. A dog barks, and he still hears it, only softer. In a cafe, voices are partly still there. And when he crosses a road, he switches on pass-through mode, so he can hear the traffic.
-Visual: [RC4 rich clip, OPTIONAL, drop first; use one flat scene instead] Wally walks through three scenes with headphones on: bus with low-hum meter; dog bark spike, softened; cafe with speech bubbles partly there; then a zebra crossing with a small "pass-through" switch on the cup. SFX: hum, thud, blip.
+Take Wally through a day. On the bus, the rumble fades away. A dog barks, and he still hears it, only softer. In a cafe, voices are partly still there. And when he crosses a road, he switches on transparency mode, so he can hear the traffic.
+Visual: [RC4 rich clip, OPTIONAL, drop first; use one flat scene instead] Wally walks through three scenes with headphones on: bus with low-hum meter; dog bark spike, softened; cafe with speech bubbles partly there; then a zebra crossing with a small "transparency" switch on the cup. SFX: hum, thud, blip.
 
 So, how can adding sound make things quieter? Two sounds make silence, but only where you are listening. Shh. Wally has finally earned his quiet, and it is not the wall he thought it was.
 Visual: [PAYOFF] Two silence meters side by side: "at your ear: quiet" (low) and "everyone else: loud" (high); Zip and Zap flat-lined between them; Wally in a victory pose with a finger to his lips for the "Shh." SFX: ding on the quiet meter.
