@@ -13,7 +13,7 @@
     "visuals": "done",
     "assembly": "done",
     "final_check": "done",
-    "delivered": "pending",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -29,7 +29,10 @@
       "at": "2026-12-09T16:53:33+00:00",
       "note": "If it's Adams voice then approved (verified: work/voice/settings.json = kokoro am_adam 0.85 on all 7 lines; owner had not yet listened)"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-09T17:24:32+00:00",
+      "note": "Approve as is"
+    }
   },
   "log": [
     {
@@ -135,8 +138,16 @@
     {
       "t": "2026-12-09T17:21:12+00:00",
       "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-09T17:24:32+00:00",
+      "msg": "owner approved final_watch: 'Approve as is'"
+    },
+    {
+      "t": "2026-12-09T17:24:32+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-12-09T17:21:12+00:00",
+  "updated": "2026-12-09T17:24:32+00:00",
   "vertical": true
 }
