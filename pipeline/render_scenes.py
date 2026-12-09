@@ -36,7 +36,7 @@ from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
 from stickman import (SUB_BOX, H, W, Canvas, _el_text_bbox, accel_bbox, hand_bbox, phone_bbox, airfoil_params, airfoil_points, anchor, button_bbox,
-                      cam_point, car_bbox, cartoon_person_bbox, heat_bbox, thermometer_bbox, tree_bbox, counter_text, draw_element, ease_by, force_arrow_geom,
+                      cam_point, car_bbox, cartoon_person_bbox, clock_bbox, heat_bbox, thermometer_bbox, tree_bbox, counter_text, draw_element, ease_by, force_arrow_geom,
                       force_label_pos, icon_bbox, is_continuous, pin_bbox, shift_el, sun_bbox, text_bbox)
 
 FPS = VIDEO["fps"]
@@ -101,6 +101,8 @@ def element_bbox(el):
         return hand_bbox(el)
     if t == "thermometer":
         return thermometer_bbox(el)
+    if t == "clock":
+        return clock_bbox(el)
     if t == "tree" and el.get("check"):  # (Ep 8) trees are scenery; opt in to the layout check
         return tree_bbox(el)
     if t == "heat" and el.get("check"):
@@ -196,7 +198,7 @@ def _steps(spec):
 
 def animate(el, t, seg, words):
     """Apply `move` / `rotate` / `kenburns` timing. Returns (element to draw, still moving?)."""
-    if not any(k in el for k in ("move", "rotate", "kenburns", "press_at", "ring", "sag", "slide", "combs_at")):
+    if not any(k in el for k in ("move", "rotate", "kenburns", "press_at", "ring", "sag", "slide", "combs_at", "scale")):
         return el, False
     e, moving = dict(el), False
     t_el = resolve_time(el.get("at"), seg, words)
@@ -233,7 +235,7 @@ def animate(el, t, seg, words):
                 moving |= t0 <= t < t0 + d
             e["_rot"] = a
         e["_pivot"] = tuple(e["pivot"]) if "pivot" in e else anchor(e)
-    for key in ("sag", "slide"):  # accel: animated weight offsets (px), same step format as rotate
+    for key in ("sag", "slide", "scale"):  # accel: animated weight offsets (px); (Ep 9) clock scale; same step format as rotate
         spec = el.get(key)
         if spec is None or isinstance(spec, (int, float)):
             continue

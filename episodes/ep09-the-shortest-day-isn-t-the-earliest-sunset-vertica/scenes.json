@@ -1,0 +1,2519 @@
+{
+ "p001": {
+  "elements": [
+   {
+    "type": "image",
+    "path": "episodes/ep09-the-shortest-day-isn-t-the-earliest-sunset-vertica/work/assets/g_a_dec8_1628.jpg",
+    "fit": "cover",
+    "at": -0.6,
+    "dur": 0.01,
+    "credit": "Image: NASA",
+    "credit_pos": "tr"
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      196.8,
+      313.3
+     ],
+     [
+      217.4,
+      354.8
+     ],
+     [
+      231.4,
+      382.8
+     ],
+     [
+      243.4,
+      406.7
+     ],
+     [
+      254.2,
+      428.5
+     ],
+     [
+      264.5,
+      448.9
+     ],
+     [
+      274.2,
+      468.5
+     ],
+     [
+      283.7,
+      487.5
+     ],
+     [
+      292.9,
+      505.9
+     ],
+     [
+      302.0,
+      524.1
+     ],
+     [
+      310.9,
+      542.0
+     ],
+     [
+      319.7,
+      559.6
+     ],
+     [
+      328.5,
+      577.1
+     ],
+     [
+      337.2,
+      594.5
+     ],
+     [
+      345.8,
+      611.8
+     ],
+     [
+      354.4,
+      629.0
+     ],
+     [
+      362.9,
+      646.1
+     ],
+     [
+      371.5,
+      663.2
+     ],
+     [
+      380.0,
+      680.3
+     ],
+     [
+      388.5,
+      697.3
+     ],
+     [
+      397.0,
+      714.3
+     ],
+     [
+      405.4,
+      731.2
+     ],
+     [
+      413.9,
+      748.2
+     ],
+     [
+      422.4,
+      765.1
+     ],
+     [
+      430.8,
+      782.0
+     ],
+     [
+      439.2,
+      798.9
+     ],
+     [
+      447.7,
+      815.7
+     ],
+     [
+      456.1,
+      832.6
+     ],
+     [
+      464.5,
+      849.5
+     ],
+     [
+      472.9,
+      866.3
+     ],
+     [
+      481.3,
+      883.1
+     ],
+     [
+      489.7,
+      899.9
+     ],
+     [
+      498.1,
+      916.6
+     ],
+     [
+      506.4,
+      933.4
+     ],
+     [
+      514.8,
+      950.1
+     ],
+     [
+      523.1,
+      966.8
+     ],
+     [
+      531.4,
+      983.4
+     ],
+     [
+      539.7,
+      1000.0
+     ],
+     [
+      548.0,
+      1016.6
+     ],
+     [
+      556.2,
+      1033.1
+     ],
+     [
+      564.5,
+      1049.5
+     ],
+     [
+      572.7,
+      1066.0
+     ],
+     [
+      580.8,
+      1082.3
+     ],
+     [
+      589.0,
+      1098.6
+     ],
+     [
+      597.1,
+      1114.8
+     ],
+     [
+      605.2,
+      1131.0
+     ],
+     [
+      613.2,
+      1147.1
+     ],
+     [
+      621.2,
+      1163.1
+     ],
+     [
+      629.2,
+      1179.0
+     ],
+     [
+      637.1,
+      1194.9
+     ],
+     [
+      645.0,
+      1210.7
+     ],
+     [
+      652.8,
+      1226.3
+     ],
+     [
+      660.6,
+      1241.9
+     ],
+     [
+      668.3,
+      1257.4
+     ],
+     [
+      676.0,
+      1272.7
+     ],
+     [
+      683.6,
+      1288.0
+     ],
+     [
+      691.2,
+      1303.1
+     ],
+     [
+      698.7,
+      1318.1
+     ],
+     [
+      706.1,
+      1333.0
+     ],
+     [
+      713.5,
+      1347.8
+     ],
+     [
+      720.8,
+      1362.4
+     ],
+     [
+      728.1,
+      1376.9
+     ],
+     [
+      735.3,
+      1391.3
+     ],
+     [
+      742.4,
+      1405.5
+     ],
+     [
+      749.4,
+      1419.6
+     ],
+     [
+      756.4,
+      1433.5
+     ],
+     [
+      763.2,
+      1447.3
+     ],
+     [
+      770.0,
+      1460.9
+     ],
+     [
+      776.7,
+      1474.3
+     ],
+     [
+      783.4,
+      1487.6
+     ],
+     [
+      789.9,
+      1500.7
+     ],
+     [
+      796.4,
+      1513.6
+     ],
+     [
+      802.7,
+      1526.3
+     ],
+     [
+      809.0,
+      1538.8
+     ],
+     [
+      815.2,
+      1551.2
+     ]
+    ],
+    "color": "#FFFFFF",
+    "width": 6,
+    "dash": [
+     26,
+     18
+    ],
+    "march": 30,
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      600,
+      1010.0
+     ],
+     [
+      990,
+      1010.0
+     ],
+     [
+      990,
+      1345
+     ],
+     [
+      600,
+      1345
+     ]
+    ],
+    "fill": "#1D2B53",
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      600,
+      1065.8333333333333
+     ],
+     [
+      990,
+      1065.8333333333333
+     ],
+     [
+      990,
+      1345
+     ],
+     [
+      600,
+      1345
+     ]
+    ],
+    "fill": "#3B3F78",
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      600,
+      1121.6666666666667
+     ],
+     [
+      990,
+      1121.6666666666667
+     ],
+     [
+      990,
+      1345
+     ],
+     [
+      600,
+      1345
+     ]
+    ],
+    "fill": "#6A4C8C",
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      600,
+      1177.5
+     ],
+     [
+      990,
+      1177.5
+     ],
+     [
+      990,
+      1345
+     ],
+     [
+      600,
+      1345
+     ]
+    ],
+    "fill": "#B2617F",
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      600,
+      1233.3333333333333
+     ],
+     [
+      990,
+      1233.3333333333333
+     ],
+     [
+      990,
+      1345
+     ],
+     [
+      600,
+      1345
+     ]
+    ],
+    "fill": "#E98A6B",
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      600,
+      1289.1666666666667
+     ],
+     [
+      990,
+      1289.1666666666667
+     ],
+     [
+      990,
+      1345
+     ],
+     [
+      600,
+      1345
+     ]
+    ],
+    "fill": "#F6B26B",
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "sun",
+    "x": 841.8,
+    "y": 1285,
+    "r": 52,
+    "rays": 0,
+    "spin": 0,
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      600,
+      1345
+     ],
+     [
+      600,
+      1255
+     ],
+     [
+      650,
+      1255
+     ],
+     [
+      650,
+      1210
+     ],
+     [
+      705,
+      1210
+     ],
+     [
+      705,
+      1265
+     ],
+     [
+      750,
+      1265
+     ],
+     [
+      750,
+      1175
+     ],
+     [
+      800,
+      1175
+     ],
+     [
+      800,
+      1275
+     ],
+     [
+      870,
+      1275
+     ],
+     [
+      870,
+      1230
+     ],
+     [
+      930,
+      1230
+     ],
+     [
+      930,
+      1260
+     ],
+     [
+      990,
+      1260
+     ],
+     [
+      990,
+      1345
+     ]
+    ],
+    "fill": "#1A1A2E",
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      795.0,
+      1010
+     ],
+     [
+      795.0,
+      1345
+     ]
+    ],
+    "color": "#F7F4EC",
+    "width": 12,
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      600,
+      1177.5
+     ],
+     [
+      990,
+      1177.5
+     ]
+    ],
+    "color": "#F7F4EC",
+    "width": 12,
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      600,
+      1010
+     ],
+     [
+      990,
+      1010
+     ],
+     [
+      990,
+      1345
+     ],
+     [
+      600,
+      1345
+     ],
+     [
+      600,
+      1010
+     ]
+    ],
+    "color": "#F7F4EC",
+    "width": 18,
+    "at": -0.6,
+    "dur": 0.01
+   },
+   {
+    "type": "cartoon_person",
+    "x": 395,
+    "y": 1385,
+    "h": 420,
+    "at": -0.6,
+    "dur": 0.01,
+    "shirt": "#2E86DE",
+    "pants": "#3D405B",
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "mood": "happy",
+    "until": 6.1
+   },
+   {
+    "type": "cartoon_person",
+    "x": 395,
+    "y": 1385,
+    "h": 420,
+    "at": 6.1,
+    "dur": 0.01,
+    "shirt": "#2E86DE",
+    "pants": "#3D405B",
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "mood": "surprised",
+    "pose": "think",
+    "until": 9.6
+   },
+   {
+    "type": "cartoon_person",
+    "x": 395,
+    "y": 1385,
+    "h": 420,
+    "at": 9.6,
+    "dur": 0.01,
+    "shirt": "#2E86DE",
+    "pants": "#3D405B",
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "mood": "surprised",
+    "pose": "shrug"
+   },
+   {
+    "type": "pin",
+    "x": 465,
+    "y": 821,
+    "size": 110,
+    "color": "#FFFFFF",
+    "label_size": 68,
+    "at": -0.6,
+    "dur": 0.01,
+    "icon": "clock",
+    "hands": 16.4737,
+    "label": "4:28 pm"
+   },
+   {
+    "type": "text",
+    "text": "EARLIEST\nSUNSET?",
+    "x": 540,
+    "y": 300,
+    "size": 110,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 9,
+    "at": -0.6,
+    "dur": 0.01,
+    "until": 6.1,
+    "fade_out": 0.25
+   },
+   {
+    "type": "text",
+    "text": "the shortest\nday?",
+    "x": 540,
+    "y": 300,
+    "size": 110,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 9,
+    "at": 6.15,
+    "dur": 0.35
+   },
+   {
+    "type": "pin",
+    "x": 765,
+    "y": 831,
+    "size": 110,
+    "color": "#FFFFFF",
+    "label_size": 68,
+    "at": 6.3,
+    "dur": 0.5,
+    "icon": "calendar",
+    "label": "21 Dec"
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      600.2,
+      575.8
+     ],
+     [
+      900.2,
+      875.8
+     ],
+     [
+      929.8,
+      846.2
+     ],
+     [
+      629.8,
+      546.2
+     ]
+    ],
+    "fill": "#FFFFFF",
+    "color": "ink",
+    "width": 7,
+    "at": 9.62,
+    "dur": 0.12
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      629.8,
+      875.8
+     ],
+     [
+      929.8,
+      575.8
+     ],
+     [
+      900.2,
+      546.2
+     ],
+     [
+      600.2,
+      846.2
+     ]
+    ],
+    "fill": "#FFFFFF",
+    "color": "ink",
+    "width": 7,
+    "at": 9.62,
+    "dur": 0.12
+   }
+  ]
+ },
+ "p002": {
+  "elements": [
+   {
+    "type": "image",
+    "path": "episodes/ep09-the-shortest-day-isn-t-the-earliest-sunset-vertica/work/assets/g_b_dec8_1628.jpg",
+    "fit": "cover",
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "image",
+    "path": "episodes/ep09-the-shortest-day-isn-t-the-earliest-sunset-vertica/work/assets/g_b_dec8_1705.jpg",
+    "fit": "cover",
+    "at": 1.0,
+    "dur": 4.0
+   },
+   {
+    "type": "text",
+    "text": "Image: NASA",
+    "x": 955,
+    "y": 62,
+    "size": 22,
+    "color": "ink",
+    "font": "sans",
+    "plate": true,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      30,
+      945
+     ],
+     [
+      360,
+      945
+     ],
+     [
+      360,
+      1385
+     ],
+     [
+      30,
+      1385
+     ]
+    ],
+    "fill": "#AEB8C6",
+    "color": "ink",
+    "width": 6,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      145,
+      970
+     ],
+     [
+      255,
+      970
+     ],
+     [
+      255,
+      1020
+     ],
+     [
+      145,
+      1020
+     ]
+    ],
+    "fill": "#F7F4EC",
+    "color": "ink",
+    "width": 4,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      115,
+      1055
+     ],
+     [
+      285,
+      1055
+     ],
+     [
+      285,
+      1385
+     ],
+     [
+      115,
+      1385
+     ]
+    ],
+    "fill": "#FBE3A0",
+    "color": "ink",
+    "width": 6,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      115,
+      1055
+     ],
+     [
+      60,
+      1080
+     ],
+     [
+      60,
+      1370
+     ],
+     [
+      115,
+      1385
+     ]
+    ],
+    "fill": "#6D4C41",
+    "color": "ink",
+    "width": 6,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      10,
+      1385
+     ],
+     [
+      420,
+      1385
+     ]
+    ],
+    "color": "ink",
+    "width": 8,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "cartoon_person",
+    "x": 215,
+    "y": 1385,
+    "h": 420,
+    "at": -0.05,
+    "dur": 0.01,
+    "shirt": "#2E86DE",
+    "pants": "#3D405B",
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "pose": "walk",
+    "hold": "bag",
+    "hold_hand": "right",
+    "until": 2.1,
+    "move": {
+     "to": [
+      560,
+      1385
+     ],
+     "at": 0.1,
+     "dur": 2.0,
+     "ease": "linear"
+    }
+   },
+   {
+    "type": "cartoon_person",
+    "x": 560,
+    "y": 1385,
+    "h": 420,
+    "at": 2.1,
+    "dur": 0.01,
+    "shirt": "#2E86DE",
+    "pants": "#3D405B",
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "hold": "bag",
+    "hold_hand": "right",
+    "mood": "happy"
+   },
+   {
+    "type": "pin",
+    "x": 201,
+    "y": 980,
+    "size": 96,
+    "color": "#FFFFFF",
+    "label_size": 52,
+    "at": 0.76,
+    "dur": 0.5,
+    "icon": "clock",
+    "hands": 16.4737,
+    "label": "New York",
+    "until": 4.4
+   },
+   {
+    "type": "pin",
+    "x": 201,
+    "y": 980,
+    "size": 96,
+    "color": "#FFFFFF",
+    "label_size": 52,
+    "at": 4.4,
+    "dur": 0.01,
+    "icon": "clock",
+    "hands": 16.4737,
+    "label": "New York\n4:28 pm"
+   },
+   {
+    "type": "clock",
+    "x": 880,
+    "y": 240,
+    "r": 140,
+    "rise": 7.1231,
+    "set": 16.4737,
+    "hands": 16.4737,
+    "at": 2.48,
+    "dur": 0.45
+   },
+   {
+    "type": "text",
+    "text": "EARLIEST: ~8 Dec",
+    "x": 540,
+    "y": 480,
+    "size": 88,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 7,
+    "at": 3.38,
+    "dur": 0.35
+   },
+   {
+    "type": "text",
+    "text": "dates vary by place",
+    "x": 540,
+    "y": 570,
+    "size": 46,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 5,
+    "at": 3.9,
+    "dur": 0.35
+   },
+   {
+    "type": "pin",
+    "x": 830,
+    "y": 844,
+    "size": 70,
+    "color": "#FFFFFF",
+    "label_size": 40,
+    "at": 4.95,
+    "dur": 0.5,
+    "icon": "clock",
+    "hands": 15.85,
+    "label": "London\n3:51 pm, 12 Dec",
+    "label_pos": "below"
+   }
+  ]
+ },
+ "p003": {
+  "elements": [
+   {
+    "type": "image",
+    "path": "episodes/ep09-the-shortest-day-isn-t-the-earliest-sunset-vertica/work/assets/g_b_dec21_1628.jpg",
+    "fit": "cover",
+    "at": -0.05,
+    "dur": 0.01,
+    "credit": "Image: NASA",
+    "credit_pos": "tr"
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      30,
+      945
+     ],
+     [
+      360,
+      945
+     ],
+     [
+      360,
+      1385
+     ],
+     [
+      30,
+      1385
+     ]
+    ],
+    "fill": "#AEB8C6",
+    "color": "ink",
+    "width": 6,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      145,
+      970
+     ],
+     [
+      255,
+      970
+     ],
+     [
+      255,
+      1020
+     ],
+     [
+      145,
+      1020
+     ]
+    ],
+    "fill": "#F7F4EC",
+    "color": "ink",
+    "width": 4,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      115,
+      1055
+     ],
+     [
+      285,
+      1055
+     ],
+     [
+      285,
+      1385
+     ],
+     [
+      115,
+      1385
+     ]
+    ],
+    "fill": "#FBE3A0",
+    "color": "ink",
+    "width": 6,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      115,
+      1055
+     ],
+     [
+      60,
+      1080
+     ],
+     [
+      60,
+      1370
+     ],
+     [
+      115,
+      1385
+     ]
+    ],
+    "fill": "#6D4C41",
+    "color": "ink",
+    "width": 6,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      10,
+      1385
+     ],
+     [
+      420,
+      1385
+     ]
+    ],
+    "color": "ink",
+    "width": 8,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "cartoon_person",
+    "x": 560,
+    "y": 1385,
+    "h": 420,
+    "at": -0.05,
+    "dur": 0.01,
+    "shirt": "#2E86DE",
+    "pants": "#3D405B",
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "hold": "bag",
+    "hold_hand": "right",
+    "mood": "happy",
+    "until": 3.8
+   },
+   {
+    "type": "cartoon_person",
+    "x": 560,
+    "y": 1385,
+    "h": 420,
+    "at": 3.8,
+    "dur": 0.01,
+    "shirt": "#2E86DE",
+    "pants": "#3D405B",
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "pose": "shrug",
+    "mood": "surprised"
+   },
+   {
+    "type": "pin",
+    "x": 201,
+    "y": 980,
+    "size": 96,
+    "color": "#FFFFFF",
+    "label_size": 56,
+    "at": -0.05,
+    "dur": 0.01,
+    "icon": "clock",
+    "hands": 16.4737,
+    "until": 1.24
+   },
+   {
+    "type": "pin",
+    "x": 201,
+    "y": 980,
+    "size": 96,
+    "color": "#FFFFFF",
+    "label_size": 56,
+    "at": 1.24,
+    "dur": 0.01,
+    "icon": "clock",
+    "hands": 16.5303
+   },
+   {
+    "type": "text",
+    "text": "4:28 pm",
+    "x": 201,
+    "y": 780,
+    "size": 60,
+    "color": "#FFFFFF",
+    "font": "serif",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": -0.05,
+    "dur": 0.01,
+    "until": 1.24
+   },
+   {
+    "type": "counter",
+    "x": 201,
+    "y": 780,
+    "size": 60,
+    "prefix": "4:",
+    "suffix": " pm",
+    "from": 28,
+    "to": 32,
+    "color": "#FFFFFF",
+    "font": "serif",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 1.24,
+    "dur": 1.4,
+    "ease": "linear"
+   },
+   {
+    "type": "pin",
+    "x": 411,
+    "y": 1020,
+    "size": 96,
+    "color": "#FFFFFF",
+    "label_size": 52,
+    "at": -0.05,
+    "dur": 0.01,
+    "icon": "calendar",
+    "label": "8 Dec",
+    "until": 0.3
+   },
+   {
+    "type": "pin",
+    "x": 411,
+    "y": 1020,
+    "size": 96,
+    "color": "#FFFFFF",
+    "label_size": 52,
+    "at": 0.3,
+    "dur": 0.5,
+    "icon": "calendar",
+    "label": "21 Dec"
+   },
+   {
+    "type": "clock",
+    "x": 880,
+    "y": 240,
+    "r": 140,
+    "rise": 7.1231,
+    "set": 16.4737,
+    "hands": 16.4737,
+    "at": -0.05,
+    "dur": 0.01,
+    "until": 0.3
+   },
+   {
+    "type": "clock",
+    "x": 880,
+    "y": 240,
+    "r": 140,
+    "ghost": [
+     7.1231,
+     16.4737
+    ],
+    "hands": 16.5303,
+    "days": [
+     {
+      "date": "8 Dec",
+      "rise": 7.1231,
+      "set": 16.4737
+     },
+     {
+      "date": "9 Dec",
+      "rise": 7.1375,
+      "set": 16.4743
+     },
+     {
+      "date": "10 Dec",
+      "rise": 7.1516,
+      "set": 16.4755
+     },
+     {
+      "date": "11 Dec",
+      "rise": 7.1652,
+      "set": 16.4774
+     },
+     {
+      "date": "12 Dec",
+      "rise": 7.1785,
+      "set": 16.4799
+     },
+     {
+      "date": "13 Dec",
+      "rise": 7.1912,
+      "set": 16.483
+     },
+     {
+      "date": "14 Dec",
+      "rise": 7.2036,
+      "set": 16.4868
+     },
+     {
+      "date": "15 Dec",
+      "rise": 7.2154,
+      "set": 16.4912
+     },
+     {
+      "date": "16 Dec",
+      "rise": 7.2268,
+      "set": 16.4962
+     },
+     {
+      "date": "17 Dec",
+      "rise": 7.2376,
+      "set": 16.5018
+     },
+     {
+      "date": "18 Dec",
+      "rise": 7.248,
+      "set": 16.508
+     },
+     {
+      "date": "19 Dec",
+      "rise": 7.2578,
+      "set": 16.5149
+     },
+     {
+      "date": "20 Dec",
+      "rise": 7.2671,
+      "set": 16.5223
+     },
+     {
+      "date": "21 Dec",
+      "rise": 7.2759,
+      "set": 16.5303
+     }
+    ],
+    "show_date": false,
+    "at": 0.3,
+    "dur": 1.6,
+    "until": 5.5
+   },
+   {
+    "type": "text",
+    "text": "LATER sunset...",
+    "x": 540,
+    "y": 480,
+    "size": 84,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 7,
+    "at": 2.66,
+    "dur": 0.35,
+    "until": 5.75,
+    "fade_out": 0.3
+   },
+   {
+    "type": "text",
+    "text": "SHORTER day?",
+    "x": 540,
+    "y": 575,
+    "size": 84,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 7,
+    "at": 4.48,
+    "dur": 0.35,
+    "until": 5.75,
+    "fade_out": 0.3
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1080,
+      0
+     ],
+     [
+      1080,
+      1920
+     ],
+     [
+      0,
+      1920
+     ]
+    ],
+    "fill": "#0B1426",
+    "fill_opacity": 0.55,
+    "at": 5.5,
+    "dur": 0.8
+   },
+   {
+    "type": "clock",
+    "x": 880,
+    "y": 240,
+    "r": 140,
+    "rise": 7.2759,
+    "set": 16.5303,
+    "ghost": [
+     7.1231,
+     16.4737
+    ],
+    "at": 5.5,
+    "dur": 0.01,
+    "scale": {
+     "from": 1.0,
+     "to": 2.857142857142857,
+     "at": 5.5,
+     "dur": 1.2
+    },
+    "move": {
+     "to": [
+      540,
+      860
+     ],
+     "at": 5.5,
+     "dur": 1.2
+    }
+   }
+  ]
+ },
+ "p004": {
+  "elements": [
+   {
+    "type": "image",
+    "path": "episodes/ep09-the-shortest-day-isn-t-the-earliest-sunset-vertica/work/assets/g_b_dec21_1628.jpg",
+    "fit": "cover",
+    "at": -0.05,
+    "dur": 0.01,
+    "credit": "Image: NASA",
+    "credit_pos": "tr"
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1080,
+      0
+     ],
+     [
+      1080,
+      1920
+     ],
+     [
+      0,
+      1920
+     ]
+    ],
+    "fill": "#0B1426",
+    "fill_opacity": 0.55,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "clock",
+    "x": 540,
+    "y": 860,
+    "r": 400,
+    "noon": true,
+    "noon_label": "Sun highest",
+    "noon_size": 44,
+    "rise": 7.0119,
+    "set": 16.4876,
+    "date": "1 Dec",
+    "at": -0.05,
+    "dur": 0.01,
+    "until": 2.3
+   },
+   {
+    "type": "clock",
+    "x": 540,
+    "y": 860,
+    "r": 400,
+    "noon": true,
+    "noon_label": "Sun highest",
+    "noon_size": 44,
+    "ghost": [
+     7.0119,
+     16.4876
+    ],
+    "days": [
+     {
+      "date": "1 Dec",
+      "rise": 7.0119,
+      "set": 16.4876
+     },
+     {
+      "date": "2 Dec",
+      "rise": 7.0287,
+      "set": 16.4837
+     },
+     {
+      "date": "3 Dec",
+      "rise": 7.0453,
+      "set": 16.4805
+     },
+     {
+      "date": "4 Dec",
+      "rise": 7.0615,
+      "set": 16.4778
+     },
+     {
+      "date": "5 Dec",
+      "rise": 7.0774,
+      "set": 16.4758
+     },
+     {
+      "date": "6 Dec",
+      "rise": 7.093,
+      "set": 16.4745
+     },
+     {
+      "date": "7 Dec",
+      "rise": 7.1082,
+      "set": 16.4738
+     },
+     {
+      "date": "8 Dec",
+      "rise": 7.1231,
+      "set": 16.4737
+     },
+     {
+      "date": "9 Dec",
+      "rise": 7.1375,
+      "set": 16.4743
+     },
+     {
+      "date": "10 Dec",
+      "rise": 7.1516,
+      "set": 16.4755
+     },
+     {
+      "date": "11 Dec",
+      "rise": 7.1652,
+      "set": 16.4774
+     },
+     {
+      "date": "12 Dec",
+      "rise": 7.1785,
+      "set": 16.4799
+     },
+     {
+      "date": "13 Dec",
+      "rise": 7.1912,
+      "set": 16.483
+     },
+     {
+      "date": "14 Dec",
+      "rise": 7.2036,
+      "set": 16.4868
+     },
+     {
+      "date": "15 Dec",
+      "rise": 7.2154,
+      "set": 16.4912
+     },
+     {
+      "date": "16 Dec",
+      "rise": 7.2268,
+      "set": 16.4962
+     },
+     {
+      "date": "17 Dec",
+      "rise": 7.2376,
+      "set": 16.5018
+     },
+     {
+      "date": "18 Dec",
+      "rise": 7.248,
+      "set": 16.508
+     },
+     {
+      "date": "19 Dec",
+      "rise": 7.2578,
+      "set": 16.5149
+     },
+     {
+      "date": "20 Dec",
+      "rise": 7.2671,
+      "set": 16.5223
+     },
+     {
+      "date": "21 Dec",
+      "rise": 7.2759,
+      "set": 16.5303
+     }
+    ],
+    "at": 2.3,
+    "dur": 2.6
+   },
+   {
+    "type": "text",
+    "text": "Daylight =\nthe orange bar",
+    "x": 540,
+    "y": 220,
+    "size": 80,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 0.2,
+    "dur": 0.35,
+    "until": 2.9,
+    "fade_out": 0.25
+   },
+   {
+    "type": "text",
+    "text": "shrinks +\nslides later",
+    "x": 540,
+    "y": 220,
+    "size": 88,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 7,
+    "at": 2.98,
+    "dur": 0.35
+   }
+  ]
+ },
+ "p005": {
+  "elements": [
+   {
+    "type": "image",
+    "path": "episodes/ep09-the-shortest-day-isn-t-the-earliest-sunset-vertica/work/assets/g_b_dec21_1628.jpg",
+    "fit": "cover",
+    "at": -0.05,
+    "dur": 0.01,
+    "credit": "Image: NASA",
+    "credit_pos": "tr"
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1080,
+      0
+     ],
+     [
+      1080,
+      1920
+     ],
+     [
+      0,
+      1920
+     ]
+    ],
+    "fill": "#0B1426",
+    "fill_opacity": 0.55,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "clock",
+    "x": 540,
+    "y": 860,
+    "r": 400,
+    "noon": true,
+    "noon_label": "Sun highest",
+    "noon_size": 44,
+    "rise": 7.2759,
+    "set": 16.5303,
+    "date": "21 Dec",
+    "ghost": [
+     7.0119,
+     16.4876
+    ],
+    "at": -0.05,
+    "dur": 0.01,
+    "until": 1.1
+   },
+   {
+    "type": "clock",
+    "x": 540,
+    "y": 860,
+    "r": 400,
+    "noon": true,
+    "noon_label": "Sun highest",
+    "noon_size": 44,
+    "ghost": [
+     7.0119,
+     16.4876
+    ],
+    "days": [
+     {
+      "date": "21 Dec",
+      "rise": 7.2759,
+      "set": 16.5303
+     },
+     {
+      "date": "22 Dec",
+      "rise": 7.2841,
+      "set": 16.5389
+     },
+     {
+      "date": "23 Dec",
+      "rise": 7.2918,
+      "set": 16.5481
+     },
+     {
+      "date": "24 Dec",
+      "rise": 7.2988,
+      "set": 16.5578
+     },
+     {
+      "date": "25 Dec",
+      "rise": 7.3053,
+      "set": 16.568
+     },
+     {
+      "date": "26 Dec",
+      "rise": 7.3112,
+      "set": 16.5788
+     },
+     {
+      "date": "27 Dec",
+      "rise": 7.3165,
+      "set": 16.5901
+     },
+     {
+      "date": "28 Dec",
+      "rise": 7.3212,
+      "set": 16.602
+     },
+     {
+      "date": "29 Dec",
+      "rise": 7.3253,
+      "set": 16.6143
+     },
+     {
+      "date": "30 Dec",
+      "rise": 7.3288,
+      "set": 16.6271
+     },
+     {
+      "date": "31 Dec",
+      "rise": 7.3317,
+      "set": 16.6404
+     },
+     {
+      "date": "1 Jan",
+      "rise": 7.334,
+      "set": 16.6541
+     },
+     {
+      "date": "2 Jan",
+      "rise": 7.3356,
+      "set": 16.6683
+     },
+     {
+      "date": "3 Jan",
+      "rise": 7.3366,
+      "set": 16.6829
+     },
+     {
+      "date": "4 Jan",
+      "rise": 7.3369,
+      "set": 16.6979
+     }
+    ],
+    "at": 1.1,
+    "dur": 1.8,
+    "until": 3.15
+   },
+   {
+    "type": "text",
+    "text": "THE TWIST:",
+    "x": 540,
+    "y": 200,
+    "size": 84,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 7,
+    "at": -0.05,
+    "dur": 0.01,
+    "until": 3.15
+   },
+   {
+    "type": "text",
+    "text": "darker mornings",
+    "x": 540,
+    "y": 300,
+    "size": 84,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 7,
+    "at": 1.18,
+    "dur": 0.35,
+    "until": 3.15
+   },
+   {
+    "type": "image",
+    "path": "episodes/ep09-the-shortest-day-isn-t-the-earliest-sunset-vertica/work/assets/g_b_jan4_0720.jpg",
+    "fit": "cover",
+    "at": 3.1,
+    "dur": 0.3,
+    "credit": "Image: NASA",
+    "credit_pos": "tr"
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      30,
+      945
+     ],
+     [
+      360,
+      945
+     ],
+     [
+      360,
+      1385
+     ],
+     [
+      30,
+      1385
+     ]
+    ],
+    "fill": "#C8775A",
+    "color": "ink",
+    "width": 6,
+    "at": 3.1,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      5,
+      945
+     ],
+     [
+      195,
+      825
+     ],
+     [
+      385,
+      945
+     ]
+    ],
+    "fill": "#7B3F2B",
+    "color": "ink",
+    "width": 6,
+    "at": 3.1,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      50,
+      1005
+     ],
+     [
+      100,
+      1005
+     ]
+    ],
+    "color": "#9E5440",
+    "width": 6,
+    "at": 3.1,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      130,
+      1005
+     ],
+     [
+      180,
+      1005
+     ]
+    ],
+    "color": "#9E5440",
+    "width": 6,
+    "at": 3.1,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      210,
+      1005
+     ],
+     [
+      260,
+      1005
+     ]
+    ],
+    "color": "#9E5440",
+    "width": 6,
+    "at": 3.1,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      290,
+      1005
+     ],
+     [
+      340,
+      1005
+     ]
+    ],
+    "color": "#9E5440",
+    "width": 6,
+    "at": 3.1,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      115,
+      1055
+     ],
+     [
+      285,
+      1055
+     ],
+     [
+      285,
+      1385
+     ],
+     [
+      115,
+      1385
+     ]
+    ],
+    "fill": "#FBE3A0",
+    "color": "ink",
+    "width": 6,
+    "at": 3.1,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      115,
+      1055
+     ],
+     [
+      60,
+      1080
+     ],
+     [
+      60,
+      1370
+     ],
+     [
+      115,
+      1385
+     ]
+    ],
+    "fill": "#2E86DE",
+    "color": "ink",
+    "width": 6,
+    "at": 3.1,
+    "dur": 0.01
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      10,
+      1385
+     ],
+     [
+      420,
+      1385
+     ]
+    ],
+    "color": "ink",
+    "width": 8,
+    "at": 3.1,
+    "dur": 0.01
+   },
+   {
+    "type": "cartoon_person",
+    "x": 215,
+    "y": 1385,
+    "h": 420,
+    "at": 3.1,
+    "dur": 0.01,
+    "shirt": "#2E86DE",
+    "pants": "#3D405B",
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "pose": "walk",
+    "mood": "cold",
+    "until": 5.2,
+    "move": {
+     "to": [
+      560,
+      1385
+     ],
+     "at": 3.2,
+     "dur": 2.0,
+     "ease": "linear"
+    }
+   },
+   {
+    "type": "cartoon_person",
+    "x": 560,
+    "y": 1385,
+    "h": 420,
+    "at": 5.2,
+    "dur": 0.01,
+    "shirt": "#2E86DE",
+    "pants": "#3D405B",
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "mood": "cold",
+    "shiver": true
+   },
+   {
+    "type": "pin",
+    "x": 201,
+    "y": 980,
+    "size": 96,
+    "color": "#FFFFFF",
+    "label_size": 56,
+    "at": 3.5,
+    "dur": 0.5,
+    "icon": "clock",
+    "hands": 7.3369,
+    "label": "7:20 am"
+   },
+   {
+    "type": "text",
+    "text": "NYC LATEST SUNRISE:\n~4 Jan",
+    "x": 540,
+    "y": 300,
+    "size": 80,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 3.3,
+    "dur": 0.35
+   },
+   {
+    "type": "pin",
+    "x": 830,
+    "y": 844,
+    "size": 70,
+    "color": "#FFFFFF",
+    "label_size": 38,
+    "at": 4.74,
+    "dur": 0.5,
+    "icon": "clock",
+    "hands": 8.1,
+    "label": "London latest sunrise:\n8:06 am, 30 Dec",
+    "label_pos": "below"
+   }
+  ]
+ },
+ "p006": {
+  "elements": [
+   {
+    "type": "image",
+    "path": "episodes/ep09-the-shortest-day-isn-t-the-earliest-sunset-vertica/work/assets/g_a_dec8_1628.jpg",
+    "fit": "cover",
+    "at": -0.05,
+    "dur": 0.01,
+    "credit": "Image: NASA",
+    "credit_pos": "tr"
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1080,
+      0
+     ],
+     [
+      1080,
+      1920
+     ],
+     [
+      0,
+      1920
+     ]
+    ],
+    "fill": "#0B1426",
+    "fill_opacity": 0.5,
+    "at": -0.05,
+    "dur": 0.01
+   },
+   {
+    "type": "text",
+    "text": "Shortest day ≠\nearliest sunset",
+    "x": 540,
+    "y": 215,
+    "size": 84,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 7,
+    "at": -0.05,
+    "dur": 0.3
+   },
+   {
+    "type": "clock",
+    "x": 540,
+    "y": 640,
+    "r": 220,
+    "ghost": [
+     7.1231,
+     16.4737
+    ],
+    "rise": 7.1231,
+    "set": 16.4737,
+    "at": 0.2,
+    "dur": 0.45,
+    "until": 2.54
+   },
+   {
+    "type": "clock",
+    "x": 540,
+    "y": 640,
+    "r": 220,
+    "ghost": [
+     7.1231,
+     16.4737
+    ],
+    "days": [
+     {
+      "date": "8 Dec",
+      "rise": 7.1231,
+      "set": 16.4737
+     },
+     {
+      "date": "9 Dec",
+      "rise": 7.1375,
+      "set": 16.4743
+     },
+     {
+      "date": "10 Dec",
+      "rise": 7.1516,
+      "set": 16.4755
+     },
+     {
+      "date": "11 Dec",
+      "rise": 7.1652,
+      "set": 16.4774
+     },
+     {
+      "date": "12 Dec",
+      "rise": 7.1785,
+      "set": 16.4799
+     },
+     {
+      "date": "13 Dec",
+      "rise": 7.1912,
+      "set": 16.483
+     },
+     {
+      "date": "14 Dec",
+      "rise": 7.2036,
+      "set": 16.4868
+     },
+     {
+      "date": "15 Dec",
+      "rise": 7.2154,
+      "set": 16.4912
+     },
+     {
+      "date": "16 Dec",
+      "rise": 7.2268,
+      "set": 16.4962
+     },
+     {
+      "date": "17 Dec",
+      "rise": 7.2376,
+      "set": 16.5018
+     },
+     {
+      "date": "18 Dec",
+      "rise": 7.248,
+      "set": 16.508
+     },
+     {
+      "date": "19 Dec",
+      "rise": 7.2578,
+      "set": 16.5149
+     },
+     {
+      "date": "20 Dec",
+      "rise": 7.2671,
+      "set": 16.5223
+     },
+     {
+      "date": "21 Dec",
+      "rise": 7.2759,
+      "set": 16.5303
+     },
+     {
+      "date": "22 Dec",
+      "rise": 7.2841,
+      "set": 16.5389
+     },
+     {
+      "date": "23 Dec",
+      "rise": 7.2918,
+      "set": 16.5481
+     },
+     {
+      "date": "24 Dec",
+      "rise": 7.2988,
+      "set": 16.5578
+     },
+     {
+      "date": "25 Dec",
+      "rise": 7.3053,
+      "set": 16.568
+     },
+     {
+      "date": "26 Dec",
+      "rise": 7.3112,
+      "set": 16.5788
+     },
+     {
+      "date": "27 Dec",
+      "rise": 7.3165,
+      "set": 16.5901
+     },
+     {
+      "date": "28 Dec",
+      "rise": 7.3212,
+      "set": 16.602
+     },
+     {
+      "date": "29 Dec",
+      "rise": 7.3253,
+      "set": 16.6143
+     },
+     {
+      "date": "30 Dec",
+      "rise": 7.3288,
+      "set": 16.6271
+     },
+     {
+      "date": "31 Dec",
+      "rise": 7.3317,
+      "set": 16.6404
+     },
+     {
+      "date": "1 Jan",
+      "rise": 7.334,
+      "set": 16.6541
+     },
+     {
+      "date": "2 Jan",
+      "rise": 7.3356,
+      "set": 16.6683
+     },
+     {
+      "date": "3 Jan",
+      "rise": 7.3366,
+      "set": 16.6829
+     },
+     {
+      "date": "4 Jan",
+      "rise": 7.3369,
+      "set": 16.6979
+     }
+    ],
+    "at": 2.54,
+    "dur": 1.8
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      90,
+      1106
+     ],
+     [
+      990,
+      1106
+     ]
+    ],
+    "color": "#FFFFFF",
+    "width": 7,
+    "dash": [
+     28,
+     20
+    ],
+    "march": 40,
+    "at": 0.1,
+    "dur": 0.8
+   },
+   {
+    "type": "pin",
+    "x": 540,
+    "y": 1140,
+    "size": 84,
+    "color": "#FFFFFF",
+    "label_size": 44,
+    "at": 0.2,
+    "dur": 0.5,
+    "icon": "calendar",
+    "label": "21 Dec\nshortest day",
+    "label_pos": "below"
+   },
+   {
+    "type": "pin",
+    "x": 200,
+    "y": 1140,
+    "size": 84,
+    "color": "#FFFFFF",
+    "label_size": 44,
+    "at": 1.18,
+    "dur": 0.5,
+    "icon": "calendar",
+    "label": "8 Dec\nearliest sunset",
+    "label_pos": "below"
+   },
+   {
+    "type": "pin",
+    "x": 880,
+    "y": 1140,
+    "size": 84,
+    "color": "#FFFFFF",
+    "label_size": 44,
+    "at": 2.0,
+    "dur": 0.5,
+    "icon": "calendar",
+    "label": "~4 Jan\nlatest sunrise",
+    "label_pos": "below"
+   },
+   {
+    "type": "text",
+    "text": "Daylight shrinks +",
+    "x": 438,
+    "y": 1345,
+    "size": 64,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 2.54,
+    "dur": 0.35
+   },
+   {
+    "type": "text",
+    "text": "slides",
+    "x": 833,
+    "y": 1345,
+    "size": 64,
+    "color": "accent",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 6,
+    "at": 3.6,
+    "dur": 0.3,
+    "allow_overlap": true
+   }
+  ]
+ },
+ "p007": {
+  "elements": [
+   {
+    "type": "image",
+    "path": "episodes/ep09-the-shortest-day-isn-t-the-earliest-sunset-vertica/work/assets/g_a_dec8_1628.jpg",
+    "fit": "cover",
+    "tint": {
+     "color": "#0B1426",
+     "amount": 0.45
+    },
+    "kenburns": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "dur": 6
+    },
+    "credit": "Image: NASA",
+    "at": -0.05,
+    "dur": 0.01,
+    "credit_pos": "tr"
+   },
+   {
+    "type": "cartoon_person",
+    "x": 540,
+    "y": 1385,
+    "h": 330,
+    "at": -0.05,
+    "dur": 0.3,
+    "shirt": "#2E86DE",
+    "pants": "#3D405B",
+    "hat": "beanie",
+    "hat_color": "#C0392B",
+    "scarf": "#E74C3C",
+    "pose": "wave",
+    "mood": "happy"
+   },
+   {
+    "type": "button",
+    "x": 540,
+    "y": 520,
+    "w": 640,
+    "h": 140,
+    "text": "LIKE",
+    "icon": "like",
+    "size": 64,
+    "at": 1.1,
+    "dur": 0.45
+   },
+   {
+    "type": "button",
+    "x": 540,
+    "y": 720,
+    "w": 640,
+    "h": 140,
+    "text": "COMMENT",
+    "icon": "comment",
+    "size": 64,
+    "at": 1.7,
+    "dur": 0.45
+   },
+   {
+    "type": "button",
+    "x": 540,
+    "y": 920,
+    "w": 640,
+    "h": 140,
+    "text": "SUBSCRIBE",
+    "fill": "accent",
+    "text_color": "#FFFFFF",
+    "size": 64,
+    "at": 2.32,
+    "dur": 0.45,
+    "press_at": 2.98
+   },
+   {
+    "type": "icon",
+    "kind": "bell",
+    "x": 950,
+    "y": 920,
+    "size": 110,
+    "ring": true,
+    "at": 2.98,
+    "dur": 0.3
+   }
+  ]
+ }
+}

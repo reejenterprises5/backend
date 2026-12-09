@@ -63,3 +63,19 @@ Drawings added for Ep 8 (made with our own renderer, no outside source; `channel
 `tree.png` (leafy round evergreen, `tree` type with `crown: "round"`), `tree-fir.png` (fir, `tree` type default),
 `thermometer-post.png` (weather-station thermometer on a post, `thermometer` type with `post`),
 `car-frosty.png` (red car with frost ferns on the glass, `car` + `frost` types).
+
+## Added for Episode 9 (2026-12-09, visual-artist)
+Flat (equirectangular, 2:1) world maps - used to render our own orthographic globes with a REAL day/night line
+(`episodes/ep09-*/globe.py`: `render_globe(day, night, out, utc_time, lat0, lon0, cx, cy, R)`; NOAA sun formulas).
+Licence: both pages showed Commons LicenseShortName "Public domain" in the API extmetadata on 2026-12-09 (NASA works,
+PD-USGov-NASA). Credit "Image: NASA".
+
+| File | Size | Title / source page | Author | Licence | Notes |
+|---|---|---|---|---|---|
+| `nasa_blue_marble_world_day.jpg` | 1920x960 | "Whole world - land and oceans 12000" (Blue Marble, cloud-free) https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg | NASA/Goddard Space Flight Center | Public domain (API LicenseShortName, 2026-12-09) | Standard 1920 px thumb https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Whole_world_-_land_and_oceans_12000.jpg/1920px-Whole_world_-_land_and_oceans_12000.jpg (the 3840 px thumb and the 24000 px original kept returning 429 for ~15 min; 1920 worked on the 4th try). A sharper 3840 px version would help close-up globes - retry later |
+| `nasa_black_marble_world_night.jpg` | 3840x1920 | "The earth at night" (Black Marble 2012, Suomi NPP VIIRS) https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg | NASA Earth Observatory | Public domain (API LicenseShortName, 2026-12-09) | Standard 3840 px thumb https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/The_earth_at_night.jpg/3840px-The_earth_at_night.jpg. City lights on the night side of the rendered globes |
+
+Drawings added for Ep 9 (own renderer, no outside source; `channel/library/drawings/`, transparent PNG):
+`office-door.png` (office front with open lit door), `home-door.png` (brick house front, blue door),
+`sunset-window.png` (window with sunset sky + skyline), `daylight-clock.png` (the `clock` type: orange daylight bar,
+dashed ghost of the earlier bar, small sun = Sun's highest point). Scene template: `scene-templates/daylight-clock.json`.

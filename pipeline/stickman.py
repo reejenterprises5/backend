@@ -1017,6 +1017,14 @@ def draw_cartoon_person(cv: Canvas, el: dict, p: float, t: float):
                    (tip[0] - nx * bw * 0.8 + ux * bd, tip[1] - ny * bw * 0.8 + uy * bd),
                    (tip[0] + nx * bw * 0.8 + ux * bd, tip[1] + ny * bw * 0.8 + uy * bd)],
               ccol(el.get("hold_color"), "#F4D03F"), "ink", ow)
+    if el.get("hold") == "bag":  # (Ep 9) briefcase hanging from one hand (hold_hand left/right, hold_color)
+        bx, by = hands[0 if el.get("hold_hand", "left") == "left" else 1]
+        bw, bh = h * 0.2, h * 0.14
+        top = by + h * 0.035
+        cv.line([(bx - bw * 0.2, top + 2), (bx - bw * 0.2, by - h * 0.01), (bx + bw * 0.2, by - h * 0.01),
+                 (bx + bw * 0.2, top + 2)], "ink", max(2, ow * 1.2))
+        _rrect(cv, (bx - bw / 2, top, bx + bw / 2, top + bh), h * 0.02, ccol(el.get("hold_color"), "#8D5524"), "ink", ow)
+        cv.line([(bx - bw / 2 + ow, top + bh * 0.38), (bx + bw / 2 - ow, top + bh * 0.38)], "ink", max(1.5, ow * 0.7))
     for hx, hy in hands:
         _oval(cv, hx, hy, h * 0.042, h * 0.042, skin, "ink", ow)
     # head
@@ -1142,6 +1150,21 @@ def draw_pin(cv: Canvas, el: dict, p: float, t: float):
         _oval(cv, x, cy + r * 0.36, r * 0.24, r * 0.24, "#E53935", "ink", max(2, s * 0.04))
         cv.d.rectangle([cv.s(x - tw * 0.22), cv.s(cy - r * 0.2), cv.s(x + tw * 0.22), cv.s(cy + r * 0.3)],
                        fill=color("#E53935"))
+    elif el.get("icon") == "clock":  # (Ep 9) tiny clock face in the pin head; `hands` = time in hours (16.47)
+        lw = max(2, s * 0.045)
+        _oval(cv, x, cy, r * 0.62, r * 0.62, "#FFFFFF", "ink", lw)
+        hrs = float(el.get("hands", 16.47))
+        for ang, ln in ((math.radians((hrs % 12) * 30), r * 0.34), (math.radians((hrs % 1) * 360), r * 0.5)):
+            cv.line([(x, cy), (x + ln * math.sin(ang), cy - ln * math.cos(ang))], "ink", lw)
+    elif el.get("icon") == "calendar":  # (Ep 9) tiny calendar page (red top strip, two rings)
+        lw = max(2, s * 0.045)
+        _rrect(cv, (x - r * 0.56, cy - r * 0.5, x + r * 0.56, cy + r * 0.52), r * 0.12, "#FFFFFF", "ink", lw)
+        _rrect(cv, (x - r * 0.56, cy - r * 0.5, x + r * 0.56, cy - r * 0.16), r * 0.12, "#E53935", "ink", lw)
+        for dx in (-r * 0.26, r * 0.26):
+            cv.line([(x + dx, cy - r * 0.64), (x + dx, cy - r * 0.36)], "ink", lw * 1.3)
+        for i in range(3):
+            for j in range(2):
+                _oval(cv, x + (i - 1) * r * 0.3, cy + r * 0.0 + j * r * 0.27, r * 0.07, r * 0.07, "ink")
     else:
         _oval(cv, x, cy, r * 0.38, r * 0.38, "#FFFFFF")
     if el.get("label"):
@@ -1694,13 +1717,108 @@ def thermometer_bbox(el):
     x, y, h, w, post = thermo_geom(el)
     return x - w * 1.5, y - h - (w * 1.1 if post else 0), x + w * 1.5, y + max(post, w * 1.4)
 
+# ---------- (Ep 9) clock with the daylight bar: the orange arc from sunrise to sunset on a 12-hour dial
+def _clock_pt(x, y, rad, hrs):
+    a = math.radians((hrs % 12) * 30)
+    return x + rad * math.sin(a), y - rad * math.cos(a)
+
+
+def _clock_arc(x, y, r0, r1, h0, h1, n=None):
+    """Ring sector between radii r0 < r1 from clock time h0 clockwise to h1 (hours, 24 h ok)."""
+    span = (h1 - h0) % 12 or 12
+    n = n or max(8, int(span * 12))
+    outer = [_clock_pt(x, y, r1, h0 + span * i / n) for i in range(n + 1)]
+    inner = [_clock_pt(x, y, r0, h0 + span * i / n) for i in range(n, -1, -1)]
+    return outer + inner
+
+
+def clock_state(el, p):
+    """(rise, set, date label) now. `days` [{date, rise, set}, ...] sweeps through over `dur` (p); else rise/set/date."""
+    days = el.get("days")
+    if not days:
+        return el.get("rise"), el.get("set"), el.get("date")
+    if len(days) == 1:
+        d = days[0]
+        return d["rise"], d["set"], d.get("date")
+    f = ease_by(el.get("ease", "inout"), p) * (len(days) - 1)
+    i = min(int(f), len(days) - 2)
+    u = f - i
+    a, b = days[i], days[i + 1]
+    return (a["rise"] + (b["rise"] - a["rise"]) * u, a["set"] + (b["set"] - a["set"]) * u,
+            (a if u < 0.5 else b).get("date"))
+
+
+def draw_clock(cv: Canvas, el: dict, p: float, t: float):
+    """Round clock face (white, ink) with the orange daylight bar from `rise` to `set` (hours, e.g. 7.13 / 16.47).
+    x, y (centre), r (200), face (#FFFFFF), bar (accent), numerals (true: 12 3 6 9), hands (time in hours = hour +
+    minute hands), date (text in the face), ghost [rise, set] (dashed outline of an earlier bar), noon (true = small
+    sun on the middle of the bar: the Sun's highest point), noon_label (text that follows it outside the rim),
+    `days` [{date, rise, set}, ...] = the bar + date tick through the days over `dur` (no pop-in then; show_date false
+    hides the date), with `noon` + `ghost` a dashed tick marks where the Sun's highest point started,
+    scale (number or keyframes like rotate: grows/shrinks around x, y). Pops in otherwise."""
+    sweeping = len(el.get("days") or []) > 1
+    k = 1.0 if sweeping else pop_scale(p)
+    if k <= 0.01:
+        return
+    sc = el.get("_scale", el.get("scale", 1.0) if isinstance(el.get("scale", 1.0), (int, float)) else 1.0) * k
+    x, y, r = el["x"], el["y"], el.get("r", 200) * sc
+    lw = max(2.0, r * 0.035)
+    rise, sset, date = clock_state(el, p if sweeping else 1.0)
+    _oval(cv, x, y, r, r, el.get("face", "#FFFFFF"), "ink", lw)
+    r0, r1 = r * 0.66, r * 0.88
+    if rise is not None and sset is not None:
+        _poly(cv, _clock_arc(x, y, r0, r1, rise, sset), el.get("bar", "accent"), "ink", lw * 0.8)
+    if el.get("ghost"):
+        g0, g1 = el["ghost"]
+        pts = _clock_arc(x, y, r0, r1, g0, g1)
+        draw_dashed(cv, pts + [pts[0]], [r * 0.05, r * 0.035], el.get("ghost_color", "ink"), max(2.0, lw * 0.55))
+        if el.get("noon"):  # where the Sun's highest point was: dashed tick across the bar and past the rim
+            gm = (g0 + g1) / 2
+            draw_dashed(cv, [_clock_pt(x, y, r0 - r * 0.06, gm), _clock_pt(x, y, r * 1.06, gm)], [r * 0.04, r * 0.03],
+                        el.get("ghost_color", "ink"), max(2.0, lw * 0.6))
+    for i in range(12):  # hour ticks on the rim
+        big = i % 3 == 0
+        cv.line([_clock_pt(x, y, r * (0.9 if big else 0.93), i), _clock_pt(x, y, r * 0.98, i)], "ink",
+                lw * (0.9 if big else 0.6))
+    if el.get("numerals", True) and r >= 60:
+        for n in (12, 3, 6, 9):
+            nx, ny = _clock_pt(x, y, r * 0.5, n)
+            styled_text(cv, str(n), nx, ny, max(10, int(r * 0.2)), "ink", 1.0, "sans")
+    if el.get("noon") and rise is not None and sset is not None:
+        mid = (rise + sset) / 2
+        sx, sy = _clock_pt(x, y, (r0 + r1) / 2, mid)
+        cv.line([_clock_pt(x, y, r0 - r * 0.04, mid), _clock_pt(x, y, r1 + r * 0.04, mid)], "ink", lw * 0.8)
+        _oval(cv, sx, sy, r * 0.075, r * 0.075, "#FFC83D", "ink", lw * 0.6)
+        if el.get("noon_label"):
+            sz = el.get("noon_size", max(14, int(r * 0.11)))
+            lx, ly = _clock_pt(x, y, r * 1.0 + sz * 0.95, mid)
+            styled_text(cv, el["noon_label"], lx, ly, sz, "#FFFFFF", 1.0, "sans", "ink", max(2, round(sz * 0.12)))
+    if date and el.get("show_date", True):
+        styled_text(cv, date, x, y + r * 0.27, max(12, int(r * 0.17)), el.get("date_color", "ink"), 1.0, "sans")
+    if el.get("hands") is not None:
+        hrs = float(el["hands"])
+        cv.line([(x, y), _clock_pt(x, y, r * 0.42, hrs)], "ink", lw * 1.2)
+        cv.line([(x, y), _clock_pt(x, y, r * 0.62, (hrs % 1) * 12)], "ink", lw * 0.8)
+    _oval(cv, x, y, r * 0.045, r * 0.045, "ink")
+
+
+def clock_bbox(el):
+    sc = el.get("scale", 1.0)
+    if not isinstance(sc, (int, float)):  # keyframes: size where it starts (a clock that grows usually also moves)
+        sc = float((sc if isinstance(sc, list) else [sc])[0].get("from", 1.0))
+    r = el.get("r", 200) * sc
+    top = r * 1.0 + (el.get("noon_size", max(14, int(r * 0.11))) * 1.6 if el.get("noon_label") else 0)
+    return el["x"] - r, el["y"] - top, el["x"] + r, el["y"] + r
+
+
 DRAW = {"stickman": draw_stickman, "spark": draw_spark, "text": draw_text, "label": draw_text,
         "arrow": draw_arrow, "box": draw_box, "circle": draw_circle, "path": draw_path, "image": draw_image,
         "airfoil": draw_airfoil, "flow": draw_flow, "force_arrow": draw_force_arrow, "counter": draw_counter,
         "car": draw_car, "cartoon_person": draw_cartoon_person, "sun": draw_sun, "poly": draw_poly, "pin": draw_pin,
         "snow": draw_snow, "icon": draw_icon, "button": draw_button,
         "phone": draw_phone, "hand": draw_hand, "accel": draw_accel,
-        "heat": draw_heat, "frost": draw_frost, "tree": draw_tree, "thermometer": draw_thermometer}
+        "heat": draw_heat, "frost": draw_frost, "tree": draw_tree, "thermometer": draw_thermometer,
+        "clock": draw_clock}
 CONTINUOUS = {"spark", "flow", "snow"}  # always animating
 
 

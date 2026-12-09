@@ -1,0 +1,195 @@
+{
+ "daylight_clock": {
+  "_note": "(Ep 9) The daylight bar on a clock: orange arc from sunrise to sunset on a 12-hour dial; `days` sweeps it day by day over `dur` (date shown in the face), `ghost` = dashed outline of where it started, `noon` = small sun at the bar's middle (Sun's highest point) + `noon_label`. Data: New York, 1-21 Dec 2026 (episodes/ep09-*/globe.py rise_set). Vertical 1080x1920. Ep 9 used it over a dimmed globe (work/assets globe renders from globe.py + the two NASA world maps in channel/library/photos).",
+  "elements": [
+   {
+    "type": "image",
+    "path": "channel/library/photos/black_marble_americas_night.jpg",
+    "fit": "cover",
+    "tint": {
+     "color": "#2B4FB0",
+     "amount": 0.32
+    },
+    "credit": "Image: NASA",
+    "credit_pos": "tr",
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "poly",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1080,
+      0
+     ],
+     [
+      1080,
+      1920
+     ],
+     [
+      0,
+      1920
+     ]
+    ],
+    "fill": "#0B1426",
+    "fill_opacity": 0.45,
+    "at": 0,
+    "dur": 0.01
+   },
+   {
+    "type": "clock",
+    "x": 540,
+    "y": 860,
+    "r": 400,
+    "noon": true,
+    "noon_label": "Sun highest",
+    "noon_size": 44,
+    "rise": 7.0119,
+    "set": 16.4876,
+    "date": "1 Dec",
+    "at": 0,
+    "dur": 0.01,
+    "until": 1.0
+   },
+   {
+    "type": "clock",
+    "x": 540,
+    "y": 860,
+    "r": 400,
+    "noon": true,
+    "noon_label": "Sun highest",
+    "noon_size": 44,
+    "ghost": [
+     7.0119,
+     16.4876
+    ],
+    "days": [
+     {
+      "date": "1 Dec",
+      "rise": 7.0119,
+      "set": 16.4876
+     },
+     {
+      "date": "2 Dec",
+      "rise": 7.0287,
+      "set": 16.4837
+     },
+     {
+      "date": "3 Dec",
+      "rise": 7.0453,
+      "set": 16.4805
+     },
+     {
+      "date": "4 Dec",
+      "rise": 7.0615,
+      "set": 16.4778
+     },
+     {
+      "date": "5 Dec",
+      "rise": 7.0774,
+      "set": 16.4758
+     },
+     {
+      "date": "6 Dec",
+      "rise": 7.093,
+      "set": 16.4745
+     },
+     {
+      "date": "7 Dec",
+      "rise": 7.1082,
+      "set": 16.4738
+     },
+     {
+      "date": "8 Dec",
+      "rise": 7.1231,
+      "set": 16.4737
+     },
+     {
+      "date": "9 Dec",
+      "rise": 7.1375,
+      "set": 16.4743
+     },
+     {
+      "date": "10 Dec",
+      "rise": 7.1516,
+      "set": 16.4755
+     },
+     {
+      "date": "11 Dec",
+      "rise": 7.1652,
+      "set": 16.4774
+     },
+     {
+      "date": "12 Dec",
+      "rise": 7.1785,
+      "set": 16.4799
+     },
+     {
+      "date": "13 Dec",
+      "rise": 7.1912,
+      "set": 16.483
+     },
+     {
+      "date": "14 Dec",
+      "rise": 7.2036,
+      "set": 16.4868
+     },
+     {
+      "date": "15 Dec",
+      "rise": 7.2154,
+      "set": 16.4912
+     },
+     {
+      "date": "16 Dec",
+      "rise": 7.2268,
+      "set": 16.4962
+     },
+     {
+      "date": "17 Dec",
+      "rise": 7.2376,
+      "set": 16.5018
+     },
+     {
+      "date": "18 Dec",
+      "rise": 7.248,
+      "set": 16.508
+     },
+     {
+      "date": "19 Dec",
+      "rise": 7.2578,
+      "set": 16.5149
+     },
+     {
+      "date": "20 Dec",
+      "rise": 7.2671,
+      "set": 16.5223
+     },
+     {
+      "date": "21 Dec",
+      "rise": 7.2759,
+      "set": 16.5303
+     }
+    ],
+    "at": 1.0,
+    "dur": 3.0
+   },
+   {
+    "type": "text",
+    "text": "shrinks +\nslides later",
+    "x": 540,
+    "y": 220,
+    "size": 88,
+    "color": "#FFFFFF",
+    "font": "sans",
+    "stroke": "ink",
+    "stroke_width": 7,
+    "at": 1.5,
+    "dur": 0.35
+   }
+  ]
+ }
+}
