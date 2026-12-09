@@ -7,8 +7,8 @@ You've watched December sunsets your whole life, but have you ever wondered when
 Visual: Vertical 9:16. First frame at 0.0 s shows the topic: full-bleed NASA public-domain globe (free NASA Blue Marble centred on the Americas if found with a clear PD tag, credit "Image: NASA"; fallback channel/library/photos/earth_disc.png or blue_marble_apollo17.jpg) with a drawn day/night line crossing the US East Coast, the night half tinted navy and a soft orange sunset glow on the line. White map pin on New York with a clock pin "4:28 pm". The Ep 6 winter cartoon_person, red beanie and blue coat, stands at a window watching the sunset. Bold white centred caption "EARLIEST SUNSET?". On "Many people think": calendar pin "21 Dec" and caption "the shortest day?". On "completely different": a big white X stamps over it. Nothing important in the bottom 350 px.
 
 ## Earliest sunset
-Leaving work in New York, you see the earliest sunset on December eighth, at four twenty-eight.
-Visual: Vertical 9:16. The same cartoon person walks out of a simple flat office door (new drawing channel/library/drawings/office-door.png) with a bag; the sky darkens behind, NASA Black Marble night tint (channel/library/photos/black_marble_americas_night.jpg) creeping in. Pins "New York" with clock "4:28 pm" and calendar "8 Dec". London pin across the Atlantic on the globe, on screen only: "London: 3:51 pm, 12 Dec". First appearance of the orange daylight bar on a round clock face as a small inset top-right, its right edge at 4:28. Bold white caption "EARLIEST: 8 Dec", small white caption "dates vary by place". Nothing important in the bottom 350 px.
+Leaving work in New York, you see the earliest sunset around December eighth, at four twenty-eight.
+Visual: Vertical 9:16. The same cartoon person walks out of a simple flat office door (new drawing channel/library/drawings/office-door.png) with a bag; the sky darkens behind, NASA Black Marble night tint (channel/library/photos/black_marble_americas_night.jpg) creeping in. Pins "New York" with clock "4:28 pm" and calendar "~8 Dec". London pin across the Atlantic on the globe, on screen only: "London: 3:51 pm, 12 Dec". First appearance of the orange daylight bar on a round clock face as a small inset top-right, its right edge at 4:28. Bold white caption "EARLIEST: ~8 Dec", small white caption "dates vary by place". Nothing important in the bottom 350 px.
 
 ## The puzzle
 By the shortest day, sunset is already a few minutes later. So why is the day shorter?
@@ -20,7 +20,7 @@ Visual: Vertical 9:16. Signature frame: a big flat white clock face in black ink
 
 ## Twist
 Here's the twist: mornings keep getting darker. The latest sunrise is around New Year.
-Visual: Vertical 9:16. Same clock: the date ticker runs on from "21 Dec" to "4 Jan"; the right sunset edge creeps later, and the left sunrise edge keeps sliding later too. Cut to the cartoon person leaving home in the dark morning on the Black Marble night background, clock pin "7:20 am" and calendar pin "~4 Jan" on New York. London pin on screen only: "London latest sunrise: 8:06 am, 30 Dec". Bold white caption "LATEST SUNRISE: early Jan". Nothing important in the bottom 350 px.
+Visual: Vertical 9:16. Same clock: the date ticker runs on from "21 Dec" to "4 Jan"; the right sunset edge creeps later, and the left sunrise edge keeps sliding later too. Cut to the cartoon person leaving home in the dark morning on the Black Marble night background, clock pin "7:20 am" and calendar pin "~4 Jan" on New York. London pin on screen only: "London latest sunrise: 8:06 am, 30 Dec". Bold white caption "NYC LATEST SUNRISE: ~4 Jan". Nothing important in the bottom 350 px.
 
 ## Payoff
 The shortest day isn't the earliest sunset. Daylight shrinks and slides.

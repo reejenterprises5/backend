@@ -21,7 +21,10 @@
       "at": "2026-12-09T16:42:08+00:00",
       "note": "London"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-09T16:46:50+00:00",
+      "note": "Approve + both tweaks"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -53,8 +56,16 @@
     {
       "t": "2026-12-09T16:44:50+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-09T16:46:50+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-09T16:46:50+00:00",
+      "msg": "owner approved script: 'Approve + both tweaks'"
     }
   ],
-  "updated": "2026-12-09T16:44:50+00:00",
+  "updated": "2026-12-09T16:46:50+00:00",
   "vertical": true
 }
