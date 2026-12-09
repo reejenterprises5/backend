@@ -1,4 +1,4 @@
-# They Knew the Teton Dam Was Leaking. Then What?
+# The Teton Dam Leaked for Five Hours. The Cause Was Years Older.
 
 <!-- Fault Line EP01. Narration ~140 wpm. Facts: VERIFIED rows of 01-factcheck.md only; CONFLICT rows attributed. -->
 <!-- PANEL = Independent Panel report, Dec 1976. IRG77 = Interior Teton Dam Failure Review Group, Apr 1977. -->

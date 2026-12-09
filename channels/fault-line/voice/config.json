@@ -1,8 +1,8 @@
 {
   "engine": "kokoro",
-  "status": "candidates verified against installed Kokoro voices; samples in samples/ - owner picks by listening (Claude cannot hear audio)",
+  "status": "provisional: am_michael 0.85 chosen by manager (owner had not picked); owner confirms at voice_preview gate",
   "kokoro": {
-    "voice": null,
+    "voice": "am_michael",
     "candidates_to_test": [
       "am_michael",
       "bm_george",
@@ -20,6 +20,7 @@
       "am_adam": "en-us",
       "bm_george": "en-gb",
       "bm_lewis": "en-gb"
-    }
+    },
+    "speed": 0.85
   }
 }

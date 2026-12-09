@@ -4,11 +4,11 @@
   "topic": "Teton Dam failure (1976)",
   "target_minutes": 12.0,
   "created": "2026-12-08T04:20:09+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "pending",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -21,6 +21,10 @@
     "outline": {
       "at": "2026-12-08T04:20:09+00:00",
       "note": "Owner approved fact-checked outline with new twist (failure was built into design/geology; panel: similar failure would have occurred later) and death toll wording 'eleven to fourteen people, depending on the official report'."
+    },
+    "script": {
+      "at": "2026-12-09T17:16:35+00:00",
+      "note": "Owner: 'Go ahead' on fact-checked script with manager's recommendations: title -> 'The Teton Dam Leaked for Five Hours. The Cause Was Years Older.'; death toll keeps both sources (eleven to fourteen). Also yes to darker Fault Line subtitle style (opt-in, stickman unchanged)."
     }
   },
   "log": [
@@ -39,7 +43,15 @@
     {
       "t": "2026-12-08T04:31:34+00:00",
       "msg": "prep_script: 40 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-09T17:16:35+00:00",
+      "msg": "script approved; voice provisionally am_michael 0.85 (owner did not pick; confirm at voice_preview)"
+    },
+    {
+      "t": "2026-12-09T17:16:35+00:00",
+      "msg": "prep_script: 40 paragraphs, 0 warnings"
     }
   ],
-  "updated": "2026-12-08T04:31:34+00:00"
+  "updated": "2026-12-09T17:16:35+00:00"
 }
