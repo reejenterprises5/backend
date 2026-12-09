@@ -57,9 +57,25 @@
     {
       "t": "2026-12-09T10:18:25+00:00",
       "msg": "step script -> running"
+    },
+    {
+      "t": "2026-12-09T10:19:45+00:00",
+      "msg": "prep_script: 34 paragraphs, 1 warnings"
+    },
+    {
+      "t": "2026-12-09T10:20:01+00:00",
+      "msg": "prep_script: 41 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-09T10:20:05+00:00",
+      "msg": "prep_script: 41 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-09T10:20:19+00:00",
+      "msg": "prep_script: 41 paragraphs, 0 warnings"
     }
   ],
-  "updated": "2026-12-09T10:18:25+00:00",
+  "updated": "2026-12-09T10:20:19+00:00",
   "attempts": {
     "idea": 2,
     "script": 1
