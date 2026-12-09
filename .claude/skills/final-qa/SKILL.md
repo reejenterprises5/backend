@@ -16,7 +16,9 @@ start at 0:00 and there are >= 3; loudness -14 LUFS (+-2).
 ## Visual check (you do this)
 Read `EP/work/frames/final-check/final-contact-sheet.png`. Vertical Shorts (state.json
 `vertical`, or a 9:16 video) get a portrait sheet of full uncropped frames; full-size
-PNGs of each sample are next to it. For each tile:
+PNGs of each sample are next to it. Shorts also get the automatic check "vertical: subtitles
+clear of the bottom 350 px" (episode.mp4 minus episode-no-subs.mp4 at every cue; it prints the
+text rows). For each tile:
 - picture matches the VISUAL note and the SAYS line (right scene at the right words)
 - subtitles readable, not covering important drawing
 - no glitches (black frames, cut-off text, frozen frame)

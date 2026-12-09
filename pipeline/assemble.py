@@ -268,9 +268,11 @@ def main():
 
     # 5. burned-in subtitles
     if not a.skip_burn:
-        # MarginV is in libass PlayResY=288 units (x6.67 on a 1920-high frame). Vertical: 27 -> text
-        # bottom ~180 px above the frame bottom, clear of the Shorts UI (bottom 140 px). 16:9 unchanged.
-        fsize, mv = (6, 27) if vertical else (13, 22)
+        # MarginV is in libass PlayResY=288 units (x6.67 on a 1920-high frame). Vertical: 60 -> text bottom
+        # ~400 px above the frame bottom, clear of the Shorts title/channel/description overlay (Ep 8: MarginV 27
+        # put the text 170-265 px up, under that overlay on phones). final_check fails subs in the bottom 350 px.
+        # 16:9 unchanged.
+        fsize, mv = (6, 60) if vertical else (13, 22)
         style = (f"FontName=Inter,FontSize={fsize},Bold=1,PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7,"
                  f"BorderStyle=1,Outline=2,Shadow=0,MarginV={mv},Alignment=2")
         srt_esc = str(srt).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")

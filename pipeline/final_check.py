@@ -13,10 +13,12 @@ import subprocess
 import sys
 import textwrap
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from common import episode_dir, is_vertical, load_json, load_script, now, run, save_json, stream_duration, video_size
 from stickman import font
+
+SUB_CLEAR_PX = 350  # Shorts UI (title, channel, description) covers about the bottom 350 px on phones
 
 
 def loudness(path):
@@ -61,6 +63,20 @@ def portrait_sheet(ep, final, segs, picks, by_id, out):
     print("sample frames (portrait):", out / "final-contact-sheet.png")
 
 
+def sub_rows(ep_mp4, clean_mp4, t, out):
+    """Rows (top, bottom) of burned-subtitle pixels at time t: episode.mp4 minus episode-no-subs.mp4,
+    thresholded and eroded so encoder noise drops out. None if no subtitle is visible."""
+    ims = []
+    for src, tag in ((ep_mp4, "subs"), (clean_mp4, "clean")):
+        png = out / f"subpos-{tag}.png"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", str(src), "-frames:v", "1", str(png)],
+                       check=True)
+        ims.append(Image.open(png).convert("RGB"))
+    diff = ImageChops.difference(*ims).convert("L").point(lambda v: 255 if v > 60 else 0).filter(ImageFilter.MinFilter(3))
+    box = diff.getbbox()
+    return (box[1], box[3]) if box else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
@@ -101,6 +117,30 @@ def main():
         lufs = loudness(final / "episode.mp4")
         check("loudness about -14 LUFS", lufs is not None and -16.5 <= lufs <= -12.5, f"{lufs} LUFS")
 
+    # vertical Shorts: burned subtitles must stay out of the bottom 350 px (Shorts title/channel overlay; Ep 8)
+    size = video_size(final / "episode.mp4") if (final / "episode.mp4").exists() else None
+    if size and size[1] > size[0] and (final / "episode-no-subs.mp4").exists() and srt:
+        tmp = ep / "work" / "frames" / "final-check"
+        tmp.mkdir(parents=True, exist_ok=True)
+        cues = re.findall(r"(\d+):(\d+):(\d+),(\d+) --> (\d+):(\d+):(\d+),(\d+)", srt)
+        tops, bottoms = [], []
+        for c in cues:
+            n = list(map(int, c))
+            t0 = n[0] * 3600 + n[1] * 60 + n[2] + n[3] / 1000
+            t1 = n[4] * 3600 + n[5] * 60 + n[6] + n[7] / 1000
+            r = sub_rows(final / "episode.mp4", final / "episode-no-subs.mp4", (t0 + t1) / 2, tmp)
+            if r:
+                tops.append(r[0]); bottoms.append(r[1])
+        for f in tmp.glob("subpos-*.png"):
+            f.unlink()
+        if bottoms:
+            gap = size[1] - max(bottoms)
+            check("vertical: subtitles clear of the bottom 350 px", gap >= SUB_CLEAR_PX,
+                  f"{len(bottoms)}/{len(cues)} cues measured; text y {min(tops)}-{max(bottoms)}, lowest pixel {gap} px "
+                  f"above the bottom edge (need >= {SUB_CLEAR_PX})")
+        else:
+            check("vertical: subtitles clear of the bottom 350 px", False, f"no burned subtitles found in {len(cues)} cues")
+
     # sample frames for Claude to look at: does the picture match the words?
     by_id = {p["id"]: p for p in script["paragraphs"]}
     segs = timing["segments"]
@@ -109,7 +149,6 @@ def main():
     out = ep / "work" / "frames" / "final-check"
     out.mkdir(parents=True, exist_ok=True)
     # vertical Shorts get a portrait sheet (state.json "vertical", else the video's own resolution)
-    size = video_size(final / "episode.mp4") if (final / "episode.mp4").exists() else None
     flag = is_vertical(ep)
     portrait = (size[1] > size[0]) if size else bool(flag)
     if flag is not None and size and flag != portrait:
