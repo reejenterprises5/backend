@@ -3,11 +3,11 @@
   "topic": "how noise-cancelling headphones work: how can adding sound make things quieter",
   "target_minutes": 10.0,
   "created": "2026-12-08T04:21:49+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-09T10:18:25+00:00",
+      "note": "Owner replied 'Okay' to the outline message that offered 'Approved' = accept all recommended defaults. Channel name, tagline, Ep7 thumbnail A/B still open (no default)."
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -46,10 +49,19 @@
     {
       "t": "2026-12-08T04:25:37+00:00",
       "msg": "NOTE: outline v1 shown to owner"
+    },
+    {
+      "t": "2026-12-09T10:18:25+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-09T10:18:25+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-08T04:25:37+00:00",
+  "updated": "2026-12-09T10:18:25+00:00",
   "attempts": {
-    "idea": 2
+    "idea": 2,
+    "script": 1
   }
 }
