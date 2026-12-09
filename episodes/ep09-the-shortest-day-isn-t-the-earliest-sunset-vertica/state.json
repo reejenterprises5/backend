@@ -1,0 +1,32 @@
+{
+  "episode": 9,
+  "topic": "The Shortest Day Isn't the Earliest Sunset (vertical short)",
+  "target_minutes": 1.0,
+  "created": "2026-12-09T10:17:53+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "running",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-09T10:17:59+00:00",
+      "msg": "step idea -> running"
+    }
+  ],
+  "updated": "2026-12-09T10:17:59+00:00"
+}

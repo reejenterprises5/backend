@@ -62,6 +62,7 @@ the hand-off between sessions (sessions and their scratch files vanish).
 | 6 | ep06-winter-isn-t-distance-why-we-have-seasons-vertical | **delivered + posted 2026-12-06** (57.5 s); retrospective done; cleaned (work/ removed, reusable kept) (branch ep06-work) |
 | 7 | ep07-how-your-phone-knows-which-way-is-up-vertical-shor | **delivered + owner POSTED it (by 2026-12-08); owner: "didn't do as well as last one" (Ep 6); retrospective done; pipeline-optimizer running, cleanup after** (vertical Short ~50 s, am_adam 0.85, map+cartoon look, CTA end card); branch `ep07-work` |
 | 8 | ep08-frost-isn-t-because-the-air-is-freezing-vertical-s | **outline + script approved; voice generated (7/7 QA pass), full preview 48.6 s sent; voice approved; visuals rendered, assembled 48.5 s, -14.0 LUFS, final check PASS 13/13; owner approved final ("Approve as is"); delivered (not posted by Claude); retrospective done; cleaned (work/ removed; work/make_scenes.py lost - see lessons)** (vertical Short ~48 s, 113 words, am_adam 0.85, map + cartoon look); branch `ep08-work` |
+| 9 | ep09-the-shortest-day-isn-t-the-earliest-sunset-vertica | **topic picked; outline being written** (vertical Short ~48-50 s, <=115 words incl. CTA, am_adam 0.85, map + cartoon look; post by ~15 Dec, before the 21 Dec solstice); branch `ep09-work` |
 
 ### Ep 5 details (vertical Short, "How airplanes really stay up")
 - Owner confirmed topic, voice am_adam 0.85, free/local visuals.
@@ -111,3 +112,9 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - ideas.md refreshed (winter/everyday myths). Owner picked **Frost** (recommended) and confirmed standard format (Short ~50 s, <=115 words incl. CTA, am_adam 0.85, map + cartoon).
 - Outline: 113 words, 7 beats, predicted 48.0 s. Next: owner `outline` gate -> scriptwriter -> fact-checker -> `script` gate.
 - ep07-work has later pipeline commits (5ebd934 tested?; fb39d94/e311319/a0b3696 WIP, untested per the Ep 7 manager). Not merged yet; check tools before relying on them.
+
+### Ep 9 details (vertical Short, "The Shortest Day Isn't the Earliest Sunset"; branch `ep09-work`)
+- 2026-12-09: started in a separate session from ep08-work (86d1a85) at the owner's request. Note: an old-rules lineage (branch ep09-noise-cancelling-outline, from ccr-bbd0266f-6gkcb0) has its own "Ep9" noise-cancelling outline - ignored; noise-cancelling stays parked.
+- trend-scout refreshed ideas.md (frost removed; free web estimates, no vidIQ credits). Owner picked **Shortest day** (recommended) and confirmed the usual format (Short ~48-50 s, <=115 words incl. CTA, am_adam 0.85, map + cartoon). Timing: post by ~15 Dec.
+- Owner said "Yes, test + fix" to pipeline work: pipeline-optimizer is testing/merging the ep07-work tool commits (fb39d94/5ebd934/e311319 common.py/a0b3696), raising vertical subtitles ~200 px, and fixing cleanup.py to keep small *.py/*.json/*.md files. Do NOT run Ep 9 cleanup until the cleanup.py fix is merged.
+- Next: idea-strategist outline -> owner `outline` gate.
