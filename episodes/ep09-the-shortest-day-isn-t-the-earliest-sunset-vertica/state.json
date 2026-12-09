@@ -3,12 +3,12 @@
   "topic": "The Shortest Day Isn't the Earliest Sunset (vertical short)",
   "target_minutes": 1.0,
   "created": "2026-12-09T10:17:53+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "done",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -64,8 +64,24 @@
     {
       "t": "2026-12-09T16:46:50+00:00",
       "msg": "owner approved script: 'Approve + both tweaks'"
+    },
+    {
+      "t": "2026-12-09T16:47:04+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-09T16:47:04+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-09T16:47:32+00:00",
+      "msg": "generate_voice: 7 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-09T16:47:34+00:00",
+      "msg": "step voiceover -> done"
     }
   ],
-  "updated": "2026-12-09T16:46:50+00:00",
+  "updated": "2026-12-09T16:47:34+00:00",
   "vertical": true
 }
