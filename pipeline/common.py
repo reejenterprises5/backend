@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -107,6 +108,43 @@ def log_event(ep: Path, msg: str) -> None:
     state = load_state(ep)
     state.setdefault("log", []).append({"t": now(), "msg": msg})
     save_state(ep, state)
+
+
+# Vertical 9:16 Short flag. state.json "vertical": true/false is set by new_episode.py
+# (--vertical, or a topic that says vertical/short) or `state.py EP set vertical true`.
+VERTICAL_TOPIC = re.compile(r"\bvertical\b|#?\bshorts\b|\(\s*short\s*\)|\bshort\s*\)?\s*$", re.I)
+
+
+def topic_says_vertical(topic: str) -> bool:
+    return bool(VERTICAL_TOPIC.search(topic or ""))
+
+
+def is_vertical(ep: Path) -> bool | None:
+    """state.json "vertical" if set; else guess from the topic (episodes made before the flag); else None."""
+    st = load_state(ep)
+    if "vertical" in st:
+        return bool(st["vertical"])
+    if topic_says_vertical(st.get("topic", "")):
+        return True
+    return None
+
+
+# Short length guard (Ep 6: 130 words -> 57.5 s; Ep 7: 115 words -> 48.5 s).
+# Predicted length = lead-in 0.5 + speech + sum(pause_after); before voicing, speech ~ words / 2.8
+# (am_adam 0.85 measured 2.7-3.0 words/s in Ep 4-7; 2.8 errs long).
+SHORT_MAX_SECONDS = 55.0
+SHORT_MAX_WORDS = 115
+SPEECH_WPS_ESTIMATE = 2.8
+LEAD_IN = 0.5
+
+
+def video_size(path: Path) -> tuple[int, int] | None:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                          "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout.strip().split(",")
+    try:
+        return int(out[0]), int(out[1])
+    except (ValueError, IndexError):
+        return None
 
 
 def load_script(ep: Path) -> dict:

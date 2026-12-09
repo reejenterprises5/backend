@@ -11,10 +11,11 @@ import random
 import re
 import subprocess
 import sys
+import textwrap
 
 from PIL import Image, ImageDraw
 
-from common import episode_dir, load_json, load_script, now, run, save_json, stream_duration
+from common import episode_dir, is_vertical, load_json, load_script, now, run, save_json, stream_duration, video_size
 from stickman import font
 
 
@@ -23,6 +24,41 @@ def loudness(path):
                          capture_output=True, text=True).stderr
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
     return float(m[-1]) if m else None
+
+
+def portrait_sheet(ep, final, segs, picks, by_id, out):
+    """9:16 contact sheet: full uncropped frames (405x720 tiles, 4 per row) with wrapped VISUAL/SAYS text.
+    Full-size PNGs of every sampled frame stay in work/frames/final-check/ for a closer look."""
+    tw, th, txt_h, cols = 405, 720, 230, 4
+    f = font(17)
+    tiles = []
+    for i in picks:
+        seg = segs[i]
+        t = seg["speech_start"] + seg["speech"] * 0.6
+        png = out / f"{seg['id']}.png"
+        run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", final / "episode.mp4", "-frames:v", "1", png])
+        im = Image.open(png).convert("RGB")
+        im.thumbnail((tw, th))
+        tile = Image.new("RGB", (tw, th + txt_h), "white")
+        tile.paste(im, ((tw - im.width) // 2, 0))
+        d = ImageDraw.Draw(tile)
+        y = th + 6
+        d.text((8, y), f"{seg['id']} @ {t:.1f}s", fill="black", font=font(19)); y += 26
+        for label, body, col, n in (("VISUAL: ", by_id[seg["id"]]["visual"], "black", 3),
+                                    ("SAYS: ", by_id[seg["id"]]["text"], "#444", 4)):
+            lines = textwrap.wrap(label + body, 42)
+            if len(lines) > n:
+                lines = lines[:n]; lines[-1] = lines[-1][:39] + "..."
+            for ln in lines:
+                d.text((8, y), ln, fill=col, font=f); y += 21
+            y += 4
+        tiles.append(tile)
+    rows = max(1, (len(tiles) + cols - 1) // cols)
+    sheet = Image.new("RGB", (cols * tw + (cols - 1) * 8, rows * (th + txt_h) + (rows - 1) * 8), "#bbbbbb")
+    for i, tl in enumerate(tiles):
+        sheet.paste(tl, ((i % cols) * (tw + 8), (i // cols) * (th + txt_h + 8)))
+    sheet.save(out / "final-contact-sheet.png")
+    print("sample frames (portrait):", out / "final-contact-sheet.png")
 
 
 def main():
@@ -49,8 +85,9 @@ def main():
         if not p.exists():
             continue
         v, au = stream_duration(p, "v"), stream_duration(p, "a")
-        check(f"{f}: video/audio length match", v and au and abs(v - au) < 0.15, f"video {v:.2f}s audio {au:.2f}s")
-        check(f"{f}: length matches plan", v and abs(v - timing["total"]) < 0.5, f"{v:.2f}s vs plan {timing['total']:.2f}s")
+        sv, sa = (f"{x:.2f}" if x else "?" for x in (v, au))  # "?" = no stream (e.g. an un-pulled Git LFS pointer)
+        check(f"{f}: video/audio length match", v and au and abs(v - au) < 0.15, f"video {sv}s audio {sa}s")
+        check(f"{f}: length matches plan", v and abs(v - timing["total"]) < 0.5, f"{sv}s vs plan {timing['total']:.2f}s")
     srt = (final / "captions.srt").read_text() if (final / "captions.srt").exists() else ""
     ends = re.findall(r"--> (\d+):(\d+):(\d+),(\d+)", srt)
     if ends:
@@ -71,6 +108,17 @@ def main():
     picks = sorted(random.sample(range(len(segs)), min(a.samples, len(segs))))
     out = ep / "work" / "frames" / "final-check"
     out.mkdir(parents=True, exist_ok=True)
+    # vertical Shorts get a portrait sheet (state.json "vertical", else the video's own resolution)
+    size = video_size(final / "episode.mp4") if (final / "episode.mp4").exists() else None
+    flag = is_vertical(ep)
+    portrait = (size[1] > size[0]) if size else bool(flag)
+    if flag is not None and size and flag != portrait:
+        print(f"WARN state.json vertical={flag} but the video is {size[0]}x{size[1]}; sheet follows the video")
+    if portrait:
+        portrait_sheet(ep, final, segs, picks, by_id, out)
+        save_json(final / "qa-report.json", {"checked": now(), "pass": ok, "checks": checks,
+                                             "frames_reviewed_by_claude": False, "owner_watched": False})
+        sys.exit(0 if ok else 1)
     tiles = []
     for i in picks:
         seg = segs[i]

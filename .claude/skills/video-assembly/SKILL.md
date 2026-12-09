@@ -33,7 +33,8 @@ Warnings to act on:
 Subtitle style lives in `assemble.py` (`style=`); dark text with an off-white
 outline to match the channel look.
 
-Vertical Shorts (`--vertical`, or auto when the scenes are taller than wide):
+Vertical Shorts (`--vertical`, or auto when the scenes are taller than wide; the
+"chapter shorter than 10 s" warnings are skipped when vertical or state.json `vertical` is true):
 FontSize 6, MarginV 27, so text sits at about y 1650-1750 with its bottom about
 170 px above the frame bottom, clear of the Shorts UI (bottom 140 px). Cues follow
 sentences, in 2 lines of up to about 34 chars (about x 230-850), so they also

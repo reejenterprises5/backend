@@ -6,12 +6,16 @@
     python3 pipeline/state.py EP approve outline|script|voice_preview|final_watch [--note "..."]
     python3 pipeline/state.py EP require script        # exit 1 unless the gate is approved
     python3 pipeline/state.py EP log "message"
+    python3 pipeline/state.py EP set vertical true|false   # 9:16 Short flag (final_check, assemble, length guard)
 """
 import argparse
 import json
 import sys
 
 from common import GATES, STEPS, episode_dir, load_state, log_event, now, save_state
+
+# project settings `set` may change (never approvals/steps: those have their own commands)
+SETTABLE = {"vertical": "bool", "target_minutes": "float"}
 
 
 def main():
@@ -23,6 +27,7 @@ def main():
     a_ = sub.add_parser("approve"); a_.add_argument("gate", choices=list(GATES)); a_.add_argument("--note", default="")
     r = sub.add_parser("require"); r.add_argument("gate", choices=list(GATES))
     l = sub.add_parser("log"); l.add_argument("msg")
+    se = sub.add_parser("set"); se.add_argument("key", choices=SETTABLE); se.add_argument("value")
     a = ap.parse_args()
 
     ep = episode_dir(a.episode)
@@ -47,6 +52,18 @@ def main():
         print(f"ok: {a.gate} approved")
     elif a.cmd == "log":
         log_event(ep, a.msg)
+    elif a.cmd == "set":
+        if SETTABLE[a.key] == "bool":
+            v = a.value.strip().lower()
+            if v not in ("true", "false", "yes", "no", "1", "0"):
+                sys.exit(f"{a.key} needs true or false")
+            val = v in ("true", "yes", "1")
+        else:
+            val = float(a.value)
+        st[a.key] = val
+        save_state(ep, st)
+        log_event(ep, f"set {a.key} = {val}")
+        print(f"{a.key} = {val}")
 
 
 if __name__ == "__main__":

@@ -16,7 +16,8 @@ import argparse
 import re
 import sys
 
-from common import PAUSES, episode_dir, save_json, log_event
+from common import (LEAD_IN, PAUSES, SHORT_MAX_SECONDS, SHORT_MAX_WORDS, SPEECH_WPS_ESTIMATE, episode_dir,
+                    is_vertical, log_event, save_json)
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -172,6 +173,16 @@ def main():
     save_json(ep / "script.json", {"title": title, "paragraphs": out, "word_count": words,
                                    "estimated_minutes": round(words / 150, 1)})
     print(f"{len(out)} paragraphs, {words} words, ~{words / 150:.1f} min at 150 wpm")
+    vertical = is_vertical(ep)
+    if vertical:
+        pauses = sum(p["pause_after"] for p in out)
+        predicted = LEAD_IN + words / SPEECH_WPS_ESTIMATE + pauses
+        print(f"vertical Short: predicted ~{predicted:.1f}s = lead-in {LEAD_IN} + ~{words / SPEECH_WPS_ESTIMATE:.1f}s speech "
+              f"({words} words / {SPEECH_WPS_ESTIMATE} per s) + pauses {pauses:.1f}s")
+        if words > SHORT_MAX_WORDS:
+            problems.append(f"Short budget: {words} words > {SHORT_MAX_WORDS} (incl. CTA) - cut {words - SHORT_MAX_WORDS}")
+        if predicted > SHORT_MAX_SECONDS:
+            problems.append(f"Short length: predicted ~{predicted:.1f}s > {SHORT_MAX_SECONDS:.0f}s - trim words or pauses")
     for pr in problems:
         print("WARN", pr)
     log_event(ep, f"prep_script: {len(out)} paragraphs, {len(problems)} warnings")
