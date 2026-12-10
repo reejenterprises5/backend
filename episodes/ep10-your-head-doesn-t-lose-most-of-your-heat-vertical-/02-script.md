@@ -15,7 +15,7 @@ It just feels like more, because your face and head are extra sensitive to cold.
 Visual: Vertical 9:16. Close-up of the cartoon face, pink cheeks and nose, wobbly "brrr" shiver lines and small falling snowflakes. The orange glow on the face stays the same size the whole time. Bold white caption "FEELS colder ≠ loses more". Nothing important in the bottom 350 px.
 
 ## Where half came from
-So where did half come from? Old army cold tests.
+So where did half come from? Old military cold tests.
 Visual: Vertical 9:16. Map look: zoom out to the snowy satellite map (channel/library/photos/snow_central_europe_modis.jpg or another free NASA snow/ice image). A map pin "1950s cold tests" with no place named, and a dashed white travel line to a small flat test hut. Bold white caption "Where did 'half' come from?". No manual prop. Nothing important in the bottom 350 px.
 
 ## Twist
