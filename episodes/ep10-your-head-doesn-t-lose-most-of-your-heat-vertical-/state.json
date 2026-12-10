@@ -7,7 +7,7 @@
   "step": "idea",
   "steps": {
     "setup": "pending",
-    "idea": "pending",
+    "idea": "done",
     "script": "pending",
     "voiceover": "pending",
     "voice_check": "pending",
@@ -18,11 +18,23 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-10T09:36:00+00:00",
+      "note": "Owner: \"Approve (Recommended)\" - title #1, myth-first hook, \"about a tenth\", NASA snow backgrounds"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
   },
-  "log": [],
-  "updated": "2026-12-10T08:57:23+00:00"
+  "log": [
+    {
+      "t": "2026-12-10T09:36:00+00:00",
+      "msg": "owner approved outline: 'Owner: \"Approve (Recommended)\" - title #1, myth-first hook, \"about a tenth\", NASA snow backgrounds'"
+    },
+    {
+      "t": "2026-12-10T09:36:00+00:00",
+      "msg": "step idea -> done"
+    }
+  ],
+  "updated": "2026-12-10T09:36:00+00:00"
 }
