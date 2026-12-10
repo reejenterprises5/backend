@@ -1,0 +1,84 @@
+{
+  "checked": "2026-12-10T10:34:01+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 733.93s audio 733.93s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "733.93s vs plan 734.02s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 733.93s audio 733.93s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "733.93s vs plan 734.02s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 732.5s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "8 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-15.9 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_verdict": "FAIL",
+  "claude_notes": [
+    "Contact sheet (10 tiles: p003,p012,p017,p020,p025,p026,p027,p031,p032,p033) + 18 targeted frames in test-frames/qa-*.png reviewed against scenes.json and the active caption cue: every frame shows the right scene for the words; dark documentary palette per channels/fault-line/style-guide.md; subtitles readable (off-white on one dark box).",
+    "FAIL - glitch: archive-photo scan borders (light film-mount edges) visible on screen: p024 (6:49-7:05, whole scene; left ~22 px + bottom edge, asset usbr-teton-breach-2-CN-549-100-172A.jpg) and p031 (9:07-9:18; right ~54 px, breach-1/-4 photos). Fix (step 5 visual-artist): pre-crop the borders off the usbr-teton-breach-*.jpg assets (or start zoom >= 1.08), re-render p024+p031; then step 6 video-assembler re-assembles.",
+    "Advisory: p018 opens on an empty dark screen for ~4.8 s (5:04-5:09) until the quote appears at word 9 - consider bringing the quote in earlier (at word:1) during the same re-render.",
+    "Advisory: p034 at 10:06 shows '$400 million - $1 billion damage estimates' while the narration says '$138 million in claims' (the claims text follows later in the scene) - owner to judge.",
+    "No subtitle collision with lower thirds (p002,p020,p021,p035) or photo credits (p001,p024,p031,p034): ~14-30 px vertical gap, tightest at p001 credit and p035 lower third.",
+    "blackdetect/freezedetect hits (26/14) are all intentional dark text/diagram cards and 4-6 s diagram holds, no true black or frozen glitches; first 0.5 s is a fade-in.",
+    "Loudness -15.92 LUFS / TP -1.24 dBTP (both MP4s): inside -14 +-2 by only 0.08 LU. Recommended fix on re-assembly: audio-only gain + limiter, -c:v copy (tested on scratch copy: -14.3 LUFS, -1.4 dBTP).",
+    "Claude cannot hear audio: owner must watch once before posting (final_watch gate)."
+  ]
+}
