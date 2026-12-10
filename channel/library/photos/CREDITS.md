@@ -87,3 +87,5 @@ Drawings (own renderer, no outside source; `channel/library/drawings/`, transpar
 `beanie_geom()` to sit exactly where `cartoon_person` hat="beanie" goes, so it can be held, moved onto the head and
 left there), `arctic-suit-person.png` (1950s test person in a puffy purple Arctic suit, hood down = fur ruff, mittens,
 bare head). Scene template: `scene-templates/body-heat-glow.json` (+ `body-heat-glow-preview.png`).
+
+- `drawings/cartoon-you-cold.png` - Ep 10, drawn with the channel renderer (own work).

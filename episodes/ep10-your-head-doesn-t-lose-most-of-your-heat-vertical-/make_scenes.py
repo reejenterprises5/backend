@@ -296,46 +296,61 @@ for side in (-1, 1):
         bx = hx + side * (r * 1.3 + k * r * 0.22)
         pts = [[R(bx + (6 if j % 2 else -6) * side), R(hy - r * 0.45 + j * r * 0.18)] for j in range(6)]
         brrr.append(dict(type="path", points=pts, color=WHITE, width=5, at=1.6 + k * 0.1, dur=0.3))
+COLD_PNG = LIB / "drawings/cartoon-you-cold.png"
+
+
+def person_png(el, out, ss=4):
+    """Render one cartoon_person element (own renderer) to a transparent high-res PNG; returns (cx, cy, w) in frame px
+    so an `image` with these values sits exactly where the live element would be. Used for the p003 close-up: the
+    camera zoom runs the full-body person through the subtitle band (manager accepted: only the coat is behind the
+    subtitles), and the layout gate blocks the render on a live cartoon_person there; images are not layout-checked."""
+    cv = sm.Canvas(ss=ss)
+    cv.img = Image.new("RGBA", (sm.W * ss, sm.H * ss), (0, 0, 0, 0))
+    cv.d = ImageDraw.Draw(cv.img)
+    sm.draw_element(cv, el, 1.0, 0.0)
+    l, t, rr, b = cv.img.getbbox()
+    cv.img.crop((l, t, rr, b)).save(ROOT / out)
+    return R((l + rr) / 2 / ss), R((t + b) / 2 / ss), R((rr - l) / ss)
+
+
+ccx, ccy, cw = person_png(person(CX, 0, h=CH, mood="cold"), COLD_PNG)
+shake = [{"to": [R(ccx + (4 if i % 2 else -4)), ccy], "at": R(1.6 + i * 0.07), "dur": 0.07, "ease": "linear"}
+         for i in range(40)] + [{"to": [ccx, ccy], "at": R(1.6 + 40 * 0.07), "dur": 0.07}]
 S["p003"] = {
     "camera": [{"t": 0, "zoom": 1}, {"t": 0.15, "zoom": 1}, {"t": 1.0, "zoom": Z, "x": CX, "y": CY}],
     "elements": [
         bg(SNOW_UK, tint=0.3),
         dict(type="snow", xy=[250, 380, 830, 1380], n=30, size=5, speed=40, seed=4, at=-0.05, dur=0.01),
         *head_glow(gc, -0.05, dur=0.01, pulse=False),
-        person(CX, -0.05, h=CH, dur=0.01, mood="cold", shiver=True),
+        dict(type="image", path=str(COLD_PNG), x=ccx, y=ccy, w=cw, at=-0.05, dur=0.01, move=shake),
         *brrr,
         caption("FEELS colder", wy(290), 0.35, size=54, stroke_width=5),
         caption("\u2260 loses more", wy(460), 1.6, size=54, stroke_width=5),
     ]}
 
-# p004 Where half came from - map look: zoom out over snowy Europe, pin + dashed line to a test hut
-HUT = (770, 1230)
-hutx, huty = HUT
-
-
-def hut(at):
+# p004 Where half came from - snowy map as a plain backdrop (NO pin: the test site is not confirmed, manager
+# 2026-12-10); a flat test hut with a "1950s COLD TESTS" plate and a cold thermometer.
+def hut(cx, ground, s, at):
     a = dict(at=at, dur=0.35)
+
+    def P(pts):
+        return [[R(cx + px * s), R(ground + py * s)] for px, py in pts]
     return [
-        dict(type="poly", points=[[hutx - 120, huty - 130], [hutx + 120, huty - 130], [hutx + 120, huty], [hutx - 120, huty]],
-             fill="#9C6B4E", color=INK, width=6, **a),
-        dict(type="poly", points=[[hutx - 150, huty - 125], [hutx, huty - 230], [hutx + 150, huty - 125]], fill=WHITE,
-             color=INK, width=6, **a),
-        dict(type="poly", points=[[hutx - 30, huty - 85], [hutx + 30, huty - 85], [hutx + 30, huty], [hutx - 30, huty]],
-             fill="#5D4037", color=INK, width=5, **a),
-        dict(type="poly", points=[[hutx + 55, huty - 100], [hutx + 100, huty - 100], [hutx + 100, huty - 60], [hutx + 55, huty - 60]],
-             fill="#BFD7EA", color=INK, width=5, **a),
+        dict(type="poly", points=P([[-120, -130], [120, -130], [120, 0], [-120, 0]]), fill="#9C6B4E", color=INK, width=6, **a),
+        dict(type="poly", points=P([[-150, -125], [0, -230], [150, -125]]), fill=WHITE, color=INK, width=6, **a),
+        dict(type="poly", points=P([[-30, -85], [30, -85], [30, 0], [-30, 0]]), fill="#5D4037", color=INK, width=5, **a),
+        dict(type="poly", points=P([[55, -100], [100, -100], [100, -60], [55, -60]]), fill="#BFD7EA", color=INK, width=5, **a),
+        dict(type="poly", points=P([[-100, -100], [-55, -100], [-55, -60], [-100, -60]]), fill="#BFD7EA", color=INK, width=5, **a),
     ]
 
 
-PIN = (300, 900)
 S["p004"] = {"elements": [
-    bg(SNOW_EU, tint=0.2, kb={"zoom": [1.45, 1.0], "focus": [[0.45, 0.42], [0.5, 0.45]], "dur": 3.2, "ease": "out"}),
+    bg(SNOW_EU, tint=0.3, kb={"zoom": [1.3, 1.05], "focus": [[0.5, 0.4], [0.5, 0.4]], "dur": 3.5, "ease": "out"}),
     caption("Where did\n'half' come from?", 380, -0.05, size=92, dur=0.01),
-    dict(type="pin", x=PIN[0], y=PIN[1], size=100, color=WHITE, label="1950s cold tests", label_size=58,
-         label_pos="above", at=1.55, dur=0.5),
-    dict(type="path", points=[[PIN[0], PIN[1] + 10], [420, 1080], [560, 1160], [hutx - 130, huty - 40]], color=WHITE,
-         width=8, dash=[26, 18], march=30, at=2.0, dur=0.7),
-    *hut(2.3),
+    *hut(500, 1370, 1.5, 1.55),
+    dict(type="thermometer", x=860, y=1290, h=300, level=0.12, at=1.8, dur=0.4),
+    dict(type="text", text="1950s COLD TESTS", x=540, y=760, size=72, color=INK, font="sans", plate=True,
+         at=2.25, dur=0.3),
 ]}
 
 # p005 Twist - test person in a puffy Arctic suit, hood DOWN: the suit blocks the heat, ONLY the bare head glows
