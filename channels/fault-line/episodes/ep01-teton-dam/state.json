@@ -4,7 +4,7 @@
   "topic": "Teton Dam failure (1976)",
   "target_minutes": 12.0,
   "created": "2026-12-08T04:20:09+00:00",
-  "step": "visuals",
+  "step": "assembly",
   "steps": {
     "setup": "done",
     "idea": "done",
@@ -12,7 +12,7 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "pending",
+    "assembly": "running",
     "final_check": "pending",
     "delivered": "pending",
     "cleaned": "pending"
@@ -91,7 +91,11 @@
     {
       "t": "2026-12-10T10:09:24+00:00",
       "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-10T10:25:24+00:00",
+      "msg": "step assembly -> running"
     }
   ],
-  "updated": "2026-12-10T10:09:24+00:00"
+  "updated": "2026-12-10T10:25:24+00:00"
 }
