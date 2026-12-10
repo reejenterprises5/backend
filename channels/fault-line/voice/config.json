@@ -1,6 +1,6 @@
 {
   "engine": "kokoro",
-  "status": "provisional: am_michael 0.85 chosen by manager (owner had not picked); owner confirms at voice_preview gate",
+  "status": "owner-approved 2026-12-10 at ep01 voice preview: am_michael 0.85 en-us",
   "kokoro": {
     "voice": "am_michael",
     "candidates_to_test": [
