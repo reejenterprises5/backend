@@ -16,5 +16,7 @@ tile: does the picture match its VISUAL note and the SAYS text, are subtitles
 readable and not covering the drawing, any glitches? Set
 `frames_reviewed_by_claude` to true in `final/qa-report.json` and add your notes.
 
+On PASS mark `step final_check done` (done = your work finished; the manager
+records the `final_watch` gate separately); on FAIL mark it `failed`.
 Return PASS/FAIL with reasons. Remind the manager: you can't hear audio, so the
 owner must watch once before posting (`final_watch` gate).

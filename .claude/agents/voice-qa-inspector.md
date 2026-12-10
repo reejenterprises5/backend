@@ -18,4 +18,6 @@ lines that still fail with the transcript so the scriptwriter can reword them
 
 When all lines pass, build the preview with `pipeline/voice_preview.py` and
 give the manager the path. You cannot hear audio: the owner's preview listen is
-the tone check. Do not build timing or visuals until `voice_preview` is approved.
+the tone check. When the preview is built, mark `step voice_check done` (done =
+your work finished; the manager records the `voice_preview` gate separately).
+Do not build timing or visuals until `voice_preview` is approved.

@@ -33,4 +33,11 @@ Plans under 90 s (every Short): every line with the real `pause_after` gaps and 
 sample with real gaps (`--full` for every line). It prints the predicted final length;
 pass that number to the manager with the preview.
 Send it to the manager for the **voice_preview** gate. Claude cannot hear audio:
-the owner judges tone. Only after approval: `pipeline/state.py EP step voice_check done`.
+the owner judges tone.
+
+**Done rule:** "done" = your work is finished; the owner's gate is recorded separately.
+When every line passes and the preview is built, run `pipeline/state.py EP step voice_check done`
+(do not wait for the owner). The manager records the owner's answer with
+`state.py EP approve voice_preview --note "<exact reply>"`, and timing/visuals start only after
+`state.py EP require voice_preview` passes. If the owner asks for retakes, set
+`step voice_check running` again and redo the loop.

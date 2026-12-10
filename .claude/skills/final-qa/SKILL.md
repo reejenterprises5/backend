@@ -26,6 +26,11 @@ Then edit `final/qa-report.json`: `"frames_reviewed_by_claude": true` and add
 `"claude_notes": [...]`. Anything wrong -> FAIL with the fix and which step owns it.
 
 ## Hand-off
-PASS -> delivery-manager saves + pushes, manager asks the owner for the
-**final_watch** gate (they watch once; Claude can't hear audio). After approval:
-`pipeline/state.py EP step final_check done`, then `step delivered done`.
+**Done rule:** "done" = your work is finished; the owner's gate is recorded separately.
+PASS (automated checks + your frame review) -> `pipeline/state.py EP step final_check done`
+(do not wait for the owner). FAIL -> `step final_check failed` with the fix and the owning step.
+Then delivery-manager saves + pushes, and the manager asks the owner for the
+**final_watch** gate (they watch once; Claude can't hear audio) and records it with
+`state.py EP approve final_watch --note "<exact reply>"`. `step delivered done` only after that
+approval (`state.py EP require final_watch`) and a verified push. If the owner asks for changes,
+the owning step and `final_check` go back to `running`.

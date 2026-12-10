@@ -38,6 +38,10 @@ python3 pipeline/state.py EP step <step> running
 # ... delegate to the subagent ...
 python3 pipeline/state.py EP step <step> done     # or failed
 ```
+"done" = the agent's work for that step is finished (e.g. voice_check done when the preview is
+built, final_check done when final_check.py + the frame review PASS). Owner gates are recorded
+separately with `state.py EP approve <gate>`; the next step checks `state.py EP require <gate>`,
+never the step status. Owner asks for changes -> set the step back to `running`.
 Step names: setup idea script voiceover voice_check visuals assembly final_check delivered cleaned.
 
 ## Approval gates (owner decisions)
