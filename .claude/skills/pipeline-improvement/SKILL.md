@@ -23,6 +23,13 @@ description: Safely turn lessons, analytics and retrospective proposals into tes
      && python3 pipeline/render_scenes.py $EP --ss 1 && python3 pipeline/assemble.py $EP && python3 pipeline/final_check.py $EP
    rm -rf "$EP"      # scratch only - created by you in this test
    ```
+   Renderer changes (`stickman.py`, `render_scenes.py`): also run the regression check, which
+   renders ~900 frames (library templates + every episode's scenes.json) with the last commit and
+   with your working tree and pixel-diffs them (~6 min at ss 2; `--ss 1`, `--templates` or
+   `--episodes ep08 ep09` for a quick pass). Every difference must be an intended one:
+   ```bash
+   pipeline/heavy.sh python3 pipeline/render_regress.py [--ref <commit>] [--out <scratch dir>]
+   ```
 4. Log in `channel/improvement-log.md`: date, change, why (evidence), files,
    how tested, how to roll back (commit hash).
 5. Commit: `improve: <what>`.

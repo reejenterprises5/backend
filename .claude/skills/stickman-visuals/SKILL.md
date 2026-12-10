@@ -51,6 +51,8 @@ said.
 
 ### Map + cartoon look (added for Ep 6) - owner's new look from Ep 6
 All optional and new types; old scenes render pixel-identically (268 frames of ep02/04/05 + templates checked).
+Changing the renderer? `pipeline/heavy.sh python3 pipeline/render_regress.py` diffs old vs new frames for every
+template and episode scene (exit 1 + side-by-side PNGs when anything differs).
 Working examples: `channel/library/scene-templates/map-cartoon-demo.json`, `end-cta.json` (the end card every
 video ends with), and `episodes/ep06-*/scenes.json`.
 
