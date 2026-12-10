@@ -1,0 +1,28 @@
+{
+  "episode": 10,
+  "topic": "Your head doesn't lose most of your heat (vertical short)",
+  "target_minutes": 1.0,
+  "vertical": true,
+  "created": "2026-12-10T08:57:23+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "pending",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [],
+  "updated": "2026-12-10T08:57:23+00:00"
+}
