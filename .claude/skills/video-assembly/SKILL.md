@@ -35,12 +35,12 @@ outline to match the channel look.
 
 Vertical Shorts (`--vertical`, or auto when the scenes are taller than wide; the
 "chapter shorter than 10 s" warnings are skipped when vertical or state.json `vertical` is true):
-FontSize 6, MarginV 60, so a 2-line cue sits at about y 1448-1518 with its bottom about
-400 px above the frame bottom, clear of the Shorts title/channel/description overlay
+FontSize 7 (6 until 2026-12-10), MarginV 60, so a 2-line cue's text sits at about y 1422-1531 with its bottom about
+390 px above the frame bottom, clear of the Shorts title/channel/description overlay
 (Ep 8's MarginV 27 put it 170-265 px up, under that overlay). `final_check.py` FAILs a
 Short with subtitle pixels in the bottom 350 px. Cues follow
-sentences, in 2 lines of up to about 34 chars (about x 230-850), so they also
+sentences, in 2 lines of up to about 34 chars (about x 210-870), so they also
 clear bottom-corner photo credits. 16:9 output is unchanged (FontSize 13, MarginV 22,
 lines of 42). Note: the renderer's vertical keep-clear zone (`SUB_BOX` in
 stickman.py) is still the bottom 140 px, so `--check` does not flag drawings
-under the subtitles. Check frames for overlap around y 1430-1540, x 230-850.
+under the subtitles. Check frames for overlap around y 1420-1540, x 210-870.

@@ -26,7 +26,7 @@ back"). No jargon without an immediate plain-words explanation.
 ONE accent colour - orange (#FF7A1A) - used for "the spark": the thing we're
 following / the key idea. Clean, sparse frames; at most ~3 labels on screen;
 lots of empty space; nothing in the bottom 140 px; on vertical Shorts keep the
-subtitle band (about y 1430-1540) clear of important drawing.
+subtitle band (about y 1420-1540) clear of important drawing.
 
 **Pacing:** ~150 words per minute. Longer pauses after questions (0.8 s) and at
 chapter changes (1.4 s). A new visual beat at least every 5-8 seconds.
