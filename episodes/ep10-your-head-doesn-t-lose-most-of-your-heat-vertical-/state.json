@@ -34,7 +34,15 @@
     {
       "t": "2026-12-10T09:36:00+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-10T09:36:30+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-10T09:36:32+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
     }
   ],
-  "updated": "2026-12-10T09:36:00+00:00"
+  "updated": "2026-12-10T09:36:32+00:00"
 }
