@@ -8,6 +8,10 @@ Outputs in final/:
     chapters.txt          chapter timestamps for the description
     script.md             the approved script (kept with the final version)
 
+Subtitle look (--subtitle-style): "stickman" (default for episodes/) or
+"fault-line" (darker documentary style). "auto" (the default) picks
+"fault-line" when the episode's state.json has "channel": "fault-line".
+
 HEAVY JOB: run through pipeline/heavy.sh.
 """
 import argparse
@@ -23,6 +27,31 @@ import numpy as np
 from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, srt_ts, voice_path
 
 SR = 48000
+
+# libass force_style strings (sizes are in the 384x288 SRT script space: x3.75 at 1080p).
+SUBTITLE_STYLES = {
+    # stickman channel: dark text with an off-white outline
+    "stickman": ("FontName=Inter,FontSize=13,Bold=1,PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7,"
+                 "BorderStyle=1,Outline=2,Shadow=0,MarginV=22,Alignment=2"),
+    # Fault Line documentary: off-white #EDEAE4 Inter Medium on ONE ~65% black box per cue, inside the
+    # bottom 140 px band. BorderStyle=4 (libass >= 0.17) = single box in BackColour (BorderStyle=3 draws a
+    # box per line and the overlap shows as a darker stripe); outline is fully transparent.
+    "fault-line": ("FontName=Inter Medium,FontSize=12,Bold=0,PrimaryColour=&H00E4EAED,OutlineColour=&HFF000000,"
+                   "BackColour=&H59000000,BorderStyle=4,Outline=2,Shadow=0,MarginV=10,Alignment=2"),
+}
+
+
+def subtitle_style(ep: Path, choice: str = "auto") -> str:
+    """Resolve 'auto' from state.json's "channel" (only fault-line differs from the default)."""
+    if choice == "auto":
+        channel = (load_json(ep / "state.json", {}) or {}).get("channel")
+        choice = "fault-line" if channel == "fault-line" else "stickman"
+    return choice
+
+
+def subtitles_filter(srt: Path, style_name: str) -> str:
+    srt_esc = str(srt).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+    return f"subtitles='{srt_esc}':force_style='{SUBTITLE_STYLES[style_name]}'"
 
 
 def read_pcm(path: Path) -> np.ndarray:
@@ -72,8 +101,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--skip-burn", action="store_true")
+    ap.add_argument("--subtitle-style", choices=["auto", *SUBTITLE_STYLES], default="auto",
+                    help="burned-in subtitle look; auto = fault-line if state.json channel is fault-line, else stickman")
     a = ap.parse_args()
     ep = episode_dir(a.episode)
+    sub_style = subtitle_style(ep, a.subtitle_style)
+    print("subtitle style:", sub_style)
     script = load_script(ep)
     timing = load_json(ep / "work" / "timing.json")
     renders, final = ep / "work" / "renders", ep / "final"
@@ -113,10 +146,7 @@ def main():
 
     # 5. burned-in subtitles
     if not a.skip_burn:
-        style = ("FontName=Inter,FontSize=13,Bold=1,PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7,"
-                 "BorderStyle=1,Outline=2,Shadow=0,MarginV=22,Alignment=2")
-        srt_esc = str(srt).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
-        run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-vf", f"subtitles='{srt_esc}':force_style='{style}'",
+        run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-vf", subtitles_filter(srt, sub_style),
              "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-threads", "4", "-c:a", "copy",
              "-movflags", "+faststart", final / "episode.mp4"])
 
