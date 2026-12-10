@@ -146,7 +146,10 @@ on top of the final video so they are never zoomed.
 
 **Photos (`image`)** - real photos, FREE + local files only (public domain /
 CC with attribution; NASA, Wikimedia Commons, own photos). Save in
-`EP/work/assets/` (or `channel/assets/` if reused). New options:
+`EP/work/assets/` (or `channel/library/photos/` if reused). Commons files: `python3 pipeline/commons_fetch.py
+"File:<name>" <out> [--width 2400]` fetches a standard thumb size, backs off on HTTP 429, writes the licence row
+to CREDITS.md next to the file, and queues failures in `channel/library/fetch-queue.json` (exit 3; retry with
+`--queue`). New options:
 `fit: "cover"` (fill the frame, or the box `xy: [x0,y0,x1,y1]`, cropping) /
 `"contain"`; `kenburns: true` or `{"zoom": [1.0, 1.15], "focus": [[0.5,0.5],[0.6,0.4]], "dur": 6, "ease": "inout"}`
 (focus = point inside the photo 0-1; default runs to the end of the scene);
