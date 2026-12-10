@@ -10,7 +10,7 @@
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -26,7 +26,10 @@
       "at": "2026-12-10T09:40:04+00:00",
       "note": "Owner: \"Approve + (adults) (Recommended)\" - script as written (110 words, army->military fix), plus small \"(adults)\" caption under \"1/10\" in P2, no extra spoken words"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-10T13:02:43+00:00",
+      "note": "Owner: \"Approve voice\" (preview v2, 0.7 s pauses, 42.3 s, am_adam 0.85)"
+    },
     "final_watch": null
   },
   "log": [
@@ -93,7 +96,15 @@
     {
       "t": "2026-12-10T10:25:12+00:00",
       "msg": "owner: 'Make the pauses shorter' -> pause_after 1.4 -> 0.7 s (p001-p006), final 1.5 kept; preview rebuilt 42.3 s"
+    },
+    {
+      "t": "2026-12-10T13:02:43+00:00",
+      "msg": "owner approved voice_preview: 'Owner: \"Approve voice\" (preview v2, 0.7 s pauses, 42.3 s, am_adam 0.85)'"
+    },
+    {
+      "t": "2026-12-10T13:02:43+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-10T10:25:12+00:00"
+  "updated": "2026-12-10T13:02:43+00:00"
 }
