@@ -61,7 +61,7 @@ video ends with), and `episodes/ep06-*/scenes.json`.
 | cartoon_person | flat coloured cartoon person (round head, outlined tunic). x, y (feet), h (360; incl. head), shirt, pants, skin, shoe (hex), hat `beanie`/`sunhat`/`cap`, hat_color, scarf (colour or true), sunglasses, belt (colour), mood `happy`/`cold` (chattering + red nose)/`surprised`/`angry`/`neutral`, pose (stickman poses), flip, shiver (true = shakes). Pops in with a small overshoot. Keep ONE recurring "you" character per episode (Ep 6: blue coat; winter = red beanie + scarf; summer = orange cap) |
 | sun | cartoon sun: x, y, r (90), face, rays (12), spin (1; 0 = still), fill (yellow) |
 | poly | filled shape: points, fill (accent), fill_opacity, color + width (outline, 0 = none). Use it for beams, spots, and full-frame background colours (backgrounds as `poly` are not layout-checked; a full-frame `box` is flagged) |
-| pin | map pin: x, y = the tip (the place), size (56), color (red), label (bold serif, white with ink outline), label_pos above/left/right/below, label_size (46 - use 52+). Drops in |
+| pin | map pin: x, y = the tip (the place), size (56), color (red), label (bold sans = Inter, like captions and subtitles, white with ink outline; `label_font: "serif"` = the old Ep 6-9 look), label_pos above/left/right/below, label_size (46 - use 52+). Drops in |
 | snow | falling flakes in xy [x0,y0,x1,y1]: n, size (9), speed (90; 0 = still stars, with `outline: false`), seed |
 | button | end-card pill: x, y, w, h, text, icon `like`/`comment`/`bell`, fill, text_color, size; pops in; `press_at` (time formats) = pressed (scales down and back); `pressed_fill` |
 | icon | like / comment / bell: x, y, size, fill, `ring: true` (bell wobble from when it appears) |

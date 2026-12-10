@@ -1137,8 +1137,9 @@ def pin_geom(el, k=1.0):
 
 
 def draw_pin(cv: Canvas, el: dict, p: float, t: float):
-    """Map pin: x, y = the tip (the place). size (56), color (red), label (serif, white with ink outline),
-    label_pos above/right/left/below, label_size (46). Drops in with a bounce."""
+    """Map pin: x, y = the tip (the place). size (56), color (red), label (white with ink outline),
+    label_pos above/right/left/below, label_size (46), label_font "sans" (default since 2026-12-10, Inter Bold like
+    captions/subtitles; owner decision) or "serif" (the Ep 6-9 look). Drops in with a bounce."""
     k = pop_scale(p)
     if k <= 0.01:
         return
@@ -1174,13 +1175,18 @@ def draw_pin(cv: Canvas, el: dict, p: float, t: float):
     if el.get("label"):
         lx, ly = pin_label_pos(el)
         sz = el.get("label_size", 46)
-        styled_text(cv, el["label"], lx, ly, sz, el.get("label_color", "#FFFFFF"), ease(p * 1.5 - 0.3), "serif",
+        styled_text(cv, el["label"], lx, ly, sz, el.get("label_color", "#FFFFFF"), ease(p * 1.5 - 0.3), pin_font(el),
                     el.get("label_stroke", "ink"), max(2, round(sz * 0.09)))
+
+
+def pin_font(el):
+    """Pin label family: "sans" by default (owner, 2026-12-10: one clean font for on-screen text); "serif" = old look."""
+    return el.get("label_font", "sans")
 
 
 def pin_label_pos(el):
     s, sz = el.get("size", 56), el.get("label_size", 46)
-    l, tp, r, b = text_bbox(el["label"], 0, 0, sz, "serif")
+    l, tp, r, b = text_bbox(el["label"], 0, 0, sz, pin_font(el))
     w, hh = r - l, b - tp
     pos = el.get("label_pos", "above")
     x, y = el["x"], el["y"]
@@ -1198,7 +1204,7 @@ def pin_bbox(el):
     bb = [el["x"] - s * 0.5, el["y"] - s * 1.5, el["x"] + s * 0.5, el["y"]]
     if el.get("label"):
         sz = el.get("label_size", 46)
-        lb = text_bbox(el["label"], *pin_label_pos(el), sz, "serif", max(2, round(sz * 0.09)))
+        lb = text_bbox(el["label"], *pin_label_pos(el), sz, pin_font(el), max(2, round(sz * 0.09)))
         bb = [min(bb[0], lb[0]), min(bb[1], lb[1]), max(bb[2], lb[2]), max(bb[3], lb[3])]
     return tuple(bb)
 
