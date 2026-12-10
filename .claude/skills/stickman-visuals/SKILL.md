@@ -24,7 +24,7 @@ One key per paragraph id (`p001`...), read the `visual` field in `script.json`.
 Canvas 1920x1080. Keep everything inside x 40-1880, y 40-940 (bottom is subtitles).
 Vertical Short (`--vertical`): 1080x1920, keep the bottom 140 px empty, and keep
 important drawing out of the burned-subtitle band (about y 1420-1540, x 210-870 since
-2026-12-09; `--check` does not flag it yet).
+2026-12-09). Since 2026-12-10 `--check` flags anything in x 190-890, y 1400-1560 (`SUB_BOX`).
 
 **Timing** (`at`, optional `until`, `dur` = draw-in, default 0.5 s):
 `1.5` = seconds after this paragraph's speech starts, `"40%"` = 40% through the

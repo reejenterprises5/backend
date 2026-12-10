@@ -151,7 +151,7 @@ def check_scene(pid, els, seg, words, camera=None):
             continue
         if "move" in el:  # also check where it ends up
             eb = element_bbox(move_end(el))
-            if eb[0] < 40 or eb[1] < 40 or eb[2] > W - 40 or eb[3] > H - 40 or overlap(eb, SUB_BOX, pad=0):
+            if eb[0] < 40 or eb[1] < 40 or eb[2] > W - 40 or eb[3] > H - (140 if H > W else 40) or overlap(eb, SUB_BOX, pad=0):
                 if not el.get("offscreen_ok"):
                     issues.append(f"{pid}: {el['type']} {el.get('text', el.get('label', ''))!r} moves to the frame "
                                   f"edge or subtitle area {tuple(round(v) for v in eb)} (set offscreen_ok if meant)")
@@ -166,7 +166,7 @@ def check_scene(pid, els, seg, words, camera=None):
         a0 = resolve_time(el.get("at"), seg, words)
         a1 = resolve_time(el["until"], seg, words) if "until" in el else seg["duration"]
         timed.append((el, bb, a0, a1))
-        if bb[0] < 40 or bb[1] < 40 or bb[2] > W - 40 or bb[3] > H - 40:
+        if bb[0] < 40 or bb[1] < 40 or bb[2] > W - 40 or bb[3] > H - (140 if H > W else 40):  # Shorts: bottom 140 px
             issues.append(f"{pid}: {el['type']} {el.get('text', el.get('label', ''))!r} touches the frame edge {tuple(round(v) for v in bb)}")
         elif overlap(bb, SUB_BOX, pad=0):
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} reaches into the subtitle area {tuple(round(v) for v in bb)}")
@@ -356,7 +356,7 @@ def main():
     ap.add_argument("--check", action="store_true", help="only check layout and write sample frames")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--vertical", action="store_true", help="1080x1920 (9:16) Short; nothing in the bottom 140 px")
+    ap.add_argument("--vertical", action="store_true", help="1080x1920 (9:16) Short; --check flags drawings in the subtitle band (SUB_BOX)")
     ap.add_argument("--ss", type=int, default=2, help="supersampling (1 = fast draft)")
     a = ap.parse_args()
 

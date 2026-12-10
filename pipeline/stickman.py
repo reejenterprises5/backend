@@ -18,8 +18,11 @@ from common import STYLE, VIDEO
 W, H = VIDEO["width"], VIDEO["height"]
 # Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
 # Keep drawings out of this box (with margin); outside it, drawings may go to y 1040.
-# Vertical Shorts: nothing in the bottom 140 px.
-SUB_BOX = (420, 880, 1500, 1010) if W > H else (0, H - 140, W, H)
+# Vertical Shorts: burned subtitles (FontSize 7, MarginV 60) measured on Ep 9: x 211-867, y 1422-1531 -> box with
+# a ~20-30 px margin (2026-12-10; was the bottom 140 px). render_scenes --check flags drawings in it.
+SUB_BOX = (420, 880, 1500, 1010) if W > H else (190, 1400, 890, 1560)
+# Photo credits keep their old placement rule (move above the bottom 140 px on Shorts) so old scenes render identically.
+CREDIT_CLEAR_BOX = (420, 880, 1500, 1010) if W > H else (0, H - 140, W, H)
 FONT_CANDIDATES = [
     "/usr/share/fonts/opentype/inter/Inter-Bold.otf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -489,8 +492,9 @@ def credit_bbox(txt, region, pos="br", size=22):
     inset = 24 if (x0 <= 0 or x1 >= W) else 14
     cx = x1 - inset - tw / 2 if pos[1] == "r" else x0 + inset + tw / 2
     cy = y1 - inset - th / 2 if pos[0] == "b" else y0 + inset + th / 2
-    if SUB_BOX[0] < cx + tw / 2 and cx - tw / 2 < SUB_BOX[2] and cy + th / 2 > SUB_BOX[1] and cy - th / 2 < SUB_BOX[3]:
-        cy = SUB_BOX[1] - 12 - th / 2  # keep photo credits above the subtitles
+    B = CREDIT_CLEAR_BOX
+    if B[0] < cx + tw / 2 and cx - tw / 2 < B[2] and cy + th / 2 > B[1] and cy - th / 2 < B[3]:
+        cy = B[1] - 12 - th / 2  # keep photo credits above the subtitles (16:9) / the bottom 140 px (Shorts)
     return cx - tw / 2, cy - th / 2, cx + tw / 2, cy + th / 2
 
 
