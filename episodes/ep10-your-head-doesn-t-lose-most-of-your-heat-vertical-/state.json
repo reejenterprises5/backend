@@ -14,7 +14,7 @@
     "visuals": "done",
     "assembly": "done",
     "final_check": "done",
-    "delivered": "pending",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -30,7 +30,10 @@
       "at": "2026-12-10T13:02:43+00:00",
       "note": "Owner: \"Approve voice\" (preview v2, 0.7 s pauses, 42.3 s, am_adam 0.85)"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-10T17:59:36+00:00",
+      "note": "Owner: \"Approve as is\" (42.2 s final)"
+    }
   },
   "log": [
     {
@@ -140,7 +143,15 @@
     {
       "t": "2026-12-10T17:52:44+00:00",
       "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-10T17:59:36+00:00",
+      "msg": "owner approved final_watch: 'Owner: \"Approve as is\" (42.2 s final)'"
+    },
+    {
+      "t": "2026-12-10T17:59:37+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-12-10T17:52:44+00:00"
+  "updated": "2026-12-10T17:59:37+00:00"
 }
