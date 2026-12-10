@@ -1,0 +1,711 @@
+1
+00:00:00,500 --> 00:00:04,586
+Every dam you have ever driven
+past was built to hold.
+
+2
+00:00:04,586 --> 00:00:10,529
+But have you ever wondered how one can
+fail the very first time it is filled?
+
+3
+00:00:10,529 --> 00:00:16,472
+Most people think someone made a mistake
+that week, filled it too fast or missed a
+
+4
+00:00:16,472 --> 00:00:19,444
+leak. The record shows
+something harder to accept.
+
+5
+00:00:19,794 --> 00:00:22,808
+Idaho, the fifth of June,
+nineteen seventy-six.
+
+6
+00:00:22,808 --> 00:00:29,697
+At about seven in the morning, cloudy
+water is reported on the right side of the
+
+7
+00:00:29,697 --> 00:00:35,724
+brand-new Teton Dam. At nine o'clock the
+night before, an inspection had found no
+
+8
+00:00:35,724 --> 00:00:38,738
+visible leak at the dam at all.
+
+9
+00:00:39,088 --> 00:00:42,357
+About five hours later,
+the dam was breached.
+
+10
+00:00:42,357 --> 00:00:49,303
+This is the story of the water on the
+right side of that canyon, what the people
+
+11
+00:00:49,303 --> 00:00:54,614
+watching it saw, and why the engineers
+who investigated traced its causes to
+
+12
+00:00:54,614 --> 00:00:57,883
+decisions made years
+before anyone saw a drop.
+
+13
+00:00:59,283 --> 00:01:05,358
+The Teton River runs through eastern Idaho,
+in the upper Snake River country, and
+
+14
+00:01:05,358 --> 00:01:10,131
+for part of its way it cuts
+through a deep canyon.
+
+15
+00:01:10,131 --> 00:01:16,640
+In nineteen sixty-four, a dam across that
+canyon was authorized, to be built by the
+
+16
+00:01:16,640 --> 00:01:18,376
+federal Bureau of Reclamation.
+
+17
+00:01:18,726 --> 00:01:24,248
+The construction contract was signed in
+December nineteen seventy-one, and work
+
+18
+00:01:24,248 --> 00:01:26,758
+began in February nineteen seventy-two.
+
+19
+00:01:26,758 --> 00:01:34,789
+For almost four years, crews raised the
+dam out of earth, layer by layer, from the
+
+20
+00:01:34,789 --> 00:01:35,793
+canyon floor.
+
+21
+00:01:36,143 --> 00:01:42,040
+When it was topped out in November nineteen
+seventy-five, the Teton Dam stood three
+
+22
+00:01:42,040 --> 00:01:44,988
+hundred and five feet above the riverbed.
+
+23
+00:01:44,988 --> 00:01:50,885
+Its crest ran about three thousand one
+hundred feet across the canyon, and it
+
+24
+00:01:50,885 --> 00:01:54,255
+contained around ten
+million cubic yards of fill.
+
+25
+00:01:54,605 --> 00:01:59,753
+Behind it, the reservoir would hold about
+two hundred and eighty-eight thousand
+
+26
+00:01:59,753 --> 00:02:05,760
+acre-feet. That is enough water to cover
+almost three hundred thousand acres of land
+
+27
+00:02:05,760 --> 00:02:10,050
+a foot deep, held back
+by one wall of earth.
+
+28
+00:02:10,400 --> 00:02:16,485
+For the valley below, the dam was meant to
+be a promise: water stored in the canyon
+
+29
+00:02:16,485 --> 00:02:20,064
+when the snow melted, and
+released when it was needed.
+
+30
+00:02:21,464 --> 00:02:26,732
+To understand what happened, it helps
+to know how an earth dam holds water.
+
+31
+00:02:26,732 --> 00:02:33,880
+Most of it is fill that gives it weight
+and shape, but at its heart is a core of
+
+32
+00:02:33,880 --> 00:02:38,019
+fine, tightly packed soil that water
+passes through only very slowly.
+
+33
+00:02:38,369 --> 00:02:44,146
+At Teton, that core was built with windblown
+silt, a fine soil the investigators
+
+34
+00:02:44,146 --> 00:02:46,209
+would later describe as erodible.
+
+35
+00:02:46,209 --> 00:02:53,223
+It is good at slowing water down, but if
+water ever finds a path through it, the
+
+36
+00:02:53,223 --> 00:02:55,286
+silt can be carried away.
+
+37
+00:02:55,636 --> 00:02:59,114
+And the core does not
+sit on smooth ground.
+
+38
+00:02:59,114 --> 00:03:04,525
+The canyon walls are jointed rock, split
+by cracks that water can travel through.
+
+39
+00:03:04,525 --> 00:03:10,708
+So the builders cut deep key trenches into
+the rock and filled them with core soil,
+
+40
+00:03:10,708 --> 00:03:15,732
+so water could not simply flow around
+the core through the upper rock.
+
+41
+00:03:16,082 --> 00:03:21,757
+Beneath the trenches, they pumped cement
+grout into the rock to seal the cracks,
+
+42
+00:03:21,757 --> 00:03:24,594
+forming what engineers
+call a grout curtain.
+
+43
+00:03:24,594 --> 00:03:30,268
+Keep three things in mind: the cracked
+rock, the erodible core, and the curtain
+
+44
+00:03:30,268 --> 00:03:32,295
+meant to seal the rock.
+
+45
+00:03:33,695 --> 00:03:39,074
+The reservoir began to fill on the third
+of October, nineteen seventy-five, nearly
+
+46
+00:03:39,074 --> 00:03:42,798
+two months before the
+dam was even topped out.
+
+47
+00:03:42,798 --> 00:03:49,418
+From that day on, the filling never stopped,
+right up to the day the dam failed.
+
+48
+00:03:49,768 --> 00:03:55,315
+The design rules, written in nineteen
+seventy-one, allowed the reservoir to rise
+
+49
+00:03:55,315 --> 00:04:00,399
+without limit up to elevation fifty-two
+hundred, meaning fifty-two hundred feet
+
+50
+00:04:00,399 --> 00:04:07,794
+above sea level. Above that line, the water
+was not supposed to rise more than one
+
+51
+00:04:07,794 --> 00:04:09,181
+foot per day.
+
+52
+00:04:09,531 --> 00:04:12,295
+Then came spring, and the snowmelt.
+
+53
+00:04:12,295 --> 00:04:17,822
+On the twenty-third of March, nineteen
+seventy-six, the head of design and
+
+54
+00:04:17,822 --> 00:04:22,428
+construction approved a faster
+rate, about two feet a day.
+
+55
+00:04:22,428 --> 00:04:27,494
+The water passed elevation fifty-two
+hundred on the twenty-second of April.
+
+56
+00:04:27,844 --> 00:04:34,030
+From the eleventh of May to the fifth of
+June, the reservoir rose an average of
+
+57
+00:04:34,030 --> 00:04:40,217
+three feet a day. On the eighteenth of May
+alone, it climbed four point three feet.
+
+58
+00:04:40,567 --> 00:04:46,495
+Part of the reason was that the dam's
+main outlet, a tunnel designed to release
+
+59
+00:04:46,495 --> 00:04:52,028
+about three thousand four hundred cubic
+feet of water a second, was not finished.
+
+60
+00:04:52,028 --> 00:04:54,399
+Its lining was still being painted.
+
+61
+00:04:54,399 --> 00:04:59,932
+Only a small auxiliary outlet was running,
+built for about eight hundred and fifty,
+
+62
+00:04:59,932 --> 00:05:03,884
+and it could not keep up
+with the spring runoff.
+
+63
+00:05:04,235 --> 00:05:10,067
+The independent panel that later investigated
+the failure described this as virtual
+
+64
+00:05:10,067 --> 00:05:12,497
+non-control of the filling rate.
+
+65
+00:05:12,497 --> 00:05:19,301
+Remember that phrase, because it is exactly
+where most people go looking for the
+
+66
+00:05:19,301 --> 00:05:19,787
+mistake.
+
+67
+00:05:21,187 --> 00:05:26,127
+Through eight months of filling,
+the record shows no seepage at all.
+
+68
+00:05:26,127 --> 00:05:32,302
+The independent panel found no report of
+leaks or seepage before the third of June.
+
+69
+00:05:32,651 --> 00:05:39,617
+On the third of June, two days before the
+end, clear water appeared in the right
+
+70
+00:05:39,617 --> 00:05:45,277
+wall of the canyon, well over a
+thousand feet downstream of the dam.
+
+71
+00:05:45,277 --> 00:05:50,502
+Interior's review group recorded two small
+springs, flowing about forty and sixty
+
+72
+00:05:50,502 --> 00:05:51,808
+gallons a minute.
+
+73
+00:05:52,159 --> 00:05:57,812
+On the fourth, another clear seep was found
+much closer, roughly a hundred and sixty
+
+74
+00:05:57,812 --> 00:06:03,466
+to two hundred feet below the foot of
+the dam, running about twenty gallons a
+
+75
+00:06:03,466 --> 00:06:09,119
+minute. At nine that night, there was
+still no visible leak at the dam itself.
+
+76
+00:06:09,469 --> 00:06:12,001
+Clear is the word that matters.
+
+77
+00:06:12,001 --> 00:06:19,176
+Water seeping out near a new reservoir is
+not unusual, and as long as it runs clear,
+
+78
+00:06:19,176 --> 00:06:26,350
+it is not carrying soil away. For those
+two days, the springs on the right side ran
+
+79
+00:06:26,350 --> 00:06:28,882
+clear, and nobody recorded muddy water.
+
+80
+00:06:30,282 --> 00:06:35,414
+Then, on the morning of the
+fifth of June, the water changed.
+
+81
+00:06:35,414 --> 00:06:41,830
+At about seven, slightly cloudy water was
+reported high on the right side of the
+
+82
+00:06:41,830 --> 00:06:47,390
+dam's downstream face. Both investigations
+put the first sign of trouble at about
+
+83
+00:06:47,390 --> 00:06:48,245
+that hour.
+
+84
+00:06:48,595 --> 00:06:54,452
+Between about seven thirty and eight, muddy
+water was coming out at the right foot
+
+85
+00:06:54,452 --> 00:07:01,089
+of the dam. By eight thirty it was flowing
+at twenty to thirty cubic feet a second,
+
+86
+00:07:01,089 --> 00:07:05,384
+and by nine twenty, forty to
+fifty cubic feet a second.
+
+87
+00:07:05,734 --> 00:07:10,319
+Muddy water means the water is
+no longer just passing through.
+
+88
+00:07:10,319 --> 00:07:15,739
+It is carrying the dam with it,
+grain by grain, from the inside.
+
+89
+00:07:15,739 --> 00:07:21,992
+Engineers call this piping, because as the
+soil washes out it leaves a tunnel, and
+
+90
+00:07:21,992 --> 00:07:26,577
+the tunnel lets in more water,
+which washes out more soil.
+
+91
+00:07:26,927 --> 00:07:32,680
+On the dam, staff took the first steps
+to open the unfinished main outlet.
+
+92
+00:07:32,680 --> 00:07:38,434
+The reservoir stood just over three feet
+below the spillway, close to full, pressing
+
+93
+00:07:38,434 --> 00:07:42,543
+on a core that was being
+eaten away from within.
+
+94
+00:07:42,893 --> 00:07:46,244
+This is the moment most
+retellings focus on.
+
+95
+00:07:46,244 --> 00:07:51,271
+Was it filled too fast? Should
+the leak have been caught sooner?
+
+96
+00:07:51,271 --> 00:07:54,622
+Would a finished outlet
+have changed the ending?
+
+97
+00:07:54,622 --> 00:08:00,068
+The investigators asked those questions
+too, and their answers are the hardest part
+
+98
+00:08:00,068 --> 00:08:01,325
+of this story.
+
+99
+00:08:01,675 --> 00:08:06,746
+The independent panel concluded that the
+faster filling did not materially affect
+
+100
+00:08:06,746 --> 00:08:09,281
+the conditions that caused the failure.
+
+101
+00:08:09,281 --> 00:08:15,196
+Filling more slowly would have delayed
+it, the panel wrote, but a similar failure
+
+102
+00:08:15,196 --> 00:08:18,154
+would have occurred at some later date.
+
+103
+00:08:18,154 --> 00:08:24,070
+Interior's review group reached the same
+view: the faster rate is not believed to
+
+104
+00:08:24,070 --> 00:08:25,760
+have affected Teton Dam.
+
+105
+00:08:26,110 --> 00:08:33,024
+And the leak was not ignored. The muddy
+water had existed for only a few hours, and
+
+106
+00:08:33,024 --> 00:08:35,465
+it was being watched and measured.
+
+107
+00:08:35,465 --> 00:08:40,752
+Whatever destroyed the Teton Dam was
+not decided on the fifth of June.
+
+108
+00:08:40,752 --> 00:08:44,819
+It had been built in, years
+before the water arrived.
+
+109
+00:08:46,419 --> 00:08:52,872
+At ten forty-three that morning, the county
+sheriff was called and notice was given
+
+110
+00:08:52,872 --> 00:08:59,324
+to begin evacuating the areas downstream,
+more than an hour before the dam broke.
+
+111
+00:08:59,324 --> 00:09:05,316
+The independent panel later wrote that the
+downstream warnings were believed to have
+
+112
+00:09:05,316 --> 00:09:06,238
+been timely.
+
+113
+00:09:06,588 --> 00:09:10,231
+Through the late morning,
+the flow kept growing.
+
+114
+00:09:10,231 --> 00:09:14,329
+At eleven fifty-five, the
+crest of the dam collapsed.
+
+115
+00:09:14,329 --> 00:09:20,248
+At eleven fifty-seven, the Teton Dam was
+breached, with the reservoir behind it
+
+116
+00:09:20,248 --> 00:09:21,159
+nearly full.
+
+117
+00:09:21,509 --> 00:09:26,749
+The water that had taken eight months
+to gather left in an afternoon.
+
+118
+00:09:26,749 --> 00:09:32,795
+By five or six that evening, the reservoir
+was essentially empty, and the flood had
+
+119
+00:09:32,795 --> 00:09:36,826
+spread across the farms and
+towns of the valley below.
+
+120
+00:09:37,176 --> 00:09:43,397
+Eleven to fourteen people died, depending
+on the official report: Interior's review
+
+121
+00:09:43,397 --> 00:09:48,581
+group counted eleven, and the
+independent panel's report gave fourteen.
+
+122
+00:09:48,581 --> 00:09:54,802
+About twenty-five thousand people were left
+homeless, and between sixteen and twenty
+
+123
+00:09:54,802 --> 00:09:57,912
+thousand head of livestock were lost.
+
+124
+00:09:59,412 --> 00:10:05,414
+Damage estimates at the time ran from four
+hundred million to a billion dollars.
+
+125
+00:10:05,414 --> 00:10:11,417
+Within a year, more than one hundred and
+thirty-eight million dollars in claims had
+
+126
+00:10:11,417 --> 00:10:12,703
+already been paid.
+
+127
+00:10:14,103 --> 00:10:19,531
+Within weeks, an independent panel of
+nine engineers and geologists, chaired by
+
+128
+00:10:19,531 --> 00:10:23,150
+Wallace Chadwick, was
+appointed to find out why.
+
+129
+00:10:23,150 --> 00:10:29,030
+Its report, delivered at the end of
+nineteen seventy-six, traced the failure to
+
+130
+00:10:29,030 --> 00:10:36,268
+piping of the core, deep in the key
+trench on the right side of the canyon.
+
+131
+00:10:36,618 --> 00:10:42,902
+It pointed to the erodible windblown silt
+in the core, resting against jointed rock.
+
+132
+00:10:42,902 --> 00:10:50,084
+It found the rock there had not been
+adequately sealed, and wrote that too much was
+
+133
+00:10:50,084 --> 00:10:56,369
+expected of the grout curtain. The fundamental
+cause, it said, was a combination of
+
+134
+00:10:56,369 --> 00:10:58,613
+geological factors and design decisions.
+
+135
+00:10:58,963 --> 00:11:04,096
+Interior's own review group, reporting in
+April nineteen seventy-seven, found that
+
+136
+00:11:04,096 --> 00:11:09,696
+the core had not been protected against
+internal erosion, and that defensive
+
+137
+00:11:09,696 --> 00:11:13,896
+measures available at the
+time should have been used.
+
+138
+00:11:13,896 --> 00:11:21,363
+It judged cracking of the core the most
+probable way the water found its first path.
+
+139
+00:11:21,713 --> 00:11:27,092
+The two reports weigh the details
+differently, and the panel admitted the exact
+
+140
+00:11:27,092 --> 00:11:33,712
+trigger may never be known. But both found
+the dam had been built as designed, both
+
+141
+00:11:33,712 --> 00:11:39,919
+found that water eroded its core, and both
+point back to decisions made long before
+
+142
+00:11:39,919 --> 00:11:41,574
+the reservoir was filled.
+
+143
+00:11:41,924 --> 00:11:46,714
+So how does a new dam fail the
+very first time it is filled?
+
+144
+00:11:46,714 --> 00:11:49,450
+Not because someone
+missed a leak that week.
+
+145
+00:11:49,450 --> 00:11:55,266
+The fault was there from the start, in the
+cracked rock and in the design laid over
+
+146
+00:11:55,266 --> 00:12:00,740
+it, and the first filling was simply the
+first time anyone asked the dam to hold.
+
+147
+00:12:01,090 --> 00:12:07,522
+On Fault Line, we follow how built things
+fail, one thread at a time, and if that is
+
+148
+00:12:07,522 --> 00:12:12,525
+a story worth telling carefully, we
+hope you will stay for the next one.
