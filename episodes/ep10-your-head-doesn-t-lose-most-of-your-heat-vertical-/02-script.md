@@ -8,7 +8,7 @@ Visual: Vertical 9:16. First frame at 0.0 s shows the topic: full-bleed snowy NA
 
 ## A tenth of your skin
 Your head is only about a tenth of your skin. And heat escapes through all of it.
-Visual: Vertical 9:16. Signature "heat camera" frame: same person, the snowy background dims with a navy tint, and the orange glow now comes from the whole body outline - soft on face, neck and hands, fainter through the coat. Beside the person a bar of 10 squares; 1 square fills orange, label "head = 1/10 of your skin" (optional small "(adults)"). Bold white caption "Heat leaves ALL your skin". Save as reusable template channel/library/scene-templates/body-heat-glow.json. Nothing important in the bottom 350 px.
+Visual: Vertical 9:16. Signature "heat camera" frame: same person, the snowy background dims with a navy tint, and the orange glow now comes from the whole body outline - soft on face, neck and hands, fainter through the coat. Beside the person a bar of 10 squares; 1 square fills orange, label "head = 1/10 of your skin" with a small "(adults)" caption directly under it (owner, script gate). Bold white caption "Heat leaves ALL your skin". Save as reusable template channel/library/scene-templates/body-heat-glow.json. Nothing important in the bottom 350 px.
 
 ## Why it feels true
 It just feels like more, because your face and head are extra sensitive to cold.

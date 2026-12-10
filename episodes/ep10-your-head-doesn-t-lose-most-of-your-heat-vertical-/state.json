@@ -22,7 +22,10 @@
       "at": "2026-12-10T09:36:00+00:00",
       "note": "Owner: \"Approve (Recommended)\" - title #1, myth-first hook, \"about a tenth\", NASA snow backgrounds"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-10T09:40:04+00:00",
+      "note": "Owner: \"Approve + (adults) (Recommended)\" - script as written (110 words, army->military fix), plus small \"(adults)\" caption under \"1/10\" in P2, no extra spoken words"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -50,7 +53,15 @@
     {
       "t": "2026-12-10T09:38:54+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-10T09:40:04+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-10T09:40:04+00:00",
+      "msg": "owner approved script: 'Owner: \"Approve + (adults) (Recommended)\" - script as written (110 words, army->military fix), plus small \"(adults)\" caption under \"1/10\" in P2, no extra spoken words'"
     }
   ],
-  "updated": "2026-12-10T09:38:54+00:00"
+  "updated": "2026-12-10T09:40:04+00:00"
 }

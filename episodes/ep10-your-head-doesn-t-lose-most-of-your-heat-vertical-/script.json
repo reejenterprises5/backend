@@ -14,7 +14,7 @@
       "chapter": "A tenth of your skin",
       "text": "Your head is only about a tenth of your skin. And heat escapes through all of it.",
       "tts_text": "Your head is only about a tenth of your skin. And heat escapes through all of it.",
-      "visual": "Vertical 9:16. Signature \"heat camera\" frame: same person, the snowy background dims with a navy tint, and the orange glow now comes from the whole body outline - soft on face, neck and hands, fainter through the coat. Beside the person a bar of 10 squares; 1 square fills orange, label \"head = 1/10 of your skin\" (optional small \"(adults)\"). Bold white caption \"Heat leaves ALL your skin\". Save as reusable template channel/library/scene-templates/body-heat-glow.json. Nothing important in the bottom 350 px.",
+      "visual": "Vertical 9:16. Signature \"heat camera\" frame: same person, the snowy background dims with a navy tint, and the orange glow now comes from the whole body outline - soft on face, neck and hands, fainter through the coat. Beside the person a bar of 10 squares; 1 square fills orange, label \"head = 1/10 of your skin\" with a small \"(adults)\" caption directly under it (owner, script gate). Bold white caption \"Heat leaves ALL your skin\". Save as reusable template channel/library/scene-templates/body-heat-glow.json. Nothing important in the bottom 350 px.",
       "pause_after": 1.4
     },
     {
