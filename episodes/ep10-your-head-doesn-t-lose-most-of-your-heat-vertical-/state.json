@@ -4,12 +4,12 @@
   "target_minutes": 1.0,
   "vertical": true,
   "created": "2026-12-10T08:57:23+00:00",
-  "step": "idea",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "done",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -61,7 +61,23 @@
     {
       "t": "2026-12-10T09:40:04+00:00",
       "msg": "owner approved script: 'Owner: \"Approve + (adults) (Recommended)\" - script as written (110 words, army->military fix), plus small \"(adults)\" caption under \"1/10\" in P2, no extra spoken words'"
+    },
+    {
+      "t": "2026-12-10T09:40:20+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-10T09:40:21+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-10T09:44:11+00:00",
+      "msg": "generate_voice: 7 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-10T09:44:18+00:00",
+      "msg": "step voiceover -> done"
     }
   ],
-  "updated": "2026-12-10T09:40:04+00:00"
+  "updated": "2026-12-10T09:44:18+00:00"
 }
