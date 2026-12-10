@@ -18,7 +18,9 @@ Before writing, read `channel/lessons.md`, `channel/ideas.md` and
 Output: `EP/01-outline.md` containing 3 title options (recommended first), the
 hook question, the "one thing" the viewer follows through the story, the twist,
 the payoff that answers the hook, and a chapter list with target minutes per
-chapter adding up to the target length.
+chapter adding up to the target length. For Shorts, time the hook and the
+total with `python3 pipeline/prep_script.py --estimate "<words>"` (the same
+words/2.8 vs syllables/4.0 numbers as the script step), never 3.0 words/s.
 
 Do not write the script. Finish by returning a short summary the manager can
 show the owner for the `outline` approval.

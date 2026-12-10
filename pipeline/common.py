@@ -136,6 +136,32 @@ SHORT_MAX_SECONDS = 55.0
 SHORT_MAX_WORDS = 115
 SPEECH_WPS_ESTIMATE = 2.8
 LEAD_IN = 0.5
+# (Ep 9) Long words make long speech: Ep 9 had 113 words like Ep 8 but 170 syllables (vs 151) and ran 2.5 s longer.
+# am_adam 0.85 runs a steady ~4.0-4.2 syllables/s, so speech ~ max(words / 2.8, syllables / 4.0).
+SPEECH_SPS_ESTIMATE = 4.0
+SYLLABLES_PER_WORD_WARN = 1.45   # Ep 7/8: 1.32-1.34, Ep 9: 1.50
+HOOK_MAX_SECONDS = 12.0          # p001 on screen = lead-in + speech + pause_after (channel/hook-examples.md)
+
+
+def syllables(text: str) -> int:
+    """Vowel-group syllable count (a silent final 'e' is dropped, '-le'/'-ee' kept); hyphenated words count per part.
+    Rough, but it gives 152/151/170 for Ep 7/8/9, which matches their speech times at ~4 syllables/s."""
+    n = 0
+    for w in re.split(r"[\s\-]+", text):
+        w = re.sub(r"[^a-z]", "", w.lower())
+        if not w:
+            continue
+        k = len(re.findall(r"[aeiouy]+", w))
+        if w.endswith("e") and not w.endswith(("le", "ee")) and k > 1:
+            k -= 1
+        n += max(1, k)
+    return n
+
+
+def speech_estimate(text: str) -> tuple[float, int, int]:
+    """(seconds, words, syllables) for am_adam 0.85 before voicing: the higher of words/2.8 and syllables/4.0."""
+    words, syl = len(text.split()), syllables(text)
+    return max(words / SPEECH_WPS_ESTIMATE, syl / SPEECH_SPS_ESTIMATE), words, syl
 
 
 def video_size(path: Path) -> tuple[int, int] | None:

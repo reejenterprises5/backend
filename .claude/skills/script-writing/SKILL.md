@@ -46,6 +46,9 @@ Hook question -> follow one thing -> twist -> payoff that answers the hook
 ```bash
 python3 pipeline/prep_script.py EP     # fix every WARN, re-run until clean
 ```
-Vertical Shorts: it also prints the predicted length (0.5 s + words / 2.8 + pauses) and
-warns above 115 words (incl. CTA) or 55 s. `build_timing.py` re-checks 55 s with the real voice.
+Vertical Shorts: it also prints the predicted length (0.5 s + speech + pauses, speech = the higher of
+words / 2.8 and syllables / 4.0) and warns above 115 words (incl. CTA), above 55 s, above 1.45
+syllables per word (long words: Ep 9 had Ep 8's word count but ran 2.5 s longer), and when the hook
+p001 is predicted over 12 s on screen (0.5 + speech + pause_after; this estimate errs 1-2 s long on
+hooks, so treat it as "check the hook", not a hard fail). `build_timing.py` re-checks 55 s with the real voice.
 Then hand to fact-checker. Never start voice before the owner approves.

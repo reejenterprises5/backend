@@ -11,13 +11,17 @@ Script format (written by the scriptwriter agent):
 
 Numbers are converted to words for TTS ("1831" -> "eighteen thirty-one");
 any digits that remain are reported so the writer can fix them by hand.
+
+Outline step (no episode needed): the same speech estimate as the Short length guard,
+    python3 pipeline/prep_script.py --estimate "hook words ..."    (or a path to a text file)
 """
 import argparse
 import re
 import sys
 
-from common import (LEAD_IN, PAUSES, SHORT_MAX_SECONDS, SHORT_MAX_WORDS, SPEECH_WPS_ESTIMATE, episode_dir,
-                    is_vertical, log_event, save_json)
+from common import (HOOK_MAX_SECONDS, LEAD_IN, PAUSES, SHORT_MAX_SECONDS, SHORT_MAX_WORDS, SPEECH_SPS_ESTIMATE,
+                    SPEECH_WPS_ESTIMATE, SYLLABLES_PER_WORD_WARN, episode_dir, is_vertical, log_event, save_json,
+                    speech_estimate)
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -138,8 +142,15 @@ def parse(md: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("episode")
+    ap.add_argument("episode", nargs="?")
+    ap.add_argument("--estimate", metavar="TEXT_OR_FILE",
+                    help="print the speech estimate for some words (outline step) and exit; numbers are converted first")
     a = ap.parse_args()
+    if a.estimate is not None:
+        estimate(a.estimate)
+        return
+    if not a.episode:
+        ap.error("episode is required (or use --estimate)")
     ep = episode_dir(a.episode)
     title, paras = parse((ep / "02-script.md").read_text())
     if not paras:
@@ -176,16 +187,40 @@ def main():
     vertical = is_vertical(ep)
     if vertical:
         pauses = sum(p["pause_after"] for p in out)
-        predicted = LEAD_IN + words / SPEECH_WPS_ESTIMATE + pauses
-        print(f"vertical Short: predicted ~{predicted:.1f}s = lead-in {LEAD_IN} + ~{words / SPEECH_WPS_ESTIMATE:.1f}s speech "
-              f"({words} words / {SPEECH_WPS_ESTIMATE} per s) + pauses {pauses:.1f}s")
+        est = [speech_estimate(p["tts_text"]) for p in out]
+        syl = sum(e[2] for e in est)
+        by_words, by_syl = words / SPEECH_WPS_ESTIMATE, syl / SPEECH_SPS_ESTIMATE
+        speech = max(by_words, by_syl)
+        predicted = LEAD_IN + speech + pauses
+        print(f"vertical Short: predicted ~{predicted:.1f}s = lead-in {LEAD_IN} + ~{speech:.1f}s speech + pauses {pauses:.1f}s; "
+              f"speech = the higher of {words} words / {SPEECH_WPS_ESTIMATE} = {by_words:.1f}s and "
+              f"{syl} syllables / {SPEECH_SPS_ESTIMATE} = {by_syl:.1f}s ({syl / max(words, 1):.2f} syllables/word)")
         if words > SHORT_MAX_WORDS:
             problems.append(f"Short budget: {words} words > {SHORT_MAX_WORDS} (incl. CTA) - cut {words - SHORT_MAX_WORDS}")
         if predicted > SHORT_MAX_SECONDS:
             problems.append(f"Short length: predicted ~{predicted:.1f}s > {SHORT_MAX_SECONDS:.0f}s - trim words or pauses")
+        if syl / max(words, 1) > SYLLABLES_PER_WORD_WARN:
+            problems.append(f"long words: {syl / words:.2f} syllables/word > {SYLLABLES_PER_WORD_WARN} (Ep 7/8: 1.33, "
+                            f"Ep 9: 1.50 ran 2.5 s longer) - the voice will take ~{by_syl:.1f}s, not {by_words:.1f}s")
+        hook = LEAD_IN + est[0][0] + out[0]["pause_after"]
+        print(f"hook p001: ~{hook:.1f}s on screen = lead-in {LEAD_IN} + ~{est[0][0]:.1f}s speech ({est[0][1]} words, "
+              f"{est[0][2]} syllables) + pause {out[0]['pause_after']}s")
+        if hook > HOOK_MAX_SECONDS:
+            problems.append(f"hook p001: predicted ~{hook:.1f}s on screen > {HOOK_MAX_SECONDS:.0f}s - shorten it "
+                            f"(estimate errs long: Ep 7 hook predicted 13.7s, was 11.7s; Ep 9 14.2s, was 12.8s)")
     for pr in problems:
         print("WARN", pr)
     log_event(ep, f"prep_script: {len(out)} paragraphs, {len(problems)} warnings")
+
+
+def estimate(src: str):
+    """Outline step: the same numbers prep_script uses for the Short guard (not 3.0 words/s)."""
+    from pathlib import Path
+    text = Path(src).read_text() if len(src) < 300 and Path(src).is_file() else src
+    sec, words, syl = speech_estimate(tts_text(text))
+    print(f"{words} words, {syl} syllables ({syl / max(words, 1):.2f}/word): ~{sec:.1f}s speech = the higher of "
+          f"words / {SPEECH_WPS_ESTIMATE} = {words / SPEECH_WPS_ESTIMATE:.1f}s and syllables / {SPEECH_SPS_ESTIMATE} = "
+          f"{syl / SPEECH_SPS_ESTIMATE:.1f}s. On screen add lead-in {LEAD_IN}s (first line) + pause_after.")
 
 
 if __name__ == "__main__":

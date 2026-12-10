@@ -42,6 +42,15 @@ Inputs: topic, target minutes, owner notes. Read first: `channel/lessons.md`,
 ## Risks / facts to verify
 ```
 
+## Length (Shorts)
+Time the hook and the whole Short with the SAME numbers `prep_script.py` uses, not 3.0 words/s
+(Ep 9: 3.0 words/s predicted 48.0 s, the final was 51.0 s):
+```bash
+python3 pipeline/prep_script.py --estimate "<hook words>"     # or a text file with all spoken lines
+```
+speech = the higher of words / 2.8 and syllables / 4.0; on screen add 0.5 s lead-in + the pauses
+(hook: + 1.4 s chapter-end pause; keep it <= 12 s). Long words (> 1.45 syllables/word) take longer.
+
 ## Quality bar
 - Hook MUST follow `channel/hook-examples.md` (owner's rule) and name a real, common myth the episode disproves.
 - Hook is a genuine question a curious 14-year-old would ask.
