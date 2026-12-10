@@ -79,3 +79,11 @@ Drawings added for Ep 9 (own renderer, no outside source; `channel/library/drawi
 `office-door.png` (office front with open lit door), `home-door.png` (brick house front, blue door),
 `sunset-window.png` (window with sunset sky + skyline), `daylight-clock.png` (the `clock` type: orange daylight bar,
 dashed ghost of the earlier bar, small sun = Sun's highest point). Scene template: `scene-templates/daylight-clock.json`.
+
+## Added for Episode 10 (2026-12-10, visual-artist)
+No new photos (reused `britain_snow_modis.jpg`, `snow_central_europe_modis.jpg`, credit "Image: NASA").
+Drawings (own renderer, no outside source; `channel/library/drawings/`, transparent PNG), made by
+`episodes/ep10-*/make_scenes.py`: `beanie.png` (red knitted woolly hat with ribs + white pompom; sized/placed by
+`beanie_geom()` to sit exactly where `cartoon_person` hat="beanie" goes, so it can be held, moved onto the head and
+left there), `arctic-suit-person.png` (1950s test person in a puffy purple Arctic suit, hood down = fur ruff, mittens,
+bare head). Scene template: `scene-templates/body-heat-glow.json` (+ `body-heat-glow-preview.png`).
