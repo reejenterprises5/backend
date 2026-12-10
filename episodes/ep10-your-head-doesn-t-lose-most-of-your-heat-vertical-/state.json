@@ -85,7 +85,15 @@
     {
       "t": "2026-12-10T09:45:07+00:00",
       "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-10T10:25:04+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-10T10:25:12+00:00",
+      "msg": "owner: 'Make the pauses shorter' -> pause_after 1.4 -> 0.7 s (p001-p006), final 1.5 kept; preview rebuilt 42.3 s"
     }
   ],
-  "updated": "2026-12-10T09:45:07+00:00"
+  "updated": "2026-12-10T10:25:12+00:00"
 }
