@@ -1,0 +1,90 @@
+{
+  "checked": "2026-12-10T17:52:17+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 42.23s audio 42.25s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "42.23s vs plan 42.25s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 42.23s audio 42.25s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "42.23s vs plan 42.25s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 40.8s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "7 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.0 LUFS"
+    },
+    {
+      "check": "vertical: subtitles clear of the bottom 350 px",
+      "pass": true,
+      "detail": "13/13 cues measured; text y 1422-1531, lowest pixel 389 px above the bottom edge (need >= 350)"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Reviewed portrait contact sheet (7 tiles) plus extra frames at 0.05, 5.0, 10.3, 20.3, 29.0, 35.8, 40.6, 42.1 s.",
+    "0.0 s first frame shows the topic (snowy NASA background, hatless person, HALF YOUR HEAT?, 50% arrow); at ~5 s caption swaps to ABOUT 1/10 with the counter dropping (25% mid-animation). Matches VISUAL/SAYS.",
+    "9.0-10.3 s heat-camera frame: navy tint, 10-square bar with 1 orange, 'head = 1/10 of your skin' + '(adults)', caption 'Heat leaves ALL your skin'. Matches.",
+    "14.4 s close-up with shiver lines and snow, 'FEELS colder != loses more' on 'extra sensitive to cold'. Subtitle sits over the coat/chest, not the face; acceptable.",
+    "19-20 s map scene: snowy satellite map, '1950s COLD TESTS' label, test hut, 'Where did half come from?'. Dashed travel line not clearly visible in samples (minor, not blocking). No place named, no manual prop.",
+    "26-29 s purple Arctic-suit person, hood down, glow only on the head, 1950s stamp, 'Suit ON. Hat OFF.' then 'Of course the head won'. Matches.",
+    "34-36 s hat and gloves on, 'Your head isn't special', 'BARE' in orange. Matches.",
+    "39-42 s end card on the snowy background, waving dressed person; LIKE/COMMENT at 39.3 s, SUBSCRIBE in orange by 40.6 s; last frame not black.",
+    "Subtitles: small but readable white text with dark outline, all cues 389+ px above the bottom edge; none cover faces or key labels. No black frames, frozen frames or cut-off text seen.",
+    "Claude cannot hear audio: voice, mix and lip-to-word sync must be confirmed by the owner at the final_watch gate."
+  ]
+}
