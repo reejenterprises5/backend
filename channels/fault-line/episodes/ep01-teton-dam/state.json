@@ -11,7 +11,7 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -79,7 +79,11 @@
     {
       "t": "2026-12-10T08:50:12+00:00",
       "msg": "timing built: 734.0s"
+    },
+    {
+      "t": "2026-12-10T08:50:49+00:00",
+      "msg": "step visuals -> running"
     }
   ],
-  "updated": "2026-12-10T08:50:12+00:00"
+  "updated": "2026-12-10T08:50:49+00:00"
 }
