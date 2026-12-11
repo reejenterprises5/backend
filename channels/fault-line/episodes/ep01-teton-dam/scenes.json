@@ -6786,11 +6786,22 @@
  "p018": {
   "elements": [
    {
+    "type": "text",
+    "text": "How the investigators described the filling",
+    "x": 960,
+    "y": 160,
+    "size": 36,
+    "weight": "light",
+    "color": "muted",
+    "anim": "fade",
+    "at": "word:1"
+   },
+   {
     "type": "quote",
     "text": "virtual non-control of the reservoir filling rate",
     "sub": "Independent Panel, 1976",
     "y": 440,
-    "at": "word:9"
+    "at": "word:11"
    },
    {
     "type": "text",
@@ -8050,7 +8061,7 @@
   "elements": [
    {
     "type": "image",
-    "path": "assets/usbr-teton-breach-2-CN-549-100-172A.jpg",
+    "path": "assets/usbr-teton-breach-2-CN-549-100-172A-crop.jpg",
     "zoom": [
      1.0,
      1.15
@@ -9926,7 +9937,7 @@
   "elements": [
    {
     "type": "image",
-    "path": "assets/usbr-teton-breach-1-CN-549-100-154A.jpg",
+    "path": "assets/usbr-teton-breach-1-CN-549-100-154A-crop.jpg",
     "zoom": [
      1.0,
      1.1
@@ -9945,7 +9956,7 @@
    },
    {
     "type": "image",
-    "path": "assets/usbr-teton-breach-4-CN-549-100-179A.jpg",
+    "path": "assets/usbr-teton-breach-4-CN-549-100-179A-crop.jpg",
     "zoom": [
      1.0,
      1.1
@@ -9983,7 +9994,7 @@
    },
    {
     "type": "image",
-    "path": "assets/usbr-teton-breach-6-C549-100-618.jpg",
+    "path": "assets/usbr-teton-breach-6-C549-100-618-crop.jpg",
     "zoom": [
      1.0,
      1.1
@@ -11360,8 +11371,8 @@
     "size": 96,
     "sub": "damage estimates, 1976",
     "sub_size": 36,
-    "at": "word:6",
-    "until": "word:16"
+    "at": "word:7",
+    "until": "word:14"
    },
    {
     "type": "text",
@@ -11372,7 +11383,7 @@
     "weight": "semibold",
     "plate": true,
     "anim": "fade",
-    "at": "word:17"
+    "at": "word:19"
    },
    {
     "type": "text",
