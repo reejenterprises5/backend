@@ -1,7 +1,7 @@
 # Fault Line EP01 - Teton Dam - YouTube packaging (DRAFT for owner review)
 
 Channel: **Fault Line** (documentary). Not the stickman channel.
-Status: draft only. Nothing has been uploaded, published or scheduled.
+Status: ready for owner review. Nothing has been uploaded, published or scheduled.
 Facts below come only from the owner-approved `02-script.md` and the VERIFIED rows of `01-factcheck.md` / `02-factcheck.md`.
 
 # Title options
@@ -50,7 +50,7 @@ Chapters:
 0:00 The water on the right side
 0:59 The promise of the valley
 2:21 The ground beneath
-3:33 Filling begins
+3:34 Filling begins
 5:21 Watching the water
 6:30 The morning of the fifth
 8:46 The collapse and the valley
@@ -64,7 +64,8 @@ Sources:
 
 Photo credits:
 - "Teton Dam Embankment Leak", 5 June 1976. U.S. Department of the Interior, Bureau of Reclamation / National Archives at Denver (NAID 28894684). Public domain (U.S. federal government work). Via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Teton_Dam_Embankment_Leak_-_DPLA_-_fee62ebfb4a83f7a00334af1e3dbc6bc.jpg
-- Maps and diagrams: Fault Line (original illustrations, not to scale).
+- Photographs of the dam breach and of the flooded Sugar City and Rexburg, 5-6 June 1976: U.S. Department of the Interior, Bureau of Reclamation. Public domain (U.S. federal government work). Breach photos via https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/ ; aerials from Reclamation's "Teton Dam - Flood Travel Time" exhibit (linked above).
+- Maps and diagrams: Fault Line (original illustrations, not to scale; flooded area approximate, after Reclamation's flood map).
 
 Narration is an AI-generated voice. The script was researched and fact-checked against the official reports listed above.
 
@@ -81,8 +82,8 @@ Which engineering failure should Fault Line follow next, and why that one? If yo
 ---
 
 ## Notes for the manager (not for YouTube)
-1. **Chapters:** `final/chapters.txt` does not exist yet, because the video has not been assembled (state: step = visuals). The timestamps above come from `work/timing.json` (built 2026-12-10, total 734.0 s = 12:14, lead-in included, rounded down to whole seconds). Before publishing, re-check them against `final/chapters.txt` or the assembled video. If assembly adds an intro or shifts the timing, replace the block above.
-2. **Photo credits:** so far `sources.md` logs only one photo. When the visual artist adds more archive images (e.g. a USBR construction photo or the breach-sequence frames, fact-check row 60), add each credit to the "Photo credits" list. The Interior Review Group report cover (archive.org scan) also appears on screen. It is a federal report, but it is not logged in `sources.md` yet.
-3. **Not mentioned anywhere in the packaging:** the death toll and dollar figures. They are in the script (with both 11 and 14 attributed), but they were left out of the title, thumbnail and description to avoid sensationalising the victims. The "first dam failure in Reclamation's history" claim, the $322M claims total and the 1976 statute are UNVERIFIED and are not used.
-4. **YouTube "altered or synthetic content" toggle:** the narration is an AI voice reading our own script, and no real person is being imitated. The owner should decide whether to tick the disclosure. The description already states that the voice is AI-generated.
-5. **Voice in this episode:** Kokoro am_michael 0.85 (Fault Line's own voice, approved 2026-12-10). This is not the stickman channel's af_heart.
+1. Chapters checked against final/chapters.txt after the final assembly (2026-12-11): match.
+2. Photo credits updated for every archive photo in the final video (see sources.md). Report title cards are our own typography, so no scan credit is needed.
+3. Death toll and dollar figures are deliberately left out of the packaging.
+4. YouTube "altered or synthetic content" toggle: the owner decides (AI voice, no real person imitated; the description already says so).
+5. Voice: Kokoro am_michael 0.85 (Fault Line's own voice).
