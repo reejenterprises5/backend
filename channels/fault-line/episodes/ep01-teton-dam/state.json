@@ -4,7 +4,7 @@
   "topic": "Teton Dam failure (1976)",
   "target_minutes": 12.0,
   "created": "2026-12-08T04:20:09+00:00",
-  "step": "final_check",
+  "step": "final_watch",
   "steps": {
     "setup": "done",
     "idea": "done",
@@ -13,7 +13,7 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -111,7 +111,15 @@
     {
       "t": "2026-12-11T05:26:48+00:00",
       "msg": "doc_render: 4 scenes rendered"
+    },
+    {
+      "t": "2026-12-11T05:34:03+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-11T05:35:53+00:00",
+      "msg": "step assembly -> done"
     }
   ],
-  "updated": "2026-12-11T05:26:48+00:00"
+  "updated": "2026-12-11T05:35:53+00:00"
 }
