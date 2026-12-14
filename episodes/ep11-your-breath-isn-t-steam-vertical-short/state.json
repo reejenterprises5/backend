@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-14T17:14:02+00:00",
+      "note": "Approve (Recommended)"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -27,7 +30,11 @@
     {
       "t": "2026-12-14T17:08:25+00:00",
       "msg": "owner: deadline 10:45 PM tonight (Eastern); topic 'Breath Isn't Steam (Recommended)'; 'allow everything' (not a gate approval)"
+    },
+    {
+      "t": "2026-12-14T17:14:02+00:00",
+      "msg": "owner approved outline: 'Approve (Recommended)'"
     }
   ],
-  "updated": "2026-12-14T17:08:25+00:00"
+  "updated": "2026-12-14T17:14:02+00:00"
 }
