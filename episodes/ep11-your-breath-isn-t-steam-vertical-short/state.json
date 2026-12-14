@@ -1,0 +1,33 @@
+{
+  "episode": 11,
+  "topic": "Your Breath Isn't Steam (vertical short)",
+  "target_minutes": 1.0,
+  "vertical": true,
+  "created": "2026-12-14T17:08:22+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "pending",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-14T17:08:25+00:00",
+      "msg": "owner: deadline 10:45 PM tonight (Eastern); topic 'Breath Isn't Steam (Recommended)'; 'allow everything' (not a gate approval)"
+    }
+  ],
+  "updated": "2026-12-14T17:08:25+00:00"
+}
