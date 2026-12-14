@@ -8,7 +8,7 @@
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -22,7 +22,10 @@
       "at": "2026-12-14T17:14:02+00:00",
       "note": "Approve (Recommended)"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-14T17:17:02+00:00",
+      "note": "Approve + caption fix (Recommended)"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -50,7 +53,19 @@
     {
       "t": "2026-12-14T17:16:34+00:00",
       "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-14T17:17:02+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-14T17:17:02+00:00",
+      "msg": "owner approved script: 'Approve + caption fix (Recommended)'"
+    },
+    {
+      "t": "2026-12-14T17:17:02+00:00",
+      "msg": "step script -> done"
     }
   ],
-  "updated": "2026-12-14T17:16:34+00:00"
+  "updated": "2026-12-14T17:17:02+00:00"
 }

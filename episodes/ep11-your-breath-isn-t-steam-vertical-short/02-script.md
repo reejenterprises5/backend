@@ -24,7 +24,7 @@ Pause: 0.7
 
 ## Twist
 Here's the twist: real clouds form the same way. Warm, damp air cools, and its water turns into droplets.
-Visual: Vertical 9:16. Signature twist frame: cut to full-bleed real clouds from space (channel/library/photos/blue_marble_apollo17.jpg, or the clouds in snow_central_europe_modis.jpg). A white zoom circle on one cloud shows the same orange droplets. A dashed white arrow "warm damp air → cools → droplets". Bold white caption "SAME AS REAL CLOUDS". No map pins or place labels. Nothing important in the bottom 350 px.
+Visual: Vertical 9:16. Signature twist frame: cut to full-bleed real clouds from space (channel/library/photos/blue_marble_apollo17.jpg, or the clouds in snow_central_europe_modis.jpg). A white zoom circle on one cloud shows the same orange droplets. A dashed white arrow "warm damp air → cools → droplets". Bold white caption "HOW CLOUDS FORM". No map pins or place labels. Nothing important in the bottom 350 px.
 Pause: 0.7
 
 ## Payoff
