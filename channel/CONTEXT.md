@@ -143,3 +143,4 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - trend-scout recommended Poinsettias (holiday window); owner picked **Breath Isn't Steam** (offered from the earlier ranking to save time).
 - Gates: outline "Approve (Recommended)"; script "Approve + caption fix (Recommended)" (P5 caption HOW CLOUDS FORM; fact-check dropped "exactly" in P5 and the scriptwriter cut "Together," from P4 = 114 words); voice "Approve voice (Recommended)".
 - Ep 10 optimizer fixes had not landed on origin/ep10-work by 17:19 UTC; visuals run on the committed pipeline (no mid-render tool changes).
+- 2026-12-14 18:03 UTC: parent session resumed the stalled Ep 10 optimizer; fixes will land on origin/ep10-work. **Ep 12: merge origin/ep10-work before starting.**
