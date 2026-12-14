@@ -1,0 +1,90 @@
+{
+  "checked": "2026-12-14T17:35:47+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 43.90s audio 43.88s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "43.90s vs plan 43.92s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 43.90s audio 43.88s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "43.90s vs plan 43.92s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 42.4s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "7 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.0 LUFS"
+    },
+    {
+      "check": "vertical: subtitles clear of the bottom 350 px",
+      "pass": true,
+      "detail": "14/14 cues measured; text y 1422-1531, lowest pixel 389 px above the bottom edge (need >= 350)"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Contact sheet p001-p007 plus extra full 1080x1920 frames at 0.0, 22.42, 23.6, 33.4, 37.0, 43.85 s reviewed; every frame matches its VISUAL note and SAYS line.",
+    "0.0 s: first frame shows the topic 'WATER VAPOUR?', the stickman with the white breath puff and the 'your breath' label on the snowy NASA background; no subtitle yet (first cue at 0.5 s).",
+    "p004 22.42/23.6 s: lowest point of the character (shoes) is about y 1385; subtitles start about y 1422, so no overlap. The 'damp air' drop and label (y about 1110-1345) and the orange-droplet puff are clear of the subtitles.",
+    "p005 33.4 s (scene end): magnifier over real clouds with orange droplets, 'cools', 'warm damp air', 'droplets' labels; no subtitle in the gap; labels sit above the subtitle band (warm damp air about y 1300).",
+    "p006 37.0 s: 'Not vapour. A CLOUD.' with CLOUD in orange; cloud puff with droplets; subtitle 'It's a little cloud, and you just made it.' below the feet and readable.",
+    "p007 43.85 s: end card LIKE / COMMENT / SUBSCRIBE (orange) + bell + waving stickman, background swapped to the snowy map; no subtitle after 42.4 s.",
+    "Subtitles: all 14 cues text y 1422-1531, at least 389 px above the bottom edge; readable dark text on light box; none cover titles or key drawings.",
+    "ffmpeg blackdetect/freezedetect over the whole video: no black frames, no frozen stretches >= 1.5 s.",
+    "Advisory (not blocking): end card 'Photo: NASA' credit sits at about y 1755, inside the bottom 350 px where the Shorts UI may cover it; NASA credit is still visible earlier in every scene top-right.",
+    "Claude cannot hear audio: voice, pacing and the mix need the owner's final_watch."
+  ]
+}

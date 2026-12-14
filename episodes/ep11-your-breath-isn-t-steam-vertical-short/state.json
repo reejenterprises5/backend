@@ -4,7 +4,7 @@
   "target_minutes": 1.0,
   "vertical": true,
   "created": "2026-12-14T17:08:22+00:00",
-  "step": "visuals",
+  "step": "final_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -12,8 +12,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "pending",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -116,7 +116,31 @@
     {
       "t": "2026-12-14T17:33:32+00:00",
       "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-14T17:34:02+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-14T17:34:58+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-14T17:35:01+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-14T17:35:03+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-14T17:35:18+00:00",
+      "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-14T17:36:23+00:00",
+      "msg": "step final_check -> done"
     }
   ],
-  "updated": "2026-12-14T17:33:32+00:00"
+  "updated": "2026-12-14T17:36:23+00:00"
 }
