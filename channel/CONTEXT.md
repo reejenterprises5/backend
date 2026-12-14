@@ -23,8 +23,12 @@ the hand-off between sessions (sessions and their scratch files vanish).
   NOT Google Earth), with flat cartoon characters (stickmen upgraded: coloured clothes/hats,
   simple faces), map pins + dashed travel lines, bold white centred captions mid-screen.
   First used for Ep 6.
-- **Hook rule**: "You've used/seen X your whole life, but have you ever wondered...?
-  Most people think..., but the reality is completely different." (`channel/hook-examples.md`)
+- **Hook rule (owner, 2026-12-14: "Myth-first default")**: open on the myth with the topic noun
+  in second 1, then flip it: "Wear a hat. Your head loses half your body heat. Right? Wrong.
+  It's about a tenth." (Ep 10). ~15-20 words, <=12 s on screen. The old "You've ... your whole
+  life, but have you ever wondered...?" pattern (Ep 2-9) is retired. See `channel/hook-examples.md`.
+- **Shorts pauses (owner, 2026-12-14: "Yes, 0.7 s default")**: 0.7 s between lines, 1.5 s
+  before the end card (Ep 10 voice gate: "Make the pauses shorter").
 - **Visual identity**: off-white #F7F4EC, ink #222222, one orange #FF7A1A accent.
   From Ep 5 the owner wants MORE than stickmen: motion graphics, airflow/particles,
   camera moves and real photos - **free/local only** (own renderer + public-domain photos).
@@ -129,3 +133,4 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - No Studio numbers for Ep 6-9 pasted yet.
 - Next: idea-strategist outline -> owner `outline` gate.
 - Delivered 2026-12-10: final/episode.mp4 42.2 s. Tool fixes 1-4, 7-9 merged (5 final_check sampling, 6 am_adam pre-gain pending). Commons helper can't download until thumb.wikimedia.org is allowed (owner decision).
+- 2026-12-14 owner decisions: myth-first hook = channel default; 0.7 s Shorts pauses = default; Ep 10 tool fixes "Yes, test + fix" (pipeline-optimizer); network allow-list change (thumb.wikimedia.org, www.bmj.com, www.livescience.com) was proposed and DENIED in the approval prompt - do not re-propose; Commons helper stays queue-only, fact-check uses search excerpts.

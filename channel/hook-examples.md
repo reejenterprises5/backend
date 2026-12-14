@@ -1,4 +1,19 @@
-# How to open every video (owner's rule, 2026-11-28)
+# How to open every video
+
+## Current rule: MYTH FIRST (owner, 2026-12-14, "Myth-first default"; first used in Ep 10)
+1. **Myth** - state the common belief plainly, with the topic noun in the first second
+   (said AND shown in the first frame).
+2. **Flip** - "Right? Wrong."
+3. **Truth teaser** - the real answer in a few words.
+
+Example (Ep 10): "Wear a hat. Your head loses half your body heat. Right? Wrong. It's about a tenth."
+Rules: ~15-20 words, at most 12 s on screen (Ep 10: ~6.3 s). The myth must be something most
+viewers really believe, and the video must prove it wrong. No channel intro.
+
+---
+
+## Retired rule (owner, 2026-11-28; used Ep 2-9) - kept for reference only
+
 
 Every episode starts with this 3-beat pattern - it is the owner's standard,
 not a suggestion:
