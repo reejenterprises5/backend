@@ -134,3 +134,4 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - Next: idea-strategist outline -> owner `outline` gate.
 - Delivered 2026-12-10: final/episode.mp4 42.2 s. Tool fixes 1-4, 7-9 merged (5 final_check sampling, 6 am_adam pre-gain pending). Commons helper can't download until thumb.wikimedia.org is allowed (owner decision).
 - 2026-12-14 owner decisions: myth-first hook = channel default; 0.7 s Shorts pauses = default; Ep 10 tool fixes "Yes, test + fix" (pipeline-optimizer); network allow-list change (thumb.wikimedia.org, www.bmj.com, www.livescience.com) was proposed and DENIED in the approval prompt - do not re-propose; Commons helper stays queue-only, fact-check uses search excerpts.
+- 2026-12-14: Ep 11 started in a separate session ("Ep 11 – new Short (myth-first hook)", branch ep11-work, from ep10-work 731dfe2) at the owner's request. Ep 10 tool fixes still landing here on ep10-work; Ep 11 merges them when done.
