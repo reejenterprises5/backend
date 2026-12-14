@@ -26,7 +26,10 @@
       "at": "2026-12-14T17:17:02+00:00",
       "note": "Approve + caption fix (Recommended)"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-14T17:19:21+00:00",
+      "note": "Approve voice (Recommended)"
+    },
     "final_watch": null
   },
   "log": [
@@ -93,7 +96,11 @@
     {
       "t": "2026-12-14T17:18:35+00:00",
       "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-14T17:19:21+00:00",
+      "msg": "owner approved voice_preview: 'Approve voice (Recommended)'"
     }
   ],
-  "updated": "2026-12-14T17:18:35+00:00"
+  "updated": "2026-12-14T17:19:21+00:00"
 }
