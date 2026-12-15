@@ -1,0 +1,33 @@
+{
+  "episode": 12,
+  "topic": "Poinsettias Aren't Poisonous (vertical short)",
+  "target_minutes": 1.0,
+  "vertical": true,
+  "created": "2026-12-15T08:02:31+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "pending",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-15T08:02:31+00:00",
+      "msg": "owner: topic 'Poinsettias (Recommended)'; Ep 12 on branch ep11-work (only push branch); Ep 10 fixes not yet on origin/ep10-work - defaults applied by hand"
+    }
+  ],
+  "updated": "2026-12-15T08:02:31+00:00"
+}
