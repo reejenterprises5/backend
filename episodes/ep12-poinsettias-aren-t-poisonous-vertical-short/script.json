@@ -36,9 +36,9 @@
     {
       "id": "p005",
       "chapter": "Twist",
-      "text": "Here's the twist: that death was never confirmed. The doctor who wrote it down later admitted it was hearsay.",
-      "tts_text": "Here's the twist: that death was never confirmed. The doctor who wrote it down later admitted it was hearsay.",
-      "visual": "Vertical 9:16. Signature twist frame: back to the Hawaii pin on the Pacific crop and the 1919 story card from P2. A cartoon doctor holding an old book shrugs; a big white stamp \"HEARSAY\" (or \"NEVER CONFIRMED\") slams onto the card, and the orange leaf flutters free. Nothing important in the bottom 350 px.",
+      "text": "Here's the twist: that death was never confirmed. It was only ever hearsay.",
+      "tts_text": "Here's the twist: that death was never confirmed. It was only ever hearsay.",
+      "visual": "Vertical 9:16. Signature twist frame: back to the Hawaii pin on the Pacific crop and the 1919 story card from P2. A big white stamp \"HEARSAY\" (or \"NEVER CONFIRMED\") slams onto the card, and the orange leaf flutters free. (Fact-check: no shrugging doctor, because the doctor's admission could not be firmly sourced.) Nothing important in the bottom 350 px.",
       "pause_after": 0.7
     },
     {
@@ -58,6 +58,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 115,
-  "estimated_minutes": 0.8
+  "word_count": 109,
+  "estimated_minutes": 0.7
 }

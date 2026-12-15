@@ -1,6 +1,6 @@
 # Poinsettias Aren't Poisonous
 
-<!-- Vertical 9:16 Short, no channel intro. Voice: Kokoro am_adam, speed 0.85 (channel default). Outline approved by owner 2026-12-15 ("Approve (Recommended)"): title #1, myth-first hook, 115 words incl. CTA, paragraph texts used exactly as approved. Safety line: say "aren't deadly", never "harmless" or "safe to eat"; name the mild effects; "keep them out of reach". No "toxic", "latex", "euphorbia", "bracts" spoken. Mexico not spoken, no Mexico pin unless sourced. The one thing we follow: one red poinsettia leaf. ONE orange #FF7A1A accent = the poinsettia leaf/bracts (and "0" / "LEAVES" in captions) until the end card. Map + cartoon look: full-bleed NASA public-domain imagery, flat cartoon characters, bold white captions centred mid-screen, max ~3 labels. Library images only (no downloads). Nothing important in the bottom 350 px (Shorts UI + subtitle band ~y 1420-1540); keep faces, the plant, pins and captions above about y 1380. Pauses: 0.7 s after P1-P6, 1.5 s after P7 (end card hold). -->
+<!-- Vertical 9:16 Short, no channel intro. Voice: Kokoro am_adam, speed 0.85 (channel default). Outline approved by owner 2026-12-15 ("Approve (Recommended)"): title #1, myth-first hook, 109 words incl. CTA, paragraph texts as approved, P5 changed by fact-check. Safety line: say "aren't deadly", never "harmless" or "safe to eat"; name the mild effects; "keep them out of reach". No "toxic", "latex", "euphorbia", "bracts" spoken. Mexico not spoken, no Mexico pin unless sourced. The one thing we follow: one red poinsettia leaf. ONE orange #FF7A1A accent = the poinsettia leaf/bracts (and "0" / "LEAVES" in captions) until the end card. Map + cartoon look: full-bleed NASA public-domain imagery, flat cartoon characters, bold white captions centred mid-screen, max ~3 labels. Library images only (no downloads). Nothing important in the bottom 350 px (Shorts UI + subtitle band ~y 1420-1540); keep faces, the plant, pins and captions above about y 1380. Pauses: 0.7 s after P1-P6, 1.5 s after P7 (end card hold). -->
 
 ## Hook
 Keep that poinsettia away from the kids. It's deadly poison. Right? Wrong. It's barely a tummy ache.
@@ -23,8 +23,8 @@ Visual: Vertical 9:16. Close-up cartoon kid nibbling the corner of the orange le
 Pause: 0.7
 
 ## Twist
-Here's the twist: that death was never confirmed. The doctor who wrote it down later admitted it was hearsay.
-Visual: Vertical 9:16. Signature twist frame: back to the Hawaii pin on the Pacific crop and the 1919 story card from P2. A cartoon doctor holding an old book shrugs; a big white stamp "HEARSAY" (or "NEVER CONFIRMED") slams onto the card, and the orange leaf flutters free. Nothing important in the bottom 350 px.
+Here's the twist: that death was never confirmed. It was only ever hearsay.
+Visual: Vertical 9:16. Signature twist frame: back to the Hawaii pin on the Pacific crop and the 1919 story card from P2. A big white stamp "HEARSAY" (or "NEVER CONFIRMED") slams onto the card, and the orange leaf flutters free. (Fact-check: no shrugging doctor, because the doctor's admission could not be firmly sourced.) Nothing important in the bottom 350 px.
 Pause: 0.7
 
 ## Payoff
