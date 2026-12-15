@@ -1,0 +1,92 @@
+{
+  "checked": "2026-12-15T14:25:58+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 46.10s audio 46.08s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "46.10s vs plan 46.12s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 46.10s audio 46.08s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "46.10s vs plan 46.12s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 44.6s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "7 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.0 LUFS"
+    },
+    {
+      "check": "vertical: subtitles clear of the bottom 350 px",
+      "pass": true,
+      "detail": "15/15 cues measured; text y 1422-1531, lowest pixel 389 px above the bottom edge (need >= 350)"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "extra_frames": "work/frames/final-check/extra/ (t0.00, t8.5, t9.5, t21.9, t24.0, t33.4, t39.5, t40.6-top, t45.5)",
+  "claude_notes": [
+    "Contact sheet p001-p007 reviewed plus 9 extra full 1080x1920 frames; every frame matches its VISUAL note and SAYS line. Verdict PASS.",
+    "Frame 0.0 s: poinsettia with 'poinsettia' label and the 'DEADLY POISON?' caption visible, characters present, NASA credit top-right. No subtitle yet because speech starts at 0.5 s (expected).",
+    "p002 8.5 s / 9.5 s / 11.4 s: the dashed flight line is thin, sits in the upper third, and stays well away from the subtitles. Not distracting; it leads the eye to the leaf landing on the HAWAII pin. HAWAII pin and 'HAWAII, 1919' are clear.",
+    "p003 19.2 s / 21.9 s: counter reads 22,793 cases; '0 DEATHS' lands with 'Not one death'; all 24 leaves are ticked by 21.9 s. Footnote 'US poison centers, 1985-1992' (y~1335-1370) sits about 50 px above the subtitle block (y 1422+), with no overlap.",
+    "p004 24.0 s / 26.2 s: kid nibbles the leaf (neutral face, then the 'bleh' face with tongue and wavy-tummy lines) while the narration says 'sore mouth or an upset tummy'. Subtitles sit below the feet.",
+    "p005 31.9 s / 33.4 s: 'NEVER CONFIRMED' with the Hawaii pin and the 1919 card. The HEARSAY stamp is on the card by 33.4 s, in sync with 'It was only ever hearsay.' The stamp does not reach the subtitles.",
+    "p006 37.9 s / 39.5 s / 40.6 s: poinsettia on the high shelf with the caption 'Not deadly.', then 'A RUMOUR WITH LEAVES.' ('LEAVES.' fades in orange, fully opaque by 40.6 s), timed to the matching subtitle.",
+    "p007 43.1 s / 45.5 s: end card shows LIKE, COMMENT, SUBSCRIBE and the bell, plus the waving character and the poinsettia. The NASA credit is top-right and clear of the buttons. The CTA fills the screen after the last cue ends at 44.6 s.",
+    "Subtitles are readable everywhere (cream pill with dark text) and never cover a key caption, the counter, the footnote or a character. The automated check confirmed the lowest subtitle pixel is 389 px above the bottom edge (needs 350 or more).",
+    "Glitches: ffmpeg blackdetect (0.1 s) and freezedetect (2 s) found nothing. No cut-off text.",
+    "Audio not assessed: Claude cannot hear audio. The owner must watch and listen once before posting (final_watch gate)."
+  ]
+}
