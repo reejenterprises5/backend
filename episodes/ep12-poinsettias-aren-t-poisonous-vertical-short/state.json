@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "vertical": true,
   "created": "2026-12-15T08:02:31+00:00",
-  "step": "idea",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -57,7 +57,31 @@
     {
       "t": "2026-12-15T13:38:41+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-15T13:38:46+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-15T13:39:10+00:00",
+      "msg": "generate_voice: 7 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-15T13:39:12+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-15T13:39:12+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-15T13:39:47+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-15T13:39:52+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-15T13:38:41+00:00"
+  "updated": "2026-12-15T13:39:52+00:00"
 }
