@@ -7,7 +7,7 @@
   "step": "idea",
   "steps": {
     "setup": "pending",
-    "idea": "pending",
+    "idea": "done",
     "script": "pending",
     "voiceover": "pending",
     "voice_check": "pending",
@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-15T13:31:15+00:00",
+      "note": "Approve (Recommended)"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -27,7 +30,15 @@
     {
       "t": "2026-12-15T08:02:31+00:00",
       "msg": "owner: topic 'Poinsettias (Recommended)'; Ep 12 on branch ep11-work (only push branch); Ep 10 fixes not yet on origin/ep10-work - defaults applied by hand"
+    },
+    {
+      "t": "2026-12-15T13:31:15+00:00",
+      "msg": "owner approved outline: 'Approve (Recommended)'"
+    },
+    {
+      "t": "2026-12-15T13:31:15+00:00",
+      "msg": "step idea -> done"
     }
   ],
-  "updated": "2026-12-15T08:02:31+00:00"
+  "updated": "2026-12-15T13:31:15+00:00"
 }
