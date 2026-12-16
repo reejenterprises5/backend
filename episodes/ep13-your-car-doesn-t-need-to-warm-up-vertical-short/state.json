@@ -9,7 +9,7 @@
     "setup": "done",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
+    "voiceover": "done",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -85,7 +85,15 @@
     {
       "t": "2026-12-16T16:56:33+00:00",
       "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-16T16:57:31+00:00",
+      "msg": "generate_voice: 7 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-16T16:57:40+00:00",
+      "msg": "step voiceover -> done"
     }
   ],
-  "updated": "2026-12-16T16:56:33+00:00"
+  "updated": "2026-12-16T16:57:40+00:00"
 }
