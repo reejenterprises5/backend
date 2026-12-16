@@ -1,0 +1,33 @@
+{
+  "episode": 13,
+  "topic": "Your Car Doesn't Need to Warm Up (vertical short)",
+  "target_minutes": 1.0,
+  "vertical": true,
+  "created": "2026-12-16T16:17:22+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "pending",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-16T16:17:22+00:00",
+      "msg": "owner: 'Start new one'; topic 'Car warm-up (Recommended)'; Ep 10 fixes not on origin/ep10-work - defaults by hand"
+    }
+  ],
+  "updated": "2026-12-16T16:17:22+00:00"
+}
