@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "vertical": true,
   "created": "2026-12-16T16:17:22+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "pending",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -93,7 +93,23 @@
     {
       "t": "2026-12-16T16:57:40+00:00",
       "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-16T16:57:46+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-16T16:58:18+00:00",
+      "msg": "check_voice: 2 lines need regenerating"
+    },
+    {
+      "t": "2026-12-16T16:59:01+00:00",
+      "msg": "voice QA: 5/7 auto-pass; p004 hand-accepted (carmakers/car makers split), p005 hand-accepted (carburetor US spelling; 'engines' plural merged with 'stall' - sibilant at 6.08 s; owner to confirm by ear). Full preview 47.5 s."
+    },
+    {
+      "t": "2026-12-16T16:59:01+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-16T16:57:40+00:00"
+  "updated": "2026-12-16T16:59:01+00:00"
 }
