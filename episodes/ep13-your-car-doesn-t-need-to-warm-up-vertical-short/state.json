@@ -6,8 +6,8 @@
   "created": "2026-12-16T16:17:22+00:00",
   "step": "idea",
   "steps": {
-    "setup": "pending",
-    "idea": "pending",
+    "setup": "done",
+    "idea": "running",
     "script": "pending",
     "voiceover": "pending",
     "voice_check": "pending",
@@ -27,7 +27,27 @@
     {
       "t": "2026-12-16T16:17:22+00:00",
       "msg": "owner: 'Start new one'; topic 'Car warm-up (Recommended)'; Ep 10 fixes not on origin/ep10-work - defaults by hand"
+    },
+    {
+      "t": "2026-12-16T16:20:12+00:00",
+      "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-16T16:20:13+00:00",
+      "msg": "session start (ep13-work); origin/ep10-work has no new pipeline commits (db174ac already merged) - owner defaults by hand"
+    },
+    {
+      "t": "2026-12-16T16:20:14+00:00",
+      "msg": "step setup -> done"
+    },
+    {
+      "t": "2026-12-16T16:20:15+00:00",
+      "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-16T16:20:15+00:00",
+      "msg": "session start (ep13-work); origin/ep10-work has no new pipeline commits (db174ac already merged) - owner defaults by hand"
     }
   ],
-  "updated": "2026-12-16T16:17:22+00:00"
+  "updated": "2026-12-16T16:20:15+00:00"
 }
