@@ -15,7 +15,7 @@
     "assembly": "done",
     "final_check": "done",
     "delivered": "done",
-    "cleaned": "pending"
+    "cleaned": "done"
   },
   "approvals": {
     "outline": {
@@ -163,7 +163,36 @@
     {
       "t": "2026-12-16T17:23:59+00:00",
       "msg": "step delivered -> done"
+    },
+    {
+      "t": "2026-12-16T17:26:47+00:00",
+      "msg": "cleanup: deleted 39 media files, kept 12 text/code files, freed 109.6 MB"
+    },
+    {
+      "t": "2026-12-16T17:27:00+00:00",
+      "msg": "step cleaned -> done"
     }
   ],
-  "updated": "2026-12-16T17:23:59+00:00"
+  "updated": "2026-12-16T17:27:00+00:00",
+  "cleaned": {
+    "at": "2026-12-16T17:26:47+00:00",
+    "freed_mb": 109.6,
+    "deleted": [
+      "work/ (39 files)"
+    ],
+    "kept_text": [
+      "01-outline.md",
+      "02-factcheck.md",
+      "02-script.md",
+      "make_scenes.py",
+      "scenes.json",
+      "script.json",
+      "words.json",
+      "work/frames/layout-issues.json",
+      "work/progress.json",
+      "work/timing.json",
+      "work/voice/qa.json",
+      "work/voice/settings.json"
+    ]
+  }
 }
