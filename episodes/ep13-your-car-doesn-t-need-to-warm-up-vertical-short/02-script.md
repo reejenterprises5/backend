@@ -23,7 +23,7 @@ Visual: Vertical 9:16. An owner's-manual book pops open beside the car with "ABO
 Pause: 0.7
 
 ## Twist
-Here's the twist: that habit comes from old carburettor cars. Their fuel mixer made cold engines stall. Modern engines don't.
+Here's the twist: that habit comes from old carburettor cars. Their fuel mixer could make cold engines stall. Modern engines don't.
 Visual: Vertical 9:16. Signature twist frame: sepia flashback tint over the same driveway. NEW old boxy sedan (save as reusable channel/library/drawings/car-old-boxy.png) with a cut-away carburettor labelled "OLD FUEL MIXER"; it coughs grey puffs and a big white stamp "STALL!" slams on; the driver taps the dash. Sepia wipes back to full colour: today's cartoon car starts first time, orange glow steady. Captions max 2, in turn: "CARBURETTOR = OLD FUEL MIXER", then "TODAY'S ENGINES: NO PROBLEM". No year on screen. Nothing important in the bottom 350 px.
 Pause: 0.7
 
