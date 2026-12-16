@@ -150,3 +150,6 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - 2026-12-15: owner "Let's start episode 12"; picked "Poinsettias (Recommended)" from ideas.md (no trend-scout rerun). Ep 10 fixes still not on origin/ep10-work; defaults by hand.
 - Gates: outline "Approve (Recommended)"; script "Approve (Recommended)" (fact-check: doctor's hearsay admission unconfirmed -> P5 "It was only ever hearsay.", 115 -> 109 words; no Mexico pin); voice "Approve voice (Recommended)"; final "Approve as is (Recommended)" (known: subtitle splits "nineteen nineteen" at ~0:11).
 - End-card credit moved top-right (fixes the Ep 11 advisory for this episode only; the end-cta template is unchanged).
+
+### Ep 13 details (vertical Short, "Your Car Doesn't Need to Warm Up")
+- 2026-12-16: owner "Start new one" -> picked "Car warm-up (Recommended)"; folder + state created on ep11-work (224bda2). Owner then: "Do it in a different session" -> handed to a new session (branch `ep13-work`); this session stopped its outline draft (no file written).
