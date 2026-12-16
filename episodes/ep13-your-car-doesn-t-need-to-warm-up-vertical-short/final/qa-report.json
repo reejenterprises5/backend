@@ -1,0 +1,93 @@
+{
+  "checked": "2026-12-16T17:22:27+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 47.50s audio 47.49s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "47.50s vs plan 47.52s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 47.50s audio 47.49s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "47.50s vs plan 47.52s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 46.0s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "7 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.0 LUFS"
+    },
+    {
+      "check": "vertical: subtitles clear of the bottom 350 px",
+      "pass": true,
+      "detail": "14/14 cues measured; text y 1422-1531, lowest pixel 389 px above the bottom edge (need >= 350)"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "0.0s: first frame shows the teal car, the stickman and 'WARM UP YOUR CAR?' over the snowy NASA image - hook is right from frame 1.",
+    "4.1s: title crossed out on 'Right? Wrong.' - matches SAYS.",
+    "10.0s: hood push-in with engine-warmth bar and thermometer on 'standing still is the slow way' - matches.",
+    "16.9s: split frame 'IDLING = 0 MPG' / 'DRIVING WARMS IT FASTER' - matches.",
+    "23.6s: owner's manual 'ABOUT 30 SECONDS', fueleconomy.gov source chip, timer - matches.",
+    "31.0-32.5s: sepia flashback with old sedan, 'CARBURETTOR = OLD FUEL MIXER', 'STALL!' stamp on 'could make cold engines stall' - matches.",
+    "34.3s: 'TODAY'S ENGINES: NO PROBLEM' on 'Modern engines don't.'; 36.5s stickman scraping the windshield on 'clear your icy windows' - matches.",
+    "40.5s: 'IT WARMS UP ON THE ROAD' with the car driving a dashed route on 'warms up on the road' - matches.",
+    "44.5-47.4s: end card LIKE / COMMENT / SUBSCRIBE + bell, waving stickman; 'Image: NASA' credit top-right on every sampled frame.",
+    "Subtitles readable (white with black outline), on the grey road band, never over the car or title text; lowest pixel 389 px above the bottom (need >= 350). Bottom 350 px holds only background imagery.",
+    "No black frames (blackdetect). ADVISORY: freezedetect finds a 2.3 s fully static hold at 26.33-28.63s (sepia flashback opener, 'Here's the twist...') before the CARBURETTOR label appears ~29s. Correct picture for the words, not a glitch; optional fix (visual-artist, p005): slow push-in or earlier exhaust puff.",
+    "ADVISORY: caption cues 7/8 split 'wait about | thirty seconds' - the number itself is not split, but 'about' is cut from '30 seconds'. Optional fix (video-assembler): break as 'That's why most carmakers say: | wait about thirty seconds, then drive off gently.'",
+    "Claude cannot hear audio: voice, mix and sync must be confirmed by the owner (final_watch)."
+  ]
+}
