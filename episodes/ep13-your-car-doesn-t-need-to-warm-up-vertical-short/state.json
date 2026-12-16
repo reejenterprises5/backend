@@ -7,7 +7,7 @@
   "step": "idea",
   "steps": {
     "setup": "done",
-    "idea": "running",
+    "idea": "done",
     "script": "pending",
     "voiceover": "pending",
     "voice_check": "pending",
@@ -47,7 +47,11 @@
     {
       "t": "2026-12-16T16:20:15+00:00",
       "msg": "session start (ep13-work); origin/ep10-work has no new pipeline commits (db174ac already merged) - owner defaults by hand"
+    },
+    {
+      "t": "2026-12-16T16:24:06+00:00",
+      "msg": "step idea -> done"
     }
   ],
-  "updated": "2026-12-16T16:20:15+00:00"
+  "updated": "2026-12-16T16:24:06+00:00"
 }
