@@ -1,0 +1,92 @@
+{
+  "checked": "2026-12-17T08:43:39+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 45.03s audio 45.05s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "45.03s vs plan 45.05s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 45.03s audio 45.05s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "45.03s vs plan 45.05s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 43.5s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "7 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.0 LUFS"
+    },
+    {
+      "check": "vertical: subtitles clear of the bottom 350 px",
+      "pass": true,
+      "detail": "15/15 cues measured; text y 1422-1531, lowest pixel 389 px above the bottom edge (need >= 350)"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Reviewed final-contact-sheet.png (7 tiles) plus extra frames at 0.0, 5.2, 5.8, 14.2, 14.8, 15.6, 16.4, 24.3, 25.0, 38.0, 38.6, 44.9 s.",
+    "0.0 s: cupcake + party kids + 'SUGAR = HYPER?' over NASA night lights - topic visible on first frame.",
+    "5.2 s: X drawn over 'SUGAR = HYPER?' on 'Wrong'; 5.8 s: 'STUDIES: NO CLEAR EFFECT' card.",
+    "Counter climbs 3 -> 12 -> 16 PAPERS (14.8-16.4 s) with papers dropping into a stack, JAMA 1995 tag; 'NO CLEAR CHANGE' stamp by 17.2 s. Counter is not yet on screen at 14.2 s (scene opening), so the literal '0' is not caught in samples - cosmetic only.",
+    "24.3 s cup shows '?', 25.0 s flips to 'SUGAR-FREE' on 'The boys had none' with a '1994' chip; 'HE HAD SUGAR' bubble matches the mother's belief.",
+    "29.5 s split 'WHAT MOM SAW' (HYPER! stamp, gauge in red) / 'WHAT HE HAD' (calm boy, sugar-free cup) - correct.",
+    "38.0 s still 'IT'S MOSTLY THE PARTY'; by 38.6 s 'STILL BAD FOR TEETH' with sad tooth - lands on 'teeth'.",
+    "End card LIKE / COMMENT / SUBSCRIBE + bell; 'Image: NASA' credit top-right on every frame.",
+    "Subtitles readable (white, black outline), sit in the dark area below the table, never cover drawings; automatic check: lowest pixel 389 px above bottom (>=350). Nothing important in bottom 350 px.",
+    "ffmpeg blackdetect (d=0.1, pix_th=0.05): no black frames. freezedetect (n=0.001 d=1.5, and n=0.003 d=1.0): no still stretches.",
+    "Advisory: cue 5/6 splits 'found no / clear change' across two cues (minor reading break).",
+    "Claude cannot hear audio - owner must watch once with sound before posting (final_watch gate)."
+  ]
+}
