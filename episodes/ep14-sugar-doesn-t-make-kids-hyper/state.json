@@ -1,0 +1,41 @@
+{
+  "episode": 14,
+  "topic": "Sugar Doesn't Make Kids Hyper",
+  "target_minutes": 1.0,
+  "vertical": true,
+  "created": "2026-12-17T07:18:19+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "done",
+    "idea": "running",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-17T07:18:27+00:00",
+      "msg": "owner: 'Start new video in a different session' -> session depth limit, so run here ('Idk do something'); topic 'Sugar & hyper kids (Recommended)'; branch ep13-work; Ep 10 fixes not on origin/ep10-work - defaults by hand"
+    },
+    {
+      "t": "2026-12-17T07:18:27+00:00",
+      "msg": "step setup -> done"
+    },
+    {
+      "t": "2026-12-17T07:18:27+00:00",
+      "msg": "step idea -> running"
+    }
+  ],
+  "updated": "2026-12-17T07:18:27+00:00"
+}
