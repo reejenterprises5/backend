@@ -8,7 +8,7 @@ Visual: Vertical 9:16. First frame at 0.0 s shows the topic: full-bleed NASA Bla
 Pause: 0.7
 
 ## The test
-Scientists tested it. Some kids got sugar, some got a sugar-free fake, and nobody was told which.
+Scientists tested it. Kids got sugar or a sugar-free fake, and nobody was told which.
 Visual: Vertical 9:16. Test table over the same night-lights backdrop: two identical cups slide in from left and right within 0.5 s; one has an orange sugar swirl labelled "SUGAR", the other is grey labelled "SUGAR-FREE". On "nobody was told which" two "?" cards drop over both cups and shuffle. A cartoon scientist (reuse channel/library/drawings/cartoon-people.png, white coat tint) holds a clipboard beside the table. Max 2 labels. Save the layout as new template channel/library/scene-templates/blind-test.json + preview. Nothing important in the bottom 350 px.
 Pause: 0.7
 
@@ -24,7 +24,7 @@ Pause: 0.7
 
 ## Expectation
 But those mothers rated their sons as more hyper anyway. They saw what they expected.
-Visual: Vertical 9:16. Signature split frame (channel/library/scene-templates/split-compare.json, both halves above y 1380). Top half "WHAT MOM SAW": the boy drawn wild with motion lines, the mother's clipboard needle swings to a white stamp "HYPER!", her thought bubble still holding the orange cupcake. Bottom half "WHAT HAPPENED": the same boy sitting calmly with the grey sugar-free cup, gently swinging his legs so the frame never freezes. Max 3 labels (two headers + "HYPER!"). Nothing important in the bottom 350 px.
+Visual: Vertical 9:16. Signature split frame (channel/library/scene-templates/split-compare.json, both halves above y 1380). Top half "WHAT MOM SAW": the boy drawn wild with motion lines, the mother's clipboard needle swings to a white stamp "HYPER!", her thought bubble still holding the orange cupcake. Bottom half "WHAT HE HAD": the same boy playing normally with the grey sugar-free cup (no claim about how he behaved), gently moving so the frame never freezes. Max 3 labels (two headers + "HYPER!"). Nothing important in the bottom 350 px.
 Pause: 0.7
 
 ## Payoff

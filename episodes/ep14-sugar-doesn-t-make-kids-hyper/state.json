@@ -4,12 +4,12 @@
   "target_minutes": 1.0,
   "vertical": true,
   "created": "2026-12-17T07:18:19+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "running",
-    "voiceover": "pending",
+    "script": "done",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -22,7 +22,10 @@
       "at": "2026-12-17T07:21:56+00:00",
       "note": "Approve (Recommended)"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-17T07:25:27+00:00",
+      "note": "Approve + both tweaks (Recommended)"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -58,7 +61,23 @@
     {
       "t": "2026-12-17T07:25:08+00:00",
       "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-17T07:25:24+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-17T07:25:27+00:00",
+      "msg": "owner approved script: 'Approve + both tweaks (Recommended)'"
+    },
+    {
+      "t": "2026-12-17T07:25:27+00:00",
+      "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-17T07:25:27+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-12-17T07:25:08+00:00"
+  "updated": "2026-12-17T07:25:27+00:00"
 }
