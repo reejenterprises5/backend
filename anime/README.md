@@ -35,3 +35,6 @@ here: characters are drawn in code (no AI image model, no art files, no GPU).
   animates the spirit image into a ~4 s clip on Kaggle's free GPU (untested).
 - vidIQ animated test (6 s, MiniMax H3, 36 credits, 2026-12-17): job
   job_25e05e1c-341f-43a0-b0e4-8b65dece86f6.
+- vidIQ backflip test (6 s, MiniMax H3, 36 credits, 2026-12-17): job
+  job_79e4461c-02ed-4664-b09b-dcfe75afa1fe. 27 credits left until 2027-01-06.
+  Clips can't be saved here: videogen.vidiq.com is blocked (owner declined to allow it).
