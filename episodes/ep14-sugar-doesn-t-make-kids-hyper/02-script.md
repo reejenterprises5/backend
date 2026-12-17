@@ -13,7 +13,7 @@ Visual: Vertical 9:16. Test table over the same night-lights backdrop: two ident
 Pause: 0.7
 
 ## The review
-Then a review of sixteen studies found no clear change in how kids behaved.
+Then a review of sixteen papers found no clear change in how kids behaved.
 Visual: Vertical 9:16. Study papers drop one by one into a stack while a counter runs 0 to 16 (channel/library/scene-templates/big-counter.json; the 16 in white, not orange); a big white stamp "NO CLEAR CHANGE" slams onto the stack. The orange-frosted cupcake sits beside the stack. Small grey source chip "JAMA, 1995" placed above y 1570. Max 3 text items. Nothing important in the bottom 350 px.
 Pause: 0.7
 
