@@ -1,0 +1,63 @@
+{
+  "title": "We've Barely Searched for Aliens (Here's How Little)",
+  "paragraphs": [
+    {
+      "id": "p001",
+      "chapter": "Are we alone?",
+      "text": "You've seen the stars your whole life, but have you ever wondered if anyone's out there? Most think we'd have found them, but the reality is completely different.",
+      "tts_text": "You've seen the stars your whole life, but have you ever wondered if anyone's out there? Most think we'd have found them, but the reality is completely different.",
+      "visual": "Beat 1: a small stickman on a hill at the bottom of the centre column, looking up at a tall starry sky. Beat 2: a big orange question mark pops in above his head. Beat 3: a speech bubble reading \"We'd have found them by now\" appears, then gets a thick black cross through it.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p002",
+      "chapter": "Are we alone?",
+      "text": "Since nineteen sixty, we've aimed radio telescopes at the sky, listening for signals. So far, only silence.",
+      "tts_text": "Since nineteen sixty, we've aimed radio telescopes at the sky, listening for signals. So far, only silence.",
+      "visual": "Beat 1: a dish antenna sits at the bottom-centre, just above the subtitle zone, with a small label \"1960\". Beat 2: a thin orange beam shoots straight up the centre column into the stars. Beat 3: tiny optional stickman in the corner of the column with a bubble \"Where is everybody?\"; the beam stays quiet, with a small flat line beside it for silence.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p003",
+      "chapter": "Are we alone?",
+      "text": "But how much have we actually searched?",
+      "tts_text": "But how much have we actually searched?",
+      "visual": "The orange beam freezes, then slowly shrinks downward toward the dish; a small black question mark appears beside it.",
+      "pause_after": 0.8
+    },
+    {
+      "id": "p004",
+      "chapter": "Are we alone?",
+      "text": "Astronomers at Penn State added up all the searches for alien signals. Together, they're like one hot tub of water out of Earth's oceans.",
+      "tts_text": "Astronomers at Penn State added up all the searches for alien signals. Together, they're like one hot tub of water out of Earth's oceans.",
+      "visual": "Beat 1: the shrinking orange beam folds into a small orange hot tub full of water, label \"all searches so far\". Beat 2: the camera zooms out and a huge black-ink ocean fills the frame, with the orange tub tiny in the centre. Beat 3: a second small label \"Earth's oceans\" sits on the waves.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p005",
+      "chapter": "Are we alone?",
+      "text": "And that ocean is huge. NASA has confirmed over six thousand planets around other stars.",
+      "tts_text": "And that ocean is huge. NASA has confirmed over six thousand planets around other stars.",
+      "visual": "Beat 1: little planets pop in one by one, stacking into a tall column in the centre. Beat 2: label \"6,000+ planets\" appears beside the stack. Beat 3: a faint galaxy swirl fades in behind them.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p006",
+      "chapter": "Are we alone?",
+      "text": "If you scooped one hot tub from the ocean and found no fish, would you say the ocean is empty?",
+      "tts_text": "If you scooped one hot tub from the ocean and found no fish, would you say the ocean is empty?",
+      "visual": "Beat 1: a stickman stands in the centre holding the orange tub up and peers inside: just water, no fish. Beat 2: below him, the big ocean shows a few faint black question-mark shapes under the surface - clearly question marks, not fish.",
+      "pause_after": 0.8
+    },
+    {
+      "id": "p007",
+      "chapter": "Are we alone?",
+      "text": "So, are we alone? The honest answer is, nobody knows. We've barely started looking.",
+      "tts_text": "So, are we alone? The honest answer is, nobody knows. We've barely started looking.",
+      "visual": "Beat 1: back to the hill stickman from the opening under the tall starry sky. Beat 2: the dish switches on and the orange beam lights up again. Beat 3: the beam starts sweeping slowly back and forth across the sky as the stickman watches.",
+      "pause_after": 1.5
+    }
+  ],
+  "word_count": 125,
+  "estimated_minutes": 0.8
+}
