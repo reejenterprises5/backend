@@ -164,3 +164,6 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - 2026-12-17: owner "Start new video in a different session"; a new session could not be created (session depth limit 8), owner: "Idk do something" -> run in the Ep 13 session on ep13-work (only push branch). Hand-off brief kept at channel/handoff-ep14.md. Topic: "Sugar & hyper kids (Recommended)". Ep 10 tool fixes still not on origin/ep10-work - defaults by hand.
 - Gates: outline "Approve (Recommended)"; script "Approve + both tweaks (Recommended)"; voice "Approve voice (Recommended)"; final "Approve as is (Recommended)". New library: cupcake (+base/frosting), kids-party, mom-and-son (+mom, son), scene-templates/blind-test.json. Render 23 min (slow: many wobble animations + background zoom). Flipped cartoon kids lose arms (stickman.py flip bug, see lessons).
 - Next episode: this session hit the session depth limit; the owner should start a fresh session (from the latest ep13-work) for Ep 15.
+
+### Ep 15 (to start in a new session)
+- 2026-12-17: owner: "Next episode in different session with the topic why are we alone in the universe or are we alone in the universe?" This session cannot create sessions (depth limit) -> brief in channel/handoff-ep15.md; owner starts a new session from ep13-work (branch ep15-work).
