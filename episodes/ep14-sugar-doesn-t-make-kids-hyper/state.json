@@ -4,11 +4,11 @@
   "target_minutes": 1.0,
   "vertical": true,
   "created": "2026-12-17T07:18:19+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-17T07:21:56+00:00",
+      "note": "Approve (Recommended)"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -39,7 +42,15 @@
     {
       "t": "2026-12-17T07:21:41+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-17T07:21:56+00:00",
+      "msg": "owner approved outline: 'Approve (Recommended)'"
+    },
+    {
+      "t": "2026-12-17T07:21:56+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-17T07:21:41+00:00"
+  "updated": "2026-12-17T07:21:56+00:00"
 }
