@@ -158,3 +158,6 @@ the hand-off between sessions (sessions and their scratch files vanish).
 - Gates: outline "Approve (Recommended)"; script "Approve (Recommended)" (fact-check 26 claims, 1 FIX P5 "made" -> "could make"; excerpt-only verdicts; "most carmakers say" = DOE wording); voice "Approve voice (Recommended)" (full preview 47.5 s; Whisper heard "car makers" and "cold engine stall" - hand-accepted; sibilant at 6.08 s in p005).
 - Visuals: 7 scenes, render 5 min 46 s; new library drawings/car-cartoon.png, car-cartoon-engine.png, car-old-boxy.png, scene-templates/split-compare.json. End card credit top-right.
 - Final: 47.5 s, -14.0 LUFS, PASS 14/14; advisories (2.3 s still at 0:26; subtitle split 'wait about / thirty seconds'). Owner: "Approve as is (Recommended)". Packaging final/metadata.md (owner asked "Metadata"; recommended title "Your Car Doesn't Need to Warm Up"). Retrospective in lessons.md; cleaned. Not posted by Claude.
+
+### Ep 14 (handed off)
+- 2026-12-17: owner "Start new video in a different session" (no topic named). New session started from ep13-work (branch `ep14-work`); it offers the owner a topic from channel/ideas.md (top remaining: Sugar Doesn't Make Kids Hyper, holiday window) before step 1. Ep 10 tool fixes still not on origin/ep10-work (db174ac) - defaults by hand.
