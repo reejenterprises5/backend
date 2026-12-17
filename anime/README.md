@@ -48,3 +48,10 @@ here: characters are drawn in code (no AI image model, no art files, no GPU).
   2 clips, 672x384, 3.4 s, ~8 min each. Neither does a backflip: seed 7 melts
   into motion blur; seed 21 turns/spins with smearing. LTX-Video can't do
   complex full-body action. Needed host www.kaggleusercontent.com (allowed).
+- **Wan 2.2 backflip (2026-12-17) - first free result that works.** Kaggle job
+  `kaggle/jobs/akari_backflip_wan22.ipynb` (Wan2.2-TI2V-5B, fp16 compute + fp8
+  storage, 480x832, 33 frames, 30 steps): 3 shots, ~7 min each on the free T4.
+  bf16 ran out of memory on the T4 (no fast bf16 attention). Shots cut together
+  with `engine/action_cut.py` (spin + speed lines + smear, impact flash + shake,
+  whoosh/thump) -> `samples/akari-wan22/akari-backflip-cut.mp4` (4.5 s).
+  Shots B/C are text-to-video, so Akari's look drifts (no red streak/jacket).
