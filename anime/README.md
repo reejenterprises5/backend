@@ -44,3 +44,7 @@ here: characters are drawn in code (no AI image model, no art files, no GPU).
   Push: POST https://www.kaggle.com/api/v1/kernels/push with the body built for
   `kaggle/jobs/akari_backflip_ltx.ipynb`. First push refused: "Your account is
   too new to run notebooks" - retry later / after phone verification.
+- Kaggle backflip result (2026-12-17, v3, free T4): `samples/akari-kaggle/`
+  2 clips, 672x384, 3.4 s, ~8 min each. Neither does a backflip: seed 7 melts
+  into motion blur; seed 21 turns/spins with smearing. LTX-Video can't do
+  complex full-body action. Needed host www.kaggleusercontent.com (allowed).
