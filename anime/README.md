@@ -19,3 +19,15 @@ here: characters are drawn in code (no AI image model, no art files, no GPU).
 2. Character traits from the sheets (hair styles, outfits, expressions).
 3. Lip-sync to real voice audio, scene files, multiple characters, poses.
 4. Same approval gates as the main channel; nothing is posted without the owner's OK.
+
+## Akari sample (2026-12-17)
+- `samples/akari/akari-sample.mp4` (23 s): 3 anime images from vidIQ (36 credits),
+  animated with `engine/motion_manga.py` (camera moves, hairpin glow, sparks,
+  flash cut, shake, subtitles, title card) + free Kokoro voices (af_heart for
+  Akari, am_onyx for the spirit) + wind/drone ambience. Rebuild:
+  `pipeline/heavy.sh python3 anime/engine/motion_manga.py anime/samples/akari/spec.json OUT.mp4`
+- `kaggle/akari_sample_kaggle.ipynb`: the free route - same 3 scenes with the
+  open-source Animagine XL 4.0 model on Kaggle's free GPU. Owner runs it; not
+  yet tested on Kaggle.
+- The code-drawn engine (`character*.py`, `render_*.py`) was a dead end for
+  real-anime quality; kept for reference.

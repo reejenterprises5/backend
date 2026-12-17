@@ -1,0 +1,21 @@
+{
+  "fps": 24, "size": [1280, 720], "fade": 0.6,
+  "scenes": [
+    {"image": "s1.jpg", "start": 0.0, "end": 8.0, "zoom": [1.0, 1.18], "focus": [[0.5, 0.5], [0.33, 0.45]],
+     "glow": [0.5, 0.11], "sparks": 25},
+    {"image": "s2.jpg", "start": 8.0, "end": 13.0, "zoom": [1.08, 1.22], "focus": [[0.55, 0.45], [0.62, 0.35]],
+     "glow": [0.71, 0.19], "sparks": 45},
+    {"image": "s3.jpg", "start": 13.0, "end": 19.5, "zoom": [1.2, 1.02], "focus": [[0.45, 0.4], [0.5, 0.5]],
+     "glow": [0.39, 0.19], "sparks": 35, "flash_in": true, "shake": 0.02}
+  ],
+  "voice": [{"file": "l1.wav", "at": 0.8}, {"file": "l2.wav", "at": 8.5}, {"file": "l3.wav", "at": 14.0}],
+  "subs": [
+    {"text": "They say this city forgets people.", "start": 0.8, "end": 3.2},
+    {"text": "My sister was the first. Tonight... I think I'm next.", "start": 3.2, "end": 7.2},
+    {"text": "My hairpin. It's glowing again.", "start": 8.5, "end": 10.3},
+    {"text": "...Who's there?", "start": 10.3, "end": 12.5},
+    {"text": "Akari Hoshino.", "start": 14.0, "end": 15.6},
+    {"text": "Your sister asked me to find you.", "start": 15.6, "end": 19.0}
+  ],
+  "title": {"start": 19.5, "end": 23.0, "main": "HOSHINO", "sub": "Episode 1  -  The City That Forgets"}
+}
