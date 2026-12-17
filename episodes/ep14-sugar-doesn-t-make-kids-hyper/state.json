@@ -7,7 +7,7 @@
   "step": "idea",
   "steps": {
     "setup": "done",
-    "idea": "running",
+    "idea": "done",
     "script": "pending",
     "voiceover": "pending",
     "voice_check": "pending",
@@ -35,7 +35,11 @@
     {
       "t": "2026-12-17T07:18:27+00:00",
       "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-17T07:21:41+00:00",
+      "msg": "step idea -> done"
     }
   ],
-  "updated": "2026-12-17T07:18:27+00:00"
+  "updated": "2026-12-17T07:21:41+00:00"
 }
