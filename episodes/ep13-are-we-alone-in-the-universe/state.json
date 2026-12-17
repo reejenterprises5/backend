@@ -1,0 +1,49 @@
+{
+  "episode": 13,
+  "topic": "are we alone in the universe",
+  "target_minutes": 1.0,
+  "created": "2026-12-17T14:13:38+00:00",
+  "step": "setup",
+  "steps": {
+    "setup": "done",
+    "idea": "done",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-17T14:13:38+00:00",
+      "msg": "step setup -> done"
+    },
+    {
+      "t": "2026-12-17T14:13:38+00:00",
+      "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-17T14:13:53+00:00",
+      "msg": "step setup -> running"
+    },
+    {
+      "t": "2026-12-17T14:14:40+00:00",
+      "msg": "step setup -> done"
+    },
+    {
+      "t": "2026-12-17T14:15:31+00:00",
+      "msg": "step idea -> done"
+    }
+  ],
+  "updated": "2026-12-17T14:15:31+00:00",
+  "format": "short (vertical, under 60 s)"
+}
