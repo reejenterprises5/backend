@@ -31,3 +31,7 @@ here: characters are drawn in code (no AI image model, no art files, no GPU).
   yet tested on Kaggle.
 - The code-drawn engine (`character*.py`, `render_*.py`) was a dead end for
   real-anime quality; kept for reference.
+- `kaggle/akari_clip_ltx_kaggle.ipynb`: free real-animation test - LTX-Video
+  animates the spirit image into a ~4 s clip on Kaggle's free GPU (untested).
+- vidIQ animated test (6 s, MiniMax H3, 36 credits, 2026-12-17): job
+  job_25e05e1c-341f-43a0-b0e4-8b65dece86f6.
