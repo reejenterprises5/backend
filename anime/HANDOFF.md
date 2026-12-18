@@ -41,3 +41,7 @@ test on ONE 5-second shot and get the owner's OK before redoing the episode.
   twists; fix pacing, dialogue, clarity, fit to 10 min). Never replace their story with our own.
 - Owner PC: i5-7400, 8 GB RAM, Intel HD 630 (no dedicated GPU), SSD. Plan: owner builds characters in
   VRoid Studio (.vrm) on the PC; Claude renders Blender toon shots in the cloud. Test = 1 character, 5 s.
+- Length target (owner, 2026-12-18): 13-20 minutes per monthly film ("20 would be awesome"). 10 min is the
+  safe floor; confirm feasibility from the render speed of the 5-second test.
+- Next session: owner returns next Friday on the PC with their storyline. Then: polish story -> owner OK ->
+  VRoid character -> 5 s Blender test.
