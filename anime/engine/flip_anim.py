@@ -17,7 +17,6 @@ W, H, FPS = 1280, 720, 24
 PAD_X, PAD_Y = 192, 108                  # world canvas is bigger than the frame so the camera can move
 WW, WH = W + 2 * PAD_X, H + 2 * PAD_Y
 GROUND = PAD_Y + 610                     # world y of the rooftop floor
-POSES = ["a_ready", "b_crouch", "c_takeoff", "d_tuck", "e_open", "f_land"]
 
 
 def cutout(path, cache):
@@ -98,45 +97,57 @@ def ease(t):
     return t * t * (3 - 2 * t)
 
 
-def build_track(P):
+# (pose, frames, kind, angle_from, angle_to). kind: ground | lift | air | land (first ground pose after the flight)
+SEQ_V1 = [("a_ready", 20, "ground", 0, 0), ("b_crouch", 14, "ground", 0, 0), ("c_takeoff", 6, "lift", 0, 14),
+          ("d_tuck", 18, "air", 14, 330), ("e_open", 6, "air", 330, 360), ("f_land", 44, "land", 0, 0)]
+SEQ_V2 = [("p01_ready", 18, "ground", 0, 0), ("p02_crouch", 12, "ground", 0, 0), ("p03_takeoff", 5, "lift", 0, 12),
+          ("p04_arch", 4, "air", 12, 62), ("p05_tuck_in", 3, "air", 62, 112), ("p06_tuck", 9, "air", 112, 252),
+          ("p07_untuck", 3, "air", 252, 302), ("p08_open", 5, "air", 302, 360), ("p09_land", 28, "land", 0, 0),
+          ("p10_recover", 30, "ground", 0, 0)]
+
+
+def build_track(P, seq):
     """Per-frame (pose, cx, cy, angle, airborne). Angles: positive = counter-clockwise = backward for a right-facing girl."""
     T = []
     x0 = PAD_X + 760
-    for f in range(20):                                  # ready, a little breathing
-        cx, cy = ground_centroid(P["a_ready"], x0)
-        T.append(("a_ready", cx, cy + (1.5 if (f // 8) % 2 else 0), 0, False))
-    for f in range(14):                                  # crouch: sink in
-        cx, cy = ground_centroid(P["b_crouch"], x0 + 10)
-        T.append(("b_crouch", cx, cy + 8 * ease(min(1, f / 6)), 0, False))
-    cx_c, cy_c = ground_centroid(P["c_takeoff"], x0)
-    for f in range(6):                                   # take-off: push up, start leaning back
-        t = f / 5
-        T.append(("c_takeoff", cx_c - 18 * t, cy_c - 55 * t * t, 14 * t * t, f >= 3))
-    sx, sy = T[-1][1], T[-1][2]
     land_x = x0 - 190
-    e = P["e_open"]
-    end_cy = GROUND - (e["h"] - e["cy"]) - 25
-    n_air = 24                                           # tuck 18 frames + open 6 frames, on ones
+    landed = False
+    air = [s for s in seq if s[2] == "air"]
+    n_air = sum(s[1] for s in air)
+    last_air = P[air[-1][0]]
+    end_cy = GROUND - (last_air["h"] - last_air["cy"]) - 25
     peak = GROUND - 470
-    for f in range(1, n_air + 1):
-        t = f / n_air
-        x = sx + (land_x - sx) * t
-        # parabola through (0, sy), (0.42, peak), (1, end_cy)
-        tp = .42
-        a = np.array([[0, 0, 1], [tp * tp, tp, 1], [1, 1, 1]], float)
-        c2, c1, c0 = np.linalg.solve(a, [sy, peak, end_cy])
-        y = c2 * t * t + c1 * t + c0
-        if f <= 18:
-            u = f / 18
-            ang = 14 + 316 * (0.35 * u + 0.65 * ease(u))
-            T.append(("d_tuck", x, y, ang, True))
-        else:
-            u = (f - 18) / 6
-            T.append(("e_open", x, y, 330 + 30 * ease(u), True))
-    for f in range(44):                                  # landing + hold
-        cx, cy = ground_centroid(P["f_land"], land_x - 10)
-        settle = 10 * math.exp(-f / 3) * math.cos(f / 1.6) if f < 12 else 0
-        T.append(("f_land", cx, cy + settle, 0, False))
+    f_air = 0
+    for k, (pose, n, kind, a0, a1) in enumerate(seq):
+        p = P[pose]
+        for f in range(n):
+            t = f / max(1, n - 1)
+            if kind in ("ground", "land"):
+                if kind == "land":
+                    landed = True
+                x = land_x - 10 if landed else x0 + (10 if "crouch" in pose else 0)
+                cx, cy = ground_centroid(p, x)
+                if "ready" in pose:
+                    cy += 1.5 if (f // 8) % 2 else 0
+                if "crouch" in pose:
+                    cy += 8 * ease(min(1, f / 6))
+                if kind == "land":
+                    cy += 10 * math.exp(-f / 3) * math.cos(f / 1.6) if f < 12 else 0
+                T.append((pose, cx, cy, 0, False))
+            elif kind == "lift":
+                cx, cy = ground_centroid(p, x0)
+                T.append((pose, cx - 18 * t, cy - 55 * t * t, a0 + (a1 - a0) * t * t, f >= n // 2))
+                sx, sy = T[-1][1], T[-1][2]
+            else:
+                f_air += 1
+                u = f_air / n_air
+                x = sx + (land_x - sx) * u
+                tp = .42
+                m = np.array([[0, 0, 1], [tp * tp, tp, 1], [1, 1, 1]], float)
+                c2, c1, c0 = np.linalg.solve(m, [sy, peak, end_cy])
+                y = c2 * u * u + c1 * u + c0
+                ang = a0 + (a1 - a0) * (f + 1) / n
+                T.append((pose, x, y, ang, True))
     return T
 
 
@@ -155,11 +166,14 @@ def main():
     ap.add_argument("--bg", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--height", type=float, default=430, help="standing height in pixels")
+    ap.add_argument("--version", type=int, default=2, help="1 = 6 poses, 2 = 10 poses")
     ap.add_argument("--fix", default="", help="per-pose size fixes, e.g. e_open=0.7,c_takeoff=1.2")
     o = ap.parse_args()
     cache = tempfile.mkdtemp()
+    seq = SEQ_V2 if o.version == 2 else SEQ_V1
+    POSES = [x[0] for x in seq]
     raw = {n: cutout(os.path.join(o.keys, n + ".png"), cache) for n in POSES}
-    scale = o.height / raw["a_ready"].height
+    scale = o.height / raw[POSES[0]].height
     # the image model drew each pose at a slightly different zoom: match head sizes to a_ready
     fix = dict(kv.split("=") for kv in o.fix.split(",") if kv)
     P = {n: prep(raw[n], scale * float(fix.get(n, 1))) for n in POSES}
@@ -170,9 +184,9 @@ def main():
     bg = bg.crop(((bg.width - WW) // 2, (bg.height - WH) // 2, (bg.width - WW) // 2 + WW, (bg.height - WH) // 2 + WH))
     bg = bg.convert("RGBA")
 
-    T = build_track(P)
-    land_f = next(i for i, t in enumerate(T) if t[0] == "f_land")
-    take_f = next(i for i, t in enumerate(T) if t[0] == "c_takeoff")
+    T = build_track(P, seq)
+    land_f = next(i for i, t in enumerate(T) if t[0] == [x[0] for x in seq if x[2] == "land"][0])
+    take_f = next(i for i, t in enumerate(T) if t[0] == [x[0] for x in seq if x[2] == "lift"][0])
     rng = random.Random(3)
     dust = [(rng.uniform(-1, 1), rng.uniform(.3, 1), rng.uniform(14, 30)) for _ in range(16)]
     camx, camy = T[0][1], T[0][2] - 40
@@ -190,7 +204,7 @@ def main():
         sw = 120 / (1 + hgt / 160)
         d.ellipse((cx - sw, GROUND - 9, cx + sw, GROUND + 9), fill=(10, 12, 30, int(120 / (1 + hgt / 200))))
         if air:
-            speed_trail(d, cx, cy, ang, P["d_tuck"]["h"] * .75, 150)
+            speed_trail(d, cx, cy, ang, min(q["h"] for q in P.values()) * .75, 150)
             prev = T[i - 1][3] if i else ang
             place(world, p, cx, cy, ang, smear_from=prev)
         else:
@@ -206,7 +220,7 @@ def main():
         # camera: follow with lag, look up when she is high, punch in on landing
         camx += (cx - camx) * .18
         camy += ((cy - 40) - camy) * .14
-        zoom = 1.0 + (0.1 * math.exp(-(i - land_f) / 6) if i >= land_f else 0) + (0.04 if pose == "b_crouch" else 0)
+        zoom = 1.0 + (0.1 * math.exp(-(i - land_f) / 6) if i >= land_f else 0) + (0.04 if "crouch" in pose else 0)
         sh = 14 * math.exp(-(i - land_f) / 4) if i >= land_f else 0
         jx, jy = rng.uniform(-sh, sh), rng.uniform(-sh, sh)
         vw, vh = W / zoom, H / zoom

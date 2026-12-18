@@ -87,17 +87,17 @@ POSES10 = {
                          (492, 530), (500, 700), (490, 870), (535, 530), (548, 700), (560, 870),
                          (550, 195), (505, 200), (572, 197)),
 }
-EXTRA10 = {
-    "p01_ready": "standing, serious, looking ahead, closed mouth, arms at sides",
-    "p02_crouch": "squatting, crouching low, both feet on ground, knees bent, leaning forward, arms behind back, determined",
-    "p03_takeoff": "jumping, arms up, reaching up, outstretched arms, on tiptoes, open mouth",
-    "p04_arch": "midair, arched back, arms up, head back, looking up, hair flowing, motion lines",
-    "p05_tuck_in": "midair, knees up, reaching for knees, hair flowing, motion lines",
-    "p06_tuck": "midair, curled up, hugging own legs, knees to chest, eyes closed, hair flowing, motion lines",
-    "p07_untuck": "midair, legs extending, arms forward, outstretched arms, hair flowing, motion lines",
-    "p08_open": "midair, legs together, feet first, arms forward, looking down, hair flowing, wind",
-    "p09_land": "superhero landing, three-point landing, one hand on ground, one knee down, crouching, smirk, hair flowing",
-    "p10_recover": "standing, hand on hip, confident smile, looking at viewer, hair blowing in wind",
+EXTRA10 = {   # keep short: pose words go first and the whole prompt must fit CLIP's 77 tokens
+    "p01_ready": "standing, serious",
+    "p02_crouch": "squatting, crouching low, leaning forward, arms behind back",
+    "p03_takeoff": "jumping, arms up, reaching up",
+    "p04_arch": "midair, arched back, arms up, looking up",
+    "p05_tuck_in": "midair, knees up, reaching for knees",
+    "p06_tuck": "midair, curled up, hugging own legs, knees to chest",
+    "p07_untuck": "midair, legs extending, arms forward",
+    "p08_open": "midair, legs together, arms forward, looking down",
+    "p09_land": "superhero landing, one knee down, hand on ground",
+    "p10_recover": "standing, hand on hip, confident smile",
 }
 
 
