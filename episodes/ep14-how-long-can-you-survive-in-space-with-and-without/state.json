@@ -8,7 +8,7 @@
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-18T10:42:13+00:00",
+      "note": ""
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -31,7 +34,27 @@
     {
       "t": "2026-12-18T10:38:07+00:00",
       "msg": "idea-strategist: 01-outline.md written (Short, 8 beats ~54 s); awaiting owner outline approval + look/voice confirmation"
+    },
+    {
+      "t": "2026-12-18T10:42:13+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-18T10:42:13+00:00",
+      "msg": "Owner approved outline (chat 2026-12-18); confirmed Ep13 short_vertical look and am_adam 0.85 voice; title pick pending"
+    },
+    {
+      "t": "2026-12-18T10:43:17+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-18T10:43:23+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-18T10:43:23+00:00",
+      "msg": "step script -> done"
     }
   ],
-  "updated": "2026-12-18T10:38:07+00:00"
+  "updated": "2026-12-18T10:43:23+00:00"
 }
