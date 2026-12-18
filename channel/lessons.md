@@ -27,3 +27,6 @@ _(filled in from analytics)_
 - **Download deliverables right away** - session files are deleted when the session
   ends, until GitHub access is fixed.
 - **Very short lines** like "They spin." are the usual voice problem - merge or extend them.
+
+## 2026-12-18 HOSHINO ep01 (anime)
+- Owner rejected the cut-out key-frame animation outright. Sliding/swaying still drawings + mouth flaps do not read as animation. Test the motion method on one short shot with the owner before producing a full episode.
