@@ -59,6 +59,48 @@ EXTRA = {
 }
 
 
+# ---- v2: 10 poses, a TV-anime-like count for a backflip --------------------------------
+POSES10 = {
+    "p01_ready": POSES["a_ready"],
+    # deep squat, torso forward over the knees, arms swung back, both feet flat
+    "p02_crouch": _pose((705, 480), (654, 506), (640, 525), (545, 575), (455, 560), (665, 520), (570, 570), (480, 552),
+                        (460, 690), (620, 738), (555, 895), (482, 690), (640, 732), (578, 893),
+                        (695, 460), (648, 462)),
+    "p03_takeoff": POSES["c_takeoff"],
+    # layout: body stretched and arched, arms reaching up and back, head back, legs trailing
+    "p04_arch": _pose((525, 235), (505, 300), (495, 322), (440, 215), (390, 120), (520, 318), (460, 210), (410, 112),
+                      (530, 560), (515, 725), (470, 880), (548, 560), (535, 722), (490, 878),
+                      (510, 225), (470, 255)),
+    # knees coming up, hands reaching for the shins
+    "p05_tuck_in": _pose((545, 330), (490, 340), (480, 360), (560, 450), (630, 500), (505, 355), (578, 445), (648, 495),
+                         (470, 590), (640, 560), (610, 730), (488, 590), (658, 556), (628, 726),
+                         (535, 312), (488, 318)),
+    "p06_tuck": POSES["d_tuck"],
+    # legs kicking out of the tuck, arms opening forward
+    "p07_untuck": _pose((550, 300), (500, 320), (490, 340), (590, 330), (680, 310), (512, 335), (605, 325), (695, 305),
+                        (470, 575), (590, 690), (570, 860), (490, 575), (610, 685), (590, 856),
+                        (540, 282), (495, 290)),
+    "p08_open": POSES["e_open"],
+    "p09_land": POSES["f_land"],
+    # standing up out of the landing, confident, left hand on hip
+    "p10_recover": _pose((560, 215), (515, 262), (490, 285), (478, 405), (492, 515), (545, 282), (600, 400), (548, 500),
+                         (492, 530), (500, 700), (490, 870), (535, 530), (548, 700), (560, 870),
+                         (550, 195), (505, 200), (572, 197)),
+}
+EXTRA10 = {
+    "p01_ready": "standing, serious, looking ahead, closed mouth, arms at sides",
+    "p02_crouch": "squatting, crouching low, both feet on ground, knees bent, leaning forward, arms behind back, determined",
+    "p03_takeoff": "jumping, arms up, reaching up, outstretched arms, on tiptoes, open mouth",
+    "p04_arch": "midair, arched back, arms up, head back, looking up, hair flowing, motion lines",
+    "p05_tuck_in": "midair, knees up, reaching for knees, hair flowing, motion lines",
+    "p06_tuck": "midair, curled up, hugging own legs, knees to chest, eyes closed, hair flowing, motion lines",
+    "p07_untuck": "midair, legs extending, arms forward, outstretched arms, hair flowing, motion lines",
+    "p08_open": "midair, legs together, feet first, arms forward, looking down, hair flowing, wind",
+    "p09_land": "superhero landing, three-point landing, one hand on ground, one knee down, crouching, smirk, hair flowing",
+    "p10_recover": "standing, hand on hip, confident smile, looking at viewer, hair blowing in wind",
+}
+
+
 def draw(pose, size=1024, stick=12, dot=8):
     img = Image.new("RGB", (size, size), (0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
@@ -89,9 +131,9 @@ def draw(pose, size=1024, stick=12, dot=8):
 if __name__ == "__main__":
     import sys
     out = sys.argv[1] if len(sys.argv) > 1 else "poses.png"
-    tiles = [draw(p, 512) for p in POSES.values()]
-    sheet = Image.new("RGB", (512 * 3, 512 * 2))
+    tiles = [draw(p, 512) for p in POSES10.values()]
+    sheet = Image.new("RGB", (512 * 5, 512 * 2))
     for i, t in enumerate(tiles):
-        sheet.paste(t, (512 * (i % 3), 512 * (i // 3)))
+        sheet.paste(t, (512 * (i % 5), 512 * (i // 5)))
     sheet.save(out)
     print("saved", out)
