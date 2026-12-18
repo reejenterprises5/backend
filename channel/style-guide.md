@@ -22,7 +22,7 @@ show something better.
 - Sparse frames, max ~3 labels, nothing in the bottom 140 px (subtitles).
 - A new visual beat every 5-8 seconds; things appear when they're said.
 
-## Shorts look (owner reference, 2026-12-18)
+## Shorts look - official style for all Shorts (owner reference, approved 2026-12-18)
 Native vertical Shorts (1080x1920, episode format `short_vertical`) use a
 different look from the long stickman episodes:
 - **Background:** full-bleed real photo (e.g. NASA), slightly darkened and
