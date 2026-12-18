@@ -27,3 +27,13 @@ Ask the owner what "real animation" looks like to them (a reference clip/show), 
 that produces true frame-by-frame motion (e.g. image-to-video models conditioned on the existing drawings,
 ToonCrafter-style in-betweening between key drawings on Kaggle, or AnimateDiff with a character LoRA) -
 test on ONE 5-second shot and get the owner's OK before redoing the episode.
+
+## Owner decisions (2026-12-18, later)
+- Format: a 10-minute fully animated film once a month, made with ONE free Google Flow account
+  (owner makes the clips; ~5 Veo 3.1 Lite clips/day = ~150/month). End card: ask viewers to like,
+  subscribe, share and comment to support the channel so we can post more often.
+- Declined (by Claude, firmly): using several Gmail accounts to stack free Flow credits (against Google's terms).
+  OK: a real collaborator making clips in their own account.
+- ElevenLabs free = 10,000 chars/month (~10 min speech); Kokoro remains free and unlimited.
+- Owner may work from a PC: options under discussion = Claude desktop Remote Control + free desktop tools
+  (Blender scripted by Claude; VRoid Studio + Mixamo for toon-shaded 3D anime; ComfyUI local video if the GPU allows).
