@@ -3,7 +3,7 @@
   "topic": "are we alone in the universe",
   "target_minutes": 1.0,
   "created": "2026-12-17T14:13:38+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "done",
     "idea": "done",
@@ -25,7 +25,10 @@
       "at": "2026-12-18T03:50:08+00:00",
       "note": "Owner: Yes (script as written, no alternative lines)"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-18T03:59:19+00:00",
+      "note": "Owner: Good (Kokoro am_adam 0.85 preview)"
+    },
     "final_watch": null
   },
   "log": [
@@ -148,8 +151,36 @@
     {
       "t": "2026-12-18T03:57:56+00:00",
       "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-18T03:59:19+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-18T03:59:19+00:00",
+      "msg": "Vertical: owner didn't pick; manager default = crop (draw in centred 608x1080 safe column of 1920x1080, crop to 1080x1920 at assembly, burn subtitles after crop)"
+    },
+    {
+      "t": "2026-12-18T03:59:19+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-18T03:59:31+00:00",
+      "msg": "timing built: 49.3s"
+    },
+    {
+      "t": "2026-12-18T03:59:31+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-18T04:01:32+00:00",
+      "msg": "step visuals -> pending"
+    },
+    {
+      "t": "2026-12-18T04:01:33+00:00",
+      "msg": "Visuals paused: owner sent reference Short (NASA photo background, flat cartoon, native vertical, like/comment/subscribe end). timing.json built (49.3 s). Waiting on owner choices."
     }
   ],
-  "updated": "2026-12-18T03:57:56+00:00",
+  "updated": "2026-12-18T04:01:33+00:00",
   "format": "short (vertical, under 60 s)"
 }
