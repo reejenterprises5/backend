@@ -5,6 +5,11 @@
     "speed": 0.85,
     "lang": "en-us",
     "model_dir": "~/.cache/kokoro",
+    "shorts": {
+      "voice": "am_adam",
+      "speed": 0.85,
+      "_note": "Owner chose am_adam for Shorts after Episode 13 (2026-12-18)."
+    },
     "_note": "The Episode 1 voice. Owner chose this over the cloned voice (2026-11-28)."
   },
   "chatterbox": {

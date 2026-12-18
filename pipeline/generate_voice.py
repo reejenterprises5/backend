@@ -3,7 +3,9 @@
 
 Engine and settings come from channel/voice/config.json. Default: Kokoro,
 voice "af_heart", speed 0.85 - the AI voice from Episode 1, which the owner
-prefers over their cloned voice. Chatterbox (cloned voice) is still available
+prefers over their cloned voice. Shorts (format short_vertical in state.json)
+default to "am_adam", speed 0.85 (kokoro.shorts in the config; owner's choice
+2026-12-18). --voice / --speed always win. Chatterbox (cloned voice) is still available
 with --engine chatterbox, but only use it if the owner asks.
 
     python3 pipeline/generate_voice.py EP                         # all missing lines
@@ -18,7 +20,7 @@ import os
 import sys
 import time
 
-from common import episode_dir, find_voice_sample, load_script, log_event, voice_config, voice_path
+from common import episode_dir, episode_format, find_voice_sample, load_script, log_event, voice_config, voice_path
 
 
 class KokoroEngine:
@@ -71,8 +73,8 @@ def main():
     ap.add_argument("--only", nargs="*", help="paragraph ids to (re)generate")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--engine", choices=["kokoro", "chatterbox"])
-    ap.add_argument("--voice", help="kokoro voice id (default from config: af_heart)")
-    ap.add_argument("--speed", type=float, help="kokoro speed (default from config: 0.85)")
+    ap.add_argument("--voice", help="kokoro voice id (default from config: af_heart; Shorts: am_adam)")
+    ap.add_argument("--speed", type=float, help="kokoro speed (default from config: 0.85; Shorts: 0.85)")
     ap.add_argument("--seed", type=int, help="chatterbox only")
     ap.add_argument("--exaggeration", type=float, help="chatterbox only")
     ap.add_argument("--sample", help="chatterbox only: voice sample path")
@@ -80,7 +82,7 @@ def main():
 
     ep = episode_dir(a.episode)
     script = load_script(ep)
-    cfg = voice_config()
+    cfg = voice_config(episode_format(ep))
     engine_name = a.engine or cfg["engine"]
 
     todo = [p for p in script["paragraphs"]
@@ -92,6 +94,10 @@ def main():
     engine = (KokoroEngine if engine_name == "kokoro" else ChatterboxEngine)(cfg[engine_name], a)
     meta_path = ep / "work" / "voice" / "settings.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    other = {m.get("voice") for pid, m in meta.items() if pid not in {p["id"] for p in todo}} - {None}
+    if other - {engine.settings.get("voice")}:
+        print(f"WARNING: other lines were voiced with {sorted(other)}, this run uses "
+              f"{engine.settings.get('voice')!r} - pass --voice to match, or --force to redo all", flush=True)
     t0 = time.time()
     for i, p in enumerate(todo, 1):
         out = voice_path(ep, p["id"])

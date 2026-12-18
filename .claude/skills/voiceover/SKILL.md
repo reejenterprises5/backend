@@ -1,6 +1,6 @@
 ---
 name: voiceover
-description: Step 3 - generate the voiceover with the channel voice, Kokoro "af_heart" at speed 0.85 (the Episode 1 AI voice the owner chose), one WAV per paragraph, and retake single lines. Use after the script is approved or when voice QA flags lines.
+description: Step 3 - generate the voiceover with the channel voice, Kokoro "af_heart" at speed 0.85 (the Episode 1 AI voice the owner chose; Shorts default to "am_adam" 0.85), one WAV per paragraph, and retake single lines. Use after the script is approved or when voice QA flags lines.
 ---
 
 # Voiceover (step 3)
@@ -9,6 +9,13 @@ description: Step 3 - generate the voiceover with the channel voice, Kokoro "af_
 from Episode 1. The owner tried their cloned voice and prefers this one
 (2026-11-28). Settings live in `channel/voice/config.json`. Do not switch
 voice, engine or speed unless the owner asks.
+
+**Shorts voice: Kokoro `am_adam`, speed 0.85** (owner's choice after Episode 13,
+2026-12-18). `generate_voice.py` picks it automatically when the episode's
+`state.json` has `"format": "short_vertical"` (config key `kokoro.shorts`).
+Long episodes keep `af_heart`. If the owner picked another voice at the
+outline's "Short setup", pass it with `--voice` (an explicit `--voice`/`--speed`
+always wins). Check `work/voice/settings.json` shows the expected voice.
 
 ## Preconditions
 ```bash
@@ -34,7 +41,9 @@ plain retake changes nothing. Options, in order:
    Then `prep_script.py` and regenerate only that id.
 3. Very short lines ("They spin.") -> merge into the neighbouring paragraph.
 
-Per-line settings are recorded in `work/voice/settings.json`.
+Per-line settings are recorded in `work/voice/settings.json`. For retakes in an
+episode voiced with a non-default voice, repeat its `--voice` - the tool warns if
+a retake would mix voices.
 
 ## Other engines (only if the owner asks)
 - Other Kokoro voices: `--voice am_michael` etc. Make a short test for the owner first.

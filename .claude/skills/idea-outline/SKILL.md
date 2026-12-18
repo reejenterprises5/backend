@@ -49,7 +49,7 @@ questions in the summary for the manager - the owner answers them at the
 ```markdown
 ## Short setup (owner to confirm)
 - Reference look: <link the owner sent, or "default short_vertical cartoon look (photo bg, outlined cartoons)">  <- ASK for a reference video
-- Voice: <am_adam 0.85 (owner's ep13 pick) or af_heart 0.85 (channel default)>  <- ASK
+- Voice: am_adam 0.85 (Shorts default since 2026-12-18; owner may pick another, e.g. af_heart)  <- CONFIRM
 - CTA line: yes - last line "If that surprised you, like, comment, and subscribe for more." (or similar)
 - Length: about 50-55 s (about 8 lines, 130-140 words)
 ```

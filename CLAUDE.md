@@ -23,8 +23,8 @@ explainers voiced by an AI voice (Kokoro "af_heart"). The process follows the
 1. Owner approves the **outline** and the **script** before anything is recorded,
    the **voice preview** before visuals, and **watches the final** before posting.
    Record approvals with `python3 pipeline/state.py EP approve <gate>`.
-2. Voice = **Kokoro `af_heart`, speed 0.85** (the Episode 1 voice - the owner prefers it
-   over their cloned voice). Settings in `channel/voice/config.json`; change only if the owner asks.
+2. Voice = **Kokoro `af_heart`, speed 0.85** (the Episode 1 voice - the owner prefers it over their cloned voice); **Shorts (`short_vertical`) use Kokoro `am_adam`, speed 0.85** (owner's choice, 2026-12-18).
+   Settings in `channel/voice/config.json`; change only if the owner asks.
 3. Visuals are timed to the FINAL voice (`build_timing.py` after voice approval).
 4. **One heavy job at a time** - wrap heavy commands in `pipeline/heavy.sh`.
 5. Save work after every step (commit + push the working branch). Never force-push.

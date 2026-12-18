@@ -23,7 +23,7 @@ If `setup` isn't done in this environment, run `setup-engineer` first.
 |---|------|----------|--------|-----------|
 | 1 | Idea + outline (~10 min) | idea-strategist | `01-outline.md` | **outline** |
 | 2 | Script (~20 min) | scriptwriter -> fact-checker | `02-script.md`, `02-factcheck.md`, `script.json` | **script** |
-| 3 | Voiceover (Kokoro af_heart, a few min) | voiceover-producer | `work/voice/pNNN.wav` | - |
+| 3 | Voiceover (Kokoro af_heart; Shorts am_adam, a few min) | voiceover-producer | `work/voice/pNNN.wav` | - |
 | 4 | Voice check (~15 min) | voice-qa-inspector | `work/voice/qa.json`, `preview.mp3` | **voice_preview** |
 | 5 | Visuals (~1-2 h) | visual-artist | `work/timing.json`, `scenes.json`, `work/renders/scenes/` | - |
 | 6 | Assembly (~20 min) | video-assembler | `final/*` | - |
@@ -42,7 +42,7 @@ Step names: setup idea script voiceover voice_check visuals assembly final_check
 ## Approval gates (owner decisions)
 Ask the owner in one short message with exactly what to decide:
 - **outline**: show title options, hook, chapter list. "Approve or change?"
-  For a Short also ask: reference video/look, and voice (am_adam or af_heart) - see the outline's "Short setup" block.
+  For a Short also ask: reference video/look, and confirm the voice (default am_adam 0.85; owner may pick another) - see the outline's "Short setup" block.
 - **script**: link the script + fact-check CHECK items. Nothing is recorded before this.
 - **voice_preview**: give `work/voice/preview.mp3` (~30 s). "Does the tone sound right?"
 - **final_watch**: give `final/episode.mp4`. "Please watch once - I can't hear audio."

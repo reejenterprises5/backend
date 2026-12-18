@@ -50,13 +50,20 @@ GATES = {
 VOICE_CONFIG = REPO / "channel" / "voice" / "config.json"
 
 
-def voice_config() -> dict:
-    """Voice settings. Default: Kokoro 'af_heart' at 0.85 (the Episode 1 voice)."""
+def voice_config(fmt: str | None = None) -> dict:
+    """Voice settings. Default: Kokoro 'af_heart' at 0.85 (the Episode 1 voice).
+
+    Pass the episode format: for 'short_vertical' the kokoro voice/speed come from
+    kokoro.shorts (default 'am_adam' at 0.85 - owner's choice for Shorts, 2026-12-18).
+    """
     cfg = json.loads(VOICE_CONFIG.read_text()) if VOICE_CONFIG.exists() else {}
     cfg.setdefault("engine", "kokoro")
     cfg.setdefault("kokoro", {}).update({k: v for k, v in {"voice": "af_heart", "speed": 0.85, "lang": "en-us",
                                                           "model_dir": "~/.cache/kokoro"}.items()
                                          if k not in cfg["kokoro"]})
+    shorts = {"voice": "am_adam", "speed": 0.85, **cfg["kokoro"].pop("shorts", {})}
+    if fmt == "short_vertical":
+        cfg["kokoro"].update({k: v for k, v in shorts.items() if k in ("voice", "speed")})
     cfg.setdefault("chatterbox", {"exaggeration": 0.8, "cfg_weight": 0.5, "temperature": 0.8})
     return cfg
 PAUSES = {"default": 0.35, "question": 0.8, "chapter_end": 1.4, "final": 1.5}
