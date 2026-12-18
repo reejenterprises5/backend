@@ -56,7 +56,7 @@ S["1.1"] = stage("rooftop_night", cam=cam(6, -150, 150, 1.0, 1.02), ambient=["li
 S["1.2"] = stage("rooftop_night", [ch(sp("akari_stand_side_sad"), 1200, 1010, 640, sway=1.4)], cam=cam(6.5, 0, 40, 1.0, 1.08, dolly=.05),
                  ambient=["wind"], clouds=True, grade=NIGHT, char_grade=NIGHT_CH)
 S["1.3"] = close("akari_cu_sad", cam=cam(6.5, 0, 0, 1.0, 1.06), ambient=["dust"], grade=NIGHT)
-S["1.4"] = insert(pr("akari_hairpin_insert"), glow=True, ambient=["dust"], grade=NIGHT)
+S["1.4"] = insert(pr("akari_hairpin_insert"), crop=[.4, 0, .8, .4], glow=True, ambient=["dust"], grade=NIGHT)
 S["1.5"] = close("akari_cu_scared", cam=cam(5.5, 0, 0, 1.0, 1.05, 30, -20), ambient=["dust"], grade=NIGHT, fx=["shake:3.5:4.5:6"])
 S["1.6"] = stage("rooftop_night", [
     ch(sp("lantern_float"), 1350, 1100, 820, sway=1.6, breathe=2, glow=(120, 190, 255), shadow=False,
@@ -119,7 +119,7 @@ S["4.11"] = stage("classroom_day", [ch(sp("mio_sit_chair"), 1250, 1080, 680, fli
                   cam=cam(7, 0, 0, 1.0, 1.06), grade=WARM, char_grade=WARM_CH)
 S["4.12"] = close("mio_cu_worried", cam=cam(5, 0, 0, 1.0, 1.04), grade=WARM)
 S["4.13"] = close("akari_cu_scared", cam=cam(5.5, 0, 0, 1.0, 1.06), grade=WARM, fx=["desat_ramp"])
-S["4.14"] = insert(pr("akari_hairpin_insert"), glow=True, cam=[[0, 0, 0, 1.0, 0], [3, 0, 0, 1.2, 0]], ambient=["fireflies"], fx=["flash_in"])
+S["4.14"] = insert(pr("akari_hairpin_insert"), crop=[.4, 0, .8, .4], glow=True, cam=[[0, 0, 0, 1.0, 0], [3, 0, 0, 1.2, 0]], ambient=["fireflies"], fx=["flash_in"])
 S["4.15"] = close("akari_cu_determined", cam=cam(5, 0, 0, 1.05, 1.2), grade=WARM)
 # ---------------- Scene 5 - search ----------------
 S["5.1"] = stage("city_dusk_street", [ch(RUN, 960, 1010, 560, screen=True, cycle_fps=12, sway=1.6)], overscan=1.7, parallax=14,
@@ -133,7 +133,7 @@ S["5.6"] = stage("apartment_hall_dusk", [ch(sp("akari_stand_side_sad"), 1100, 10
                  fx=["glitch:1.2:1.3"])
 S["5.7"] = insert(bg("apartment_hall_dusk"), crop=[.35, .25, .65, .65], cam=[[0, 0, 0, 1.0, 0], [5, 0, 0, 1.15, 0]], grade=DUSK)
 S["5.8"] = close("akari_cu_tearful", cam=cam(5, 0, 0, 1.03, 1.03), grade=DUSK, fx=["shake:1.0:1.2:5", "shake:1.6:1.8:5", "shake:2.2:2.4:5"])
-S["5.9"] = insert(pr("akari_hairpin_insert"), glow=True, cam=[[0, 0, 0, 1.2, 0], [3, 0, 0, 1.0, 0]], ambient=["fireflies"], fx=["white_out"])
+S["5.9"] = insert(pr("akari_hairpin_insert"), crop=[.4, 0, .8, .4], glow=True, cam=[[0, 0, 0, 1.2, 0], [3, 0, 0, 1.0, 0]], ambient=["fireflies"], fx=["white_out"])
 S["5.10"] = insert(bg("moon_sky"), cam=[[0, 0, -120, 1.15, 0], [4.5, 0, 80, 1.15, 0]], fx=["goldthread"], ambient=["lights"])
 S["5.11"] = stage("rooftop_night", [ch(sp("akari_stand_side_determined"), 0, 1020, 640, path=[[0, 300, 1020, 640], [2.5, 900, 1020, 640], [5.5, 900, 1020, 640]])],
                   cam=cam(5.5, 0, 0, 1.0, 1.08), clouds=True, ambient=["wind"], grade=NIGHT, char_grade=NIGHT_CH)
@@ -141,7 +141,7 @@ S["5.12"] = dict(type="reuse", clip=os.path.join(DET, "akari-backflip-detailed.m
 S["5.13"] = dict(type="reuse", clip=os.path.join(DET, "akari-backflip-detailed.mp4"), clip_in=5.17, clip_out=9.08)
 # ---------------- Scene 6 - Lantern ----------------
 LAN = lambda x, y, h, **kw: ch(sp("lantern_float"), x, y, h, sway=1.6, breathe=2, glow=(120, 190, 255), shadow=False, **kw)
-S["6.1"] = insert(pr("akari_hairpin_insert"), glow=True, cam=[[0, 0, 0, 1.0, 0], [3, 0, 0, 1.15, 0]], ambient=["talismans"])
+S["6.1"] = insert(pr("akari_hairpin_insert"), crop=[.4, 0, .8, .4], glow=True, cam=[[0, 0, 0, 1.0, 0], [3, 0, 0, 1.15, 0]], ambient=["talismans"])
 S["6.2"] = stage("rooftop_night", [LAN(1350, 1060, 820, path=[[0, 1350, 1500, 820], [2.5, 1350, 1060, 820], [9, 1350, 1040, 820]]),
                                    ch(sp("akari_stand_side_sad"), 560, 1020, 600)],
                  cam=cam(5.5, 0, 0, 1.0, 1.08), ambient=["talismans", "wind"], grade=NIGHT, char_grade=NIGHT_CH, fx=["flash_in"])

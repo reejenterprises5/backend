@@ -1,70 +1,70 @@
 {
-  "episode": 1,
-  "channel": "anime (HOSHINO)",
-  "topic": "HOSHINO ep1 - The City That Forgets",
-  "target_minutes": 6,
-  "created": "2026-12-18T06:05:06+00:00",
-  "step": "visuals",
-  "steps": {
-    "setup": "done",
-    "idea": "done",
-    "script": "done",
-    "voiceover": "done",
-    "voice_check": "done",
-    "visuals": "running",
-    "assembly": "pending",
-    "final_check": "pending",
-    "delivered": "pending",
-    "cleaned": "pending"
+ "episode": 1,
+ "channel": "anime (HOSHINO)",
+ "topic": "HOSHINO ep1 - The City That Forgets",
+ "target_minutes": 6,
+ "created": "2026-12-18T06:05:06+00:00",
+ "step": "visuals",
+ "steps": {
+  "setup": "done",
+  "idea": "done",
+  "script": "done",
+  "voiceover": "done",
+  "voice_check": "done",
+  "visuals": "done",
+  "assembly": "done",
+  "final_check": "awaiting owner",
+  "delivered": "pending",
+  "cleaned": "pending"
+ },
+ "approvals": {
+  "outline": {
+   "at": "2026-12-18T06:05:06+00:00",
+   "note": "owner approved as is; ~6 min; >=12 drawings/s on characters + moving backgrounds"
   },
-  "approvals": {
-    "outline": {
-      "at": "2026-12-18T06:05:06+00:00",
-      "note": "owner approved as is; ~6 min; >=12 drawings/s on characters + moving backgrounds"
-    },
-    "script": {
-      "at": "2026-12-18T06:20:15+00:00",
-      "note": "owner approved incl. Mio's new last line; teacher voice bm_george"
-    },
-    "voice_preview": {
-      "at": "2026-12-18T06:27:35+00:00",
-      "note": "owner approved all voices"
-    },
-    "final_watch": null
+  "script": {
+   "at": "2026-12-18T06:20:15+00:00",
+   "note": "owner approved incl. Mio's new last line; teacher voice bm_george"
   },
-  "log": [
-    {
-      "t": "2026-12-18T06:05:06+00:00",
-      "msg": "owner approved outline"
-    },
-    {
-      "t": "2026-12-18T06:05:06+00:00",
-      "msg": "step script -> running"
-    },
-    {
-      "t": "2026-12-18T06:10:52+00:00",
-      "msg": "step script -> done"
-    },
-    {
-      "t": "2026-12-18T06:20:15+00:00",
-      "msg": "owner approved script"
-    },
-    {
-      "t": "2026-12-18T06:22:27+00:00",
-      "msg": "step voiceover -> done"
-    },
-    {
-      "t": "2026-12-18T06:26:07+00:00",
-      "msg": "step voice_check -> done"
-    },
-    {
-      "t": "2026-12-18T06:27:35+00:00",
-      "msg": "owner approved voice_preview"
-    },
-    {
-      "t": "2026-12-18T06:27:35+00:00",
-      "msg": "step visuals -> running"
-    }
-  ],
-  "updated": "2026-12-18T06:27:35+00:00"
+  "voice_preview": {
+   "at": "2026-12-18T06:27:35+00:00",
+   "note": "owner approved all voices"
+  },
+  "final_watch": null
+ },
+ "log": [
+  {
+   "t": "2026-12-18T06:05:06+00:00",
+   "msg": "owner approved outline"
+  },
+  {
+   "t": "2026-12-18T06:05:06+00:00",
+   "msg": "step script -> running"
+  },
+  {
+   "t": "2026-12-18T06:10:52+00:00",
+   "msg": "step script -> done"
+  },
+  {
+   "t": "2026-12-18T06:20:15+00:00",
+   "msg": "owner approved script"
+  },
+  {
+   "t": "2026-12-18T06:22:27+00:00",
+   "msg": "step voiceover -> done"
+  },
+  {
+   "t": "2026-12-18T06:26:07+00:00",
+   "msg": "step voice_check -> done"
+  },
+  {
+   "t": "2026-12-18T06:27:35+00:00",
+   "msg": "owner approved voice_preview"
+  },
+  {
+   "t": "2026-12-18T06:27:35+00:00",
+   "msg": "step visuals -> running"
+  }
+ ],
+ "updated": "2026-12-18T06:27:35+00:00"
 }
