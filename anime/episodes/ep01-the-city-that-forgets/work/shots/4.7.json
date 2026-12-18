@@ -1,0 +1,32 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/classroom_day.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/classroom_day_depth.png",
+ "chars": [],
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   3.5,
+   0,
+   0,
+   1.08,
+   0.06
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.08,
+   0.98,
+   0.86
+  ],
+  "vignette": 0.35
+ },
+ "dur": 3.5,
+ "seed": 53
+}

@@ -1,0 +1,18 @@
+{
+ "type": "insert",
+ "image": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/street_sakura_morning.png",
+ "crop": [
+  0.05,
+  0.05,
+  0.55,
+  0.55
+ ],
+ "ambient": [
+  "petals"
+ ],
+ "grade": {
+  "vignette": 0.25
+ },
+ "dur": 4.0,
+ "seed": 297
+}

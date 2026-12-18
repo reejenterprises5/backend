@@ -1,0 +1,10 @@
+{
+ "type": "insert",
+ "image": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/props/photo_akari_yui.png",
+ "phone": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/classroom_day.png",
+ "grade": {
+  "vignette": 0.25
+ },
+ "dur": 5.0,
+ "seed": 91
+}

@@ -1,0 +1,97 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/rooftop_night.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/rooftop_night_depth.png",
+ "chars": [
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/lantern_float.png"
+   ],
+   "path": [
+    [
+     0,
+     1400,
+     1080,
+     860
+    ],
+    [
+     6,
+     1250,
+     1080,
+     860
+    ]
+   ],
+   "sway": 1.6,
+   "breathe": 2,
+   "glow": [
+    120,
+    190,
+    255
+   ],
+   "shadow": false,
+   "pulse_wav": [
+    [
+     0.35,
+     "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/voice/6.7-1-lantern.wav"
+    ]
+   ]
+  },
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_stand_side_sad.png"
+   ],
+   "path": [
+    [
+     0,
+     640,
+     1020,
+     620
+    ],
+    [
+     99,
+     640,
+     1020,
+     620
+    ]
+   ]
+  }
+ ],
+ "cam": [
+  [
+   0,
+   -60,
+   0,
+   1.0,
+   0
+  ],
+  [
+   5.5,
+   60,
+   0,
+   1.04,
+   0.0
+  ]
+ ],
+ "ambient": [
+  "talismans"
+ ],
+ "grade": {
+  "bright": 0.78,
+  "tint": [
+   0.85,
+   0.9,
+   1.08
+  ],
+  "vignette": 0.5
+ },
+ "char_grade": {
+  "bright": 0.82,
+  "tint": [
+   0.84,
+   0.9,
+   1.06
+  ]
+ },
+ "dur": 5.5,
+ "seed": 35
+}

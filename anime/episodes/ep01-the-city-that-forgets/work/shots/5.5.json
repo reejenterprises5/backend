@@ -1,0 +1,27 @@
+{
+ "type": "close",
+ "portrait": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/portraits/akari_cu_scared",
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   4,
+   0,
+   0,
+   1.05,
+   0.0
+  ]
+ ],
+ "grade": {
+  "sat": 0.45,
+  "vignette": 0.5
+ },
+ "dur": 4.0,
+ "seed": 196,
+ "voice": []
+}

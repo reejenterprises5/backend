@@ -1,0 +1,68 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/rooftop_day.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/rooftop_day_depth.png",
+ "chars": [
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/ren_sit_floor_give.png"
+   ],
+   "path": [
+    [
+     0,
+     760,
+     1040,
+     560
+    ],
+    [
+     99,
+     760,
+     1040,
+     560
+    ]
+   ]
+  },
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_sit_floor.png"
+   ],
+   "path": [
+    [
+     0,
+     1250,
+     1040,
+     540
+    ],
+    [
+     99,
+     1250,
+     1040,
+     540
+    ]
+   ],
+   "flip": true
+  }
+ ],
+ "cam": [
+  [
+   0,
+   60,
+   0,
+   1.0,
+   0
+  ],
+  [
+   6,
+   -60,
+   0,
+   1.04,
+   0.0
+  ]
+ ],
+ "clouds": true,
+ "grade": {
+  "vignette": 0.25
+ },
+ "dur": 6.0,
+ "seed": 563
+}

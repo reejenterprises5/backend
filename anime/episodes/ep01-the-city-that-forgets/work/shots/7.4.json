@@ -1,0 +1,32 @@
+{
+ "type": "insert",
+ "image": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/props/photo_mio_akari.png",
+ "blur_region": [
+  0.5,
+  0,
+  1.0,
+  0.8
+ ],
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   3,
+   0,
+   0,
+   1.1,
+   0
+  ]
+ ],
+ "grade": {
+  "bright": 0.8,
+  "vignette": 0.6
+ },
+ "dur": 3.0,
+ "seed": 917
+}

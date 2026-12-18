@@ -1,0 +1,63 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/apartment_hall_dusk.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/apartment_hall_dusk_depth.png",
+ "chars": [
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_stand_side_sad.png"
+   ],
+   "path": [
+    [
+     0,
+     1100,
+     1040,
+     600
+    ],
+    [
+     99,
+     1100,
+     1040,
+     600
+    ]
+   ]
+  }
+ ],
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   4,
+   0,
+   0,
+   1.1,
+   0.08
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.05,
+   0.92,
+   0.95
+  ],
+  "vignette": 0.4
+ },
+ "char_grade": {
+  "tint": [
+   1.04,
+   0.9,
+   0.92
+  ],
+  "bright": 0.92
+ },
+ "fx": [
+  "glitch:1.2:1.3"
+ ],
+ "dur": 4.0,
+ "seed": 356
+}

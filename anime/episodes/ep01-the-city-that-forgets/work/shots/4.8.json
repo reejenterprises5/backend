@@ -1,0 +1,39 @@
+{
+ "type": "close",
+ "portrait": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/portraits/akari_cu_shocked",
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.03,
+   0
+  ],
+  [
+   4.5,
+   40,
+   -40,
+   1.03,
+   0.0
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.08,
+   0.98,
+   0.86
+  ],
+  "vignette": 0.35
+ },
+ "fx": [
+  "shake:0:.6:8"
+ ],
+ "dur": 4.5,
+ "seed": 132,
+ "voice": [
+  [
+   0.35,
+   "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/voice/4.8-1-akari.wav"
+  ]
+ ]
+}

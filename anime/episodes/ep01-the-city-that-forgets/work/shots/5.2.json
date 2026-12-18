@@ -1,0 +1,123 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/city_dusk_street.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/city_dusk_street_depth.png",
+ "chars": [
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run01.png",
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run02.png",
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run03.png",
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run04.png",
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run05.png",
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run06.png"
+   ],
+   "path": [
+    [
+     0,
+     900,
+     1250,
+     820
+    ],
+    [
+     99,
+     900,
+     1250,
+     820
+    ]
+   ],
+   "screen": true,
+   "cycle_fps": 12,
+   "sway": 1.6
+  },
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_sit_chair.png"
+   ],
+   "path": [
+    [
+     0,
+     1500,
+     1080,
+     600
+    ],
+    [
+     99,
+     1500,
+     1080,
+     600
+    ]
+   ],
+   "silhouette": 0.55,
+   "shadow": false,
+   "sway": 0,
+   "breathe": 0
+  },
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_sit_chair.png"
+   ],
+   "path": [
+    [
+     0,
+     300,
+     1080,
+     560
+    ],
+    [
+     99,
+     300,
+     1080,
+     560
+    ]
+   ],
+   "silhouette": 0.55,
+   "shadow": false,
+   "sway": 0,
+   "breathe": 0
+  }
+ ],
+ "overscan": 1.7,
+ "parallax": 14,
+ "cam": [
+  [
+   0,
+   -650,
+   -40,
+   1.05,
+   0
+  ],
+  [
+   6,
+   650,
+   -40,
+   1.05,
+   0
+  ]
+ ],
+ "bg_blur": 15,
+ "ambient": [
+  "lights"
+ ],
+ "fx": [
+  "speedlines"
+ ],
+ "grade": {
+  "tint": [
+   1.05,
+   0.92,
+   0.95
+  ],
+  "vignette": 0.4
+ },
+ "char_grade": {
+  "tint": [
+   1.04,
+   0.9,
+   0.92
+  ],
+  "bright": 0.92
+ },
+ "dur": 6.41,
+ "seed": 478
+}

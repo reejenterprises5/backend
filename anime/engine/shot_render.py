@@ -239,7 +239,6 @@ class Shot:
                 ImageDraw.Draw(m).ellipse((x0 - pad, y0 - pad, x1 + pad, y1 + pad), fill=255)
                 self.variants[key] = (v, m.filter(ImageFilter.GaussianBlur(pad * .4 + 2)))
         # character / background split for parallax
-        cut = cutout(os.path.join(folder, "base.png"), CACHE + "/full")  # cropped; recompute full-size mask
         from rembg import new_session, remove
         mpath = os.path.join(CACHE, os.path.basename(folder.rstrip("/")) + "_mask.png")
         if not os.path.exists(mpath):

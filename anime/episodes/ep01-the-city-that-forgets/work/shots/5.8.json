@@ -1,0 +1,41 @@
+{
+ "type": "close",
+ "portrait": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/portraits/akari_cu_tearful",
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.03,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   1.03,
+   0.0
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.05,
+   0.92,
+   0.95
+  ],
+  "vignette": 0.4
+ },
+ "fx": [
+  "shake:1.0:1.2:5",
+  "shake:1.6:1.8:5",
+  "shake:2.2:2.4:5"
+ ],
+ "dur": 5.0,
+ "seed": 434,
+ "voice": [
+  [
+   0.35,
+   "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/voice/5.8-1-akari.wav"
+  ]
+ ]
+}

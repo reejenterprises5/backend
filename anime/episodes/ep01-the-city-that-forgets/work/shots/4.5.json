@@ -1,0 +1,40 @@
+{
+ "type": "close",
+ "portrait": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/portraits/ren_cu_tired",
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.04,
+   0
+  ],
+  [
+   3,
+   0,
+   0,
+   1.04,
+   0.0
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.08,
+   0.98,
+   0.86
+  ],
+  "vignette": 0.35
+ },
+ "fx": [
+  "glitch:0.4:3",
+  "white_out"
+ ],
+ "dur": 3.29,
+ "seed": 311,
+ "voice": [
+  [
+   0.35,
+   "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/voice/4.5-1-ren.wav"
+  ]
+ ]
+}

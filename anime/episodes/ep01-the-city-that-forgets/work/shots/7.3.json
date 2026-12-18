@@ -1,0 +1,62 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/mio_room_night.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/mio_room_night_depth.png",
+ "chars": [
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/mio_sit_bed.png"
+   ],
+   "path": [
+    [
+     0,
+     960,
+     1080,
+     680
+    ],
+    [
+     99,
+     960,
+     1080,
+     680
+    ]
+   ],
+   "sway": 0.3
+  }
+ ],
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   3.5,
+   0,
+   0,
+   1.06,
+   0.0
+  ]
+ ],
+ "grade": {
+  "bright": 0.75,
+  "tint": [
+   1.0,
+   0.92,
+   0.85
+  ],
+  "vignette": 0.6
+ },
+ "char_grade": {
+  "bright": 0.8,
+  "tint": [
+   1.02,
+   0.94,
+   0.88
+  ]
+ },
+ "dur": 3.5,
+ "seed": 335
+}

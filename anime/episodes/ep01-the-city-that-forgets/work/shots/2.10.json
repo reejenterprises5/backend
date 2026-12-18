@@ -1,0 +1,30 @@
+{
+ "type": "close",
+ "portrait": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/portraits/akari_cu_sad",
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   6.5,
+   0,
+   0,
+   1.05,
+   0.0
+  ]
+ ],
+ "grade": {
+  "vignette": 0.45,
+  "sat": 0.9
+ },
+ "ambient": [
+  "dust"
+ ],
+ "dur": 7.36,
+ "seed": 532,
+ "voice": []
+}

@@ -1,0 +1,36 @@
+{
+ "type": "insert",
+ "image": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/apartment_hall_dusk.png",
+ "crop": [
+  0.35,
+  0.25,
+  0.65,
+  0.65
+ ],
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   1.15,
+   0
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.05,
+   0.92,
+   0.95
+  ],
+  "vignette": 0.4
+ },
+ "dur": 5.58,
+ "seed": 711
+}

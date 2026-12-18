@@ -1,0 +1,11 @@
+{
+ "type": "title",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/street_sakura_morning.png",
+ "text": "",
+ "sub": "One day earlier",
+ "ambient": [
+  "petals"
+ ],
+ "dur": 3.5,
+ "seed": 836
+}

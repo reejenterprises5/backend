@@ -1,0 +1,62 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/rooftop_night.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/rooftop_night_depth.png",
+ "chars": [
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/yui_stand_side.png"
+   ],
+   "path": [
+    [
+     0,
+     1000,
+     1030,
+     640
+    ],
+    [
+     99,
+     1000,
+     1030,
+     640
+    ]
+   ],
+   "sway": 1.6,
+   "glow": [
+    255,
+    210,
+    120
+   ]
+  }
+ ],
+ "cam": [
+  [
+   0,
+   120,
+   0,
+   1.0,
+   0
+  ],
+  [
+   7.5,
+   -120,
+   0,
+   1.04,
+   0.0
+  ]
+ ],
+ "ambient": [
+  "talismans",
+  "wind"
+ ],
+ "grade": {
+  "sat": 0.35,
+  "bright": 0.85,
+  "vignette": 0.8
+ },
+ "char_grade": {
+  "sat": 0.5
+ },
+ "dur": 7.96,
+ "seed": 555
+}

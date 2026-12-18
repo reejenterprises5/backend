@@ -1,0 +1,129 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/classroom_day.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/classroom_day_depth.png",
+ "chars": [
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_sit_chair.png"
+   ],
+   "path": [
+    [
+     0,
+     250,
+     1080,
+     430
+    ],
+    [
+     99,
+     250,
+     1080,
+     430
+    ]
+   ],
+   "silhouette": 0.55,
+   "shadow": false,
+   "sway": 0,
+   "breathe": 0
+  },
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_sit_chair.png"
+   ],
+   "path": [
+    [
+     0,
+     1650,
+     1080,
+     430
+    ],
+    [
+     99,
+     1650,
+     1080,
+     430
+    ]
+   ],
+   "silhouette": 0.55,
+   "shadow": false,
+   "sway": 0,
+   "breathe": 0
+  },
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_sit_chair.png"
+   ],
+   "path": [
+    [
+     0,
+     1250,
+     1080,
+     380
+    ],
+    [
+     99,
+     1250,
+     1080,
+     380
+    ]
+   ],
+   "silhouette": 0.55,
+   "shadow": false,
+   "sway": 0,
+   "breathe": 0
+  },
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_reach_front_shocked.png"
+   ],
+   "path": [
+    [
+     0,
+     900,
+     1080,
+     760
+    ],
+    [
+     99,
+     900,
+     1080,
+     760
+    ]
+   ],
+   "breathe": 3
+  }
+ ],
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   1.0,
+   0.0
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.08,
+   0.98,
+   0.86
+  ],
+  "vignette": 0.35
+ },
+ "char_grade": {
+  "tint": [
+   1.06,
+   0.98,
+   0.88
+  ]
+ },
+ "dur": 5.8,
+ "seed": 184
+}

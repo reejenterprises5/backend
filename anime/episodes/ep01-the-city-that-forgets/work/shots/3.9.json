@@ -1,0 +1,36 @@
+{
+ "type": "close",
+ "portrait": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/portraits/akari_cu_shocked",
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   0.25,
+   0,
+   0,
+   1.35,
+   0
+  ],
+  [
+   3,
+   0,
+   0,
+   1.38,
+   0
+  ]
+ ],
+ "grade": {
+  "vignette": 0.25
+ },
+ "fx": [
+  "flash_in"
+ ],
+ "dur": 3.0,
+ "seed": 517,
+ "voice": []
+}

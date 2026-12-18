@@ -1,0 +1,14 @@
+{
+ "type": "title",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/moon_sky.png",
+ "text": "",
+ "sub": "Next week: Episode 2",
+ "ambient": [
+  "lights"
+ ],
+ "fx": [
+  "fade_in"
+ ],
+ "dur": 3.0,
+ "seed": 299
+}

@@ -1,0 +1,53 @@
+{
+ "type": "insert",
+ "image": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/classroom_day.png",
+ "crop": [
+  0.25,
+  0.1,
+  0.75,
+  0.55
+ ],
+ "chalk": {
+  "title": "Duty roster",
+  "names": [
+   [
+    "Tachibana",
+    null
+   ],
+   [
+    "Kurosaki",
+    1.2
+   ],
+   [
+    "Hoshino",
+    null
+   ]
+  ]
+ },
+ "cam": [
+  [
+   0,
+   -40,
+   0,
+   1.0,
+   0
+  ],
+  [
+   4,
+   40,
+   0,
+   1.0,
+   0
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.08,
+   0.98,
+   0.86
+  ],
+  "vignette": 0.35
+ },
+ "dur": 4.0,
+ "seed": 751
+}

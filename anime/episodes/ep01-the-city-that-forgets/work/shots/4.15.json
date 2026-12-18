@@ -1,0 +1,31 @@
+{
+ "type": "close",
+ "portrait": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/portraits/akari_cu_determined",
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.05,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   1.2,
+   0.0
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.08,
+   0.98,
+   0.86
+  ],
+  "vignette": 0.35
+ },
+ "dur": 5.0,
+ "seed": 764,
+ "voice": []
+}

@@ -1,0 +1,16 @@
+{
+"akari_cu_determined": {"mouth": [664, 442, 34], "eyes": [[566, 300, 62, 40], [776, 304, 58, 40]]},
+"akari_cu_embarrassed": {"mouth": [664, 494, 28], "eyes": [[569, 326, 55, 45], [802, 356, 52, 45]]},
+"akari_cu_happy": {"mouth": [666, 418, 40], "smile": true, "eyes": [[551, 297, 58, 50], [776, 279, 56, 50]]},
+"akari_cu_sad": {"mouth": [664, 433, 30], "eyes": [[549, 299, 58, 28], [774, 290, 56, 28]]},
+"akari_cu_scared": {"mouth": [676, 484, 34], "eyes": [[576, 324, 58, 48], [796, 334, 56, 48]]},
+"akari_cu_shocked": {"mouth": [664, 439, 34], "eyes": [[564, 279, 58, 52], [794, 289, 56, 52]]},
+"akari_cu_surprised": {"mouth": [681, 499, 34], "eyes": [[581, 324, 62, 52], [801, 329, 60, 52]]},
+"akari_cu_tearful": {"mouth": [674, 429, 34], "smile": true, "eyes": [[554, 304, 54, 32], [779, 299, 54, 32]]},
+"mio_cu_confused": {"mouth": [606, 429, 26]},
+"mio_cu_teasing": {"mouth": [739, 379, 34], "smile": true},
+"mio_cu_worried": {"mouth": [616, 404, 30]},
+"ren_cu_confused": {"mouth": [569, 439, 34], "eyes": [[414, 189, 70, 34], [764, 244, 70, 34]]},
+"ren_cu_gentle": {"mouth": [626, 412, 40], "smile": true},
+"ren_cu_tired": {"mouth": [709, 449, 36], "eyes": [[544, 259, 64, 28], [834, 234, 64, 28]]}
+}

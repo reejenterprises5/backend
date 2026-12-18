@@ -1,0 +1,63 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/classroom_day.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/classroom_day_depth.png",
+ "chars": [
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/ren_stand_book.png"
+   ],
+   "path": [
+    [
+     0,
+     960,
+     1100,
+     760
+    ],
+    [
+     99,
+     960,
+     1100,
+     760
+    ]
+   ],
+   "breathe": 2
+  }
+ ],
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.04,
+   0
+  ],
+  [
+   6.5,
+   0,
+   0,
+   1.04,
+   0.0
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.08,
+   0.98,
+   0.86
+  ],
+  "vignette": 0.35
+ },
+ "char_grade": {
+  "tint": [
+   1.06,
+   0.98,
+   0.88
+  ]
+ },
+ "ambient": [
+  "dust"
+ ],
+ "dur": 6.5,
+ "seed": 969
+}

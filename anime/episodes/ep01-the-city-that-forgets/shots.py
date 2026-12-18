@@ -66,9 +66,9 @@ S["1.6"] = stage("rooftop_night", [
 S["1.7"] = dict(type="title", bg=bg("moon_sky"), text="HOSHINO", sub="Episode 1: The City That Forgets", ambient=["talismans"])
 # ---------------- Scene 2 - morning ----------------
 S["2.1"] = dict(type="title", bg=bg("street_sakura_morning"), text="", sub="One day earlier", ambient=["petals"])
-S["2.2"] = stage("street_sakura_morning", [ch(RUN, 960, 1010, 560, screen=True, cycle_fps=12, sway=1.6)], overscan=1.7,
+S["2.2"] = stage("street_sakura_morning", [ch(RUN, 960, 1010, 560, screen=True, cycle_fps=12, sway=1.6)], overscan=1.7, parallax=14,
                  cam=[[0, -650, 0, 1.0, 0], [5, 650, 0, 1.0, 0]], bg_blur=9, ambient=["petals"], fx=["speedlines"], grade=DAY)
-S["2.3"] = stage("street_sakura_morning", [ch(RUN, 900, 1250, 820, screen=True, cycle_fps=12, sway=1.6)], overscan=1.7,
+S["2.3"] = stage("street_sakura_morning", [ch(RUN, 900, 1250, 820, screen=True, cycle_fps=12, sway=1.6)], overscan=1.7, parallax=14,
                  cam=[[0, -650, -40, 1.05, 0], [6, 650, -40, 1.05, 0]], bg_blur=15, ambient=["petals"], fx=["speedlines"], grade=DAY)
 S["2.4"] = insert(bg("street_sakura_morning"), crop=[.05, .05, .55, .55], ambient=["petals"], grade=DAY)
 SIL = lambda x, h=430: ch(sp("akari_sit_chair"), x, 1080, h, silhouette=.55, shadow=False, sway=0, breathe=0)
@@ -122,9 +122,9 @@ S["4.13"] = close("akari_cu_scared", cam=cam(5.5, 0, 0, 1.0, 1.06), grade=WARM, 
 S["4.14"] = insert(pr("akari_hairpin_insert"), glow=True, cam=[[0, 0, 0, 1.0, 0], [3, 0, 0, 1.2, 0]], ambient=["fireflies"], fx=["flash_in"])
 S["4.15"] = close("akari_cu_determined", cam=cam(5, 0, 0, 1.05, 1.2), grade=WARM)
 # ---------------- Scene 5 - search ----------------
-S["5.1"] = stage("city_dusk_street", [ch(RUN, 960, 1010, 560, screen=True, cycle_fps=12, sway=1.6)], overscan=1.7,
+S["5.1"] = stage("city_dusk_street", [ch(RUN, 960, 1010, 560, screen=True, cycle_fps=12, sway=1.6)], overscan=1.7, parallax=14,
                  cam=[[0, -650, 0, 1.0, 0], [4.5, 650, 0, 1.0, 0]], bg_blur=9, fx=["speedlines"], grade=DUSK, char_grade=DUSK_CH)
-S["5.2"] = stage("city_dusk_street", [ch(RUN, 900, 1250, 820, screen=True, cycle_fps=12, sway=1.6), SIL(1500, 600), SIL(300, 560)], overscan=1.7,
+S["5.2"] = stage("city_dusk_street", [ch(RUN, 900, 1250, 820, screen=True, cycle_fps=12, sway=1.6), SIL(1500, 600), SIL(300, 560)], overscan=1.7, parallax=14,
                  cam=[[0, -650, -40, 1.05, 0], [6, 650, -40, 1.05, 0]], bg_blur=15, ambient=["lights"], fx=["speedlines"], grade=DUSK, char_grade=DUSK_CH)
 S["5.3"] = insert(bg("city_dusk_street"), crop=[.3, .15, .75, .6], blur_region=[.3, .2, .7, .7], cam=[[0, -60, 0, 1.0, 0], [4, 60, 0, 1.0, 0]], grade=DUSK)
 S["5.4"] = stage("city_dusk_street", [ch(sp("akari_stand_side_sad"), 960, 1040, 620)], cam=cam(5.5, 0, 0, 1.1, 1.0), grade=DUSK, char_grade=DUSK_CH, fx=["desat_ramp"])
@@ -188,7 +188,7 @@ def main():
         lines = [v for v in VOICE if v["shot"] == sid and not v.get("reuse")]
         place, cur = [], 0.35
         for v in sorted(lines, key=lambda v: v["k"]):
-            place.append({"t": cur, "file": v["file"], "speaker": v["speaker"], "vo": v["vo"]})
+            place.append({"t": cur, "file": os.path.join(WK, "voice", v["file"]), "speaker": v["speaker"], "vo": v["vo"]})
             cur += v["seconds"] + 0.3
         need = cur - 0.3 + 0.6 if lines else 0
         if R["type"] == "reuse":

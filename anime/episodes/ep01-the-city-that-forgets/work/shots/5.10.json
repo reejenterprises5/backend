@@ -1,0 +1,28 @@
+{
+ "type": "insert",
+ "image": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/moon_sky.png",
+ "cam": [
+  [
+   0,
+   0,
+   -120,
+   1.15,
+   0
+  ],
+  [
+   4.5,
+   0,
+   80,
+   1.15,
+   0
+  ]
+ ],
+ "fx": [
+  "goldthread"
+ ],
+ "ambient": [
+  "lights"
+ ],
+ "dur": 4.5,
+ "seed": 389
+}

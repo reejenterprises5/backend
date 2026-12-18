@@ -1,0 +1,11 @@
+{
+ "type": "title",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/moon_sky.png",
+ "text": "HOSHINO",
+ "sub": "Episode 1: The City That Forgets",
+ "ambient": [
+  "talismans"
+ ],
+ "dur": 5.5,
+ "seed": 850
+}

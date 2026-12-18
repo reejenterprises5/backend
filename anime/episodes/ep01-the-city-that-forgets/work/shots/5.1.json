@@ -1,0 +1,74 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/city_dusk_street.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/city_dusk_street_depth.png",
+ "chars": [
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run01.png",
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run02.png",
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run03.png",
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run04.png",
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run05.png",
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_run06.png"
+   ],
+   "path": [
+    [
+     0,
+     960,
+     1010,
+     560
+    ],
+    [
+     99,
+     960,
+     1010,
+     560
+    ]
+   ],
+   "screen": true,
+   "cycle_fps": 12,
+   "sway": 1.6
+  }
+ ],
+ "overscan": 1.7,
+ "parallax": 14,
+ "cam": [
+  [
+   0,
+   -650,
+   0,
+   1.0,
+   0
+  ],
+  [
+   4.5,
+   650,
+   0,
+   1.0,
+   0
+  ]
+ ],
+ "bg_blur": 9,
+ "fx": [
+  "speedlines"
+ ],
+ "grade": {
+  "tint": [
+   1.05,
+   0.92,
+   0.95
+  ],
+  "vignette": 0.4
+ },
+ "char_grade": {
+  "tint": [
+   1.04,
+   0.9,
+   0.92
+  ],
+  "bright": 0.92
+ },
+ "dur": 4.5,
+ "seed": 274
+}

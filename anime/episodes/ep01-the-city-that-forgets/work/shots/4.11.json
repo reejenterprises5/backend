@@ -1,0 +1,79 @@
+{
+ "type": "stage",
+ "bg": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/classroom_day.png",
+ "depth": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/bg/classroom_day_depth.png",
+ "chars": [
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/mio_sit_chair.png"
+   ],
+   "path": [
+    [
+     0,
+     1250,
+     1080,
+     680
+    ],
+    [
+     99,
+     1250,
+     1080,
+     680
+    ]
+   ],
+   "flip": true
+  },
+  {
+   "frames": [
+    "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/sprites/akari_reach_front_shocked.png"
+   ],
+   "path": [
+    [
+     0,
+     620,
+     1080,
+     760
+    ],
+    [
+     99,
+     620,
+     1080,
+     760
+    ]
+   ]
+  }
+ ],
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   7,
+   0,
+   0,
+   1.06,
+   0.0
+  ]
+ ],
+ "grade": {
+  "tint": [
+   1.08,
+   0.98,
+   0.86
+  ],
+  "vignette": 0.35
+ },
+ "char_grade": {
+  "tint": [
+   1.06,
+   0.98,
+   0.88
+  ]
+ },
+ "dur": 8.29,
+ "seed": 881
+}

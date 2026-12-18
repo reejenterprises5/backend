@@ -1,0 +1,34 @@
+{
+ "type": "close",
+ "portrait": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/portraits/akari_cu_happy",
+ "cam": [
+  [
+   0,
+   -30,
+   0,
+   1.03,
+   0
+  ],
+  [
+   4.5,
+   30,
+   0,
+   1.03,
+   0.0
+  ]
+ ],
+ "grade": {
+  "vignette": 0.25
+ },
+ "ambient": [
+  "petals"
+ ],
+ "dur": 4.76,
+ "seed": 70,
+ "voice": [
+  [
+   0.35,
+   "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/voice/2.8-1-akari.wav"
+  ]
+ ]
+}

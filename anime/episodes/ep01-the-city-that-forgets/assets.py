@@ -117,6 +117,8 @@ def batch2(refs):
                               "bg": "night, bedroom" if c == "mio" and e == "confused" else "day, classroom, sunlight"})
     portraits.append({"id": "photo_akari_yui", "char": "yui", "words": "2girls, selfie, smile, silver hair, star hair ornament, photo", "seeds": S2,
                       "talk": False, "bg": "day, park, cherry blossoms"})
+    portraits.append({"id": "photo_mio_akari", "char": "mio", "words": "2girls, photo, laughing, brown hair, silver hair, friends", "seeds": S2,
+                      "talk": False, "bg": "day, school, cherry blossoms"})
     return {"slug": "hoshino-ep01-batch2", "refs": refs, "tags": TAGS, "cu_tags": CU_TAGS, "poses": poses, "portraits": portraits}
 
 

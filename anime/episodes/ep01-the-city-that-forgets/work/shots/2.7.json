@@ -1,0 +1,31 @@
+{
+ "type": "close",
+ "portrait": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/portraits/mio_cu_teasing",
+ "cam": [
+  [
+   0,
+   0,
+   0,
+   1.0,
+   0
+  ],
+  [
+   5,
+   0,
+   0,
+   1.04,
+   0.0
+  ]
+ ],
+ "grade": {
+  "vignette": 0.25
+ },
+ "dur": 5.0,
+ "seed": 873,
+ "voice": [
+  [
+   0.35,
+   "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/voice/2.7-1-mio.wav"
+  ]
+ ]
+}
