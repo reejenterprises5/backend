@@ -26,7 +26,10 @@
       "at": "2026-12-18T13:14:30+00:00",
       "note": ""
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-18T16:26:49+00:00",
+      "note": ""
+    },
     "final_watch": null
   },
   "log": [
@@ -93,7 +96,15 @@
     {
       "t": "2026-12-18T14:45:17+00:00",
       "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-18T16:26:49+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-18T16:26:49+00:00",
+      "msg": "Owner approved voice preview (ElevenLabs Adam), 59.2 s accepted, line 6 kept as is"
     }
   ],
-  "updated": "2026-12-18T14:45:17+00:00"
+  "updated": "2026-12-18T16:26:49+00:00"
 }
