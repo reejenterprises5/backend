@@ -6,7 +6,7 @@ Output: final/short.mp4 (1080x1920, subtitles from the burned version)
 """
 import argparse
 
-from common import episode_dir, run
+from common import episode_dir, episode_format, run
 
 
 def main():
@@ -19,6 +19,8 @@ def main():
     if not 0 < a.end - a.start <= 60:
         raise SystemExit("shorts must be 60 seconds or less")
     ep = episode_dir(a.episode)
+    if episode_format(ep) == "short_vertical":
+        raise SystemExit("this episode is already a vertical Short: post final/episode.mp4 as is")
     src = ep / "final" / "episode.mp4"
     cw = 608  # 1080 * 9/16
     x = max(0, min(1920 - cw, a.x_center - cw // 2))

@@ -1,7 +1,7 @@
 """Drawing library for the channel's visual style.
 
 Stickman drawings on off-white, black ink, one orange "spark" accent.
-All coordinates are in 1920x1080 space; drawing happens at SS x supersampling
+All coordinates are in frame pixels (1920x1080, or 1080x1920 for vertical Shorts); drawing happens at SS x supersampling
 and is downscaled for smooth lines.
 """
 from __future__ import annotations
@@ -12,9 +12,20 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from common import STYLE, VIDEO
+from common import FORMATS, STYLE, VIDEO
 
 W, H = VIDEO["width"], VIDEO["height"]
+
+
+def set_format(name: str) -> None:
+    """Switch the frame size for this process (render_scenes calls it per episode).
+    'long_horizontal' = 1920x1080 (default), 'short_vertical' = 1080x1920."""
+    global W, H, FAST_DOWNSCALE
+    W, H = FORMATS[name]["width"], FORMATS[name]["height"]
+    FAST_DOWNSCALE = name == "short_vertical"   # box-filter 2x reduce: same AA, ~8x faster than LANCZOS
+
+
+FAST_DOWNSCALE = False
 FONT_CANDIDATES = [
     "/usr/share/fonts/opentype/inter/Inter-Bold.otf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -92,6 +103,8 @@ class Canvas:
                               spacing=int(self.s(size * 0.2)))
 
     def finish(self) -> Image.Image:
+        if self.ss != 1 and FAST_DOWNSCALE and self.img.size == (W * self.ss, H * self.ss):
+            return self.img.reduce(self.ss)
         return self.img.resize((W, H), Image.LANCZOS) if self.ss != 1 else self.img
 
 

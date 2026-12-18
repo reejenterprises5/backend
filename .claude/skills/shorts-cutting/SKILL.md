@@ -5,6 +5,10 @@ description: Cut a vertical 9:16 YouTube Short / reel (<= 60 s) from the best se
 
 # Shorts cutting (optional extra)
 
+This cuts a Short out of a finished 16:9 episode. A Short made from scratch is
+a normal episode with `python3 pipeline/state.py EP format short_vertical` (see
+`stickman-visuals` 1b); `cut_short.py` refuses those - post their `final/episode.mp4`.
+
 1. Pick the moment: read `EP/final/script.md` and `EP/work/timing.json`. Best
    candidates: the hook + twist, or the twist + payoff - a question and its
    answer inside 30-60 s. Start on a paragraph's `start`, end on a paragraph's `end`.

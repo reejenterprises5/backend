@@ -15,6 +15,11 @@ scenes.json (written by the visual-artist agent):
 `at` = when the element appears: seconds after the paragraph's speech starts,
 or a percentage of the spoken line ("40%"), or "word:N" (approx time of word N).
 `until` (same formats) makes an element disappear. `dur` = draw-in time (0.5s).
+`out: true` (or out: <seconds>) plays the entrance backwards just before `until`.
+
+Frame format comes from the episode (state.json "format", see common.episode_format):
+long_horizontal 1920x1080 (default) or short_vertical 1080x1920 (Shorts + cartoon
+elements from pipeline/cartoon.py).
 
     python3 pipeline/render_scenes.py EP --check     # overlap check + sample frames only
     python3 pipeline/render_scenes.py EP             # render all missing scenes
@@ -29,13 +34,22 @@ import sys
 
 from PIL import Image
 
-from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
-from stickman import CONTINUOUS, DRAW, H, W, Canvas, text_bbox
+import cartoon
+import stickman as sm
+from common import REPO, VIDEO, episode_dir, episode_format, load_json, load_script, log_event, save_json
+from stickman import CONTINUOUS, Canvas, text_bbox
 
 FPS = VIDEO["fps"]
 # Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
 # Keep drawings out of this box (with margin); outside it, drawings may go to y 1040.
 SUB_BOX = (420, 880, 1500, 1010)
+# Vertical Shorts (1080x1920) safe areas: burned subtitles sit at y ~1400-1560;
+# the Shorts UI covers the top strip, the action buttons (right side, lower half)
+# and the title/channel overlay at the bottom.
+V_SUB_BOX = (60, 1395, 1020, 1565)
+V_TOP = 140                         # only the credit pill may sit above this
+V_RIGHT_BUTTONS = (940, 960, 1080, 1920)
+V_BOTTOM = 1700                     # keep foreground drawings above this
 
 
 def resolve_time(v, seg, words: int) -> float:
@@ -68,6 +82,8 @@ def element_bbox(el):
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
     if t == "circle":
         return (el["x"] - el["r"], el["y"] - el["r"], el["x"] + el["r"], el["y"] + el["r"])
+    if t in cartoon.SPECS and t not in cartoon.BACKDROP:
+        return cartoon.bbox(el)
     return None
 
 
@@ -75,17 +91,44 @@ def overlap(a, b, pad=12):
     return not (a[2] + pad <= b[0] or b[2] + pad <= a[0] or a[3] + pad <= b[1] or b[3] + pad <= a[1])
 
 
-def check_scene(pid, els, seg, words):
+def check_vertical(pid, el, bb):
+    name = f"{pid}: {el['type']} {el.get('text', '')!r}"
+    box = tuple(round(v) for v in bb)
+    if el["type"] == "credit":
+        return [f"{name} touches the frame edge {box}"] if bb[0] < 10 or bb[2] > sm.W - 10 or bb[1] < 10 else []
+    if bb[0] < 40 or bb[2] > sm.W - 40 or bb[3] > sm.H - 40:
+        return [f"{name} touches the frame edge {box}"]
+    if bb[1] < V_TOP:
+        return [f"{name} is in the top {V_TOP} px (Shorts UI) {box}"]
+    if overlap(bb, V_SUB_BOX, pad=0):
+        return [f"{name} reaches into the subtitle band y {V_SUB_BOX[1]}-{V_SUB_BOX[3]} {box}"]
+    if overlap(bb, V_RIGHT_BUTTONS, pad=0):
+        return [f"{name} is under the Shorts buttons (right {sm.W - V_RIGHT_BUTTONS[0]} px of the lower half) {box}"]
+    if bb[3] > V_BOTTOM:
+        return [f"{name} is below y {V_BOTTOM} (Shorts title overlay) {box}"]
+    return []
+
+
+def check_scene(pid, els, seg, words, fmt="long_horizontal"):
     issues = []
     timed = []
+    vertical = fmt == "short_vertical"
     for el in els:
+        if el["type"] not in sm.DRAW:
+            issues.append(f"{pid}: unknown element type {el['type']!r}")
+            continue
+        for key in ("path", "photo"):
+            if el.get(key) and el["type"] in ("photo", "panel") and not (REPO / el[key]).exists():
+                issues.append(f"{pid}: {el['type']} file not found: {el[key]}")
         bb = element_bbox(el)
         if bb is None:
             continue
         a0 = resolve_time(el.get("at"), seg, words)
         a1 = resolve_time(el["until"], seg, words) if "until" in el else seg["duration"]
         timed.append((el, bb, a0, a1))
-        if bb[0] < 40 or bb[1] < 40 or bb[2] > W - 40 or bb[3] > H - 40:
+        if vertical:
+            issues += check_vertical(pid, el, bb)
+        elif bb[0] < 40 or bb[1] < 40 or bb[2] > sm.W - 40 or bb[3] > sm.H - 40:
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} touches the frame edge {tuple(round(v) for v in bb)}")
         elif overlap(bb, SUB_BOX, pad=0):
             issues.append(f"{pid}: {el['type']} {el.get('text', '')!r} reaches into the subtitle area {tuple(round(v) for v in bb)}")
@@ -94,7 +137,7 @@ def check_scene(pid, els, seg, words):
     for (e1, b1, s1, t1), (e2, b2, s2, t2) in itertools.combinations(timed, 2):
         if s1 >= t2 or s2 >= t1:
             continue  # never on screen together
-        texty = {"text", "label", "box"}
+        texty = {"text", "label", "box"} | cartoon.TEXTY
         if (e1["type"] in texty or e2["type"] in texty) and overlap(b1, b2):
             if {e1["type"], e2["type"]} == {"box"} or e1.get("allow_overlap") or e2.get("allow_overlap"):
                 continue
@@ -104,6 +147,9 @@ def check_scene(pid, els, seg, words):
                 continue
             issues.append(f"{pid}: overlap {e1['type']} {e1.get('text', e1.get('label', ''))!r} x "
                           f"{e2['type']} {e2.get('text', e2.get('label', ''))!r}")
+    photos = [e for e in els if e["type"] == "photo" or (e["type"] == "panel" and e.get("photo"))]
+    if photos and not any(e["type"] == "credit" for e in els):
+        issues.append(f"{pid}: photo used without a credit pill (add a 'credit' element)")
     return issues
 
 
@@ -121,24 +167,28 @@ def frame_state(els, t, seg, words):
         if "until" in el and t >= resolve_time(el["until"], seg, words):
             continue
         p = min(1.0, (t - a0) / el.get("dur", 0.5))
-        if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk":
+        if el.get("out") and "until" in el:
+            od = el["out"] if isinstance(el["out"], (int, float)) and not isinstance(el["out"], bool) else 0.35
+            p = min(p, max(0.0, (resolve_time(el["until"], seg, words) - t) / od))
+        if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk" or cartoon.is_live(el):
             anim = True
         state.append((el, p))
     return state, anim
 
 
-def draw_frame(state, t, ss) -> Image.Image:
+def draw_frame(state, t, ss, seg=None, total=None) -> Image.Image:
     cv = Canvas(ss)
+    cv.seg, cv.total = seg, total
     for el, p in state:
-        DRAW[el["type"]](cv, el, p, t)
+        sm.DRAW[el["type"]](cv, el, p, t)
     return cv.finish()
 
 
-def render_scene(ep, pid, els, seg, words, ss, out):
+def render_scene(ep, pid, els, seg, words, ss, out, total=None):
     n = max(1, round(seg["duration"] * FPS))
     out.parent.mkdir(parents=True, exist_ok=True)
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
+                           "-s", f"{sm.W}x{sm.H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
                            "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "4", str(out)], stdin=subprocess.PIPE)
     last_key, last_bytes = None, None
     for f in range(n):
@@ -147,7 +197,7 @@ def render_scene(ep, pid, els, seg, words, ss, out):
         key = None if anim else tuple(id(e) for e, _ in state)
         if key is not None and key == last_key:
             ff.stdin.write(last_bytes); continue
-        b = draw_frame(state, t, ss).tobytes()
+        b = draw_frame(state, t, ss, seg, total).tobytes()
         ff.stdin.write(b)
         last_key, last_bytes = key, b
     ff.stdin.close()
@@ -165,6 +215,8 @@ def main():
     a = ap.parse_args()
 
     ep = episode_dir(a.episode)
+    fmt = episode_format(ep)
+    sm.set_format(fmt)
     script = load_script(ep)
     timing = load_json(ep / "work" / "timing.json")
     if not timing:
@@ -179,28 +231,29 @@ def main():
         if seg["id"] not in scenes:
             issues.append(f"{seg['id']}: no scene in scenes.json")
             continue
-        issues += check_scene(seg["id"], scenes[seg["id"]]["elements"], seg, words[seg["id"]])
+        issues += check_scene(seg["id"], scenes[seg["id"]]["elements"], seg, words[seg["id"]], fmt)
 
     if a.check:
         frames = ep / "work" / "frames"
         frames.mkdir(parents=True, exist_ok=True)
         thumbs = []
+        tw, th, cols = (480, 270, 4) if fmt != "short_vertical" else (270, 480, 6)
         for seg in timing["segments"]:
             if seg["id"] not in scenes or (a.only and seg["id"] not in a.only):
                 continue
             els = scenes[seg["id"]]["elements"]
             t = seg["duration"] - 0.05
             st, _ = frame_state(els, t, seg, words[seg["id"]])
-            im = draw_frame(st, t, 1)
+            im = draw_frame(st, t, 1, seg, timing["total"])
             im.save(frames / f"{seg['id']}-end.png")
-            thumbs.append(im.resize((480, 270)))
+            thumbs.append(im.resize((tw, th)))
         if thumbs:
-            cols = 4
+            cols = min(cols, len(thumbs)) if fmt == "short_vertical" else cols
             rows = (len(thumbs) + cols - 1) // cols
             for page in range(0, rows, 6):
-                sheet = Image.new("RGB", (cols * 480, min(6, rows - page) * 270), "white")
-                for i, th in enumerate(thumbs[page * cols:(page + 6) * cols]):
-                    sheet.paste(th, ((i % cols) * 480, (i // cols) * 270))
+                sheet = Image.new("RGB", (cols * tw, min(6, rows - page) * th), "white")
+                for i, tb in enumerate(thumbs[page * cols:(page + 6) * cols]):
+                    sheet.paste(tb, ((i % cols) * tw, (i // cols) * th))
                 sheet.save(frames / f"contact-sheet-{page // 6 + 1}.png")
         save_json(ep / "work" / "frames" / "layout-issues.json", issues)
         for i in issues:
@@ -222,7 +275,7 @@ def main():
         out = out_dir / f"{pid}.mp4"
         if out.exists() and not a.force:
             continue
-        render_scene(ep, pid, scenes[pid]["elements"], seg, words[pid], a.ss, out)
+        render_scene(ep, pid, scenes[pid]["elements"], seg, words[pid], a.ss, out, timing["total"])
         done += 1
         print(f"rendered {pid} ({seg['duration']:.1f}s)", flush=True)
     log_event(ep, f"render_scenes: {done} scenes rendered")

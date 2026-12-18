@@ -61,6 +61,14 @@ def voice_config() -> dict:
     return cfg
 PAUSES = {"default": 0.35, "question": 0.8, "chapter_end": 1.4, "final": 1.5}
 VIDEO = {"width": 1920, "height": 1080, "fps": 30}
+# Per-episode frame format. Default = the long 16:9 stickman format. An episode
+# opts into the vertical Shorts format with "format": "short_vertical" in
+# state.json (preferred) or as a top-level key in scenes.json.
+FORMATS = {
+    "long_horizontal": {"width": 1920, "height": 1080},
+    "short_vertical": {"width": 1080, "height": 1920},
+}
+DEFAULT_FORMAT = "long_horizontal"
 STYLE = {"bg": "#F7F4EC", "ink": "#222222", "accent": "#FF7A1A", "muted": "#8A8A8A"}
 
 
@@ -89,6 +97,23 @@ def save_json(path: Path, data) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     tmp.replace(path)
+
+
+def episode_format(ep: Path) -> str:
+    """'long_horizontal' (default, 1920x1080) or 'short_vertical' (1080x1920)."""
+    fmt = load_json(ep / "state.json", {}).get("format")
+    if not fmt:
+        scenes = load_json(ep / "scenes.json", {}) or {}
+        fmt = scenes.get("format") if isinstance(scenes.get("format"), str) else None
+    fmt = fmt or DEFAULT_FORMAT
+    if fmt not in FORMATS:
+        sys.exit(f"unknown format {fmt!r} (use one of {', '.join(FORMATS)})")
+    return fmt
+
+
+def frame_size(ep: Path) -> tuple[int, int]:
+    f = FORMATS[episode_format(ep)]
+    return f["width"], f["height"]
 
 
 def load_state(ep: Path) -> dict:

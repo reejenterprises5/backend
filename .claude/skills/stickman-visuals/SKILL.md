@@ -1,6 +1,6 @@
 ---
 name: stickman-visuals
-description: Step 5 - design scenes.json for every paragraph in the channel's stickman style (off-white, black ink, orange spark), timed to the final voice, check layouts with sample frames, and render. Includes the full scene element reference. Use after the voice preview is approved.
+description: Step 5 - design scenes.json for every paragraph in the channel's stickman style (off-white, black ink, orange spark) or the vertical Shorts cartoon look (photo background, outlined cartoons), timed to the final voice, check layouts with sample frames, and render. Includes the full scene element reference. Use after the voice preview is approved.
 ---
 
 # Stickman visuals (step 5)
@@ -46,6 +46,47 @@ the one key idea; <= 3 labels on screen; big empty space; one new visual beat
 every 5-8 s (split long paragraphs into several timed elements); keep a
 recurring stickman character across the episode for continuity.
 
+## 1b. Vertical Shorts + cartoon look (owner reference, 2026-12-18)
+For a native Short: `python3 pipeline/state.py EP format short_vertical` (before
+`render_scenes.py`). Canvas becomes **1080x1920**; default stays 1920x1080.
+Look: full-bleed real photo (darkened), flat cartoon drawings with thick #222
+outlines, big white outlined headline near the top, optional rounded panels,
+orange #FF7A1A still the one accent (beam, hot tub, Subscribe).
+
+**Safe areas (checked by `--check`):** top 140 px clear (only `credit`);
+subtitle band y 1395-1565 clear; right 140 px of the lower half (x>940, y>960)
+clear (Shorts buttons); foreground above y 1700 (title overlay); 40 px edges.
+`photo`/`panel`/`ground`/`ocean` are backdrops (not checked). A scene with a
+photo must have a `credit` element. Conservative boxes (e.g. a sweeping beam)
+can be waived per element with `"allow_overlap": true`.
+
+**Animation keys (cartoon elements):** `anim`: pop (default) | scale | fade |
+slide_up/down/left/right | none; `out: true` (or seconds) plays it backwards
+before `until` (beam: shrinks). `at`/`until`/`dur` as above.
+
+| type | keys (defaults) |
+|---|---|
+| photo | path (repo-relative or absolute), darken 0.3, desat 0.25, blur 0, brighten 0, zoom [1.0,1.08] (Ken Burns over the scene), pan [[fx,fy],[fx,fy]] or focus [0.5,0.5] (0-1 of the image), continuous (true = zoom/pan over the whole episode, so the same photo in consecutive scenes does not jump - use identical zoom/pan in each), anim none/fade |
+| credit | text "Image: NASA", size 26; pill at top-right (x = right edge, y = top) |
+| headline | text (\n for 2 lines), x W/2, y 13% of H, size 96 (auto-shrinks to max_w W-120), color white, shadow true |
+| tag | text, x, y, size 40, fill white/accent, `to` [x,y] leader line - small labels on photos |
+| panel | xy [x0,y0,x1,y1], r 32, border 8, border_color, fill + fill_alpha, or photo (+ focus, photo_zoom, darken 0.1), ground (strip height px), shadow true |
+| ground | xy, style strip (grey + white line) / hill (dark mound), color |
+| kid | x, y (feet), h 420, pose stand/look_up/point/point_up/hold_up/wave/shrug/cheer, mood smile/wow/worried/none, flip, jacket/hat/skin colours, shadow. hold_up hands at about (x +-0.22h, y-0.86h) |
+| dish | x, y (base), h 260, tilt (deg, + = right), glow (pulsing orange). Feed (beam start) at (x, y-0.88h) when tilt 0 |
+| beam | x, y (origin), angle (0 = up, + = right), length 900, spread 10, sweep (deg amplitude), sweep_period 4, waves true, core 7; grows over `dur`; `out` shrinks it. Light is screen-blended |
+| hottub | x, y (bottom centre), w 300, bubbles true, steam, water colour |
+| ocean | xy, color, amp 14, wavelength 170, calm (no motion) |
+| planet | x, y, r 90, color (teal pink yellow purple green orange blue/#hex), ring, ring_color, tilt -18, bands true |
+| qmark | x, y, size 200, color accent, wobble true, alpha (faint shapes under water) |
+| bubble | text, x, y (centre), size 44, tail [x,y], w/h (auto), fill |
+| cross | x, y, size 260, width, color red - draws stroke by stroke over `dur` |
+| button | kind like/comment/subscribe, x, y (centre), w 540, h 118, text; stack 160 px apart, stagger `at` |
+
+Colours: any #hex or ink, accent/orange, white, teal, red, blue, navy, skin,
+water, ocean, grey, yellow, purple, green, pink, sand. Code: `pipeline/cartoon.py`.
+Render speed (vertical, --ss 2): ~4 s of render per 1 s of video with a moving photo.
+
 ## 2. Check layout (fast) - repeat until 0 issues
 ```bash
 python3 pipeline/render_scenes.py EP --check
@@ -63,6 +104,7 @@ Draft speed: `--ss 1` (aliased edges, ~3x faster) - never for the final.
 Done: `python3 pipeline/state.py EP step visuals done`.
 
 ## Extending the library
-New drawing needs -> add a `draw_<type>(cv, el, p, t)` to `pipeline/stickman.py`,
+Cartoon/Shorts elements live in `pipeline/cartoon.py` (`SPECS`: bbox + draw on a
+cached layer). New drawing needs -> add a `draw_<type>(cv, el, p, t)` to `pipeline/stickman.py`,
 register in `DRAW`, add a bbox in `render_scenes.element_bbox` if it can
 overlap text, test on a scratch scene, and document it in the table above.

@@ -14,7 +14,8 @@ import sys
 
 from PIL import Image, ImageDraw
 
-from common import episode_dir, load_json, load_script, now, run, save_json, stream_duration
+from common import (episode_dir, episode_format, frame_size, load_json, load_script, now, run, save_json,
+                    stream_duration)
 from stickman import font
 
 
@@ -25,12 +26,24 @@ def loudness(path):
     return float(m[-1]) if m else None
 
 
+def video_size(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                          "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout.strip()
+    try:
+        w, h = out.split(",")[:2]
+        return int(w), int(h)
+    except ValueError:
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--samples", type=int, default=8)
     a = ap.parse_args()
     ep = episode_dir(a.episode)
+    vertical = episode_format(ep) == "short_vertical"
+    want_w, want_h = frame_size(ep)
     final = ep / "final"
     timing = load_json(ep / "work" / "timing.json")
     script = load_script(ep)
@@ -51,6 +64,11 @@ def main():
         v, au = stream_duration(p, "v"), stream_duration(p, "a")
         check(f"{f}: video/audio length match", v and au and abs(v - au) < 0.15, f"video {v:.2f}s audio {au:.2f}s")
         check(f"{f}: length matches plan", v and abs(v - timing["total"]) < 0.5, f"{v:.2f}s vs plan {timing['total']:.2f}s")
+        size = video_size(p)
+        check(f"{f}: frame size {want_w}x{want_h}", size == (want_w, want_h), f"{size}")
+    if vertical and (final / "episode.mp4").exists():
+        v = stream_duration(final / "episode.mp4", "v") or 0
+        check("Shorts length <= 3:00", v <= 180, f"{v:.1f}s" + (" (over 60 s: fine for Shorts since 2024)" if v > 60 else ""))
     srt = (final / "captions.srt").read_text() if (final / "captions.srt").exists() else ""
     ends = re.findall(r"--> (\d+):(\d+):(\d+),(\d+)", srt)
     if ends:
@@ -59,7 +77,10 @@ def main():
         check("captions end inside video", last <= timing["total"] + 0.1, f"last cue {last:.1f}s")
     chap = (final / "chapters.txt").read_text().splitlines() if (final / "chapters.txt").exists() else []
     check("chapters start at 0:00", bool(chap) and chap[0].startswith("0:00"))
-    check("at least 3 chapters", len(chap) >= 3, f"{len(chap)} chapters")
+    if vertical:
+        check("at least 3 chapters", True, "n/a for Shorts (no chapter markers)")
+    else:
+        check("at least 3 chapters", len(chap) >= 3, f"{len(chap)} chapters")
     if (final / "episode.mp4").exists():
         lufs = loudness(final / "episode.mp4")
         check("loudness about -14 LUFS", lufs is not None and -16.5 <= lufs <= -12.5, f"{lufs} LUFS")
@@ -72,22 +93,25 @@ def main():
     out = ep / "work" / "frames" / "final-check"
     out.mkdir(parents=True, exist_ok=True)
     tiles = []
+    tw, th = (960, 540) if not vertical else (480, 853)   # tile picture size
     for i in picks:
         seg = segs[i]
         t = seg["speech_start"] + seg["speech"] * 0.6
         png = out / f"{seg['id']}.png"
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", final / "episode.mp4", "-frames:v", "1", png])
-        im = Image.open(png).resize((960, 540))
-        tile = Image.new("RGB", (960, 640), "white")
+        im = Image.open(png).resize((tw, th))
+        tile = Image.new("RGB", (tw, th + 100), "white")
         tile.paste(im, (0, 0))
         d = ImageDraw.Draw(tile)
-        txt = f"{seg['id']} @ {t:.1f}s  VISUAL: {by_id[seg['id']]['visual'][:90]}"
-        d.text((10, 552), txt, fill="black", font=font(18))
-        d.text((10, 582), "SAYS: " + by_id[seg["id"]]["text"][:110], fill="#444", font=font(18))
+        n = 90 if not vertical else 44
+        txt = f"{seg['id']} @ {t:.1f}s  VISUAL: {by_id[seg['id']]['visual'][:n]}"
+        d.text((10, th + 12), txt, fill="black", font=font(18))
+        d.text((10, th + 42), "SAYS: " + by_id[seg["id"]]["text"][:n + 20], fill="#444", font=font(18))
         tiles.append(tile)
-    sheet = Image.new("RGB", (1920, 640 * ((len(tiles) + 1) // 2)), "white")
+    cols = 2 if not vertical else 4
+    sheet = Image.new("RGB", (cols * tw, (th + 100) * ((len(tiles) + cols - 1) // cols)), "white")
     for i, tl in enumerate(tiles):
-        sheet.paste(tl, ((i % 2) * 960, (i // 2) * 640))
+        sheet.paste(tl, ((i % cols) * tw, (i // cols) * (th + 100)))
     sheet.save(out / "final-contact-sheet.png")
     print("sample frames:", out / "final-contact-sheet.png")
 

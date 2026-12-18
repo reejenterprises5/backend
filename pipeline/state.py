@@ -6,12 +6,13 @@
     python3 pipeline/state.py EP approve outline|script|voice_preview|final_watch [--note "..."]
     python3 pipeline/state.py EP require script        # exit 1 unless the gate is approved
     python3 pipeline/state.py EP log "message"
+    python3 pipeline/state.py EP format short_vertical|long_horizontal   # frame format (default long)
 """
 import argparse
 import json
 import sys
 
-from common import GATES, STEPS, episode_dir, load_state, log_event, now, save_state
+from common import FORMATS, GATES, STEPS, episode_dir, load_state, log_event, now, save_state
 
 
 def main():
@@ -23,6 +24,7 @@ def main():
     a_ = sub.add_parser("approve"); a_.add_argument("gate", choices=list(GATES)); a_.add_argument("--note", default="")
     r = sub.add_parser("require"); r.add_argument("gate", choices=list(GATES))
     l = sub.add_parser("log"); l.add_argument("msg")
+    f = sub.add_parser("format"); f.add_argument("name", choices=list(FORMATS))
     a = ap.parse_args()
 
     ep = episode_dir(a.episode)
@@ -47,6 +49,10 @@ def main():
         print(f"ok: {a.gate} approved")
     elif a.cmd == "log":
         log_event(ep, a.msg)
+    elif a.cmd == "format":
+        st["format"] = a.name
+        save_state(ep, st)
+        log_event(ep, f"format -> {a.name}")
 
 
 if __name__ == "__main__":
