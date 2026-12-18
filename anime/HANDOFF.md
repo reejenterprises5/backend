@@ -37,3 +37,7 @@ test on ONE 5-second shot and get the owner's OK before redoing the episode.
 - ElevenLabs free = 10,000 chars/month (~10 min speech); Kokoro remains free and unlimited.
 - Owner may work from a PC: options under discussion = Claude desktop Remote Control + free desktop tools
   (Blender scripted by Claude; VRoid Studio + Mixamo for toon-shaded 3D anime; ComfyUI local video if the GPU allows).
+- Story: the OWNER writes the storyline; Claude only polishes it (keep the owner's plot, characters and
+  twists; fix pacing, dialogue, clarity, fit to 10 min). Never replace their story with our own.
+- Owner PC: i5-7400, 8 GB RAM, Intel HD 630 (no dedicated GPU), SSD. Plan: owner builds characters in
+  VRoid Studio (.vrm) on the PC; Claude renders Blender toon shots in the cloud. Test = 1 character, 5 s.
