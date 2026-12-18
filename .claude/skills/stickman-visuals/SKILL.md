@@ -72,7 +72,7 @@ before `until` (beam: shrinks). `at`/`until`/`dur` as above.
 | tag | text, x, y, size 40, fill white/accent, `to` [x,y] leader line - small labels on photos |
 | panel | xy [x0,y0,x1,y1], r 32, border 8, border_color, fill + fill_alpha, or photo (+ focus, photo_zoom, darken 0.1), ground (strip height px), shadow true |
 | ground | xy, style strip (grey + white line) / hill (dark mound), color |
-| kid | x, y (feet), h 420, pose stand/look_up/point/point_up/hold_up/wave/shrug/cheer, mood smile/wow/worried/none, flip, jacket/hat/skin colours, shadow. hold_up hands at about (x +-0.22h, y-0.86h) |
+| kid | x, y (feet), h 420, pose stand/look_up/point/point_up/hold_up/hold/wave/shrug/cheer, mood smile/wow/worried/none, flip, jacket/hat/skin colours, shadow. hold_up hands at about (x +-0.22h, y-0.86h); hold (object in front at waist, e.g. a hottub w ~0.47h with its bottom at y-0.31h, listed after the kid) hands at about (x +-0.25h, y-0.36h) |
 | dish | x, y (base), h 260, tilt (deg, + = right), glow (pulsing orange). Feed (beam start) at (x, y-0.88h) when tilt 0 |
 | beam | x, y (origin), angle (0 = up, + = right), length 900, spread 10, sweep (deg amplitude), sweep_period 4, waves true, core 7; grows over `dur`; `out` shrinks it. Light is screen-blended |
 | hottub | x, y (bottom centre), w 300, bubbles true, steam, water colour |

@@ -3,14 +3,14 @@
   "topic": "are we alone in the universe",
   "target_minutes": 1.0,
   "created": "2026-12-17T14:13:38+00:00",
-  "step": "voiceover",
+  "step": "visuals",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -211,8 +211,32 @@
     {
       "t": "2026-12-18T04:07:38+00:00",
       "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-18T05:10:52+00:00",
+      "msg": "format -> short_vertical"
+    },
+    {
+      "t": "2026-12-18T05:10:52+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-18T05:11:07+00:00",
+      "msg": "timing built: 53.3s"
+    },
+    {
+      "t": "2026-12-18T05:11:07+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-18T05:22:10+00:00",
+      "msg": "render_scenes: 8 scenes rendered"
+    },
+    {
+      "t": "2026-12-18T05:22:47+00:00",
+      "msg": "step visuals -> done"
     }
   ],
-  "updated": "2026-12-18T04:07:38+00:00",
-  "format": "short (vertical, under 60 s)"
+  "updated": "2026-12-18T05:22:47+00:00",
+  "format": "short_vertical"
 }

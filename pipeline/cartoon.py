@@ -331,6 +331,7 @@ KID_POSES = {  # (upper, lower) angle per arm; 0 = down, + = towards viewer's ri
     "stand": ((-12, -6), (12, 6)), "look_up": ((-12, -6), (12, 6)),
     "point": ((-12, -6), (95, 100)), "point_up": ((-12, -6), (155, 170)),
     "hold_up": ((-160, -175), (160, 175)), "wave": ((-12, -6), (140, 160)),
+    "hold": ((-40, 0), (40, 0)),  # holding something in front at waist height, hands ~(x +-0.25h, y-0.36h)
     "shrug": ((-60, -140), (60, 140)), "cheer": ((-150, -165), (150, 165)),
 }
 

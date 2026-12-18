@@ -1,0 +1,809 @@
+{
+ "p001": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep13-are-we-alone-in-the-universe/work/assets/udf.jpg",
+    "darken": 0.35,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "pan": [
+     [
+      0.42,
+      0.55
+     ],
+     [
+      0.58,
+      0.45
+     ]
+    ],
+    "continuous": true
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA"
+   },
+   {
+    "type": "ground",
+    "xy": [
+     -40,
+     1170,
+     1120,
+     1392
+    ],
+    "style": "hill"
+   },
+   {
+    "type": "headline",
+    "text": "ARE WE\nALONE?",
+    "y": 270,
+    "at": 0
+   },
+   {
+    "type": "kid",
+    "x": 540,
+    "y": 1290,
+    "h": 420,
+    "pose": "look_up",
+    "mood": "wow",
+    "at": 0.1
+   },
+   {
+    "type": "qmark",
+    "x": 790,
+    "y": 640,
+    "size": 190,
+    "at": "word:10",
+    "until": "word:16",
+    "out": 0.35
+   },
+   {
+    "type": "bubble",
+    "text": "We'd have found\nthem by now!",
+    "x": 540,
+    "y": 600,
+    "size": 50,
+    "tail": [
+     580,
+     795
+    ],
+    "at": "word:16"
+   },
+   {
+    "type": "cross",
+    "x": 540,
+    "y": 600,
+    "size": 270,
+    "width": 24,
+    "at": "word:23",
+    "dur": 0.7,
+    "allow_overlap": true
+   }
+  ]
+ },
+ "p002": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep13-are-we-alone-in-the-universe/work/assets/udf.jpg",
+    "darken": 0.35,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "pan": [
+     [
+      0.42,
+      0.55
+     ],
+     [
+      0.58,
+      0.45
+     ]
+    ],
+    "continuous": true
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA"
+   },
+   {
+    "type": "ground",
+    "xy": [
+     0,
+     1300,
+     1080,
+     1392
+    ]
+   },
+   {
+    "type": "headline",
+    "text": "LISTENING\nSINCE 1960",
+    "y": 270,
+    "at": 0
+   },
+   {
+    "type": "panel",
+    "xy": [
+     640,
+     470,
+     1010,
+     800
+    ],
+    "photo": "episodes/ep13-are-we-alone-in-the-universe/work/assets/goldstone_dsn.jpg",
+    "focus": [
+     0.8,
+     0.45
+    ],
+    "photo_zoom": 1.0,
+    "darken": 0.05,
+    "border": 7,
+    "at": "word:5",
+    "until": "word:12",
+    "out": 0.35,
+    "anim": "pop"
+   },
+   {
+    "type": "dish",
+    "x": 540,
+    "y": 1306,
+    "h": 300,
+    "glow": true,
+    "at": 0
+   },
+   {
+    "type": "beam",
+    "x": 540,
+    "y": 1042.0,
+    "length": 620,
+    "spread": 10,
+    "at": "word:9",
+    "dur": 1.0,
+    "allow_overlap": true
+   },
+   {
+    "type": "kid",
+    "x": 180,
+    "y": 1300,
+    "h": 280,
+    "pose": "look_up",
+    "mood": "none",
+    "at": 0.3
+   },
+   {
+    "type": "bubble",
+    "text": "Where is\neverybody?",
+    "x": 200,
+    "y": 780,
+    "size": 40,
+    "tail": [
+     180,
+     925
+    ],
+    "at": "word:13"
+   },
+   {
+    "type": "tag",
+    "text": "NO SIGNAL YET",
+    "x": 820,
+    "y": 640,
+    "size": 40,
+    "at": "word:15"
+   }
+  ]
+ },
+ "p003": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep13-are-we-alone-in-the-universe/work/assets/udf.jpg",
+    "darken": 0.35,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "pan": [
+     [
+      0.42,
+      0.55
+     ],
+     [
+      0.58,
+      0.45
+     ]
+    ],
+    "continuous": true
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA"
+   },
+   {
+    "type": "ground",
+    "xy": [
+     0,
+     1300,
+     1080,
+     1392
+    ]
+   },
+   {
+    "type": "headline",
+    "text": "HOW MUCH HAVE\nWE SEARCHED?",
+    "y": 270,
+    "at": 0
+   },
+   {
+    "type": "dish",
+    "x": 540,
+    "y": 1306,
+    "h": 300,
+    "glow": true,
+    "at": 0,
+    "anim": "none"
+   },
+   {
+    "type": "beam",
+    "x": 540,
+    "y": 1042.0,
+    "length": 620,
+    "spread": 10,
+    "waves": false,
+    "at": 0,
+    "anim": "none",
+    "until": 2.65,
+    "out": 1.6,
+    "allow_overlap": true
+   },
+   {
+    "type": "qmark",
+    "x": 800,
+    "y": 700,
+    "size": 170,
+    "color": "white",
+    "at": "word:3"
+   }
+  ]
+ },
+ "p004": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep13-are-we-alone-in-the-universe/work/assets/udf.jpg",
+    "darken": 0.35,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "pan": [
+     [
+      0.42,
+      0.55
+     ],
+     [
+      0.58,
+      0.45
+     ]
+    ],
+    "continuous": true
+   },
+   {
+    "type": "photo",
+    "path": "episodes/ep13-are-we-alone-in-the-universe/work/assets/earth_apollo17.jpg",
+    "darken": 0.4,
+    "desat": 0.2,
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "pan": [
+     [
+      0.5,
+      0.45
+     ],
+     [
+      0.5,
+      0.6
+     ]
+    ],
+    "continuous": true,
+    "at": "word:18",
+    "anim": "fade",
+    "dur": 0.6
+   },
+   {
+    "type": "ground",
+    "xy": [
+     0,
+     1300,
+     1080,
+     1392
+    ],
+    "until": "word:18"
+   },
+   {
+    "type": "ocean",
+    "xy": [
+     0,
+     1040,
+     1080,
+     1392
+    ],
+    "at": "word:18",
+    "anim": "fade",
+    "dur": 0.6
+   },
+   {
+    "type": "dish",
+    "x": 540,
+    "y": 1306,
+    "h": 300,
+    "at": 0,
+    "anim": "none",
+    "until": 0.35,
+    "out": 0.35
+   },
+   {
+    "type": "hottub",
+    "x": 540,
+    "y": 1300,
+    "w": 380,
+    "steam": true,
+    "at": 0.3,
+    "until": "word:18",
+    "out": 0.4
+   },
+   {
+    "type": "tag",
+    "text": "ALL SEARCHES SO FAR",
+    "x": 540,
+    "y": 820,
+    "size": 46,
+    "fill": "accent",
+    "at": "word:5",
+    "until": "word:18",
+    "out": 0.3
+   },
+   {
+    "type": "headline",
+    "text": "ONE HOT TUB\nOF OCEAN",
+    "y": 270,
+    "at": "word:13"
+   },
+   {
+    "type": "hottub",
+    "x": 540,
+    "y": 1135,
+    "w": 70,
+    "steam": false,
+    "bubbles": false,
+    "at": "word:19"
+   },
+   {
+    "type": "tag",
+    "text": "ALL SEARCHES",
+    "x": 540,
+    "y": 920,
+    "size": 38,
+    "fill": "accent",
+    "to": [
+     540,
+     1055
+    ],
+    "at": "word:19"
+   },
+   {
+    "type": "tag",
+    "text": "EARTH'S OCEANS",
+    "x": 540,
+    "y": 1290,
+    "size": 44,
+    "at": "word:22"
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA"
+   }
+  ]
+ },
+ "p005": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep13-are-we-alone-in-the-universe/work/assets/earth_apollo17.jpg",
+    "darken": 0.4,
+    "desat": 0.2,
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "pan": [
+     [
+      0.5,
+      0.45
+     ],
+     [
+      0.5,
+      0.6
+     ]
+    ],
+    "continuous": true
+   },
+   {
+    "type": "photo",
+    "path": "episodes/ep13-are-we-alone-in-the-universe/work/assets/udf.jpg",
+    "darken": 0.35,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "pan": [
+     [
+      0.42,
+      0.55
+     ],
+     [
+      0.58,
+      0.45
+     ]
+    ],
+    "continuous": true,
+    "at": 0,
+    "anim": "fade",
+    "dur": 1.2
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA"
+   },
+   {
+    "type": "headline",
+    "text": "6,000+\nPLANETS",
+    "y": 270,
+    "at": "word:9"
+   },
+   {
+    "type": "planet",
+    "x": 540,
+    "y": 1250,
+    "r": 80,
+    "color": "teal",
+    "at": "word:1"
+   },
+   {
+    "type": "planet",
+    "x": 470,
+    "y": 1075,
+    "r": 70,
+    "color": "pink",
+    "at": "word:5"
+   },
+   {
+    "type": "planet",
+    "x": 600,
+    "y": 905,
+    "r": 72,
+    "color": "yellow",
+    "ring": true,
+    "at": "word:7"
+   },
+   {
+    "type": "planet",
+    "x": 480,
+    "y": 730,
+    "r": 66,
+    "color": "purple",
+    "at": "word:10"
+   },
+   {
+    "type": "planet",
+    "x": 580,
+    "y": 565,
+    "r": 58,
+    "color": "green",
+    "at": "word:12"
+   },
+   {
+    "type": "tag",
+    "text": "around other stars",
+    "x": 260,
+    "y": 1250,
+    "size": 34,
+    "at": "word:13"
+   }
+  ]
+ },
+ "p006": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep13-are-we-alone-in-the-universe/work/assets/earth_apollo17.jpg",
+    "darken": 0.4,
+    "desat": 0.2,
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "pan": [
+     [
+      0.5,
+      0.45
+     ],
+     [
+      0.5,
+      0.6
+     ]
+    ],
+    "continuous": true
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA"
+   },
+   {
+    "type": "headline",
+    "text": "NO FISH =\nEMPTY?",
+    "y": 270,
+    "at": "word:10"
+   },
+   {
+    "type": "ground",
+    "xy": [
+     0,
+     1020,
+     1080,
+     1080
+    ],
+    "color": "sand",
+    "line": "#F3E6C4"
+   },
+   {
+    "type": "ocean",
+    "xy": [
+     0,
+     1080,
+     1080,
+     1392
+    ]
+   },
+   {
+    "type": "kid",
+    "x": 540,
+    "y": 1035,
+    "h": 420,
+    "pose": "hold",
+    "mood": "worried",
+    "at": 0
+   },
+   {
+    "type": "hottub",
+    "x": 540,
+    "y": 905,
+    "w": 200,
+    "bubbles": true,
+    "at": 0.2
+   },
+   {
+    "type": "tag",
+    "text": "JUST WATER",
+    "x": 840,
+    "y": 620,
+    "size": 38,
+    "to": [
+     650,
+     790
+    ],
+    "at": "word:9",
+    "allow_overlap": true
+   },
+   {
+    "type": "qmark",
+    "x": 230,
+    "y": 1250,
+    "size": 120,
+    "color": "white",
+    "alpha": 0.4,
+    "at": "word:13"
+   },
+   {
+    "type": "qmark",
+    "x": 540,
+    "y": 1290,
+    "size": 120,
+    "color": "white",
+    "alpha": 0.4,
+    "at": "word:15"
+   },
+   {
+    "type": "qmark",
+    "x": 820,
+    "y": 1235,
+    "size": 120,
+    "color": "white",
+    "alpha": 0.4,
+    "at": "word:17"
+   }
+  ]
+ },
+ "p007": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep13-are-we-alone-in-the-universe/work/assets/udf.jpg",
+    "darken": 0.35,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "pan": [
+     [
+      0.42,
+      0.55
+     ],
+     [
+      0.58,
+      0.45
+     ]
+    ],
+    "continuous": true
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA"
+   },
+   {
+    "type": "ground",
+    "xy": [
+     -40,
+     1170,
+     1120,
+     1392
+    ],
+    "style": "hill"
+   },
+   {
+    "type": "headline",
+    "text": "NOBODY KNOWS...\nYET",
+    "y": 270,
+    "at": "word:7"
+   },
+   {
+    "type": "kid",
+    "x": 290,
+    "y": 1290,
+    "h": 380,
+    "pose": "look_up",
+    "mood": "smile",
+    "at": 0
+   },
+   {
+    "type": "qmark",
+    "x": 300,
+    "y": 680,
+    "size": 150,
+    "at": "word:1",
+    "until": "word:8",
+    "out": 0.3
+   },
+   {
+    "type": "dish",
+    "x": 740,
+    "y": 1270,
+    "h": 280,
+    "tilt": -12,
+    "at": 0,
+    "glow": false,
+    "until": "word:11",
+    "anim": "none"
+   },
+   {
+    "type": "dish",
+    "x": 740,
+    "y": 1270,
+    "h": 280,
+    "tilt": -12,
+    "glow": true,
+    "at": "word:11",
+    "anim": "none"
+   },
+   {
+    "type": "beam",
+    "x": 718,
+    "y": 1026,
+    "angle": -12,
+    "length": 640,
+    "spread": 10,
+    "sweep": 22,
+    "sweep_period": 5,
+    "at": "word:11",
+    "dur": 0.8,
+    "allow_overlap": true
+   }
+  ]
+ },
+ "p008": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep13-are-we-alone-in-the-universe/work/assets/udf.jpg",
+    "darken": 0.35,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "pan": [
+     [
+      0.42,
+      0.55
+     ],
+     [
+      0.58,
+      0.45
+     ]
+    ],
+    "continuous": true
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA"
+   },
+   {
+    "type": "ground",
+    "xy": [
+     0,
+     1300,
+     1080,
+     1392
+    ]
+   },
+   {
+    "type": "dish",
+    "x": 270,
+    "y": 1306,
+    "h": 270,
+    "glow": true,
+    "at": 0,
+    "anim": "none"
+   },
+   {
+    "type": "kid",
+    "x": 720,
+    "y": 1300,
+    "h": 400,
+    "pose": "wave",
+    "mood": "smile",
+    "at": 0
+   },
+   {
+    "type": "button",
+    "kind": "like",
+    "x": 540,
+    "y": 430,
+    "at": "word:4"
+   },
+   {
+    "type": "button",
+    "kind": "comment",
+    "x": 540,
+    "y": 590,
+    "at": "word:5"
+   },
+   {
+    "type": "button",
+    "kind": "subscribe",
+    "x": 540,
+    "y": 750,
+    "at": "word:7"
+   }
+  ]
+ }
+}
