@@ -9,8 +9,8 @@
     "setup": "done",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -22,7 +22,10 @@
       "at": "2026-12-18T06:05:06+00:00",
       "note": "owner approved as is; ~6 min; >=12 drawings/s on characters + moving backgrounds"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-18T06:20:15+00:00",
+      "note": "owner approved incl. Mio's new last line; teacher voice bm_george"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -38,7 +41,19 @@
     {
       "t": "2026-12-18T06:10:52+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-18T06:20:15+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-18T06:22:27+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-18T06:26:07+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-18T06:10:52+00:00"
+  "updated": "2026-12-18T06:26:07+00:00"
 }

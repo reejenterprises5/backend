@@ -1,0 +1,373 @@
+[
+ {
+  "file": "1.2-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "They say this city forgets people.",
+  "heard": "They say the city forgets people.",
+  "wer": 0.167
+ },
+ {
+  "file": "1.3-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "My sister was the first. Tonight, I think I'm next.",
+  "heard": "My sister was the first. Tonight, I think I'm next.",
+  "wer": 0.0
+ },
+ {
+  "file": "1.5-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "My hairpin, it's glowing again. Who's there?",
+  "heard": "My hairpin, it's glowing again. Who's there?",
+  "wer": 0.0
+ },
+ {
+  "file": "1.6-1-lantern.wav",
+  "speaker": "LANTERN",
+  "expected": "Akari Hoshino. Your sister asked me to find you.",
+  "heard": "Akari Hashino your sister asked me to find you",
+  "wer": 0.111
+ },
+ {
+  "file": "2.2-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Late, late, late! Mio is going to kill me!",
+  "heard": "Late, late, late, Mio is going to kill me.",
+  "wer": 0.0
+ },
+ {
+  "file": "2.3-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "Every morning I run down this street, and every morning, another shop sign is blank.",
+  "heard": "Every morning I run down the street, and every morning, another shop sign is blank.",
+  "wer": 0.067
+ },
+ {
+  "file": "2.5-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Made it! Before the bell, so that totally counts.",
+  "heard": "Made it before the bell, so that totally counts.",
+  "wer": 0.0
+ },
+ {
+  "file": "2.6-1-mio.wav",
+  "speaker": "MIO",
+  "expected": "Three minutes late, Hoshino. That's a new personal best.",
+  "heard": "Three minutes late, Hoshino. That's a new personal best.",
+  "wer": 0.0
+ },
+ {
+  "file": "2.6-2-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Hey, I stopped to pet a cat. That's a valid reason.",
+  "heard": "Hey, I stopped to pet a cat. That's a valid reason.",
+  "wer": 0.0
+ },
+ {
+  "file": "2.7-1-mio.wav",
+  "speaker": "MIO",
+  "expected": "You've got petals in your hair, and your neckerchief is on backwards.",
+  "heard": "You've got petals in your hair, and your neckerchief is on backwards.",
+  "wer": 0.0
+ },
+ {
+  "file": "2.8-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Fashion statement. Cherry blossoms are very in this season.",
+  "heard": "Fashion statement cherry blossoms are very in the season",
+  "wer": 0.111
+ },
+ {
+  "file": "2.9-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "This is the only photo where your face is still clear, Yui.",
+  "heard": "This is the only photo where your face is still clear. Yui.",
+  "wer": 0.0
+ },
+ {
+  "file": "2.10-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "Two years ago, the city forgot her. Mom, Dad, her friends, even her teachers. Everyone but me.",
+  "heard": "Two years ago, the city forgot her. Mom, dad, her friends, even her teachers. Everyone but me.",
+  "wer": 0.0
+ },
+ {
+  "file": "2.11-1-mio.wav",
+  "speaker": "MIO",
+  "expected": "Who's that on your phone? Your secret boyfriend?",
+  "heard": "Who's that on your phone? Your secret boyfriend.",
+  "wer": 0.0
+ },
+ {
+  "file": "2.11-2-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Nobody. It's just an old photo.",
+  "heard": "Nobody, it's just an old photo.",
+  "wer": 0.0
+ },
+ {
+  "file": "3.2-1-ren.wav",
+  "speaker": "REN",
+  "expected": "Is this spot taken? You always eat up here alone.",
+  "heard": "Is this spot taken? You always eat up here alone.",
+  "wer": 0.0
+ },
+ {
+  "file": "3.3-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Kurosaki? You've never said more than three words to me.",
+  "heard": "Kira Saki, you've never said more than three words to me.",
+  "wer": 0.2
+ },
+ {
+  "file": "3.4-1-ren.wav",
+  "speaker": "REN",
+  "expected": "You skipped breakfast again. Your stomach growled all through math. Here, take half.",
+  "heard": "You skipped breakfast again, your stomach growled all through math, here take half.",
+  "wer": 0.0
+ },
+ {
+  "file": "3.5-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "It did not! Okay, fine, maybe a little. Thanks, I guess.",
+  "heard": "It did not. Okay, fine, maybe a little. Thanks, I guess.",
+  "wer": 0.0
+ },
+ {
+  "file": "3.7-1-ren.wav",
+  "speaker": "REN",
+  "expected": "Can I tell you something weird? I keep dreaming about a girl with a star in her hair.",
+  "heard": "Can I tell you something weird? I keep dreaming about a girl with a star in her hair.",
+  "wer": 0.0
+ },
+ {
+  "file": "3.8-1-ren.wav",
+  "speaker": "REN",
+  "expected": "Silver hair, like yours. She stands on this roof and says, please don't forget me.",
+  "heard": "silver hair like yours. She stands on this roof and says, Please don't forget me.",
+  "wer": 0.0
+ },
+ {
+  "file": "3.10-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "What did she look like? Ren, tell me exactly what she looked like!",
+  "heard": "What did she look like? Ren, tell me exactly what she looked like.",
+  "wer": 0.0
+ },
+ {
+  "file": "3.11-1-ren.wav",
+  "speaker": "REN",
+  "expected": "I don't know. Every time I wake up, her face is gone. Sorry, that sounds stupid.",
+  "heard": "I don't know, every time I wake up her face is gone, sorry that sounds stupid.",
+  "wer": 0.0
+ },
+ {
+  "file": "3.12-1-ren.wav",
+  "speaker": "REN",
+  "expected": "Come on, Hoshino. We'll be late for class.",
+  "heard": "Come on, Hoshino. We'll be late for class.",
+  "wer": 0.0
+ },
+ {
+  "file": "4.2-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "A girl with a star in her hair, and he can't remember her face. Just like everyone forgets Yui.",
+  "heard": "A girl with a star in her hair, and he can't remember her face. Just like everyone forgets Yui.",
+  "wer": 0.0
+ },
+ {
+  "file": "4.3-1-teacher.wav",
+  "speaker": "TEACHER",
+  "expected": "Kurosaki, page forty-two. Why did the old harbour town lose its name?",
+  "heard": "Kurosaki, page 42. Why did the old harbor town lose its name?",
+  "wer": 0.231
+ },
+ {
+  "file": "4.4-1-ren.wav",
+  "speaker": "REN",
+  "expected": "It says the town was never destroyed. The people were just forgotten, one by one.",
+  "heard": "It says the town was never destroyed, the people were just forgotten one by one.",
+  "wer": 0.0
+ },
+ {
+  "file": "4.5-1-ren.wav",
+  "speaker": "REN",
+  "expected": "Until nobody could remember them at all.",
+  "heard": "until nobody could remember them at all.",
+  "wer": 0.0
+ },
+ {
+  "file": "4.8-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Ren? Ren! Where did he go? He was standing right there!",
+  "heard": "Ren, Ren, where did he go? He was standing right there.",
+  "wer": 0.0
+ },
+ {
+  "file": "4.9-1-teacher.wav",
+  "speaker": "TEACHER",
+  "expected": "Hoshino, sit down, please. You're interrupting the lesson for no reason.",
+  "heard": "Hashino, sit down, please, you're interrupting the lesson for no reason.",
+  "wer": 0.091
+ },
+ {
+  "file": "4.11-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Mio, Ren Kurosaki! He sits right behind you!",
+  "heard": "Mio Renkirasaki. He sits right behind you.",
+  "wer": 0.25
+ },
+ {
+  "file": "4.11-2-mio.wav",
+  "speaker": "MIO",
+  "expected": "Ren? Who's Ren? There's never been anyone sitting behind me.",
+  "heard": "Ren? Who's Ren? There's never been anyone sitting behind me.",
+  "wer": 0.0
+ },
+ {
+  "file": "4.12-1-mio.wav",
+  "speaker": "MIO",
+  "expected": "Akari, you're shaking. Are you okay? Do you want to go to the nurse?",
+  "heard": "Akari you're shaking. Are you okay? Do you want to go to the nurse?",
+  "wer": 0.0
+ },
+ {
+  "file": "4.13-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "It's happening again, just like Yui. And nobody even noticed.",
+  "heard": "It's happening again, just like Yui, and nobody even noticed.",
+  "wer": 0.0
+ },
+ {
+  "file": "4.15-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "The hairpin is burning, like it's trying to tell me something.",
+  "heard": "The hairpin is burning, like it's trying to tell me something.",
+  "wer": 0.0
+ },
+ {
+  "file": "5.2-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "I checked the station, the arcade, the bakery he likes. Nobody had ever heard of him.",
+  "heard": "I checked the station, the arcade, the bakery he likes. Nobody had ever heard of him.",
+  "wer": 0.0
+ },
+ {
+  "file": "5.4-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "Is it just me, or is the whole city getting greyer?",
+  "heard": "Is it just me, or is the whole city getting grayer?",
+  "wer": 0.091
+ },
+ {
+  "file": "5.5-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "If Ren can vanish, so can Mio. So can I.",
+  "heard": "If Ren can vanish, so can Mio, so can I.",
+  "wer": 0.0
+ },
+ {
+  "file": "5.7-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "His apartment. The nameplate is empty, like nobody ever lived here.",
+  "heard": "His apartment. The nameplate is empty, like nobody ever lived here.",
+  "wer": 0.0
+ },
+ {
+  "file": "5.8-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Ren, if you're in there, please say something.",
+  "heard": "Ren, if you're in there, please say something.",
+  "wer": 0.0
+ },
+ {
+  "file": "5.10-1-akari-vo.wav",
+  "speaker": "AKARI",
+  "expected": "It's pulling me back to school. Up to the roof.",
+  "heard": "It's pulling me back to school, up to the roof.",
+  "wer": 0.0
+ },
+ {
+  "file": "5.11-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Whatever took Ren, I know you're up here. Come out, I'm not scared of you!",
+  "heard": "Whatever took Ren, I know you're up here. Come out, I'm not scared of you.",
+  "wer": 0.0
+ },
+ {
+  "file": "6.2-1-lantern.wav",
+  "speaker": "LANTERN",
+  "expected": "Akari Hoshino. Your sister asked me to find you.",
+  "heard": "Akari Hashino your sister asked me to find you",
+  "wer": 0.111
+ },
+ {
+  "file": "6.3-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "You know Yui? You remember her? Nobody remembers her!",
+  "heard": "You know Yui. You remember her. Nobody remembers her.",
+  "wer": 0.0
+ },
+ {
+  "file": "6.4-1-lantern.wav",
+  "speaker": "LANTERN",
+  "expected": "I am called Lantern. This city is hungry, child. It eats people, and fills the holes they leave with forgetting.",
+  "heard": "I am called Lantern. This city is hungry, child. It eats people and fills the holes they live with forgetting.",
+  "wer": 0.05
+ },
+ {
+  "file": "6.5-1-lantern-vo.wav",
+  "speaker": "LANTERN",
+  "expected": "Your sister fought it for a year. When it finally took her, she left her light in that hairpin, for you.",
+  "heard": "Your sister fought it for a year. When it finally took her, she left her light in that hairpin for you.",
+  "wer": 0.0
+ },
+ {
+  "file": "6.6-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "So that's why I'm the only one who remembers.",
+  "heard": "So that's why I'm the only one who remembers.",
+  "wer": 0.0
+ },
+ {
+  "file": "6.7-1-lantern.wav",
+  "speaker": "LANTERN",
+  "expected": "The boy, Ren, is not gone yet. The city chews slowly.",
+  "heard": "The boi Ren is not gone yet. The city chews slowly.",
+  "wer": 0.091
+ },
+ {
+  "file": "6.8-1-lantern-vo.wav",
+  "speaker": "LANTERN",
+  "expected": "But you only have until the next full moon. After that, no light can bring him back.",
+  "heard": "but you only have until the next full moon. After that, no light can bring him back.",
+  "wer": 0.0
+ },
+ {
+  "file": "6.9-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "And Yui? Is she still out there somewhere?",
+  "heard": "And Yui, is she still out there somewhere?",
+  "wer": 0.0
+ },
+ {
+  "file": "6.9-2-lantern.wav",
+  "speaker": "LANTERN",
+  "expected": "That, Akari Hoshino, is a question for another night.",
+  "heard": "That Akari Hashino is a question for another night.",
+  "wer": 0.111
+ },
+ {
+  "file": "7.1-1-akari.wav",
+  "speaker": "AKARI",
+  "expected": "Then I'm getting them both back. Ren and Yui.",
+  "heard": "then I'm getting them both back, Ren and Yui.",
+  "wer": 0.0
+ },
+ {
+  "file": "7.5-1-mio.wav",
+  "speaker": "MIO",
+  "expected": "Akari? Why do I know that name?",
+  "heard": "Akari, why do I know that name?",
+  "wer": 0.0
+ }
+]

@@ -50,7 +50,9 @@ blank = Image.new("RGB", (224, 224), (255, 255, 255))
 def ip(char, scale):
     pipe.set_ip_adapter_scale(scale if char in REFS else 0.0)
     return REFS.get(char, blank)
-def tags(char):
+def tags(char, cu=False):
+    if cu and char in M.get("cu_tags", {}):
+        return M["cu_tags"][char]
     return M["tags"].get(char, "")
 t0 = time.time()
 def log(*a):
@@ -61,6 +63,13 @@ print("ready")
 CELL_BG = r'''
 depth = hf_pipeline("depth-estimation", model="depth-anything/Depth-Anything-V2-Small-hf", device=0)
 for b in M.get("backgrounds", []):
+    if b.get("image"):
+        im = Image.open(io.BytesIO(base64.b64decode(b["image"]))).convert("RGB")
+        d = depth(im)["predicted_depth"].squeeze().float().cpu().numpy()
+        d = (d - d.min()) / max(1e-6, d.max() - d.min())
+        Image.fromarray((d * 65535).astype(np.uint16)).resize(im.size).save(f"{OUT}/bg_{b['id']}_given_depth.png")
+        log("depth", b["id"])
+        continue
     for seed in b.get("seeds", [7]):
         try:
             ref = ip("none", 0)
@@ -81,12 +90,25 @@ del depth; torch.cuda.empty_cache()
 
 CELL_POSES = r'''
 for p in M.get("poses", []):
+    view = p.get("view", "full body, from side")
+    if p.get("skeleton") is None:                 # no pose control (e.g. the faceless spirit)
+        for seed in p.get("seeds", [11]):
+            try:
+                ref = ip(p["char"], p.get("ip", 0.3))
+                im = t2i(prompt=f"{p['words']}, {tags(p['char'])}, {view}, white background, {Q}", negative_prompt=NEG,
+                         ip_adapter_image=ref, width=832, height=1216, num_inference_steps=28, guidance_scale=5.5,
+                         generator=torch.Generator("cpu").manual_seed(seed)).images[0]
+                im.save(f"{OUT}/pose_{p['id']}_s{seed}.png")
+                log("pose", p["id"], seed)
+            except Exception:
+                traceback.print_exc()
+        continue
     sk = [None if q is None else tuple(q) for q in p["skeleton"]]
     ctrl = draw(sk, 1024)
     for seed in p.get("seeds", [11]):
         try:
             ref = ip(p["char"], p.get("ip", 0.3))
-            im = pipe(prompt=f"{p['words']}, {tags(p['char'])}, full body, from side, white background, {Q}",
+            im = pipe(prompt=f"{p['words']}, {tags(p['char'])}, {view}, white background, {Q}",
                       negative_prompt=NEG, image=ctrl, ip_adapter_image=ref, controlnet_conditioning_scale=p.get("cn", 1.0),
                       width=1024, height=1024, num_inference_steps=28, guidance_scale=5.5,
                       generator=torch.Generator("cpu").manual_seed(seed)).images[0]
@@ -117,7 +139,7 @@ for p in M.get("portraits", []):
     for seed in p.get("seeds", [11]):
         try:
             ref = ip(p["char"], p.get("ip", 0.3))
-            base_words = f"{p['words']}, closed mouth, {tags(p['char'])}, close-up, portrait"
+            base_words = f"{p['words']}, closed mouth, {tags(p['char'], True)}, close-up, portrait"
             im = t2i(prompt=f"{base_words}, {p.get('bg', 'night, city lights, bokeh')}, {Q}", negative_prompt=NEG,
                      ip_adapter_image=ref, width=1344, height=768, num_inference_steps=28, guidance_scale=5.5,
                      generator=torch.Generator("cpu").manual_seed(seed)).images[0]
@@ -125,10 +147,12 @@ for p in M.get("portraits", []):
             im.save(stem + "_base.png")
             boxes = {"mouth": box(im, "mouth"), "eyes": box(im, "eyes")}
             pipe.set_ip_adapter_scale(0.0)
+            if not p.get("talk", True):
+                json.dump(boxes, open(stem + "_boxes.json", "w")); log("portrait", p["id"], seed); continue
             if boxes["mouth"]:
-                variant(im, boxes["mouth"], f"open mouth, talking, {tags(p['char'])}, {Q}", seed).save(stem + "_mouth.png")
+                variant(im, boxes["mouth"], f"open mouth, talking, {tags(p['char'], True)}, {Q}", seed).save(stem + "_mouth.png")
             if boxes["eyes"]:
-                variant(im, boxes["eyes"], f"closed eyes, {tags(p['char'])}, {Q}", seed, grow=0.2).save(stem + "_blink.png")
+                variant(im, boxes["eyes"], f"closed eyes, {tags(p['char'], True)}, {Q}", seed, grow=0.2).save(stem + "_blink.png")
             json.dump(boxes, open(stem + "_boxes.json", "w"))
             log("portrait", p["id"], seed, boxes)
         except Exception:
@@ -150,6 +174,8 @@ def build(manifest_path):
     here = os.path.dirname(os.path.abspath(manifest_path))
     m2 = dict(m)
     m2["refs"] = {k: b64(v if os.path.isabs(v) else os.path.join(here, v)) for k, v in m.get("refs", {}).items()}
+    m2["backgrounds"] = [dict(b, image=b64(b["image"] if os.path.isabs(b["image"]) else os.path.join(here, b["image"]), 1536))
+                         if b.get("image") else b for b in m.get("backgrounds", [])]
     poses_src = open(os.path.join(os.path.dirname(__file__), "..", "engine", "poses.py")).read()
     code = lambda s: {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s}
     cells = [{"cell_type": "markdown", "metadata": {}, "source": f"# {m['slug']} - asset factory (free Kaggle T4)"},

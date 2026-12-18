@@ -1,0 +1,1196 @@
+{
+ "slug": "hoshino-ep01-batch1",
+ "refs": {
+  "akari": "/home/user/backend/anime/samples/akari-keyframes-v2/picked/p01_ready.png"
+ },
+ "tags": {
+  "akari": "1girl, solo, silver hair, long hair, red streak, amber eyes, star hair ornament, black jacket, serafuku, red neckerchief, black pleated skirt, bike shorts, sneakers",
+  "mio": "1girl, solo, short hair, brown hair, bob cut, green eyes, round glasses, beige cardigan, serafuku, red neckerchief, navy pleated skirt",
+  "ren": "1boy, solo, messy hair, black hair, grey eyes, tired eyes, navy blazer, white shirt, loose necktie, dark trousers",
+  "yui": "1girl, solo, long hair, silver hair, amber eyes, star hair ornament, white blouse, cardigan, mature female",
+  "lantern": "no humans, faceless tall spirit, made of pale blue light, glowing body, floating paper talismans, ofuda, robe of light, ethereal"
+ },
+ "cu_tags": {
+  "akari": "1girl, solo, silver hair, long hair, red streak, amber eyes, star hair ornament, black jacket, serafuku, red neckerchief",
+  "mio": "1girl, solo, short hair, brown hair, bob cut, green eyes, round glasses, beige cardigan, serafuku",
+  "ren": "1boy, solo, messy hair, black hair, grey eyes, navy blazer, white shirt, loose necktie",
+  "yui": "silver hair, long hair, amber eyes, star hair ornament"
+ },
+ "backgrounds": [
+  {
+   "id": "rooftop_night",
+   "image": "/home/user/backend/anime/samples/akari-detailed/bg_rooftop.png"
+  },
+  {
+   "id": "moon_sky",
+   "image": "/home/user/backend/anime/samples/akari-detailed/bg_moon.png"
+  },
+  {
+   "id": "street_sakura_morning",
+   "prompt": "residential shopping street, morning, cherry blossoms, cherry trees in full bloom, small shops, blank shop sign, soft sunlight, pastel colors, wide shot, from side",
+   "seeds": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "classroom_day",
+   "prompt": "classroom, school desk, rows of desks, chair, large windows, curtains, blackboard, sunlight, wide shot, empty classroom",
+   "seeds": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "rooftop_day",
+   "prompt": "school rooftop, day, chain-link fence, concrete floor, blue sky, white clouds, cityscape, stairwell door, wide shot, from side",
+   "seeds": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "city_dusk_street",
+   "prompt": "city street, dusk, crosswalk, posters on wall, shop signs, streetlights, orange sky, purple sky, wide shot, from side",
+   "seeds": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "apartment_hall_dusk",
+   "prompt": "apartment building, outdoor corridor, row of metal doors, nameplates, fluorescent light, railing, dusk, city view, perspective",
+   "seeds": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "mio_room_night",
+   "prompt": "bedroom, night, desk lamp, bookshelf, window, curtains, moonlight, bed, tidy room, indoors",
+   "seeds": [
+    7,
+    8
+   ]
+  }
+ ],
+ "poses": [
+  {
+   "id": "akari_stand_side_sad",
+   "char": "akari",
+   "skeleton": [
+    [
+     560,
+     215
+    ],
+    [
+     515,
+     262
+    ],
+    [
+     490,
+     285
+    ],
+    [
+     478,
+     405
+    ],
+    [
+     492,
+     515
+    ],
+    [
+     545,
+     282
+    ],
+    [
+     560,
+     400
+    ],
+    [
+     575,
+     505
+    ],
+    [
+     492,
+     530
+    ],
+    [
+     500,
+     700
+    ],
+    [
+     490,
+     870
+    ],
+    [
+     535,
+     530
+    ],
+    [
+     548,
+     700
+    ],
+    [
+     560,
+     870
+    ],
+    [
+     550,
+     195
+    ],
+    [
+     572,
+     197
+    ],
+    [
+     505,
+     200
+    ],
+    null
+   ],
+   "words": "standing, sad, hair blowing in wind",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_stand_side_determined",
+   "char": "akari",
+   "skeleton": [
+    [
+     560,
+     215
+    ],
+    [
+     515,
+     262
+    ],
+    [
+     490,
+     285
+    ],
+    [
+     478,
+     405
+    ],
+    [
+     492,
+     515
+    ],
+    [
+     545,
+     282
+    ],
+    [
+     560,
+     400
+    ],
+    [
+     575,
+     505
+    ],
+    [
+     492,
+     530
+    ],
+    [
+     500,
+     700
+    ],
+    [
+     490,
+     870
+    ],
+    [
+     535,
+     530
+    ],
+    [
+     548,
+     700
+    ],
+    [
+     560,
+     870
+    ],
+    [
+     550,
+     195
+    ],
+    [
+     572,
+     197
+    ],
+    [
+     505,
+     200
+    ],
+    null
+   ],
+   "words": "standing, determined, hair blowing in wind",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_run01",
+   "char": "akari",
+   "skeleton": [
+    [
+     611.2708644219186,
+     268.2362153729331
+    ],
+    [
+     559.2708644219186,
+     318.2362153729331
+    ],
+    [
+     551.2708644219186,
+     340.2362153729331
+    ],
+    [
+     551.2708644219186,
+     460.2362153729331
+    ],
+    [
+     657.5227053137162,
+     431.7661204116558
+    ],
+    [
+     569.2708644219186,
+     340.2362153729331
+    ],
+    [
+     569.2708644219186,
+     460.2362153729331
+    ],
+    [
+     675.5227053137162,
+     431.7661204116558
+    ],
+    [
+     492.0,
+     555.9586683105522
+    ],
+    [
+     500.0,
+     730.9586683105522
+    ],
+    [
+     325.058539452624,
+     726.4325903670234
+    ],
+    [
+     510.0,
+     555.9586683105522
+    ],
+    [
+     500.0,
+     730.9586683105522
+    ],
+    [
+     481.70751892816065,
+     905.0
+    ],
+    [
+     601.2708644219186,
+     248.2362153729331
+    ],
+    null,
+    [
+     555.2708644219186,
+     252.2362153729331
+    ],
+    null
+   ],
+   "words": "running, determined, school bag",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_run02",
+   "char": "akari",
+   "skeleton": [
+    [
+     611.2708644219186,
+     310.589885541916
+    ],
+    [
+     559.2708644219186,
+     360.589885541916
+    ],
+    [
+     551.2708644219186,
+     382.589885541916
+    ],
+    [
+     471.6479385304518,
+     472.3684446330597
+    ],
+    [
+     570.0313505077172,
+     521.5690975526265
+    ],
+    [
+     569.2708644219186,
+     382.589885541916
+    ],
+    [
+     648.8937903133855,
+     472.3684446330597
+    ],
+    [
+     709.4959979369041,
+     380.5677233333012
+    ],
+    [
+     492.0,
+     598.3123384795351
+    ],
+    [
+     603.7820812754675,
+     739.2175534509203
+    ],
+    [
+     503.28375020833215,
+     882.4833395016046
+    ],
+    [
+     510.0,
+     598.3123384795351
+    ],
+    [
+     396.2179187245325,
+     739.2175534509203
+    ],
+    [
+     278.27576096183316,
+     868.5026934410929
+    ],
+    [
+     601.2708644219186,
+     290.589885541916
+    ],
+    null,
+    [
+     555.2708644219186,
+     294.589885541916
+    ],
+    null
+   ],
+   "words": "running, determined, school bag",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_run03",
+   "char": "akari",
+   "skeleton": [
+    [
+     611.2708644219186,
+     325.3908291599365
+    ],
+    [
+     559.2708644219186,
+     375.3908291599365
+    ],
+    [
+     551.2708644219186,
+     397.3908291599365
+    ],
+    [
+     471.6479385304518,
+     487.16938825108025
+    ],
+    [
+     570.0313505077172,
+     536.370041170647
+    ],
+    [
+     569.2708644219186,
+     397.3908291599365
+    ],
+    [
+     648.8937903133855,
+     487.16938825108025
+    ],
+    [
+     709.4959979369041,
+     395.36866695132176
+    ],
+    [
+     492.0,
+     613.1132820975556
+    ],
+    [
+     603.7820812754675,
+     754.0184970689407
+    ],
+    [
+     692.2670278634523,
+     905.0
+    ],
+    [
+     510.0,
+     613.1132820975556
+    ],
+    [
+     396.21791872453247,
+     754.0184970689407
+    ],
+    [
+     266.1381399644448,
+     871.0836548133638
+    ],
+    [
+     601.2708644219186,
+     305.3908291599365
+    ],
+    null,
+    [
+     555.2708644219186,
+     309.3908291599365
+    ],
+    null
+   ],
+   "words": "running, determined, school bag",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_run04",
+   "char": "akari",
+   "skeleton": [
+    [
+     611.2708644219186,
+     268.2362153729331
+    ],
+    [
+     559.2708644219186,
+     318.2362153729331
+    ],
+    [
+     551.2708644219186,
+     340.2362153729331
+    ],
+    [
+     551.2708644219186,
+     460.2362153729331
+    ],
+    [
+     657.5227053137162,
+     431.7661204116558
+    ],
+    [
+     569.2708644219186,
+     340.2362153729331
+    ],
+    [
+     569.2708644219186,
+     460.2362153729331
+    ],
+    [
+     675.5227053137162,
+     431.7661204116558
+    ],
+    [
+     492.0,
+     555.9586683105522
+    ],
+    [
+     500.0,
+     730.9586683105522
+    ],
+    [
+     481.70751892816065,
+     905.0
+    ],
+    [
+     510.0,
+     555.9586683105522
+    ],
+    [
+     499.99999999999994,
+     730.9586683105522
+    ],
+    [
+     325.058539452624,
+     726.4325903670234
+    ],
+    [
+     601.2708644219186,
+     248.2362153729331
+    ],
+    null,
+    [
+     555.2708644219186,
+     252.2362153729331
+    ],
+    null
+   ],
+   "words": "running, determined, school bag",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_run05",
+   "char": "akari",
+   "skeleton": [
+    [
+     611.2708644219186,
+     310.5898855419161
+    ],
+    [
+     559.2708644219186,
+     360.5898855419161
+    ],
+    [
+     551.2708644219186,
+     382.5898855419161
+    ],
+    [
+     630.8937903133855,
+     472.3684446330598
+    ],
+    [
+     691.4959979369041,
+     380.56772333330133
+    ],
+    [
+     569.2708644219186,
+     382.5898855419161
+    ],
+    [
+     489.6479385304518,
+     472.3684446330598
+    ],
+    [
+     588.0313505077172,
+     521.5690975526265
+    ],
+    [
+     492.0,
+     598.3123384795351
+    ],
+    [
+     396.2179187245325,
+     739.2175534509204
+    ],
+    [
+     278.27576096183316,
+     868.502693441093
+    ],
+    [
+     510.0,
+     598.3123384795351
+    ],
+    [
+     603.7820812754675,
+     739.2175534509204
+    ],
+    [
+     503.28375020833204,
+     882.4833395016046
+    ],
+    [
+     601.2708644219186,
+     290.5898855419161
+    ],
+    null,
+    [
+     555.2708644219186,
+     294.5898855419161
+    ],
+    null
+   ],
+   "words": "running, determined, school bag",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_run06",
+   "char": "akari",
+   "skeleton": [
+    [
+     611.2708644219186,
+     325.3908291599365
+    ],
+    [
+     559.2708644219186,
+     375.3908291599365
+    ],
+    [
+     551.2708644219186,
+     397.3908291599365
+    ],
+    [
+     630.8937903133855,
+     487.16938825108025
+    ],
+    [
+     691.4959979369041,
+     395.36866695132176
+    ],
+    [
+     569.2708644219186,
+     397.3908291599365
+    ],
+    [
+     489.6479385304519,
+     487.16938825108025
+    ],
+    [
+     588.0313505077173,
+     536.370041170647
+    ],
+    [
+     492.0,
+     613.1132820975556
+    ],
+    [
+     396.2179187245325,
+     754.0184970689407
+    ],
+    [
+     266.1381399644448,
+     871.0836548133638
+    ],
+    [
+     510.0,
+     613.1132820975556
+    ],
+    [
+     603.7820812754675,
+     754.0184970689407
+    ],
+    [
+     692.2670278634523,
+     905.0
+    ],
+    [
+     601.2708644219186,
+     305.3908291599365
+    ],
+    null,
+    [
+     555.2708644219186,
+     309.3908291599365
+    ],
+    null
+   ],
+   "words": "running, determined, school bag",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_stand_front_tired",
+   "char": "akari",
+   "skeleton": [
+    [
+     512,
+     215
+    ],
+    [
+     512,
+     280
+    ],
+    [
+     440,
+     292
+    ],
+    [
+     420,
+     410
+    ],
+    [
+     410,
+     520
+    ],
+    [
+     584,
+     292
+    ],
+    [
+     604,
+     410
+    ],
+    [
+     614,
+     520
+    ],
+    [
+     472,
+     540
+    ],
+    [
+     466,
+     710
+    ],
+    [
+     460,
+     880
+    ],
+    [
+     552,
+     540
+    ],
+    [
+     558,
+     710
+    ],
+    [
+     564,
+     880
+    ],
+    [
+     492,
+     198
+    ],
+    [
+     532,
+     198
+    ],
+    [
+     468,
+     210
+    ],
+    [
+     556,
+     210
+    ]
+   ],
+   "words": "standing, tired, panting, sweat",
+   "view": "full body, from front",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_reach_front_shocked",
+   "char": "akari",
+   "skeleton": [
+    [
+     512,
+     215
+    ],
+    [
+     512,
+     280
+    ],
+    [
+     440,
+     292
+    ],
+    [
+     360,
+     330
+    ],
+    [
+     270,
+     315
+    ],
+    [
+     584,
+     292
+    ],
+    [
+     604,
+     410
+    ],
+    [
+     614,
+     520
+    ],
+    [
+     472,
+     540
+    ],
+    [
+     466,
+     710
+    ],
+    [
+     460,
+     880
+    ],
+    [
+     552,
+     540
+    ],
+    [
+     558,
+     710
+    ],
+    [
+     564,
+     880
+    ],
+    [
+     492,
+     198
+    ],
+    [
+     532,
+     198
+    ],
+    [
+     468,
+     210
+    ],
+    [
+     556,
+     210
+    ]
+   ],
+   "words": "standing, shocked, reaching out, outstretched arm",
+   "view": "full body, from front",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_sit_chair",
+   "char": "akari",
+   "skeleton": [
+    [
+     520,
+     320
+    ],
+    [
+     470,
+     360
+    ],
+    [
+     462,
+     380
+    ],
+    [
+     500,
+     490
+    ],
+    [
+     580,
+     500
+    ],
+    [
+     482,
+     375
+    ],
+    [
+     520,
+     485
+    ],
+    [
+     600,
+     495
+    ],
+    [
+     470,
+     600
+    ],
+    [
+     640,
+     600
+    ],
+    [
+     630,
+     780
+    ],
+    [
+     490,
+     600
+    ],
+    [
+     660,
+     596
+    ],
+    [
+     650,
+     776
+    ],
+    [
+     510,
+     300
+    ],
+    null,
+    [
+     465,
+     305
+    ],
+    null
+   ],
+   "words": "sitting, chair, desk, looking to the side",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_sit_floor",
+   "char": "akari",
+   "skeleton": [
+    [
+     480,
+     480
+    ],
+    [
+     430,
+     520
+    ],
+    [
+     425,
+     540
+    ],
+    [
+     480,
+     620
+    ],
+    [
+     530,
+     560
+    ],
+    [
+     445,
+     535
+    ],
+    [
+     500,
+     615
+    ],
+    [
+     550,
+     555
+    ],
+    [
+     440,
+     760
+    ],
+    [
+     560,
+     620
+    ],
+    [
+     610,
+     770
+    ],
+    [
+     460,
+     760
+    ],
+    [
+     580,
+     615
+    ],
+    [
+     630,
+     766
+    ],
+    [
+     470,
+     460
+    ],
+    null,
+    [
+     425,
+     465
+    ],
+    null
+   ],
+   "words": "sitting, knees up, eating bread",
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "akari_grip_side",
+   "char": "akari",
+   "skeleton": [
+    [
+     560,
+     215
+    ],
+    [
+     515,
+     262
+    ],
+    [
+     490,
+     285
+    ],
+    [
+     500,
+     400
+    ],
+    [
+     560,
+     345
+    ],
+    [
+     545,
+     282
+    ],
+    [
+     560,
+     400
+    ],
+    [
+     575,
+     505
+    ],
+    [
+     492,
+     530
+    ],
+    [
+     500,
+     700
+    ],
+    [
+     490,
+     870
+    ],
+    [
+     535,
+     530
+    ],
+    [
+     548,
+     700
+    ],
+    [
+     560,
+     870
+    ],
+    [
+     550,
+     195
+    ],
+    [
+     572,
+     197
+    ],
+    [
+     505,
+     200
+    ],
+    null
+   ],
+   "words": "standing, hand on own chest, determined",
+   "seeds": [
+    11,
+    22
+   ]
+  }
+ ],
+ "portraits": [
+  {
+   "id": "akari_cu_sad",
+   "char": "akari",
+   "words": "sad, looking down",
+   "seeds": [
+    11,
+    22
+   ],
+   "bg": "night, city lights, bokeh"
+  },
+  {
+   "id": "akari_cu_scared",
+   "char": "akari",
+   "words": "scared, wide eyes, sweat",
+   "seeds": [
+    11,
+    22
+   ],
+   "bg": "night, moonlight, dark"
+  },
+  {
+   "id": "akari_cu_happy",
+   "char": "akari",
+   "words": "happy, smile",
+   "seeds": [
+    11,
+    22
+   ],
+   "bg": "day, classroom, sunlight"
+  },
+  {
+   "id": "akari_cu_surprised",
+   "char": "akari",
+   "words": "surprised, wide eyes",
+   "seeds": [
+    11,
+    22
+   ],
+   "bg": "day, blue sky, rooftop"
+  },
+  {
+   "id": "akari_cu_embarrassed",
+   "char": "akari",
+   "words": "embarrassed, blush, pout",
+   "seeds": [
+    11,
+    22
+   ],
+   "bg": "day, blue sky, rooftop"
+  },
+  {
+   "id": "akari_cu_shocked",
+   "char": "akari",
+   "words": "shocked, wide eyes, tears",
+   "seeds": [
+    11,
+    22
+   ],
+   "bg": "day, classroom, sunlight"
+  },
+  {
+   "id": "akari_cu_determined",
+   "char": "akari",
+   "words": "determined, serious",
+   "seeds": [
+    11,
+    22
+   ],
+   "bg": "night, city lights, bokeh"
+  },
+  {
+   "id": "akari_cu_tearful",
+   "char": "akari",
+   "words": "tearful, tears, sad smile",
+   "seeds": [
+    11,
+    22
+   ],
+   "bg": "dusk, orange sky, city"
+  },
+  {
+   "id": "akari_hairpin_insert",
+   "char": "akari",
+   "words": "hair ornament focus, glowing",
+   "seeds": [
+    11,
+    22
+   ],
+   "talk": false,
+   "bg": "night, sparkles"
+  }
+ ]
+}
