@@ -74,3 +74,12 @@ here: characters are drawn in code (no AI image model, no art files, no GPU).
 - Animate: `python3 engine/flip_anim.py --version 2 --keys samples/akari-keyframes-v2/picked --bg samples/akari-keyframes-v2/picked/bg.png
   --fix p02_crouch=0.85,p03_takeoff=1.1,p04_arch=1.1,p05_tuck_in=1.1,p07_untuck=1.1,p09_land=0.85 --out ...`
 - Result: `samples/akari-keyframes-v2/akari-backflip-10poses.mp4` (4.9 s). Cost: free.
+
+## Detailed backflip (2026-12-18) - 7-shot 1080p sequence
+- Extra drawings: `kaggle/jobs/akari_backflip_keyframes_v2.ipynb`-based job `kaggle/jobs/akari_backflip_detailed.ipynb`
+  (push-off pose, two close-ups, moon sky, HD rooftop; ~30 min on the T4). Picks in `samples/akari-detailed/`.
+- Editor: `engine/backflip_detailed.py` - wide ready / CU "Watch this." / wide crouch-push-take-off /
+  low-angle spin against the moon (alternating tuck drawings, backlit) / wide landing with impact frames /
+  CU smirk "Hmph. Too easy." / wide recovery. Voice: Kokoro af_heart 0.85.
+- Run: `python3 engine/backflip_detailed.py --keys samples/akari-keyframes-v2/picked --extra samples/akari-detailed --out ...`
+- Result: `samples/akari-detailed/akari-backflip-detailed.mp4` (9.1 s, 1080p). Cost: free.

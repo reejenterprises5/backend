@@ -67,6 +67,10 @@ POSES10 = {
                         (460, 690), (620, 738), (555, 895), (482, 690), (640, 732), (578, 893),
                         (695, 460), (648, 462)),
     "p03_takeoff": POSES["c_takeoff"],
+    # legs driving up out of the crouch, arms swinging forward and up (between crouch and take-off)
+    "p03b_push": _pose((650, 360), (600, 400), (588, 420), (640, 340), (690, 260), (612, 416), (660, 345), (710, 265),
+                       (470, 640), (555, 760), (530, 905), (490, 640), (575, 755), (552, 903),
+                       (640, 340), (595, 345)),
     # layout: body stretched and arched, arms reaching up and back, head back, legs trailing
     "p04_arch": _pose((525, 235), (505, 300), (495, 322), (440, 215), (390, 120), (520, 318), (460, 210), (410, 112),
                       (530, 560), (515, 725), (470, 880), (548, 560), (535, 722), (490, 878),
@@ -91,6 +95,7 @@ EXTRA10 = {   # keep short: pose words go first and the whole prompt must fit CL
     "p01_ready": "standing, serious",
     "p02_crouch": "squatting, crouching low, leaning forward, arms behind back",
     "p03_takeoff": "jumping, arms up, reaching up",
+    "p03b_push": "jumping, standing up from squat, arms swinging up",
     "p04_arch": "midair, arched back, arms up, looking up",
     "p05_tuck_in": "midair, knees up, reaching for knees",
     "p06_tuck": "midair, curled up, hugging own legs, knees to chest",
