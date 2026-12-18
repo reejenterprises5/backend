@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-18T10:35:49+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "pending",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -81,7 +81,19 @@
     {
       "t": "2026-12-18T14:44:28+00:00",
       "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-18T14:44:43+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-18T14:45:11+00:00",
+      "msg": "check_voice: 0 lines need regenerating, 2 pause warnings"
+    },
+    {
+      "t": "2026-12-18T14:45:17+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-18T14:44:28+00:00"
+  "updated": "2026-12-18T14:45:17+00:00"
 }
