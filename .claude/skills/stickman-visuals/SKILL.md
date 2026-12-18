@@ -83,6 +83,17 @@ before `until` (beam: shrinks). `at`/`until`/`dur` as above.
 | bubble | text, x, y (centre), size 44, tail [x,y], w/h (auto), fill |
 | cross | x, y, size 260, width, color red - draws stroke by stroke over `dur` |
 | button | kind like/comment/subscribe, x, y (centre), w 540, h 118, text; stack 160 px apart, stagger `at` |
+| stopwatch | x, y (dial centre), r 90, count (seconds shown as m:ss; number or keyframes [[s, v], ...]), text (e.g. "8 HRS"), hand (deg), color accent, hot (speech-time it turns red-orange, or keyframes [[s, 0..1], ...]) - readout pill below the dial |
+| puffs | x, y (origin), angle (0 = right, 90 = down), length 320, size 30, spread 50, n 5, period 1.4 - little air clouds streaming out |
+| tongue | x, y, r 190 - friendly mouth close-up with fizzing bubbles |
+| airlock | xy [x0,y0,x1,y1] - doors slam shut over `dur`; `open: true` = empty frame (list before the kid) |
+| icon | kind tank/filter/snow, x, y, size 120 - round badge |
+| heat | x, y, w 420, h 520 - orange heat shimmer lines (fade in/out) |
+| chamber | x, y (bottom centre), w 560, h 600 - cartoon vacuum chamber; window centre (x, y-0.5h) |
+
+Kid extras (ep14): `suit: true` (white spacesuit, glass helmet, backpack), `float: true` (bobs, no shadow; smooth across scenes),
+`puff` 0-1 and `eyes` 1 (open) - 0 (closed), both a number or keyframes [[s, v], ...]; moods also `calm`, `puff`.
+Keyframe times `s` = seconds after the line's speech start (same as a numeric `at`).
 
 Colours: any #hex or ink, accent/orange, white, teal, red, blue, navy, skin,
 water, ocean, grey, yellow, purple, green, pink, sand. Code: `pipeline/cartoon.py`.

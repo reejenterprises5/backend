@@ -4,14 +4,14 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-18T10:35:49+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -104,7 +104,27 @@
     {
       "t": "2026-12-18T16:26:49+00:00",
       "msg": "Owner approved voice preview (ElevenLabs Adam), 59.2 s accepted, line 6 kept as is"
+    },
+    {
+      "t": "2026-12-18T16:27:33+00:00",
+      "msg": "timing built: 59.7s"
+    },
+    {
+      "t": "2026-12-18T16:27:33+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-18T17:43:44+00:00",
+      "msg": "render_scenes: 7 scenes rendered"
+    },
+    {
+      "t": "2026-12-18T17:43:54+00:00",
+      "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-18T17:43:54+00:00",
+      "msg": "visuals: 7 scenes rendered (226 s), 3 NASA PD photos from Commons, new cartoon elements stopwatch/puffs/tongue/airlock/icon/heat/chamber + kid suit/float/puff/eyes"
     }
   ],
-  "updated": "2026-12-18T16:26:49+00:00"
+  "updated": "2026-12-18T17:43:54+00:00"
 }

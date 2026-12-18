@@ -124,6 +124,18 @@ class Pen:
                               align="center", spacing=int(size * 0.12 * self.ss),
                               stroke_width=int(round(stroke * self.ss)), stroke_fill=rgba(stroke_fill, alpha))
 
+    def overlay(self):
+        """Blank pen over the same area: draw translucent parts there, then merge() them (ImageDraw alone replaces
+        pixels, so a translucent fill would punch a hole into what is underneath)."""
+        return Pen(Image.new("RGBA", self.img.size, (0, 0, 0, 0)), self.ox, self.oy, self.ss)
+
+    def merge(self, other, alpha=1.0):
+        im = other.img
+        if alpha < 1:
+            im = im.copy()
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * alpha)))
+        self.img.alpha_composite(im)
+
     def paste(self, im, x, y):
         """Paste an RGBA image with its top-left at frame point (x, y)."""
         px, py = (int(round(v)) for v in self.P(x, y))
@@ -155,6 +167,24 @@ def rot(px, py, ox, oy, deg):
 def ellipse_pts(cx, cy, rx, ry, a0, a1, n=40):
     return [(cx + rx * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
              cy + ry * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+
+
+def keyed(v, ts, default=0.0):
+    """A number, or keyframes [[seconds_after_speech_start, value], ...] interpolated linearly (held at the ends)."""
+    if v is None:
+        return default
+    if not isinstance(v, list):
+        return v
+    if ts <= v[0][0]:
+        return v[0][1]
+    for (t0, v0), (t1, v1) in zip(v, v[1:]):
+        if ts < t1:
+            return v0 + (v1 - v0) * (ts - t0) / max(t1 - t0, 1e-6)
+    return v[-1][1]
+
+
+def is_keyed(v):
+    return isinstance(v, list) and len(v) > 1 and len({k[1] for k in v}) > 1
 
 
 # ---------------------------------------------------------------- photo background
@@ -338,7 +368,9 @@ KID_POSES = {  # (upper, lower) angle per arm; 0 = down, + = towards viewer's ri
 
 def kid_bbox(el):
     h = el.get("h", 420)
-    return (el["x"] - 0.5 * h, el["y"] - 1.12 * h, el["x"] + 0.5 * h, el["y"] + 0.06 * h)
+    f = el.get("float")
+    b = (12 if f is True else f) if f else 0
+    return (el["x"] - 0.5 * h, el["y"] - 1.12 * h - b, el["x"] + 0.5 * h, el["y"] + 0.06 * h + b)
 
 
 def kid_hand(el, side="right", t=0.0):
@@ -356,27 +388,58 @@ def kid_hand(el, side="right", t=0.0):
     return (x + fx * (sx * u), y - 60 * u), (x + fx * ex * u, y + ey * u), (x + fx * hx * u, y + hy * u)
 
 
+def kid_bob(el, t):
+    """Vertical offset of a floating kid (`float`: amplitude in px, true = 12)."""
+    f = el.get("float")
+    if not f:
+        return 0.0
+    amp = 12 if f is True else f
+    return amp * math.sin(t * 1.7 + el.get("phase", 0))
+
+
 def draw_kid(pen, el, p, t):
-    h, x, y = el.get("h", 420), el["x"], el["y"]
+    ts = getattr(pen, "ts", t)
+    h, x, y = el.get("h", 420), el["x"], el["y"] + kid_bob(el, getattr(pen, "tg", t))
+    el = dict(el, y=y)
     u = h / 100
+    suit = bool(el.get("suit"))
+    puff = keyed(el.get("puff"), ts, 0.0)          # 0 = normal, 1 = puffed up (cheeks, hands, body)
+    eyes = keyed(el.get("eyes"), ts, 1.0)          # 1 = open, 0 = closed (gentle sleepy arcs)
     fx = -1 if el.get("flip") else 1
     X = lambda v: x + fx * v * u
     Y = lambda v: y + v * u
     ow = el.get("outline", 2.2) * u
-    jacket, hat, skin = col(el.get("jacket"), "blue"), col(el.get("hat"), "red"), col(el.get("skin"), "skin")
-    if el.get("shadow", True):
+    suit_c = "#F4F6F8"
+    jacket = col(el.get("jacket"), "blue") if not suit else suit_c
+    hat, skin = col(el.get("hat"), "red"), col(el.get("skin"), "skin")
+    legs, shoes = ("navy", "#333333") if not suit else (suit_c, "#8E99A6")
+    if el.get("shadow", not el.get("float")):
         pen.ellipse(X(0), Y(1), 30 * u, 4.5 * u, "#000000", alpha=0.35)
+    if suit:  # life-support backpack peeking out behind the body
+        pen.rrect(min(X(-23), X(23)), Y(-68), max(X(-23), X(23)), Y(-30), 5 * u, "#C9D3DC", ow)
     for sx in (-1, 1):  # legs + shoes
-        pen.rrect(min(X(sx * 2), X(sx * 12)), Y(-30), max(X(sx * 2), X(sx * 12)), Y(-3), 2 * u, "navy", ow)
-        pen.ellipse(X(sx * 8.5), Y(-2.5), 8.5 * u, 4.2 * u, "#333333", ow * 0.8)
-    pen.rrect(X(-18) if fx > 0 else X(18), Y(-64), X(18) if fx > 0 else X(-18), Y(-26), 8 * u, jacket, ow)
-    pen.line([(X(0), Y(-59)), (X(0), Y(-28))], INK, 1.3 * u)
+        lw = 13 if suit else 12
+        pen.rrect(min(X(sx * 2), X(sx * lw)), Y(-30), max(X(sx * 2), X(sx * lw)), Y(-3), 2 * u, legs, ow)
+        pen.ellipse(X(sx * 8.5), Y(-2.5), 8.5 * u, 4.2 * u, shoes, ow * 0.8)
+    bw = 18 + 3 * puff + (2 if suit else 0)
+    pen.rrect(X(-bw) if fx > 0 else X(bw), Y(-64), X(bw) if fx > 0 else X(-bw), Y(-26), 8 * u, jacket, ow)
+    if suit:  # chest control box
+        pen.rrect(X(-8), Y(-56), X(8), Y(-44), 2 * u, "#C9D3DC", ow * 0.7)
+        for i, c in enumerate(("teal", "red", "blue")):
+            pen.ellipse(X(-4.5 + 4.5 * i), Y(-50), 1.5 * u, 1.5 * u, c)
+    else:
+        pen.line([(X(0), Y(-59)), (X(0), Y(-28))], INK, 1.3 * u)
+    hr = 4.4 + 2.6 * puff + (1.2 if suit else 0)
     for side in ("left", "right"):
         sh, el_, hand = kid_hand(el, side, t)
-        pen.oline([sh, el_, hand], jacket, 7.5 * u, ow)
-        pen.ellipse(hand[0], hand[1], 4.4 * u, 4.4 * u, skin, ow * 0.8)
-    pen.ellipse(X(0), Y(-80), 16 * u, 16 * u, skin, ow)  # head
-    pen.rrect(X(-15) if fx > 0 else X(15), Y(-67), X(15) if fx > 0 else X(-15), Y(-59), 4 * u, "red", ow)  # scarf
+        pen.oline([sh, el_, hand], jacket, (8.5 if suit else 7.5) * u + 2 * puff * u, ow)
+        pen.ellipse(hand[0], hand[1], hr * u, hr * u, "#C9D3DC" if suit else skin, ow * 0.8)
+    hd = 16 + 1.8 * puff
+    pen.ellipse(X(0), Y(-80), hd * u, hd * u, skin, ow)  # head
+    if suit:   # neck ring instead of the scarf
+        pen.rrect(X(-16) if fx > 0 else X(16), Y(-67), X(16) if fx > 0 else X(-16), Y(-59), 4 * u, "#C9D3DC", ow)
+    else:
+        pen.rrect(X(-15) if fx > 0 else X(15), Y(-67), X(15) if fx > 0 else X(-15), Y(-59), 4 * u, "red", ow)  # scarf
     dome = ellipse_pts(X(0), Y(-88), 17 * u, 14 * u, 180, 360, 30)
     pen.poly(dome, hat, ow)
     pen.rrect(X(-18) if fx > 0 else X(18), Y(-92), X(18) if fx > 0 else X(-18), Y(-84), 4 * u, "darkred", ow)
@@ -385,15 +448,38 @@ def draw_kid(pen, el, p, t):
     look_up = el.get("pose") == "look_up" or el.get("look") == "up"
     ey = -79.5 if look_up else -77
     for sx in (-5.5, 5.5):
-        pen.ellipse(X(sx), Y(ey), 1.9 * u, 2.2 * u, INK)
-        pen.ellipse(X(sx * 1.6), Y(-71.5), 2.6 * u, 1.8 * u, "pink", alpha=0.55)
+        if eyes >= 0.95:
+            pen.ellipse(X(sx), Y(ey), 1.9 * u, 2.2 * u, INK)
+        elif eyes > 0.12:   # drooping: shrinking eye under a heavy lid
+            pen.ellipse(X(sx), Y(ey + 1.1 * (1 - eyes)), 1.9 * u, max(0.5, 2.2 * eyes) * u, INK)
+            pen.line([(X(sx - 2.6), Y(ey - 2.2 * eyes + 1.1 * (1 - eyes))),
+                      (X(sx + 2.6), Y(ey - 2.2 * eyes + 1.1 * (1 - eyes)))], INK, 1.1 * u)
+        else:               # closed: soft sleepy arc
+            pen.arc(X(sx), Y(ey - 0.6), 2.6 * u, 1.8 * u, 20, 160, INK, 1.2 * u)
+        ck = 2.6 + 3.2 * puff
+        blush = pen.overlay()
+        blush.ellipse(X(sx * (1.6 + 0.25 * puff)), Y(-71.5), ck * u, (1.8 + 2.6 * puff) * u, "pink")
+        pen.merge(blush, 0.55 + 0.25 * puff)
     mood = el.get("mood", "wow" if look_up else "smile")
+    if puff > 0.5 and mood != "smile":   # puffed cheeks: small round closed mouth
+        mood = "puff"
     if mood == "smile":
         pen.arc(X(0), Y(-71.5), 5 * u, 3.5 * u, 20, 160, INK, 1.4 * u)
     elif mood == "wow":
         pen.ellipse(X(0), Y(-70.5), 2.4 * u, 2.9 * u, INK)
     elif mood == "worried":
         pen.line([(X(-4), Y(-70)), (X(-1.5), Y(-71.5)), (X(1.5), Y(-70)), (X(4), Y(-71.5))], INK, 1.3 * u)
+    elif mood == "calm":
+        pen.line([(X(-2.5), Y(-70.5)), (X(2.5), Y(-70.5))], INK, 1.3 * u)
+    elif mood == "puff":
+        pen.ellipse(X(0), Y(-70.5), 1.6 * u, 1.6 * u, INK)
+    if suit:  # glass helmet over the head (beanie stays visible inside)
+        glass = pen.overlay()
+        glass.ellipse(X(0), Y(-84), 25 * u, 25 * u, "#BFE6FF")
+        pen.merge(glass, 0.22)
+        pen.ellipse(X(0), Y(-84), 25 * u, 25 * u, None, ow)
+        pen.arc(X(0), Y(-84), 20 * u, 20 * u, 200, 250, "white", 2.6 * u)
+        pen.ellipse(X(13), Y(-98), 2 * u, 2 * u, "white", alpha=0.9)
 
 
 def dish_bbox(el):
@@ -669,6 +755,266 @@ def draw_button(pen, el, p, t):
     pen.text(txt, sx + icon + gap + tw / 2, cy, size, "white" if sub else "ink", 2 if sub else 0, INK)
 
 
+# ---- Ep14 survival-in-space props: stopwatch, air puffs, tongue close-up, airlock door, badge icons,
+# heat shimmer, vacuum chamber. Keyframed values ([[s, v], ...]) use seconds after the line's speech start.
+def _mix(c0, c1, u):
+    a, b = rgba(c0), rgba(c1)
+    u = max(0.0, min(1.0, u))
+    return "#%02X%02X%02X" % tuple(int(a[i] + (b[i] - a[i]) * u) for i in range(3))
+
+
+def _clock_text(v):
+    v = max(0, int(v))
+    return f"{v // 60}:{v % 60:02d}"
+
+
+def stopwatch_geom(el):
+    r = el.get("r", 90)
+    size = el.get("size", round(r * 0.5))
+    tw, _ = text_size(el.get("text") or "0:00", size)
+    pw = max(1.5 * r, tw + size * 1.0)
+    return r, size, pw
+
+
+def stopwatch_bbox(el):
+    r, size, pw = stopwatch_geom(el)
+    x, y = el["x"], el["y"]
+    return (x - max(1.06 * r, pw / 2) - 4, y - 1.34 * r, x + max(1.06 * r, pw / 2) + 4,
+            y + 1.0 * r + size * 1.45 + 10)
+
+
+def draw_stopwatch(pen, el, p, t):
+    """Orange stopwatch (the thing we follow). count: keyed seconds shown (mm:ss) - or text: "8 HRS".
+    hot: speech-time when it turns red-orange (blends over 0.5 s). hand: fixed hand angle (deg)."""
+    ts = getattr(pen, "ts", t)
+    x, y = el["x"], el["y"]
+    r, size, pw = stopwatch_geom(el)
+    v = keyed(el.get("count"), ts, 0)
+    hot = el.get("hot")   # time it turns red-orange (blends 0.5 s), or keyed [[s, 0..1], ...] (0 orange, 1 red)
+    u = 0.0 if hot is None else (keyed(hot, ts) if isinstance(hot, list) else (ts - hot) / 0.5)
+    body = _mix(col(el.get("color"), "accent"), col(el.get("hot_color"), "#E5391C"), u)
+    ow = max(4, r * 0.07)
+    pen.rrect(x - 0.17 * r, y - 1.3 * r, x + 0.17 * r, y - 1.08 * r, 0.06 * r, body, ow)   # top button
+    pen.rrect(x - 0.07 * r, y - 1.1 * r, x + 0.07 * r, y - 0.95 * r, 0.02 * r, "#9AA5B1", ow * 0.8)
+    bx, by = x + 0.78 * r, y - 0.78 * r                                                      # side button
+    pen.poly([rot(bx + dx, by + dy, bx, by, 45) for dx, dy in ((-0.1 * r, -0.12 * r), (0.1 * r, -0.12 * r),
+                                                                (0.1 * r, 0.1 * r), (-0.1 * r, 0.1 * r))], body, ow * 0.8)
+    pen.ellipse(x + 0.05 * r, y + 0.08 * r, r, r, "#000000", alpha=0.3)
+    pen.ellipse(x, y, r, r, body, ow)
+    pen.ellipse(x, y, 0.76 * r, 0.76 * r, "white", ow * 0.7)
+    for i in range(12):
+        a = math.radians(i * 30)
+        r0 = 0.6 if i % 3 == 0 else 0.66
+        pen.line([(x + math.sin(a) * r0 * r, y - math.cos(a) * r0 * r),
+                  (x + math.sin(a) * 0.7 * r, y - math.cos(a) * 0.7 * r)], INK, max(2, r * (0.05 if i % 3 == 0 else 0.03)))
+    ang = math.radians(el["hand"] if "hand" in el else v / 60 * 360)
+    pen.line([(x, y), (x + math.sin(ang) * 0.56 * r, y - math.cos(ang) * 0.56 * r)], body, max(3, r * 0.07))
+    pen.ellipse(x, y, 0.08 * r, 0.08 * r, INK)
+    txt = el.get("text") or _clock_text(v)
+    ph = size * 1.35
+    py0 = y + 0.98 * r
+    pen.rrect(x - pw / 2, py0, x + pw / 2, py0 + ph, ph / 2, INK, 0)
+    pen.rrect(x - pw / 2 + 4, py0 + 4, x + pw / 2 - 4, py0 + ph - 4, ph / 2 - 4, "white", 0)
+    pen.text(txt, x, py0 + ph / 2, size, "ink")
+
+
+def stopwatch_live(el):
+    hot = el.get("hot")
+    return is_keyed(el.get("count")) or is_keyed(hot) or (hot is not None and not isinstance(hot, list))
+
+
+def puffs_bbox(el):
+    x, y, L, s = el["x"], el["y"], el.get("length", 320), el.get("size", 30)
+    a = math.radians(el.get("angle", 0))
+    ex, ey = x + math.cos(a) * L, y + math.sin(a) * L
+    pad = s * 2.2 + el.get("spread", 50)
+    return (min(x, ex) - pad, min(y, ey) - pad, max(x, ex) + pad, max(y, ey) + pad)
+
+
+def draw_puffs(pen, el, p, t):
+    """Little white air clouds streaming out from (x, y) along `angle` (0 = right, 90 = down)."""
+    x, y, L, s = el["x"], el["y"], el.get("length", 320), el.get("size", 30)
+    a = math.radians(el.get("angle", 0))
+    n, per, spread = el.get("n", 5), el.get("period", 1.4), el.get("spread", 50)
+    c = el.get("color", "white")
+    for i in range(n):
+        f = ((t / per) + i / n) % 1.0
+        d = f * L
+        wob = math.sin(f * 7 + i * 2.1) * spread * f
+        cx = x + math.cos(a) * d - math.sin(a) * wob
+        cy = y + math.sin(a) * d + math.cos(a) * wob
+        k = (0.45 + 0.9 * f) * s
+        al = min(1.0, f * 6) * (1 - f) ** 0.7
+        if al < 0.02:
+            continue
+        cloud = pen.overlay()
+        for dx, dy, rr in ((-0.6, 0.15, 0.7), (0.6, 0.15, 0.7), (0, -0.25, 0.9)):
+            cloud.ellipse(cx + dx * k, cy + dy * k, rr * k + 4, rr * k + 4, INK)
+        for dx, dy, rr in ((-0.6, 0.15, 0.7), (0.6, 0.15, 0.7), (0, -0.25, 0.9)):
+            cloud.ellipse(cx + dx * k, cy + dy * k, rr * k, rr * k, c)
+        pen.merge(cloud, al)
+
+
+def tongue_bbox(el):
+    r = el.get("r", 190)
+    return (el["x"] - r - 10, el["y"] - r - 10, el["x"] + r + 16, el["y"] + r + 18)
+
+
+def draw_tongue(pen, el, p, t):
+    """Friendly close-up: round window with an open cartoon mouth, pink tongue and tiny rising bubbles."""
+    x, y, r = el["x"], el["y"], el.get("r", 190)
+    ow = max(5, r * 0.045)
+    pen.ellipse(x + 6, y + 12, r, r, "#000000", alpha=0.35)
+    pen.ellipse(x, y, r, r, "#FBE3CF", ow)                         # skin-coloured close-up disc
+    mw, mh = 0.68 * r, 0.42 * r
+    pen.ellipse(x, y + 0.05 * r, mw, mh, "#7A2730", ow)            # open mouth
+    pen.poly([(x - 0.5 * r, y - 0.28 * r), (x + 0.5 * r, y - 0.28 * r), (x + 0.44 * r, y - 0.17 * r),
+              (x - 0.44 * r, y - 0.17 * r)], "white", ow * 0.6)    # top teeth
+    tongue = ellipse_pts(x, y + 0.2 * r, 0.5 * r, 0.3 * r, 180, 360, 30) + [(x + 0.5 * r, y + 0.36 * r),
+                                                                         (x - 0.5 * r, y + 0.36 * r)]
+    pen.poly(tongue, "#F27B8C", ow * 0.7)
+    pen.line([(x, y + 0.02 * r), (x, y + 0.25 * r)], "#D85C70", max(3, r * 0.025))
+    for i in range(7):   # tiny bubbles fizzing on the tongue: grow, then pop and start again
+        f = (t * 0.7 + i * 0.37) % 1.0
+        if f > 0.85:
+            continue
+        bx = x + (-0.33 + 0.11 * i) * r
+        by = y + (0.1 + 0.07 * ((i * 5) % 3) - 0.05 * f) * r
+        br = (0.04 + 0.025 * ((i * 7) % 3)) * r * (0.55 + 0.6 * f)
+        pen.ellipse(bx, by, br, br, "white", max(2, ow * 0.35), "#6FB7DA")
+    pen.ellipse(x, y, r, r, None, ow * 1.6)
+
+
+def airlock_bbox(el):
+    x0, y0, x1, y1 = el["xy"]
+    return (x0 - 30, y0 - 30, x1 + 30, y1 + 30)
+
+
+def draw_airlock(pen, el, p, t):
+    """Airlock hatch: two heavy doors slide in from the sides and slam shut over `dur` (p)."""
+    x0, y0, x1, y1 = el["xy"]
+    fw = 26
+    pen.rrect(x0 - fw, y0 - fw, x1 + fw, y1 + fw, 36, "#6B7684", 7)          # frame
+    pen.rrect(x0, y0, x1, y1, 24, "#1C2330", 5)                               # dark opening
+    k = 0.0 if el.get("open") else min(1.0, p) ** 2      # accelerating = slam; open: true = frame only
+    half = (x1 - x0) / 2
+    cx = (x0 + x1) / 2
+    for side in (-1, 1):
+        edge = cx + side * half * (1 - k)
+        a, b = (x0, edge) if side < 0 else (edge, x1)
+        if abs(b - a) < 2:
+            continue
+        pen.rrect(a, y0, b, y1, 18, "#C9D3DC", 6)
+        for yy in (y0 + 0.2 * (y1 - y0), y0 + 0.8 * (y1 - y0)):
+            pen.line([(a + 16, yy), (b - 16, yy)], "#9AA5B1", 6)
+        for i in range(3):   # yellow / black hazard band at the closing edge
+            yy = y0 + (y1 - y0) * (0.35 + 0.1 * i)
+            ex = edge + side * 18
+            pen.poly([(ex - 14, yy), (ex + 14, yy), (ex + 14, yy + (y1 - y0) * 0.05), (ex - 14, yy + (y1 - y0) * 0.05)],
+                     "yellow", 3)
+    if k >= 1:
+        pen.line([(cx, y0 + 8), (cx, y1 - 8)], INK, 6)
+        wy = (y0 + y1) / 2
+        pen.ellipse(cx, wy, 46, 46, "#9AA5B1", 6)                               # hand wheel
+        for a in (0, 60, 120):
+            pen.line([rot(cx - 40, wy, cx, wy, a), rot(cx + 40, wy, cx, wy, a)], INK, 6)
+        pen.ellipse(cx, wy, 12, 12, INK)
+
+
+ICON_KINDS = ("tank", "filter", "snow")
+
+
+def icon_bbox(el):
+    s = el.get("size", 120)
+    return (el["x"] - s / 2 - 6, el["y"] - s / 2 - 6, el["x"] + s / 2 + 10, el["y"] + s / 2 + 14)
+
+
+def draw_icon(pen, el, p, t):
+    """Round white badge with a small icon: tank (oxygen), filter (clean air), snow (cooling)."""
+    x, y, s = el["x"], el["y"], el.get("size", 120)
+    r = s / 2
+    ow = max(4, s * 0.05)
+    pen.ellipse(x + 4, y + 8, r, r, "#000000", alpha=0.3)
+    pen.ellipse(x, y, r, r, el.get("fill", "white"), ow)
+    k = el.get("kind", "tank")
+    if k == "tank":
+        pen.rrect(x - 0.26 * r, y - 0.48 * r, x + 0.26 * r, y + 0.6 * r, 0.22 * r, "teal", ow * 0.8)
+        pen.rrect(x - 0.1 * r, y - 0.68 * r, x + 0.1 * r, y - 0.46 * r, 0.04 * r, "#9AA5B1", ow * 0.7)
+        pen.text("O2", x, y + 0.08 * r, round(0.3 * r), "white")
+    elif k == "filter":
+        pen.rrect(x - 0.5 * r, y - 0.5 * r, x + 0.5 * r, y + 0.5 * r, 0.1 * r, "#C9D3DC", ow * 0.8)
+        for i in range(-2, 3):
+            pen.line([(x + i * 0.18 * r, y - 0.42 * r), (x + i * 0.18 * r, y + 0.42 * r)], "#6B7684", max(2, 0.05 * r))
+        for i in range(-2, 3):
+            pen.line([(x - 0.42 * r, y + i * 0.18 * r), (x + 0.42 * r, y + i * 0.18 * r)], "#6B7684", max(2, 0.05 * r))
+        pen.ellipse(x + 0.42 * r, y - 0.42 * r, 0.2 * r, 0.2 * r, "green", ow * 0.6)
+        pen.line([(x + 0.34 * r, y - 0.42 * r), (x + 0.41 * r, y - 0.34 * r), (x + 0.52 * r, y - 0.52 * r)], "white",
+                 max(2, 0.06 * r))
+    elif k == "snow":
+        c = "blue"
+        for a in range(0, 180, 60):
+            q0, q1 = rot(x, y - 0.62 * r, x, y, a), rot(x, y + 0.62 * r, x, y, a)
+            pen.oline([q0, q1], c, max(3, 0.1 * r), max(2, 0.03 * r))
+        for a in range(0, 360, 60):
+            for side in (-1, 1):
+                b0 = rot(x, y - 0.38 * r, x, y, a)
+                b1 = rot(x + side * 0.18 * r, y - 0.55 * r, x, y, a)
+                pen.line([b0, b1], c, max(3, 0.08 * r))
+        pen.ellipse(x, y, 0.1 * r, 0.1 * r, "white", max(2, 0.03 * r))
+
+
+def heat_bbox(el):
+    w, h = el.get("w", 420), el.get("h", 520)
+    return (el["x"] - w / 2 - 20, el["y"] - h / 2 - 40, el["x"] + w / 2 + 20, el["y"] + h / 2 + 20)
+
+
+def draw_heat(pen, el, p, t):
+    """Orange heat shimmer: wavy lines rising on both sides of (x, y) in a w x h area."""
+    x, y, w, h = el["x"], el["y"], el.get("w", 420), el.get("h", 520)
+    c = col(el.get("color"), "accent")
+    for i, fx in enumerate((-0.48, -0.36, 0.36, 0.48)):
+        f = (t * 0.6 + i * 0.27) % 1.0
+        y0 = y + h / 2 - f * h * 0.35
+        pts = [(x + fx * w + 14 * math.sin(k * 0.9 + t * 5 + i), y0 - k * h * 0.065) for k in range(10)]
+        al = 0.95 * min(1.0, (1 - f) * 2, f * 6)
+        if al < 0.02:
+            continue
+        wave = pen.overlay()
+        wave.line(pts, INK, 17)
+        wave.line(pts, c, 10)
+        pen.merge(wave, al)
+
+
+def chamber_bbox(el):
+    w, h = el.get("w", 560), el.get("h", 600)
+    return (el["x"] - w / 2 - 10, el["y"] - h - 60, el["x"] + w / 2 + 10, el["y"] + 14)
+
+
+def chamber_window(el):
+    """Centre and radius of the chamber's round door window (place a small figure there)."""
+    w, h = el.get("w", 560), el.get("h", 600)
+    return el["x"], el["y"] - h * 0.5, min(w, h) * 0.3
+
+
+def draw_chamber(pen, el, p, t):
+    """Cartoon vacuum chamber: steel tank with a big round door and window, gauge and pipe."""
+    x, y, w, h = el["x"], el["y"], el.get("w", 560), el.get("h", 600)
+    ow = 7
+    pen.ellipse(x, y + 4, w * 0.5, 14, "#000000", alpha=0.35)
+    pen.rrect(x - 0.16 * w, y - h - 56, x - 0.06 * w, y - h + 10, 8, "#6B7684", ow)    # pipe
+    pen.rrect(x - w / 2, y - h, x + w / 2, y, 70, "#9AA5B1", ow)
+    for yy in (y - h + 40, y - 40):
+        for i in range(7):
+            pen.ellipse(x - w / 2 + 50 + i * (w - 100) / 6, yy, 7, 7, "#6B7684")
+    cx, cy, r = chamber_window(el)
+    pen.ellipse(cx, cy, r * 1.32, r * 1.32, "#C9D3DC", ow)                              # door
+    pen.ellipse(cx, cy, r, r, el.get("glass", "#1C2A40"), ow)                           # window
+    pen.arc(cx, cy, r * 0.82, r * 0.82, 200, 250, "white", 7)
+    gx, gy = x + 0.36 * w, y - h + 0.16 * h                                             # gauge
+    pen.ellipse(gx, gy, 34, 34, "white", 5)
+    pen.line([(gx, gy), (gx - 20, gy + 12)], "red", 5)
+
+
 # type: (bbox, draw, default anim, live(el) -> bool, draw uses p itself, anchor for scaling)
 _c = lambda el: ((lambda b: ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))(SPECS[el["type"]]["bbox"](el)))
 _feet = lambda el: (el["x"], el["y"])
@@ -681,7 +1027,9 @@ SPECS = {
                      draw=draw_panel, anim="fade"),
     "ground":   dict(bbox=lambda el: (el["xy"][0] - 4, el["xy"][1] - 4, el["xy"][2] + 4, el["xy"][3] + 10),
                      draw=draw_ground, anim="fade"),
-    "kid":      dict(bbox=kid_bbox, draw=draw_kid, anim="pop", live=lambda el: el.get("pose") == "wave",
+    "kid":      dict(bbox=kid_bbox, draw=draw_kid, anim="pop",
+                     live=lambda el: el.get("pose") == "wave" or bool(el.get("float")) or is_keyed(el.get("puff"))
+                     or is_keyed(el.get("eyes")),
                      anchor=_feet),
     "dish":     dict(bbox=dish_bbox, draw=draw_dish, anim="pop", live=lambda el: bool(el.get("glow")),
                      anchor=_feet),
@@ -698,6 +1046,15 @@ SPECS = {
     "cross":    dict(bbox=cross_bbox, draw=draw_cross, anim="none", uses_p=True),
     "button":   dict(bbox=lambda el: (lambda b: (b[0] - 4, b[1] - 4, b[2] + 8, b[3] + 12))(button_geom(el)),
                      draw=draw_button, anim="pop", anchor=lambda el: (el["x"], el["y"])),
+    "stopwatch": dict(bbox=stopwatch_bbox, draw=draw_stopwatch, anim="pop", live=stopwatch_live,
+                      anchor=lambda el: (el["x"], el["y"])),
+    "puffs":    dict(bbox=puffs_bbox, draw=draw_puffs, anim="fade", live=lambda el: True),
+    "tongue":   dict(bbox=tongue_bbox, draw=draw_tongue, anim="pop", live=lambda el: True,
+                     anchor=lambda el: (el["x"], el["y"])),
+    "airlock":  dict(bbox=airlock_bbox, draw=draw_airlock, anim="none", uses_p=True),
+    "icon":     dict(bbox=icon_bbox, draw=draw_icon, anim="pop", anchor=lambda el: (el["x"], el["y"])),
+    "heat":     dict(bbox=heat_bbox, draw=draw_heat, anim="fade", live=lambda el: True),
+    "chamber":  dict(bbox=chamber_bbox, draw=draw_chamber, anim="pop", anchor=_feet),
 }
 BACKDROP = {"photo", "panel", "ground", "ocean"}   # no overlap / safe-area checks
 TEXTY = {"headline", "tag", "bubble", "button", "credit"}
@@ -754,7 +1111,11 @@ def draw_element(cv, el, p, t):
     layer = _CACHE.get(key) if key else None
     if layer is None:
         layer = Image.new("RGBA", (max(1, math.ceil((x1 - x0) * ss)), max(1, math.ceil((y1 - y0) * ss))), (0, 0, 0, 0))
-        spec["draw"](Pen(layer, x0, y0, ss), el, inner, t)
+        pen = Pen(layer, x0, y0, ss)
+        seg = getattr(cv, "seg", None)
+        pen.ts = t - ((seg["speech_start"] - seg["start"]) if seg else 0.0)   # seconds after speech start
+        pen.tg = t + (seg["start"] if seg else 0.0)                          # episode time (smooth across cuts)
+        spec["draw"](pen, el, inner, t)
         if key:
             if len(_CACHE) > 40:
                 _CACHE.clear()
