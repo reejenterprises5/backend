@@ -1,6 +1,12 @@
 {
  "type": "insert",
  "image": "/home/user/backend/anime/episodes/ep01-the-city-that-forgets/work/assets/props/akari_hairpin_insert.png",
+ "crop": [
+  0.4,
+  0,
+  0.8,
+  0.4
+ ],
  "glow": true,
  "ambient": [
   "dust"
@@ -15,5 +21,5 @@
   "vignette": 0.5
  },
  "dur": 3.5,
- "seed": 521
+ "seed": 587
 }
