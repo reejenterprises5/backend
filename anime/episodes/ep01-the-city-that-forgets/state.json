@@ -1,0 +1,40 @@
+{
+  "episode": 1,
+  "channel": "anime (HOSHINO)",
+  "topic": "HOSHINO ep1 - The City That Forgets",
+  "target_minutes": 6,
+  "created": "2026-12-18T06:05:06+00:00",
+  "step": "script",
+  "steps": {
+    "setup": "done",
+    "idea": "done",
+    "script": "running",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": {
+      "at": "2026-12-18T06:05:06+00:00",
+      "note": "owner approved as is; ~6 min; >=12 drawings/s on characters + moving backgrounds"
+    },
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-18T06:05:06+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-18T06:05:06+00:00",
+      "msg": "step script -> running"
+    }
+  ],
+  "updated": "2026-12-18T06:05:06+00:00"
+}

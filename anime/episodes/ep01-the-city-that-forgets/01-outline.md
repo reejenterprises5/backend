@@ -1,7 +1,7 @@
 # HOSHINO - Episode 1: "The City That Forgets"
 
 Target length: ~6 minutes (motion-manga: detailed stills + camera moves, effects,
-voices, music). Status: **outline - waiting for owner approval.**
+voices, music). Status: **outline approved by owner 2026-12-18 (~6 min).** Owner asks: at least 12 drawings per second on the characters + moving backgrounds.
 
 ## Logline
 Akari Hoshino is the only person in her city who remembers her missing sister.
