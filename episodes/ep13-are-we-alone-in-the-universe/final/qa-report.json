@@ -1,0 +1,98 @@
+{
+  "checked": "2026-12-18T05:24:55+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 53.30s audio 53.29s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "53.30s vs plan 53.31s"
+    },
+    {
+      "check": "episode.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 53.30s audio 53.29s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "53.30s vs plan 53.31s"
+    },
+    {
+      "check": "episode-no-subs.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "Shorts length <= 3:00",
+      "pass": true,
+      "detail": "53.3s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 51.8s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "n/a for Shorts (no chapter markers)"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-15.9 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_verdict": "PASS",
+  "claude_notes": [
+    "Contact sheet (8 tiles) plus a 2-second scan of the full video (27 frames) reviewed. Every beat shows the right scene at the right words: hill stickman + 'ARE WE ALONE?' on the hook; 'We'd have found them by now!' bubble crossed out on 'the reality is completely different'; dish + radio-telescope photo + beam on 'Since 1960... listening for signals'; 'NO SIGNAL YET' on 'only silence'; '?' beam on 'how much have we searched'; hot tub 'ALL SEARCHES SO FAR' on the Penn State line, then the tub-vs-Earth's-oceans shot on 'Earth's oceans'; planets popping in with '6,000+ PLANETS' on 'six thousand planets'; stickman holding the tub at the shore ('JUST WATER', 'NO FISH = EMPTY?') on the fish line; 'NOBODY KNOWS... YET' on 'nobody knows / barely started looking'; LIKE / COMMENT / SUBSCRIBE end card on the CTA.",
+    "p005 tile (33.5 s) caught the '6,000+ PLANETS' headline mid fade-in (faint text). Frames at 34.0 s and 34.8 s show it fully visible. This is a transition, not a glitch.",
+    "Subtitles: #222 text with an off-white outline (owner's reference style), always in the band under the ground line or ocean, never over the stickman, props or headlines. Readable at full size. They are smallish for a phone screen but match the reference.",
+    "Honesty: nothing on screen says aliens exist or that we are alone. The only claim text ('We'd have found them by now!') is shown as a common belief and then crossed out. The closing card is 'NOBODY KNOWS... YET'. Numbers on screen (1960, 6,000+ planets) match the narration.",
+    "Glitches: ffmpeg blackdetect and freezedetect (2 s) found no black or frozen segments. No cut-off text. 'Image: NASA' credit is present on every frame.",
+    "Loudness: -15.9 LUFS integrated is inside the -14 +-2 LUFS tolerance, so the check PASSES, but it is 1.9 dB under target, near the edge. Optional: video-assembler re-runs the final mux with loudnorm I=-14:TP=-1.5:LRA=11 for parity with other Shorts. Not blocking.",
+    "Claude cannot hear audio. Voice quality, pronunciation and mix must be confirmed by the owner at the final_watch gate."
+  ]
+}
