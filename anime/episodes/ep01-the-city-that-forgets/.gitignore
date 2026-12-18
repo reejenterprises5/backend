@@ -1,0 +1,5 @@
+# temporary: unpicked Kaggle outputs and rebuildable assembly files
+work/raw1/
+work/raw2/
+work/assembly/
+work/test_mix.wav
