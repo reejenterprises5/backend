@@ -108,8 +108,48 @@
     {
       "t": "2026-12-18T03:51:36+00:00",
       "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-18T03:57:01+00:00",
+      "msg": "Owner heard af_heart preview and asked for the Adam voice: regenerate all lines with Kokoro am_adam speed 0.85 (episode override; channel default unchanged)"
+    },
+    {
+      "t": "2026-12-18T03:57:01+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-18T03:57:01+00:00",
+      "msg": "step voice_check -> pending"
+    },
+    {
+      "t": "2026-12-18T03:57:05+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-18T03:57:17+00:00",
+      "msg": "generate_voice: 7 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-18T03:57:29+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-18T03:57:29+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-18T03:57:31+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-18T03:57:45+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-18T03:57:56+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-18T03:51:36+00:00",
+  "updated": "2026-12-18T03:57:56+00:00",
   "format": "short (vertical, under 60 s)"
 }
