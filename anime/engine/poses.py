@@ -142,3 +142,47 @@ if __name__ == "__main__":
         sheet.paste(t, (512 * (i % 5), 512 * (i // 5)))
     sheet.save(out)
     print("saved", out)
+
+
+# ---- gait cycles (side view, facing right) - generated, so every frame of a cycle is consistent ------------
+def _seg(p, length, ang_deg):
+    a = math.radians(ang_deg)                 # 0 = straight down, + = forward (right)
+    return (p[0] + length * math.sin(a), p[1] + length * math.cos(a))
+
+
+def gait(phase, kind="walk", ground=905):
+    """One skeleton of a walk/run cycle. phase in [0, 1)."""
+    run = kind == "run"
+    th, sh, ua, fa, torso = 175, 175, 120, 110, 245
+    lean = 14 if run else 4
+    swing, bendmax, armsw, elb = (42, 95, 48, 85) if run else (24, 38, 22, 18)
+    w = 2 * math.pi * phase
+    bob = (-18 if run else -6) * abs(math.cos(w))
+    hip = (500.0, 540.0 + bob)
+    neck = _seg(hip, -torso, -lean)           # upward along the torso
+    neck = (hip[0] - torso * math.sin(math.radians(-lean)), hip[1] - torso * math.cos(math.radians(lean)))
+    pts = {}
+    for side, off in (("R", 0.0), ("L", math.pi)):
+        s = math.sin(w + off)
+        thigh = swing * s
+        # knee bends most while the leg swings forward (s rising), little in stance
+        bend = 6 + bendmax * max(0.0, math.sin(w + off + 1.2)) ** 1.5
+        knee = _seg(hip, th, thigh)
+        ankle = _seg(knee, sh, thigh - bend)
+        sho = (neck[0] + (-8 if side == "R" else 10), neck[1] + 22)
+        arm = -armsw * s                       # arms opposite to the legs
+        elbow = _seg(sho, ua, arm)
+        wrist = _seg(elbow, fa, arm + elb + (20 if run else 0))
+        pts[side] = (sho, elbow, wrist, (hip[0] + (-8 if side == "R" else 10), hip[1]), knee, ankle)
+    nose = (neck[0] + 52, neck[1] - 50)
+    eye = (neck[0] + 42, neck[1] - 70)
+    ear = (neck[0] - 4, neck[1] - 66)
+    R, L = pts["R"], pts["L"]
+    pose = _pose(nose, neck, R[0], R[1], R[2], L[0], L[1], L[2], R[3], R[4], R[5], L[3], L[4], L[5], eye, ear)
+    low = max(R[5][1], L[5][1])
+    lift = (ground - low) - ((26 * max(0.0, math.sin(2 * w)) if run else 0))
+    return [None if p is None else (p[0], p[1] + lift) for p in pose]
+
+
+def gait_cycle(kind="walk", n=6):
+    return {f"{kind}{i + 1:02d}": gait(i / n, kind) for i in range(n)}
