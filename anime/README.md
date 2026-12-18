@@ -66,3 +66,11 @@ here: characters are drawn in code (no AI image model, no art files, no GPU).
   `python3 engine/flip_anim.py --keys samples/akari-keyframes/picked --bg samples/akari-keyframes/picked/bg.png
    --fix b_crouch=0.93,c_takeoff=1.2,d_tuck=1.12,e_open=0.7,f_land=0.95 --out ...`
 - Result: `samples/akari-keyframes/akari-backflip-keyframes.mp4` (4.5 s). Cost: free.
+
+## 10-pose backflip v2 (2026-12-18)
+- Poses: `POSES10` / `EXTRA10` in `engine/poses.py`; job `kaggle/jobs/akari_backflip_keyframes_v2.ipynb` (4 seeds x 10 poses, ~40 min on the T4).
+- Lesson: SDXL's CLIP reads only 77 tokens - the first v2 run (and the v1 crouch) lost the pose words at the end
+  of a 108-token prompt. Now pose words go first and the prompt is checked to fit (max 76).
+- Animate: `python3 engine/flip_anim.py --version 2 --keys samples/akari-keyframes-v2/picked --bg samples/akari-keyframes-v2/picked/bg.png
+  --fix p02_crouch=0.85,p03_takeoff=1.1,p04_arch=1.1,p05_tuck_in=1.1,p07_untuck=1.1,p09_land=0.85 --out ...`
+- Result: `samples/akari-keyframes-v2/akari-backflip-10poses.mp4` (4.9 s). Cost: free.

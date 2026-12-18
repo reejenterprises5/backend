@@ -216,7 +216,7 @@ def main():
                     x = cx + dx * 210 * ease(min(1, t * 1.6))
                     y = GROUND - up * 40 * t
                     r = sz * (0.4 + .7 * t)
-                    d.ellipse((x - r, y - r * .5, x + r, y + r * .5), fill=(190, 195, 220, int(45 * (1 - t))))
+                    d.ellipse((x - r, y - r * .5, x + r, y + r * .5), fill=(190, 195, 220, int(22 * (1 - t))))
         # camera: follow with lag, look up when she is high, punch in on landing
         camx += (cx - camx) * .18
         camy += ((cy - 40) - camy) * .14
