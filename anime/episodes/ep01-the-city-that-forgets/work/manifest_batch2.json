@@ -962,6 +962,17 @@
    ],
    "talk": false,
    "bg": "day, park, cherry blossoms"
+  },
+  {
+   "id": "photo_mio_akari",
+   "char": "mio",
+   "words": "2girls, photo, laughing, brown hair, silver hair, friends",
+   "seeds": [
+    11,
+    22
+   ],
+   "talk": false,
+   "bg": "day, school, cherry blossoms"
   }
  ]
 }
