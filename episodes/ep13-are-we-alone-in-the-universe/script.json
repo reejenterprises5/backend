@@ -55,9 +55,17 @@
       "text": "So, are we alone? The honest answer is, nobody knows. We've barely started looking.",
       "tts_text": "So, are we alone? The honest answer is, nobody knows. We've barely started looking.",
       "visual": "Beat 1: back to the hill stickman from the opening under the tall starry sky. Beat 2: the dish switches on and the orange beam lights up again. Beat 3: the beam starts sweeping slowly back and forth across the sky as the stickman watches.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p008",
+      "chapter": "Are we alone?",
+      "text": "If that surprised you, like, comment, and subscribe for more.",
+      "tts_text": "If that surprised you, like, comment, and subscribe for more.",
+      "visual": "End card: the beanie character waves beside the radio dish under the stars; three stacked pill buttons pop in one by one - LIKE, COMMENT, SUBSCRIBE (orange).",
       "pause_after": 1.5
     }
   ],
-  "word_count": 125,
-  "estimated_minutes": 0.8
+  "word_count": 135,
+  "estimated_minutes": 0.9
 }

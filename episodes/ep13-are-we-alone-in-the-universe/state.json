@@ -3,7 +3,7 @@
   "topic": "are we alone in the universe",
   "target_minutes": 1.0,
   "created": "2026-12-17T14:13:38+00:00",
-  "step": "visuals",
+  "step": "voiceover",
   "steps": {
     "setup": "done",
     "idea": "done",
@@ -22,8 +22,8 @@
       "note": "Owner: Approve (titles, hook, beats as presented)"
     },
     "script": {
-      "at": "2026-12-18T03:50:08+00:00",
-      "note": "Owner: Yes (script as written, no alternative lines)"
+      "at": "2026-12-18T04:05:58+00:00",
+      "note": "Owner: Yes to adding closing line 'If that surprised you, like, comment, and subscribe for more.' (p008); rest of script unchanged"
     },
     "voice_preview": {
       "at": "2026-12-18T03:59:19+00:00",
@@ -179,8 +179,40 @@
     {
       "t": "2026-12-18T04:01:33+00:00",
       "msg": "Visuals paused: owner sent reference Short (NASA photo background, flat cartoon, native vertical, like/comment/subscribe end). timing.json built (49.3 s). Waiting on owner choices."
+    },
+    {
+      "t": "2026-12-18T04:05:58+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-18T04:05:58+00:00",
+      "msg": "Owner: yes to true vertical + cartoon style like reference Short (Beyond Dimensions 'Your Car Doesn't Need to Warm Up'); backgrounds = NASA public-domain images via Wikimedia Commons (already allowed host, no network change)"
+    },
+    {
+      "t": "2026-12-18T04:06:30+00:00",
+      "msg": "prep_script: 8 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-18T04:06:54+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-18T04:06:56+00:00",
+      "msg": "generate_voice: 1 lines, {'engine': 'kokoro', 'voice': 'am_adam', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-18T04:07:06+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-18T04:07:31+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-18T04:07:38+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-18T04:01:33+00:00",
+  "updated": "2026-12-18T04:07:38+00:00",
   "format": "short (vertical, under 60 s)"
 }

@@ -3,7 +3,7 @@
 <!-- YouTube Short, vertical 9:16, target ~50 s. One chapter only (Shorts have no chapters). -->
 <!-- Layout for every Visual: key drawings in a centered vertical column; keep the top ~10% clear (Shorts title overlay), nothing near the left/right edges, nothing in the bottom 140 px (subtitles). Max 3 labels per frame. -->
 <!-- Stance: nobody knows. Never say aliens exist, never say we are alone. Say "astronomers at Penn State" (not NASA-funded) and "searches for alien signals" (radio/technosignature SETI only). -->
-<!-- Hook beat 3 uses the outline's shorter fallback ("Most think we'd have found them") to keep the Short near 50 s. Closing "Follow for more big questions" line dropped to stay under ~125 words. -->
+<!-- Hook beat 3 uses the outline's shorter fallback ("Most think we'd have found them") to keep the Short near 50 s. Owner-approved closing CTA paragraph added at the end: "If that surprised you, like, comment, and subscribe for more." (replaces the earlier dropped "Follow for more big questions" line). -->
 
 ## Are we alone?
 You've seen the stars your whole life, but have you ever wondered if anyone's out there? Most think we'd have found them, but the reality is completely different.
@@ -26,3 +26,6 @@ Visual: Beat 1: a stickman stands in the centre holding the orange tub up and pe
 
 So, are we alone? The honest answer is, nobody knows. We've barely started looking.
 Visual: Beat 1: back to the hill stickman from the opening under the tall starry sky. Beat 2: the dish switches on and the orange beam lights up again. Beat 3: the beam starts sweeping slowly back and forth across the sky as the stickman watches.
+
+If that surprised you, like, comment, and subscribe for more.
+Visual: End card: the beanie character waves beside the radio dish under the stars; three stacked pill buttons pop in one by one - LIKE, COMMENT, SUBSCRIBE (orange).
