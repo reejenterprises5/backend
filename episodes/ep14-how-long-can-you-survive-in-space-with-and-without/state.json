@@ -4,12 +4,12 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-18T10:35:49+00:00",
-  "step": "idea",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "done",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -69,7 +69,19 @@
     {
       "t": "2026-12-18T13:14:30+00:00",
       "msg": "Owner approved script as written (143 words, fact-checker edits kept). Owner chose ElevenLabs for the Ep14 voiceover: premade voice 'Adam - Dominant, Firm' (pNInz6obpgDQGcFmaJgB), model eleven_v4, ~830 free-plan credits approved. Episode override only; channel config unchanged."
+    },
+    {
+      "t": "2026-12-18T14:44:27+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-18T14:44:27+00:00",
+      "msg": "Voice generated with ElevenLabs Adam (eleven_v4), 7 lines, 828 credits of the free 10k/month; converted to work/voice/pNNN.wav"
+    },
+    {
+      "t": "2026-12-18T14:44:28+00:00",
+      "msg": "step voiceover -> done"
     }
   ],
-  "updated": "2026-12-18T13:14:30+00:00"
+  "updated": "2026-12-18T14:44:28+00:00"
 }
