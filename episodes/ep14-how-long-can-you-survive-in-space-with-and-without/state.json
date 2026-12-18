@@ -7,7 +7,7 @@
   "step": "idea",
   "steps": {
     "setup": "pending",
-    "idea": "pending",
+    "idea": "done",
     "script": "pending",
     "voiceover": "pending",
     "voice_check": "pending",
@@ -23,6 +23,15 @@
     "voice_preview": null,
     "final_watch": null
   },
-  "log": [],
-  "updated": "2026-12-18T10:35:49+00:00"
+  "log": [
+    {
+      "t": "2026-12-18T10:38:07+00:00",
+      "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-18T10:38:07+00:00",
+      "msg": "idea-strategist: 01-outline.md written (Short, 8 beats ~54 s); awaiting owner outline approval + look/voice confirmation"
+    }
+  ],
+  "updated": "2026-12-18T10:38:07+00:00"
 }
