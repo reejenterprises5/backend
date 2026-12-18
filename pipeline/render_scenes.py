@@ -13,7 +13,8 @@ scenes.json (written by the visual-artist agent):
     }
 
 `at` = when the element appears: seconds after the paragraph's speech starts,
-or a percentage of the spoken line ("40%"), or "word:N" (approx time of word N).
+or a percentage of the spoken line ("40%"), or "word:N" (just after the Nth word: the start of
+word N+1 - real Whisper time when timing.json has "words" for the line, else spread evenly).
 `until` (same formats) makes an element disappear. `dur` = draw-in time (0.5s).
 `out: true` (or out: <seconds>) plays the entrance backwards just before `until`.
 
@@ -64,6 +65,9 @@ def resolve_time(v, seg, words: int) -> float:
         return off + seg["speech"] * float(v[:-1]) / 100
     if v.startswith("word:"):
         n = int(v.split(":")[1])
+        ws = seg.get("words")
+        if ws and len(ws) == words + 1:
+            return off + ws[max(0, min(n, words))]
         return off + seg["speech"] * min(n, words) / max(words, 1)
     return off + float(v)
 
@@ -147,9 +151,84 @@ def check_scene(pid, els, seg, words, fmt="long_horizontal"):
                 continue
             issues.append(f"{pid}: overlap {e1['type']} {e1.get('text', e1.get('label', ''))!r} x "
                           f"{e2['type']} {e2.get('text', e2.get('label', ''))!r}")
+    issues += layer_issues(pid, els, seg, words)
     photos = [e for e in els if e["type"] == "photo" or (e["type"] == "panel" and e.get("photo"))]
     if photos and not any(e["type"] == "credit" for e in els):
         issues.append(f"{pid}: photo used without a credit pill (add a 'credit' element)")
+    return issues
+
+
+# Props that may cover a kid's face. Text-like elements are already covered by the overlap check
+# above; backdrops by the draw-order check; a beam is translucent light with a conservative box.
+HEAD_SKIP = {"text", "label", "beam"} | cartoon.TEXTY | cartoon.BACKDROP
+HEAD_MIN_SHARE = 0.10   # flag when a prop covers >= 10% of the head box (a held hot tub touches ~4%)
+
+
+def kid_head_box(el):
+    """Head + hat of a cartoon kid (see cartoon.draw_kid: head centre y-80u r 16u, hat bobble to y-108.5u)."""
+    u = el.get("h", 420) / 100
+    return (el["x"] - 18 * u, el["y"] - 108 * u, el["x"] + 18 * u, el["y"] - 64 * u)
+
+
+def area(b):
+    return max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+
+
+def keyframes(els, seg, words):
+    """Times (from segment start) where the set of visible elements or their state changes."""
+    ts = {0.0, max(0.0, seg["duration"] - 0.05)}
+    for el in els:
+        a0 = resolve_time(el.get("at"), seg, words)
+        ts |= {a0 + 0.04, a0 + el.get("dur", 0.5)}   # just after it starts drawing, and fully in
+        if "until" in el:
+            ts.add(resolve_time(el["until"], seg, words) - 0.01)
+    return sorted(t for t in ts if 0 <= t < seg["duration"])
+
+
+def layer_issues(pid, els, seg, words):
+    """Draw-order problems, checked at every keyframe of the scene (not only the end frame) - ep13 lesson:
+    - a backdrop (photo / panel / ground / ocean) listed AFTER a foreground element is painted over it
+      (ep13: a photo fading in covered the credit pill and headline);
+    - a prop listed after a kid covers the kid's head (ep13: hot tub over the kid's head).
+    `"allow_overlap": true` on either element waives it."""
+    issues, seen = [], set()
+    order = {id(e): i for i, e in enumerate(els)}
+
+    def name(e):
+        lab = e.get("text") or e.get("kind")
+        return f"{e['type']} {lab!r}" if lab else e["type"]
+
+    for t in keyframes(els, seg, words):
+        vis = [e for e, p in frame_state(els, t, seg, words)[0] if p > 0]
+        for top in vis:
+            if top.get("allow_overlap"):
+                continue
+            if top["type"] == "photo" or (top["type"] in cartoon.BACKDROP and top["type"] in cartoon.SPECS):
+                tb = (0, 0, sm.W, sm.H) if top["type"] == "photo" else cartoon.bbox(top)
+                for low in vis:
+                    if order[id(low)] >= order[id(top)] or low.get("allow_overlap"):
+                        continue
+                    if low["type"] in cartoon.BACKDROP or low["type"] == "photo":
+                        continue   # backdrop over backdrop is normal layering
+                    lb = element_bbox(low)
+                    if lb and overlap(lb, tb, pad=0) and (k := ("order", id(top), id(low))) not in seen:
+                        seen.add(k)
+                        issues.append(f"{pid}: {top['type']} is drawn over {name(low)} at {t:.1f}s (it is listed "
+                                      f"after it in scenes.json - move the {top['type']} earlier in the list)")
+            elif top["type"] not in HEAD_SKIP:
+                pb = element_bbox(top)
+                if not pb:
+                    continue
+                for kid in vis:
+                    if kid["type"] != "kid" or kid is top or kid.get("allow_overlap") or order[id(kid)] > order[id(top)]:
+                        continue
+                    hb = kid_head_box(kid)
+                    ib = (max(pb[0], hb[0]), max(pb[1], hb[1]), min(pb[2], hb[2]), min(pb[3], hb[3]))
+                    if area(ib) >= HEAD_MIN_SHARE * area(hb) and (k := ("head", id(top), id(kid))) not in seen:
+                        seen.add(k)
+                        issues.append(f"{pid}: {name(top)} covers the kid's head at {t:.1f}s "
+                                      f"({area(ib) / area(hb):.0%} of the head box) - move/shrink it, or list it "
+                                      f"before the kid")
     return issues
 
 

@@ -20,5 +20,9 @@ hook question, the "one thing" the viewer follows through the story, the twist,
 the payoff that answers the hook, and a chapter list with target minutes per
 chapter adding up to the target length.
 
+For a Short (`format: short_vertical` in state.json, or the owner asked for a
+Short), include the "Short setup" block from the `idea-outline` skill and put
+its two questions (reference video/look, voice) in your summary for the outline gate.
+
 Do not write the script. Finish by returning a short summary the manager can
 show the owner for the `outline` approval.

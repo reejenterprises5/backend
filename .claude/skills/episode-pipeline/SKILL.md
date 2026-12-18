@@ -12,6 +12,7 @@ folder, e.g. `episodes/ep02-how-batteries-work`.
 ## Start / resume
 ```bash
 python3 pipeline/new_episode.py "how batteries work" --minutes 10   # prints EP
+python3 pipeline/new_episode.py "are we alone" --format short_vertical [--number 14]   # a Short (1 min, 1080x1920)
 python3 pipeline/state.py EP show                                   # resume: where are we?
 ```
 If `setup` isn't done in this environment, run `setup-engineer` first.
@@ -41,6 +42,7 @@ Step names: setup idea script voiceover voice_check visuals assembly final_check
 ## Approval gates (owner decisions)
 Ask the owner in one short message with exactly what to decide:
 - **outline**: show title options, hook, chapter list. "Approve or change?"
+  For a Short also ask: reference video/look, and voice (am_adam or af_heart) - see the outline's "Short setup" block.
 - **script**: link the script + fact-check CHECK items. Nothing is recorded before this.
 - **voice_preview**: give `work/voice/preview.mp3` (~30 s). "Does the tone sound right?"
 - **final_watch**: give `final/episode.mp4`. "Please watch once - I can't hear audio."

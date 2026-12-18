@@ -47,7 +47,8 @@ every 5-8 s (split long paragraphs into several timed elements); keep a
 recurring stickman character across the episode for continuity.
 
 ## 1b. Vertical Shorts + cartoon look (owner reference, 2026-12-18)
-For a native Short: `python3 pipeline/state.py EP format short_vertical` (before
+For a native Short: normally already set by `new_episode.py --format short_vertical`;
+otherwise `python3 pipeline/state.py EP format short_vertical` (before
 `render_scenes.py`). Canvas becomes **1080x1920**; default stays 1920x1080.
 Look: full-bleed real photo (darkened), flat cartoon drawings with thick #222
 outlines, big white outlined headline near the top, optional rounded panels,
@@ -92,6 +93,14 @@ Render speed (vertical, --ss 2): ~4 s of render per 1 s of video with a moving p
 python3 pipeline/render_scenes.py EP --check
 ```
 Fix every ISSUE (overlaps, edges, elements appearing after the scene ends).
+Also checked at every keyframe of a scene (each element's start, fully-in and
+`until` time - not only the end frame; ep13 lessons): a `photo`/`panel`/`ground`/`ocean`
+listed AFTER a foreground element it overlaps paints over it ("photo is drawn over
+credit" -> list backdrops first), and a prop listed after a `kid` that covers >= 10%
+of the kid's head box ("covers the kid's head"). A held object in the `hold` pose
+(table above) passes. Waive a deliberate case with `"allow_overlap": true`.
+`word:N` = just after the Nth word: real Whisper word times when `timing.json`
+has `words` for the line (from voice QA), else an even spread.
 Then **Read `work/frames/contact-sheet-*.png` and look**: does each frame match
 its Visual note? readable? balanced? Fix and re-check.
 

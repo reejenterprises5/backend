@@ -42,6 +42,24 @@ Inputs: topic, target minutes, owner notes. Read first: `channel/lessons.md`,
 ## Risks / facts to verify
 ```
 
+## Shorts (episode format `short_vertical`) - ep13 lessons
+Add this block at the top of `01-outline.md` (under the heading) and list both
+questions in the summary for the manager - the owner answers them at the
+**outline** gate, not later:
+```markdown
+## Short setup (owner to confirm)
+- Reference look: <link the owner sent, or "default short_vertical cartoon look (photo bg, outlined cartoons)">  <- ASK for a reference video
+- Voice: <am_adam 0.85 (owner's ep13 pick) or af_heart 0.85 (channel default)>  <- ASK
+- CTA line: yes - last line "If that surprised you, like, comment, and subscribe for more." (or similar)
+- Length: about 50-55 s (about 8 lines, 130-140 words)
+```
+- Do not choose a vertical look by yourself: without the owner's answer, write
+  "not confirmed yet" and say so in the summary. (ep13: the look was agreed
+  mid-visuals and cost a 63-min format rebuild; the voice was re-recorded.)
+- A Short has one hook line, 2-3 beats, a payoff and the CTA - no chapter table
+  needed (Shorts have no chapter markers); list the beats with seconds instead.
+- The manager creates a Short with `new_episode.py "<topic>" --format short_vertical`.
+
 ## Quality bar
 - Hook MUST follow `channel/hook-examples.md` (owner's rule) and name a real, common myth the episode disproves.
 - Hook is a genuine question a curious 14-year-old would ask.

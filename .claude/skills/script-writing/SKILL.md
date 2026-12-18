@@ -42,6 +42,13 @@ Hook question -> follow one thing -> twist -> payoff that answers the hook
 ## Length
 ~150 words per spoken minute. 10 min ~= 1,500 words.
 
+## Shorts (`short_vertical`)
+- Target about 50-55 s spoken: about 8 short paragraphs, 130-140 words at 0.85 speed (ep13: 8 lines = 53.3 s).
+- Put the like/comment/subscribe CTA in the **first draft** as the last line,
+  e.g. "If that surprised you, like, comment, and subscribe for more." (the owner
+  asked for it on ep13 after approval, forcing a re-approval).
+- Hook in one line (the 3-beat hook pattern squeezed into 1-2 sentences).
+
 ## After writing
 ```bash
 python3 pipeline/prep_script.py EP     # fix every WARN, re-run until clean

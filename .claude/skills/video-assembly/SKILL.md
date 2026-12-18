@@ -26,7 +26,10 @@ Warnings to act on:
 - Missing scene renders -> back to visual-artist.
 
 Subtitle style lives in `assemble.py` (`style=`); dark text with an off-white
-outline to match the channel look.
+outline to match the channel look. After burning, assemble prints
+`subtitles: <font> <size> text #RRGGBB, outline #RRGGBB ...`, read back from the
+style actually used (the .ass for Shorts). Quote that line in your report - never
+describe the colours from memory (ep13's report got them wrong).
 
 ## Vertical Shorts (episode format `short_vertical`, 1080x1920)
 Same command and same outputs (episode.mp4, episode-no-subs.mp4, captions.srt,
@@ -35,6 +38,9 @@ characters, split at sentence ends and commas); burned subtitles use
 `work/renders/subs-vertical.ass` (dark #222 bold Inter 58 px, off-white #F7F4EC outline, bottom of
 the text at y 1540, so they sit at about y 1400-1540, not at the bottom). Style
 is `V_SUB` in `assemble.py`. No chapter warnings (Shorts have no chapter
-markers). `final_check.py` checks the frame size and length (3:00 max) and marks
+markers). Loudness uses **two-pass** loudnorm (printed as `loudnorm 2-pass: input ...`)
+and `final_check.py` holds Shorts to -14 LUFS +-1 LU. Caption lines never end on
+an article/preposition/conjunction ("out of", "the", "a", "and"...): the weak word moves
+to the next line. `final_check.py` checks the frame size and length (3:00 max) and marks
 the 3-chapter rule n/a. `cut_short.py` refuses vertical episodes: post
 `final/episode.mp4` directly.

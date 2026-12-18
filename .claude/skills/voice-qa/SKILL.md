@@ -24,6 +24,17 @@ Output: `work/voice/qa.json` (expected vs heard, error, pace) and a
 - Short lines (<= 4 words, e.g. "They spin."): ANY difference - the usual problem.
 - Pace outside 1.2-4.2 words/s (garbled, rushed, long silences or hallucinated sounds).
 
+## Warnings (never fail a line)
+`WARN comma after 'So' not in transcript ... - listen at 0.3 s`: the script has a
+comma/sentence break that Whisper did not write, which usually means the voice did not
+pause there (ep13: "So are we alone", "you like, comment"). Claude cannot hear
+audio - list these spots for the owner with the voice preview ("please listen at
+p001 0.3 s"); retake only if the owner hears a problem.
+
+qa.json also keeps `word_starts` (Whisper word times per line); `build_timing.py`
+copies them into `timing.json` so `word:N` visual cues hit the real word. A retaken
+line must be re-checked (`--only`) or its stale times are ignored (even spread).
+
 ## Preview for the owner
 ```bash
 python3 pipeline/voice_preview.py EP      # -> work/voice/preview.mp3 (~30 s)

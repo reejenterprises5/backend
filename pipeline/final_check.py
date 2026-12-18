@@ -83,7 +83,10 @@ def main():
         check("at least 3 chapters", len(chap) >= 3, f"{len(chap)} chapters")
     if (final / "episode.mp4").exists():
         lufs = loudness(final / "episode.mp4")
-        check("loudness about -14 LUFS", lufs is not None and -16.5 <= lufs <= -12.5, f"{lufs} LUFS")
+        if vertical:   # Shorts use two-pass loudnorm in assemble.py -> hold them to +-1 LU (ep13: -15.9)
+            check("loudness -14 LUFS +-1 LU (Shorts)", lufs is not None and -15.0 <= lufs <= -13.0, f"{lufs} LUFS")
+        else:
+            check("loudness about -14 LUFS", lufs is not None and -16.5 <= lufs <= -12.5, f"{lufs} LUFS")
 
     # sample frames for Claude to look at: does the picture match the words?
     by_id = {p["id"]: p for p in script["paragraphs"]}

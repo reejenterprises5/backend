@@ -11,10 +11,15 @@ Outputs in final/:
 Vertical Shorts (episode format "short_vertical", 1080x1920): same outputs, but
 captions are shorter (2 lines of <= ~30 chars, split at sentence ends and commas) and are burned in the Shorts style
 (dark #222 bold text, off-white outline - matches the reference) centred at y ~1400-1540 instead of the bottom.
+Shorts also get: two-pass loudnorm (lands within +-1 LU of -14 LUFS; one pass gave -15.9 on ep13) and
+caption lines that never end on an article/preposition ("out of" / "Earth's oceans" on ep13).
+The burned-subtitle style actually used (font, size, colours read back from the ASS/force_style) is
+printed as "subtitles: ..." and logged - quote that line in reports, do not guess colours.
 
 HEAVY JOB: run through pipeline/heavy.sh.
 """
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -36,7 +41,23 @@ def read_pcm(path: Path) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.int16)
 
 
-def build_narration(ep, timing, out: Path):
+LOUD = {"I": -14.0, "TP": -1.5, "LRA": 11.0}
+
+
+def loudnorm_two_pass(src: Path, out: Path, pre_in: list) -> dict:
+    """Measure, then normalise with the measured values (linear when the true-peak limit allows).
+    Returns the first-pass measurement."""
+    base = f"loudnorm=I={LOUD['I']}:TP={LOUD['TP']}:LRA={LOUD['LRA']}"
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *pre_in, "-i", str(src), "-af",
+                          base + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(err[err.rindex("{"): err.rindex("}") + 1])
+    second = (f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+              f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    run(["ffmpeg", "-y", "-v", "error", *pre_in, "-i", src, "-af", second, "-ar", SR, out])
+    return m
+
+
+def build_narration(ep, timing, out: Path, two_pass=False):
     total = int(round(timing["total"] * SR)) + SR
     track = np.zeros(total, dtype=np.int32)
     for seg in timing["segments"]:
@@ -46,18 +67,59 @@ def build_narration(ep, timing, out: Path):
     track = np.clip(track, -32768, 32767).astype(np.int16)[: int(round(timing["total"] * SR))]
     raw = out.with_suffix(".raw")
     raw.write_bytes(track.tobytes())
-    run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", SR, "-ac", 1, "-i", raw,
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", SR, out])
+    if two_pass:   # Shorts: two-pass so the short clip lands on -14 LUFS (+-1 LU)
+        m = loudnorm_two_pass(raw, out, ["-f", "s16le", "-ar", str(SR), "-ac", "1"])
+        print(f"loudnorm 2-pass: input {m['input_i']} LUFS / {m['input_tp']} dBTP -> target {LOUD['I']} LUFS",
+              flush=True)
+    else:
+        run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", SR, "-ac", 1, "-i", raw,
+             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", SR, out])
     raw.unlink()
 
 
-def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42, comma_break=None, sentence_min=30):
+# Words a caption line should not end on (they belong with the next word): articles, prepositions,
+# conjunctions, possessives. "out" only counts in "out of".
+WEAK_END = set("a an the of to in on at for from with by into onto about than as and or but nor "
+               "my your our their its his her this that".split())
+
+
+def weak_end(words: list, i: int) -> bool:
+    """True if a line ending with words[i] would end on a weak word (punctuation after it = a natural break)."""
+    w = words[i]
+    if not w or w[-1] in ",.;:?!":
+        return False
+    lw = w.lower().strip("\"'")
+    nxt = words[i + 1].lower() if i + 1 < len(words) else ""
+    return lw in WEAK_END or (lw == "out" and nxt.startswith("of"))
+
+
+def split_line(line: str, avoid_weak=False, line_chars=42) -> str:
+    """Two balanced lines. With avoid_weak, never end the first line on a weak word if a cut that keeps
+    both lines within line_chars + 4 exists."""
+    mid = len(line) // 2
+    cuts = sorted((i for i, ch in enumerate(line) if ch == " "), key=lambda i: abs(i - mid))
+    cut = cuts[0]
+    if avoid_weak:
+        words = line.split(" ")
+        for c in cuts:
+            k = line[:c].count(" ")          # index of the last word on line 1
+            if not weak_end(words, k) and max(c, len(line) - c - 1) <= line_chars + 4:
+                cut = c
+                break
+    return line[:cut] + "\n" + line[cut + 1:]
+
+
+def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42, comma_break=None, sentence_min=30,
+             avoid_weak=False):
     words = text.split()
     chunks, cur = [], []
-    for w in words:
+    for i, w in enumerate(words):
         if cur and (len(" ".join(cur + [w])) > max_chars or re.search(r"[.?!]$", cur[-1]) and len(" ".join(cur)) > sentence_min
                     or comma_break and cur[-1].endswith(",") and len(" ".join(cur)) >= comma_break):
-            chunks.append(cur); cur = []
+            carry = []
+            while avoid_weak and len(cur) > 1 and weak_end(words, i - 1 - len(carry)):
+                carry.insert(0, cur.pop())   # "...water out of" | "Earth's" -> "...water" | "out of Earth's"
+            chunks.append(cur); cur = carry
         cur.append(w)
     if cur:
         chunks.append(cur)
@@ -67,9 +129,7 @@ def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42, c
         d = dur * len(c) / total
         line = " ".join(c)
         if len(line) > line_chars:  # break into two balanced lines
-            mid = len(line) // 2
-            cut = min((i for i, ch in enumerate(line) if ch == " "), key=lambda i: abs(i - mid))
-            line = line[:cut] + "\n" + line[cut + 1:]
+            line = split_line(line, avoid_weak, line_chars)
         yield t, t + d, line
         t += d
 
@@ -87,6 +147,33 @@ def ass_ts(sec: float) -> str:
     m, cs = divmod(cs, 6000)
     s, cs = divmod(cs, 100)
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def ass_colour(c: str) -> str:
+    """ASS &HAABBGGRR -> #RRGGBB (alpha dropped)."""
+    h = c.strip().lstrip("&Hh").rstrip("&").rjust(8, "0")
+    return f"#{h[6:8]}{h[4:6]}{h[2:4]}".upper()
+
+
+def describe_ass_style(path: Path) -> str:
+    """Read the Style line back from the .ass that was burned in (ground truth for reports)."""
+    lines = path.read_text().splitlines()
+    fmt = next(l for l in lines if l.startswith("Format:") and "PrimaryColour" in l)
+    keys = [k.strip() for k in fmt.split(":", 1)[1].split(",")]
+    st = dict(zip(keys, (v.strip() for v in next(l for l in lines if l.startswith("Style:")).split(":", 1)[1]
+                         .split(","))))
+    play_h = next((int(l.split(":")[1]) for l in lines if l.startswith("PlayResY:")), 0)
+    bottom = play_h - int(st["MarginV"]) if play_h else None
+    return (f"{st['Fontname']} {st['Fontsize']} px {'bold ' if st['Bold'] == '-1' else ''}"
+            f"text {ass_colour(st['PrimaryColour'])}, outline {ass_colour(st['OutlineColour'])} {st['Outline']} px, "
+            f"shadow {st['Shadow']}" + (f", text bottom at y {bottom}" if bottom else "") + f" (from {path.name})")
+
+
+def describe_force_style(style: str) -> str:
+    st = dict(kv.split("=", 1) for kv in style.split(","))
+    return (f"{st.get('FontName')} {st.get('FontSize')} (libass scale) {'bold ' if st.get('Bold') == '1' else ''}"
+            f"text {ass_colour(st['PrimaryColour'])}, outline {ass_colour(st['OutlineColour'])} {st.get('Outline')}"
+            f", MarginV {st.get('MarginV')} (from the force_style used)")
 
 
 def write_ass(cues, path: Path, w: int, h: int):
@@ -124,7 +211,7 @@ def main():
 
     # 1. narration with the pauses baked in
     narration = renders / "narration.wav"
-    build_narration(ep, timing, narration)
+    build_narration(ep, timing, narration, two_pass=vertical)
 
     # 2. picture: concat scenes (all same codec/size/fps -> stream copy)
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as lst:
@@ -137,7 +224,8 @@ def main():
     # 3. captions
     by_id = {p["id"]: p for p in script["paragraphs"]}
     n, lines, cues = 1, [], []
-    lim = dict(max_chars=V_CUE_CHARS, line_chars=V_LINE_CHARS, comma_break=20, sentence_min=10) if vertical else {}
+    lim = dict(max_chars=V_CUE_CHARS, line_chars=V_LINE_CHARS, comma_break=20, sentence_min=10,
+               avoid_weak=True) if vertical else {}
     for seg in timing["segments"]:
         for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"], **lim):
             lines += [str(n), f"{srt_ts(s)} --> {srt_ts(e)}", txt, ""]
@@ -157,14 +245,18 @@ def main():
                  "BorderStyle=1,Outline=2,Shadow=0,MarginV=22,Alignment=2")
         srt_esc = str(srt).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
         vf = f"subtitles='{srt_esc}':force_style='{style}'"
+        sub_desc = describe_force_style(style)
         if vertical:  # ASS with the real frame size as PlayRes -> exact pixel position/size, no squashing
             ass = renders / "subs-vertical.ass"
             write_ass(cues, ass, *frame_size(ep))
             ass_esc = str(ass).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
             vf = f"ass='{ass_esc}'"
+            sub_desc = describe_ass_style(ass)
         run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-vf", vf,
              "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-threads", "4", "-c:a", "copy",
              "-movflags", "+faststart", final / "episode.mp4"])
+        print("subtitles:", sub_desc)
+        log_event(ep, f"burned subtitles: {sub_desc}")
 
     # 6. chapters
     ch = timing["chapters"]

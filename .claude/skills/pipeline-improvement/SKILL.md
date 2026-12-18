@@ -15,7 +15,7 @@ description: Safely turn lessons, analytics and retrospective proposals into tes
    - new visual needs -> `stickman.py` + `stickman-visuals` element table
 3. **Test** on a scratch episode (fake voice works for everything but steps 3-4):
    ```bash
-   EP=$(python3 pipeline/new_episode.py "zz test" --minutes 1)
+   EP=$(python3 pipeline/new_episode.py "zz test" --minutes 1)   # add --format short_vertical to test a Short
    # write a 3-4 paragraph 02-script.md and scenes.json, then:
    python3 pipeline/prep_script.py $EP
    for p in p001 p002 p003; do ffmpeg -v error -f lavfi -i sine=d=3 -ar 24000 $EP/work/voice/$p.wav; done
