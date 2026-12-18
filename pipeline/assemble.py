@@ -41,6 +41,7 @@ def read_pcm(path: Path) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.int16)
 
 
+PRE = "acompressor=threshold=-22dB:ratio=3:attack=5:release=80:makeup=1"  # tame peaks so +4 dB gain fits
 LOUD = {"I": -14.0, "TP": -1.5, "LRA": 11.0}
 
 
@@ -49,10 +50,13 @@ def loudnorm_two_pass(src: Path, out: Path, pre_in: list) -> dict:
     Returns the first-pass measurement."""
     base = f"loudnorm=I={LOUD['I']}:TP={LOUD['TP']}:LRA={LOUD['LRA']}"
     err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *pre_in, "-i", str(src), "-af",
-                          base + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+                          PRE + "," + base + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     m = json.loads(err[err.rindex("{"): err.rindex("}") + 1])
-    second = (f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
-              f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    # loudnorm falls back to dynamic mode (and undershoots, -15.6 on ep14) when the gain would break the
+    # true-peak limit, so apply the gain ourselves and catch the peaks with a limiter.
+    gain = LOUD["I"] - float(m["input_i"])
+    ceil = 10 ** ((LOUD["TP"] - 0.5) / 20)
+    second = f"{PRE},volume={gain:.2f}dB,alimiter=limit={ceil:.3f}:attack=3:release=50:level=disabled"
     run(["ffmpeg", "-y", "-v", "error", *pre_in, "-i", src, "-af", second, "-ar", SR, out])
     return m
 

@@ -4,7 +4,7 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-18T10:35:49+00:00",
-  "step": "visuals",
+  "step": "assembly",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -12,7 +12,7 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "pending",
+    "assembly": "done",
     "final_check": "pending",
     "delivered": "pending",
     "cleaned": "pending"
@@ -124,7 +124,43 @@
     {
       "t": "2026-12-18T17:43:54+00:00",
       "msg": "visuals: 7 scenes rendered (226 s), 3 NASA PD photos from Commons, new cartoon elements stopwatch/puffs/tongue/airlock/icon/heat/chamber + kid suit/float/puff/eyes"
+    },
+    {
+      "t": "2026-12-18T17:44:42+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-18T17:45:38+00:00",
+      "msg": "burned subtitles: Inter 58 px bold text #222222, outline #F7F4EC 5 px, shadow 2, text bottom at y 1540 (from subs-vertical.ass)"
+    },
+    {
+      "t": "2026-12-18T17:45:38+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-18T17:45:40+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-18T17:46:53+00:00",
+      "msg": "burned subtitles: Inter 58 px bold text #222222, outline #F7F4EC 5 px, shadow 2, text bottom at y 1540 (from subs-vertical.ass)"
+    },
+    {
+      "t": "2026-12-18T17:46:53+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-18T17:48:01+00:00",
+      "msg": "burned subtitles: Inter 58 px bold text #222222, outline #F7F4EC 5 px, shadow 2, text bottom at y 1540 (from subs-vertical.ass)"
+    },
+    {
+      "t": "2026-12-18T17:48:01+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-18T17:48:11+00:00",
+      "msg": "step assembly -> done"
     }
   ],
-  "updated": "2026-12-18T17:43:54+00:00"
+  "updated": "2026-12-18T17:48:11+00:00"
 }
