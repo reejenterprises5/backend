@@ -4,7 +4,7 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-18T10:35:49+00:00",
-  "step": "assembly",
+  "step": "final_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -13,7 +13,7 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "pending",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -160,7 +160,15 @@
     {
       "t": "2026-12-18T17:48:11+00:00",
       "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-18T17:48:38+00:00",
+      "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-18T17:49:35+00:00",
+      "msg": "step final_check -> done"
     }
   ],
-  "updated": "2026-12-18T17:48:11+00:00"
+  "updated": "2026-12-18T17:49:35+00:00"
 }

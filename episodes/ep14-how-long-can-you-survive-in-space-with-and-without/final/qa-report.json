@@ -1,0 +1,115 @@
+{
+  "checked": "2026-12-18T17:48:46+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 59.70s audio 59.70s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "59.70s vs plan 59.70s"
+    },
+    {
+      "check": "episode.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 59.70s audio 59.70s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "59.70s vs plan 59.70s"
+    },
+    {
+      "check": "episode-no-subs.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "Shorts length <= 3:00",
+      "pass": true,
+      "detail": "59.7s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 58.2s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "n/a for Shorts (no chapter markers)"
+    },
+    {
+      "check": "loudness -14 LUFS +-1 LU (Shorts)",
+      "pass": true,
+      "detail": "-14.5 LUFS"
+    },
+    {
+      "check": "true peak <= -1.0 dBTP",
+      "pass": true,
+      "detail": "-1.7 dBTP (ebur128 true peak); sample peak -1.88 dBFS"
+    },
+    {
+      "check": "no clipping",
+      "pass": true,
+      "detail": "astats flat factor 0.0, peak count 2 at -1.88 dBFS; LRA 2.4 LU"
+    },
+    {
+      "check": "no black/frozen frames",
+      "pass": true,
+      "detail": "blackdetect (0.2s) and freezedetect (2s) found nothing"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "p001 6.9s: Earth bg, beanie kid, 'WITHOUT A SUIT?' headline, stopwatch counting (0:02) - matches 'without a suit?'.",
+    "p002 16.9s/18.3s/19.6s: 'AIR' headline, breath puff leaving the kid, watch counts 0:11 -> 0:12 at 'fifteen' (18.09s) and is red at 0:15 by 'you black out' (19.6s). Lands ~1 s after the word 'fifteen' but on the blackout line - acceptable.",
+    "p003 27.0s: vacuum chamber with suited tester, '1960s' pill, watch 0:30 - matches the 1960s NASA tester beat.",
+    "p004 35.5s/36.4s: 'BLOOD STAYS LIQUID', kid puffed up in the airlock; watch 1:20 -> 1:30 at 'minute or two' (36.21s); kid cheers on 'and you could survive' (37.8s).",
+    "p005 43.6s: McCandless MMU bg, 'A TINY SPACESHIP', suited kid with O2 tank and filter icons and cooling lines - matches 'feeds you oxygen, cleans your breath, keeps you cool'.",
+    "p006 49.6s/51.1s/52.6s: '15 SEC vs 8 HRS'; red 0:15 panel on 'fifteen seconds awake'; 8 HRS clock pops in at 'eight hours' (52.43s) - grey/inactive just before, active orange at 52.6s.",
+    "p007 56.5s/57.4s: end card - waving suited kid, LIKE + COMMENT, SUBSCRIBE button appears on 'subscribe' (57.18s); holds to the end, no black tail.",
+    "Subtitles: white bold with dark outline, readable on all frames, sit in the lower third below the drawings; nothing important covered. Image: NASA credit visible top-right on every frame.",
+    "Owner check: on a phone the subtitles at ~78% height sit near where the Shorts title/description overlay goes - confirm they stay readable in the YouTube app.",
+    "Claude cannot hear audio: ElevenLabs Adam voice, compressor+limiter pumping or distortion, and lip of each cut must be checked by the owner during final_watch."
+  ]
+}
