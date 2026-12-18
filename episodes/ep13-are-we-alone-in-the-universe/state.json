@@ -3,13 +3,13 @@
   "topic": "are we alone in the universe",
   "target_minutes": 1.0,
   "created": "2026-12-17T14:13:38+00:00",
-  "step": "script",
+  "step": "voice_check",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -21,7 +21,10 @@
       "at": "2026-12-17T14:39:22+00:00",
       "note": "Owner: Approve (titles, hook, beats as presented)"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-18T03:50:08+00:00",
+      "note": "Owner: Yes (script as written, no alternative lines)"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -65,8 +68,36 @@
     {
       "t": "2026-12-17T14:41:45+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-18T03:50:08+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-18T03:50:08+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-18T03:50:14+00:00",
+      "msg": "prep_script: 7 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-18T03:50:17+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-18T03:50:37+00:00",
+      "msg": "generate_voice: 7 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-18T03:50:37+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-18T03:50:44+00:00",
+      "msg": "step voice_check -> running"
     }
   ],
-  "updated": "2026-12-17T14:41:45+00:00",
+  "updated": "2026-12-18T03:50:44+00:00",
   "format": "short (vertical, under 60 s)"
 }
