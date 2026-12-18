@@ -55,3 +55,14 @@ here: characters are drawn in code (no AI image model, no art files, no GPU).
   with `engine/action_cut.py` (spin + speed lines + smear, impact flash + shake,
   whoosh/thump) -> `samples/akari-wan22/akari-backflip-cut.mp4` (4.5 s).
   Shots B/C are text-to-video, so Akari's look drifts (no red streak/jacket).
+
+## Key-frame backflip (2026-12-18) - owner's idea: make a few frames, then animate them
+- Pose skeletons: `engine/poses.py` (6 key poses, drawn upright; the flip rotation is added later).
+- Key drawings: Kaggle job `kaggle/jobs/akari_backflip_keyframes.ipynb` (Animagine XL 4 + xinsir OpenPose
+  ControlNet + IP-Adapter on the s2 close-up), 3 seeds per pose + 2 rooftop backgrounds, ~17 min on the free T4.
+  All 18 drawings: `samples/akari-keyframes/all-keyframes-sheet.png`; chosen ones in `picked/`.
+- Animation: `engine/flip_anim.py` - cut-outs (rembg isnet-anime), jump arc + rotation, ground poses on twos,
+  flight on ones with rotational smear and trails, impact frame, shake, dust, rim light, sound.
+  `python3 engine/flip_anim.py --keys samples/akari-keyframes/picked --bg samples/akari-keyframes/picked/bg.png
+   --fix b_crouch=0.93,c_takeoff=1.2,d_tuck=1.12,e_open=0.7,f_land=0.95 --out ...`
+- Result: `samples/akari-keyframes/akari-backflip-keyframes.mp4` (4.5 s). Cost: free.
