@@ -14,7 +14,7 @@ TAGS = {
              "red neckerchief, black pleated skirt, bike shorts, sneakers",
     "mio": "1girl, solo, short hair, brown hair, bob cut, green eyes, round glasses, beige cardigan, serafuku, red neckerchief, navy pleated skirt",
     "ren": "1boy, solo, messy hair, black hair, grey eyes, tired eyes, navy blazer, white shirt, loose necktie, dark trousers",
-    "yui": "1girl, solo, long hair, silver hair, amber eyes, star hair ornament, white blouse, cardigan, mature female",
+    "yui": "1girl, solo, long hair, silver hair, amber eyes, star hair ornament, white blouse, beige cardigan, long skirt",
     "lantern": "no humans, faceless tall spirit, made of pale blue light, glowing body, floating paper talismans, ofuda, robe of light, ethereal",
 }
 
@@ -106,7 +106,7 @@ def batch2(refs):
         {"id": "ren_stand_book", "char": "ren", "skeleton": BOOK_FRONT, "words": "standing, holding book, reading, tired", "view": "full body, from front", "seeds": S2},
         {"id": "ren_sit_floor_give", "char": "ren", "skeleton": SIT_FLOOR_GIVE, "words": "sitting on floor, holding bread, offering food, gentle smile", "seeds": S2},
         {"id": "yui_stand_side", "char": "yui", "skeleton": STAND_SIDE, "words": "standing, determined, glowing hair ornament, hair blowing in wind", "seeds": S2},
-        {"id": "lantern_float", "char": "lantern", "skeleton": None, "words": "floating, standing", "view": "full body, from front", "seeds": [11, 22, 33]},
+        {"id": "lantern_float", "char": "lantern", "skeleton": None, "words": "floating, standing", "view": "full body, from front", "seeds": [11, 22, 33], "ip": 0.6},
     ]
     for i in range(6):
         poses.append({"id": f"ren_walk{i + 1:02d}", "char": "ren", "skeleton": walk_pockets(i), "words": "walking, hands in pockets", "seeds": S2})
