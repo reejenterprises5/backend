@@ -31,3 +31,15 @@ strategy is guaranteed to make money.
 
 ## Tests
 `python3 -m pytest -q tests`
+
+## Running it automatically (GitHub Actions)
+`.github/workflows/trading-bot.yml` runs the bot every weekday at 15:07 UTC
+(10:07 or 11:07 New York time) on **paper money only**: the workflow refuses live mode.
+1. Alpaca: sign up, switch to the *Paper* account, generate API keys.
+2. GitHub repo > Settings > Secrets and variables > Actions > add
+   `ALPACA_KEY_ID` and `ALPACA_SECRET_KEY`. Never paste keys into chat or commit them.
+3. Merge this branch into the default branch (schedules only run from there).
+4. Actions tab > trading-bot > "Run workflow" with *dry run* ticked to test.
+To pause: disable the workflow in the Actions tab, or commit a `STOP` file.
+Note: this repo is public, so run logs (account value, orders) are visible to anyone.
+Make the repo private before ever using real money.

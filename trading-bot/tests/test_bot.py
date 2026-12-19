@@ -68,3 +68,13 @@ def test_dummy_end_to_end_never_overspends():
         r = simulate(*synthetic(kind), cfg)
         assert r["end_equity"] > 0 and r["trades"] >= 1
         assert len(r["final_positions"]) <= 1  # never holds both, never leverages
+
+
+def test_todays_unfinished_bar_is_dropped():
+    import datetime as dt
+    from bot.run import completed_closes
+    s = series([1.0, 2.0, 3.0])
+    last = s.index[-1]
+    assert len(completed_closes(s, dt.datetime(last.year, last.month, last.day, 10, 7))) == 2
+    assert len(completed_closes(s, dt.datetime(last.year, last.month, last.day, 17, 0))) == 3
+    assert len(completed_closes(s, last + dt.timedelta(days=1, hours=10))) == 3

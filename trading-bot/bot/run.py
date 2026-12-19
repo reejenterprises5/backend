@@ -33,6 +33,16 @@ def plan_orders(regime, equity, positions, cfg):
     return orders
 
 
+def completed_closes(close, now=None):
+    """Drop today's still-forming bar so signals use finished daily closes only,
+    matching the backtest (decide on a close, trade the next day)."""
+    import zoneinfo
+    now = now or dt.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
+    if len(close) and close.index[-1].date() >= now.date() and now.hour < 16:
+        return close.iloc[:-1]
+    return close
+
+
 def log(entry):
     d = ROOT / "logs"
     d.mkdir(exist_ok=True)
@@ -63,7 +73,9 @@ def main():
         entry["result"] = "skipped: market closed"
         return log(entry)
 
-    regime = current_regime(daily_closes(cfg["risk_asset"], "2y"), cfg["sma_days"], cfg["band"])
+    closes = completed_closes(daily_closes(cfg["risk_asset"], "2y"))
+    regime = current_regime(closes, cfg["sma_days"], cfg["band"])
+    entry["signal_close_date"] = str(closes.index[-1].date())
     acct = broker.account()
     if acct.get("trading_blocked") or acct.get("account_blocked"):
         entry["result"] = "refused: account blocked"
