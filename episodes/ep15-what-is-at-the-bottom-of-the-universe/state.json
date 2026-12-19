@@ -9,7 +9,7 @@
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
+    "voiceover": "done",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -81,7 +81,27 @@
     {
       "t": "2026-12-19T12:34:32+00:00",
       "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-19T14:42:20+00:00",
+      "msg": "Voice: ElevenLabs flow yuPdFrJR5oYEinKzI3jb; p001 session v95ZGdp3fNNY5lsz90aW node Cevja706uSajmc7fRc4p (178 credits). Do NOT regenerate started lines."
+    },
+    {
+      "t": "2026-12-19T14:42:59+00:00",
+      "msg": "Voice started: p002 P8MARvZ8SLTBKhtRrZGQ (97), p003 CCE7CIunKoxJGDpYbGx4 (115), p004 mzBEyXldgxfFD7HH5fGR (83)"
+    },
+    {
+      "t": "2026-12-19T14:43:30+00:00",
+      "msg": "Voice started: p005 9Bqoug12xUEOZB51VnFo (58), p006 o7dkOQBUiEHssH7AA9Ni (109), p007 cIVcY6VSA219Z1mZ0fhG (62), p008 AuZT9P73nC8AaQMkQZKv (61). Total 763 credits, all 8 lines started once."
+    },
+    {
+      "t": "2026-12-19T14:44:38+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-19T14:44:38+00:00",
+      "msg": "Voiceover done: ElevenLabs Adam eleven_v4, 8 lines x 1 take, 763 credits (usage now ~1591/10000), 51.9 s speech; WAVs 24k mono via storage.googleapis.com fallback"
     }
   ],
-  "updated": "2026-12-19T12:34:32+00:00"
+  "updated": "2026-12-19T14:44:38+00:00"
 }
