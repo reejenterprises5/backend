@@ -4,11 +4,11 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-19T10:28:17+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-19T10:56:06+00:00",
+      "note": ""
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -35,7 +38,27 @@
     {
       "t": "2026-12-19T10:31:00+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-19T10:56:06+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-19T10:56:06+00:00",
+      "msg": "Owner approved outline (gate 1) as written: official short_vertical look, voice ElevenLabs Adam pNInz6obpgDQGcFmaJgB eleven_v4, credit pill 'Image: NASA, ESA', title #1, 46-billion line kept. ElevenLabs usage before: 828/10000"
+    },
+    {
+      "t": "2026-12-19T10:56:50+00:00",
+      "msg": "step script -> running"
+    },
+    {
+      "t": "2026-12-19T10:56:50+00:00",
+      "msg": "prep_script: 8 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-19T10:56:54+00:00",
+      "msg": "step script -> done"
     }
   ],
-  "updated": "2026-12-19T10:31:00+00:00"
+  "updated": "2026-12-19T10:56:54+00:00"
 }
