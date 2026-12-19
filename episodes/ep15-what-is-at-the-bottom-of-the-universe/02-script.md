@@ -22,7 +22,7 @@ Visual: Background: back to the Hubble Ultra Deep Field (P1) with `continuous` s
 As far as we know, the universe has no edge and no center.
 Visual: Same Ultra Deep Field, continuous zoom, credit pill "Image: NASA, ESA". Beat 1: a `bubble` "EDGE?" pops in, then gets a thick black `cross`. Beat 2: a second `bubble` "CENTER?" pops in and gets a `cross`. Beat 3: headline "NO EDGE. NO CENTER." The orange arrow is not shown or is a tiny spinning arrow in a corner.
 
-The only edge is how far we can see, about forty-six billion light-years. Past that? Probably more universe.
+The only limit is how far we can see, about forty-six billion light-years. Past that? Probably more universe.
 Visual: Same Ultra Deep Field, continuous zoom (or the Hubble eXtreme Deep Field, P4, if visual-artist wants a different frame), credit pill "Image: NASA, ESA". Beat 1: floating kid in the middle; the orange arrow stretches out from him toward the top as a radius line; headline "EDGE OF WHAT WE SEE". Beat 2: `tag` "46 BILLION LIGHT-YEARS" beside the arrow (on-screen digits are fine). Beat 3: on "Probably more universe", faint `qmark`s appear past the arrow tip.
 
 So there's no bottom. Down is just wherever gravity pulls you.
