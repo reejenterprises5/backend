@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-19T10:28:17+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "pending",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -101,7 +101,23 @@
     {
       "t": "2026-12-19T14:44:38+00:00",
       "msg": "Voiceover done: ElevenLabs Adam eleven_v4, 8 lines x 1 take, 763 credits (usage now ~1591/10000), 51.9 s speech; WAVs 24k mono via storage.googleapis.com fallback"
+    },
+    {
+      "t": "2026-12-19T14:44:51+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-19T14:44:55+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-19T14:45:17+00:00",
+      "msg": "check_voice: 0 lines need regenerating, 2 pause warnings"
+    },
+    {
+      "t": "2026-12-19T18:49:19+00:00",
+      "msg": "Voice QA 8/8 pass (0% error); pause warnings p002 ~4.9 s, p006 ~4.6 s. Sent owner preview.mp3 (30 s) + full-narration.mp3 (54.4 s). Waiting for voice_preview gate."
     }
   ],
-  "updated": "2026-12-19T14:44:38+00:00"
+  "updated": "2026-12-19T18:49:19+00:00"
 }
