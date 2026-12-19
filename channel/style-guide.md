@@ -11,7 +11,7 @@ show something better.
 - Payoff line that answers the hook.
 
 ## Narration
-- AI voice: Kokoro "af_heart", speed 0.85 (Episode 1 voice, owner's choice); Shorts use Kokoro "am_adam", speed 0.85 (owner's choice, 2026-12-18). Friendly, like telling a friend something exciting.
+- AI voice: Kokoro "af_heart", speed 0.85 (Episode 1 voice, owner's choice); Shorts use ElevenLabs "Adam - Dominant, Firm" (eleven_v4) (owner's choice, 2026-12-19; Kokoro "am_adam" 0.85 is the fallback). Friendly, like telling a friend something exciting.
 - ~150 words/minute, short sentences, "you".
 - Numbers written as words in the script.
 - No lines under ~4 words standing alone.

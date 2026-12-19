@@ -4,8 +4,9 @@
 Engine and settings come from channel/voice/config.json. Default: Kokoro,
 voice "af_heart", speed 0.85 - the AI voice from Episode 1, which the owner
 prefers over their cloned voice. Shorts (format short_vertical in state.json)
-default to "am_adam", speed 0.85 (kokoro.shorts in the config; owner's choice
-2026-12-18). --voice / --speed always win. Chatterbox (cloned voice) is still available
+are voiced with ElevenLabs Adam by the manager (elevenlabs_shorts in the config,
+owner's choice 2026-12-19); this script refuses Shorts unless --engine kokoro is given,
+which uses the fallback "am_adam", speed 0.85 (kokoro.shorts). --voice / --speed always win. Chatterbox (cloned voice) is still available
 with --engine chatterbox, but only use it if the owner asks.
 
     python3 pipeline/generate_voice.py EP                         # all missing lines
@@ -84,6 +85,10 @@ def main():
     script = load_script(ep)
     cfg = voice_config(episode_format(ep))
     engine_name = a.engine or cfg["engine"]
+    if episode_format(ep) == "short_vertical" and "elevenlabs_shorts" in cfg and not a.engine:
+        sys.exit("Shorts are voiced with ElevenLabs Adam (channel/voice/config.json elevenlabs_shorts, "
+                 "owner's choice 2026-12-19). The manager generates them via the ElevenLabs connector. "
+                 "Pass --engine kokoro to use the Kokoro am_adam fallback.")
 
     todo = [p for p in script["paragraphs"]
             if (a.only is None or p["id"] in a.only)
