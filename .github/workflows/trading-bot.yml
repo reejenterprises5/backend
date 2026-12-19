@@ -1,0 +1,55 @@
+# Runs the trading bot once per US trading day, on Alpaca PAPER money.
+# Needs repo secrets ALPACA_KEY_ID and ALPACA_SECRET_KEY (Settings > Secrets and variables > Actions).
+# GitHub runs schedules only from the default branch, so this starts once it is merged there.
+name: trading-bot
+
+on:
+  schedule:
+    - cron: "7 15 * * 1-5"   # 15:07 UTC = 10:07 New York (winter) / 11:07 (summer); market is open both
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show the orders, send nothing"
+        type: boolean
+        default: true
+
+concurrency:
+  group: trading-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: trading-bot
+    env:
+      ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      # TRADING_BOT_ALLOW_LIVE is deliberately NOT set here: this workflow can only paper-trade.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas numpy pytest
+      - name: Tests must pass before any trading
+        run: python -m pytest -q tests
+      - name: Check secrets are set
+        run: |
+          if [ -z "$ALPACA_KEY_ID" ] || [ -z "$ALPACA_SECRET_KEY" ]; then
+            echo "::error::Add ALPACA_KEY_ID and ALPACA_SECRET_KEY as repository secrets"; exit 1
+          fi
+      - name: Refuse anything but paper mode
+        run: python -c "import json,sys; m=json.load(open('config.json'))['mode']; sys.exit(0 if m=='paper' else 'config mode must be paper in CI')"
+      - name: Run the bot
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m bot.run --dry-run
+          else
+            python -m bot.run
+          fi
