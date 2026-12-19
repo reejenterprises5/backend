@@ -14,7 +14,7 @@ Newest first. `retrospective-coach` adds a section after every episode;
 - Whisper writes numbers as digits - the voice checker converts them before comparing.
 
 ## Audience
-_(filled in from analytics)_
+- 2026-12-19 (owner): stickman explainer uploads peaked at ~26 views, 0 subscribers. General "how X works" topics are not being discovered. Next: name something people already search for in the title, use a simple bold thumbnail, and lead with story-driven topics (see channel/niche-research.md). Connect the channel to vidIQ so performance-analyst can read real data.
 
 ## Episode 1 (from the production guide; the voice notes apply to the cloned voice, no longer used)
 - **Voice sample sets the tone.** A sample read from a script gave a flat clone;

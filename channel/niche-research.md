@@ -9,29 +9,37 @@ cloud Blender, our stickman pipeline). Research is web search only: the vidIQ re
 
 | # | Niche | Fits our tools | Demand | Competition | RPM (est.) | Policy risk | Works with no voiceover? | Hours per 20-min video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | **"How everyday things work" stickman explainers** | Best: pipeline already built | High | High at the top, room in "everyday objects" | $5-12 | **Low** | No | 6-8 |
-| 2 | **Historical disasters & engineering failures, explained** | Very good: stickman + public-domain photos + maps | High | Medium | $4-14 | Low-Med | No | 8-10 |
+| 1 | **Historical disasters & engineering failures, explained** | Very good: stickman + public-domain photos + maps | High | Medium | $4-14 | Low-Med | No | 8-10 |
+| 2 | **"How everyday things work" stickman explainers** | Best: pipeline already built, but our posts got ~26 views | High | High at the top, room in "everyday objects" | $5-12 | **Low** | No | 6-8 |
 | 3 | **Calm "fall asleep to" science/space documentaries (60 min+)** | Very good: the calm af_heart 0.85 voice fits | High, growing | High (AI farms) | $4-10 | Medium | No | 8-10 (for 60 min) |
 | 4 | Animal documentaries (Flow clips + stock) | OK: Flow gives only ~5 clips a day | High | Very high | $4-10 | Medium | Only as a "relaxation film" (weak) | 10-15 + 1-2 weeks of Flow credits |
 | 5 | Lost civilizations / ancient history stories | OK | High | Medium-high | $4-14 | Low-Med | No | 10-14 |
 | 6 | Maps & geography explainers | OK: maps drawn by code (one-time tool build) | High | High | $5-12 | Low | No | 10-12 |
 | 7 | Ambient nature films, no voice | Poor: Flow is too small for hours of footage, so mostly stock | High | Very high | $1-4 | **High** (reused content) | Yes | 3-5 |
 
+## Reality check (owner, 2026-12-19)
+Our stickman explainers got at most ~26 views per video and 0 subscribers. That is common for a brand-new
+channel's first few uploads, so on its own it doesn't prove the niche is wrong. But it does show that general
+"how X works" topics with our current titles and thumbnails are not being picked up. So the ranking now puts a
+story-driven niche first and keeps the stickman style as the way we explain things, not as the topic.
+
 ## Top 3 picks
 
-1. **"How everyday things work" stickman explainers.** You already have this. Episode 2 (15 min, batteries)
-   took about 5 hours from start to your "Perfect". It's original drawn art, so no AI-disclosure label and
-   the lowest risk under YouTube's "inauthentic content" rule. It sits in the education niche, one of the
-   best-paying faceless niches. Stretch to 20-25 min by going deeper (history of the object, how it fails,
-   the future), not by padding.
-2. **Historical disasters & engineering failures.** Fascinating Horror built ~1.4M subscribers and ~300M
-   views on voice-only 20-40 min deep dives without custom illustration. Stickman diagrams of *why* a bridge
-   fell or a ship sank, plus public-domain photos and maps, would make us look different from it.
-   It fits the 20+ min format naturally. It could be a series on the same channel as pick 1.
+1. **Historical disasters & engineering failures.** Fascinating Horror built ~1.4M subscribers and ~300M
+   views on voice-only 20-40 min deep dives without custom illustration. People search for these events
+   by name (e.g. "Tacoma Narrows Bridge"), which a new channel needs more than broad "how things work"
+   topics. Stickman diagrams of *why* it failed, plus public-domain photos and maps, reuse our whole
+   pipeline and make us different from it.
+2. **"How everyday things work" stickman explainers, kept as an occasional series, not the whole channel.**
+   It is the cheapest to make (Episode 2 took ~5 h) and the lowest policy risk, but it is up against
+   Kurzgesagt-sized channels and our first uploads got ~26 views.
 3. **Calm sleep documentaries (science/space).** Small channels grew fast: The Sleepy Scientist ~214K
-   subscribers, Sleepy Time Historian ~168K in under 3 years. 60-120 min videos give huge watch time, and our voice
-   fits. The risk is that it's flooded with template-made AI channels, so every video needs real research
-   and a different visual idea, or it will get caught by the "generic or repetitive" rule.
+   subscribers, Sleepy Time Historian ~168K in under 3 years. 60-120 min videos give huge watch time, and
+   our voice fits. The risk is that it's flooded with template-made AI channels, so every video needs real
+   research and a different visual idea, or it will get caught by the "generic or repetitive" rule.
+
+**Before the next upload, whatever the niche:** a clear thumbnail (one object or event, 3 words max),
+a title naming something people already search for, and at least 10 uploads on one topic before judging.
 
 **Animal docs (the last idea) are 4th, not dropped.** One Flow account gives ~150 clips (~20 min of footage) a
 month, so a 20-min film would be mostly stock that other channels also use. The no-voiceover version is the
