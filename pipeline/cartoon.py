@@ -12,6 +12,7 @@ pixels (stickman.W x stickman.H, read at draw time).
 Most elements are drawn on their own small transparent layer (cached when the
 element does not change over time) and composited with a simple animation:
     anim: pop (default) | scale | fade | slide_up | slide_down | slide_left | slide_right | none
+          (credit: fade in 16:9, none in vertical Shorts - a fading pill blinks at every cut)
     out: true  -> play the entrance backwards just before `until` (0.35 s, or out: <seconds>)
 """
 from __future__ import annotations
@@ -205,11 +206,20 @@ def _prepared(path, need_h, darken, desat, blur, bright):
     return im
 
 
-def photo_view(el, out_w, out_h, ss, zoom, focus, defaults):
-    """Cover-fit crop of the (adjusted) photo for an out_w x out_h frame-pixel box."""
+PREP_STEP = 256   # px; prepared-photo heights are rounded up to this step so the cache key is stable
+
+
+def photo_view(el, out_w, out_h, ss, zoom, focus, defaults, max_zoom=None):
+    """Cover-fit crop of the (adjusted) photo for an out_w x out_h frame-pixel box.
+
+    The photo is prepared (resized + darkened) once for the element's LARGEST zoom and cached;
+    each frame only crops and resizes it. (Ep15 lesson: keying the cache on the per-frame zoom
+    reloaded the full photo on every frame of a Ken Burns zoom - about 11-23 s per video second.)"""
     darken = el.get("darken", defaults[0])
     desat = el.get("desat", defaults[1])
-    src = _prepared(str(el.get("photo") or el["path"]), int(out_h * ss * max(1.0, zoom) * 1.1),
+    need_h = out_h * ss * max(1.0, zoom, max_zoom or 0) * 1.1
+    need_h = int(math.ceil(need_h / PREP_STEP) * PREP_STEP)
+    src = _prepared(str(el.get("photo") or el["path"]), need_h,
                     darken, desat, el.get("blur", 0) * ss, el.get("brighten", 0))
     aspect = out_w / out_h
     vw = min(src.width, src.height * aspect)
@@ -240,7 +250,7 @@ def draw_photo(cv, el, p, t):
     u = max(0.0, min(1.0, u))
     z = _lerp(zoom[0], zoom[1], u)
     f = (_lerp(pan[0][0], pan[1][0], u), _lerp(pan[0][1], pan[1][1], u))
-    im = photo_view(el, sm.W, sm.H, cv.ss, z, f, (0.3, 0.25))
+    im = photo_view(el, sm.W, sm.H, cv.ss, z, f, (0.3, 0.25), max_zoom=max(zoom))
     a = ease(p) if el.get("anim") == "fade" else 1.0
     if a >= 1:
         cv.img.paste(im, (0, 0))
@@ -1194,6 +1204,8 @@ def is_live(el) -> bool:
 def draw_element(cv, el, p, t):
     spec = SPECS[el["type"]]
     anim = el.get("anim", spec["anim"])
+    if el["type"] == "credit" and "anim" not in el and sm.H > sm.W:
+        anim = "none"   # Shorts: the credit pill must not fade in at every cut (ep15 final QA)
     x0, y0, x1, y1 = spec["bbox"](el)
     ss = cv.ss
     inner = p if spec.get("uses_p") else 1.0

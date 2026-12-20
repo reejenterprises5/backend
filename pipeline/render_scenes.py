@@ -14,7 +14,10 @@ scenes.json (written by the visual-artist agent):
 
 `at` = when the element appears: seconds after the paragraph's speech starts,
 or a percentage of the spoken line ("40%"), or "word:N" (just after the Nth word: the start of
-word N+1 - real Whisper time when timing.json has "words" for the line, else spread evenly).
+word N+1 - real Whisper time when timing.json has "words" for the line, else spread evenly),
+or "word:edge" (the START of the spoken word "edge" in tts_text; "word:no#2" = its 2nd use).
+--check also prints WARN lines (not blocking): a pop whose text is said in the line but lands
+more than 0.3 s outside that word ("sync": false waives it), and (Shorts) a credit pill that animates.
 `until` (same formats) makes an element disappear. `dur` = draw-in time (0.5s).
 `out: true` (or out: <seconds>) plays the entrance backwards just before `until`.
 
@@ -25,13 +28,22 @@ elements from pipeline/cartoon.py).
     python3 pipeline/render_scenes.py EP --check     # overlap check + sample frames only
     python3 pipeline/render_scenes.py EP             # render all missing scenes
     python3 pipeline/render_scenes.py EP --only p003 --force
+    python3 pipeline/render_scenes.py EP --only p004 --out /tmp/x   # scratch copy (benchmarks, A/B tests)
+
+Each rendered scene prints its speed (render seconds per video second). After the first
+scene it prints an ETA for the rest; if the ETA passes ~540 s it says how many video
+seconds fit in one 600 s tool call, so the render can be split with --only (or run in the
+background through pipeline/heavy.sh with a log).
 """
 from __future__ import annotations
 
 import argparse
 import itertools
+import re
 import subprocess
 import sys
+import time
+from pathlib import Path
 
 from PIL import Image
 
@@ -64,12 +76,78 @@ def resolve_time(v, seg, words: int) -> float:
     if v.endswith("%"):
         return off + seg["speech"] * float(v[:-1]) / 100
     if v.startswith("word:"):
-        n = int(v.split(":")[1])
+        ref = v.split(":", 1)[1].strip()
+        if not ref.isdigit():                       # "word:edge" / "word:no#2" -> start of that word
+            i = word_index(ref, seg.get("tokens") or [])
+            ws = seg.get("words")
+            if ws and len(ws) == words + 1:
+                return off + ws[i]
+            return off + seg["speech"] * i / max(words, 1)
+        n = int(ref)
         ws = seg.get("words")
         if ws and len(ws) == words + 1:
             return off + ws[max(0, min(n, words))]
         return off + seg["speech"] * min(n, words) / max(words, 1)
     return off + float(v)
+
+
+def norm_word(w: str) -> str:
+    return re.sub(r"[^a-z0-9']", "", w.lower().replace("\u2019", "'"))
+
+
+def word_index(ref: str, tokens) -> int:
+    """0-based index of the spoken word `ref` ("edge", or "no#2" for the 2nd "no") in the line's tts_text."""
+    w, _, k = ref.partition("#")
+    hits = [i for i, t in enumerate(tokens) if norm_word(t) == norm_word(w)]
+    k = int(k) if k.isdigit() else 1
+    if len(hits) < k:
+        raise ValueError(f"'word:{ref}': the word {w!r} is not spoken {'' if k == 1 else f'{k} times '}in this line")
+    return hits[k - 1]
+
+
+def element_text(el):
+    if el["type"] == "button":
+        return el.get("text", cartoon.BUTTON_TEXT.get(el.get("kind", "like"), ""))
+    return el.get("text")
+
+
+def scene_warnings(pid, els, seg, words, fmt="long_horizontal"):
+    """Non-blocking warnings (printed as WARN by --check and before a render):
+    - Shorts: a credit pill that animates (fade/pop/out) blinks at every cut (ep15 final QA failure);
+    - a pop whose text is said in its line but starts > 0.3 s before that word starts or after the
+      next word starts (ep15: the EDGE?/CENTER? bubbles came 2 s early). `"sync": false` on an
+      element waives it (a label deliberately shown away from its word)."""
+    warns = []
+    if fmt == "short_vertical":
+        for el in els:
+            if el["type"] == "credit" and (el.get("anim", "none") != "none" or el.get("out")):
+                warns.append(f"{pid}: credit {el.get('text', '')!r} animates (anim {el.get('anim')!r}"
+                             f"{', out' if el.get('out') else ''}) - it will blink at the cut; use \"anim\": \"none\"")
+    toks = [norm_word(t) for t in seg.get("tokens") or []]
+    ws = seg.get("words")
+    if not toks or not ws or len(ws) != words + 1:
+        if any(str(el.get("at", "")).startswith("word:") for el in els):
+            warns.append(f"{pid}: no Whisper word times for this line - word: times are an even-spread estimate")
+        return warns
+    off = seg["speech_start"] - seg["start"]
+    for el in els:
+        txt = element_text(el)
+        if not txt or el["type"] == "credit" or el.get("sync") is False:
+            continue
+        phrase = [w for w in (norm_word(x) for x in txt.split()) if w]
+        n = len(phrase)
+        starts = [i for i in range(len(toks) - n + 1) if n and toks[i:i + n] == phrase]
+        if not starts:
+            continue                                   # text is not said in this line: no tie to check
+        a0 = resolve_time(el.get("at"), seg, words) - off
+        best = min(starts, key=lambda i: max(ws[i] - a0, a0 - ws[i + 1], 0))
+        w0, w1 = ws[best], ws[best + 1]
+        miss = w0 - a0 if a0 < w0 else (a0 - w1 if a0 > w1 else 0.0)
+        if miss > 0.3:
+            when = "before" if a0 < w0 else "after"
+            warns.append(f"{pid}: {el['type']} {txt!r} pops at {a0:.2f}s, {miss:.2f}s {when} the word "
+                         f"{' '.join(phrase)!r} ({w0:.2f}-{w1:.2f}s) - use \"at\": \"word:{phrase[0]}\"")
+    return warns
 
 
 def element_bbox(el):
@@ -291,6 +369,8 @@ def main():
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--ss", type=int, default=2, help="supersampling (1 = fast draft)")
+    ap.add_argument("--out", help="render into this directory instead of work/renders/scenes "
+                    "(scratch/benchmark; not logged in state.json)")
     a = ap.parse_args()
 
     ep = episode_dir(a.episode)
@@ -305,12 +385,29 @@ def main():
         sys.exit("scenes.json missing")
     words = {p["id"]: len(p["tts_text"].split()) for p in script["paragraphs"]}
 
-    issues = []
+    tts = {p["id"]: p["tts_text"].split() for p in script["paragraphs"]}
+    issues, warns, broken = [], [], set()
     for seg in timing["segments"]:
         if seg["id"] not in scenes:
             issues.append(f"{seg['id']}: no scene in scenes.json")
             continue
-        issues += check_scene(seg["id"], scenes[seg["id"]]["elements"], seg, words[seg["id"]], fmt)
+        seg["tokens"] = tts[seg["id"]]
+        els = scenes[seg["id"]]["elements"]
+        bad = []
+        for el in els:
+            for k in ("at", "until"):
+                try:
+                    resolve_time(el.get(k), seg, words[seg["id"]])
+                except ValueError as e:
+                    bad.append(f"{seg['id']}: {el['type']} {el.get('text', '')!r} {k}: {e}")
+        if bad:
+            issues += bad
+            broken.add(seg["id"])
+            continue
+        issues += check_scene(seg["id"], els, seg, words[seg["id"]], fmt)
+        warns += scene_warnings(seg["id"], els, seg, words[seg["id"]], fmt)
+    for w in warns:
+        print("WARN", w)
 
     if a.check:
         frames = ep / "work" / "frames"
@@ -318,7 +415,7 @@ def main():
         thumbs = []
         tw, th, cols = (480, 270, 4) if fmt != "short_vertical" else (270, 480, 6)
         for seg in timing["segments"]:
-            if seg["id"] not in scenes or (a.only and seg["id"] not in a.only):
+            if seg["id"] not in scenes or seg["id"] in broken or (a.only and seg["id"] not in a.only):
                 continue
             els = scenes[seg["id"]]["elements"]
             t = seg["duration"] - 0.05
@@ -335,9 +432,10 @@ def main():
                     sheet.paste(tb, ((i % cols) * tw, (i // cols) * th))
                 sheet.save(frames / f"contact-sheet-{page // 6 + 1}.png")
         save_json(ep / "work" / "frames" / "layout-issues.json", issues)
+        save_json(ep / "work" / "frames" / "layout-warnings.json", warns)
         for i in issues:
             print("ISSUE", i)
-        print(f"{len(issues)} layout issues; sample frames in {frames}")
+        print(f"{len(issues)} layout issues, {len(warns)} warnings; sample frames in {frames}")
         sys.exit(1 if issues else 0)
 
     if issues:
@@ -345,19 +443,30 @@ def main():
             print("ISSUE", i)
         sys.exit("fix layout issues first (run with --check)")
 
-    out_dir = ep / "work" / "renders" / "scenes"
-    done = 0
-    for seg in timing["segments"]:
+    out_dir = Path(a.out) if a.out else ep / "work" / "renders" / "scenes"
+    todo = [seg for seg in timing["segments"] if not (a.only and seg["id"] not in a.only)
+            and (a.force or not (out_dir / f"{seg['id']}.mp4").exists())]
+    left = sum(seg["duration"] for seg in todo)
+    done, spent, video = 0, 0.0, 0.0
+    for seg in todo:
         pid = seg["id"]
-        if a.only and pid not in a.only:
-            continue
-        out = out_dir / f"{pid}.mp4"
-        if out.exists() and not a.force:
-            continue
-        render_scene(ep, pid, scenes[pid]["elements"], seg, words[pid], a.ss, out, timing["total"])
-        done += 1
-        print(f"rendered {pid} ({seg['duration']:.1f}s)", flush=True)
-    log_event(ep, f"render_scenes: {done} scenes rendered")
+        t0 = time.monotonic()
+        render_scene(ep, pid, scenes[pid]["elements"], seg, words[pid], a.ss, out_dir / f"{pid}.mp4", timing["total"])
+        dt = time.monotonic() - t0
+        done, spent, video, left = done + 1, spent + dt, video + seg["duration"], left - seg["duration"]
+        print(f"rendered {pid} ({seg['duration']:.1f}s video in {dt:.0f}s, {dt / seg['duration']:.1f} s/s)", flush=True)
+        if done == 1 and left > 0:
+            rate = spent / video
+            eta = left * rate
+            print(f"ETA: {eta:.0f}s for the remaining {left:.1f}s of video at {rate:.1f} s/s", flush=True)
+            if spent + eta > 540:
+                print(f"WARN: this run will take about {spent + eta:.0f}s, more than a 600 s tool call allows. "
+                      f"Render about {540 / rate:.0f}s of video per call (--only ...), or run it in the "
+                      f"background through pipeline/heavy.sh with a log.", flush=True)
+    if done:
+        print(f"total: {done} scenes, {video:.1f}s video in {spent:.0f}s ({spent / video:.1f} s/s)", flush=True)
+    if not a.out:
+        log_event(ep, f"render_scenes: {done} scenes rendered")
 
 
 if __name__ == "__main__":
