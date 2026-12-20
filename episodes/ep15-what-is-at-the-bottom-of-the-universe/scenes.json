@@ -95,7 +95,8 @@
    },
    {
     "type": "credit",
-    "text": "Image: NASA"
+    "text": "Image: NASA",
+    "anim": "none"
    },
    {
     "type": "headline",
@@ -169,7 +170,8 @@
    },
    {
     "type": "credit",
-    "text": "Image: NASA"
+    "text": "Image: NASA",
+    "anim": "none"
    },
    {
     "type": "kid",
@@ -252,7 +254,8 @@
    },
    {
     "type": "credit",
-    "text": "Image: NASA, ESA"
+    "text": "Image: NASA, ESA",
+    "anim": "none"
    },
    {
     "type": "kid",
@@ -335,7 +338,8 @@
    },
    {
     "type": "credit",
-    "text": "Image: NASA, ESA"
+    "text": "Image: NASA, ESA",
+    "anim": "none"
    },
    {
     "type": "kid",
@@ -379,7 +383,8 @@
      380,
      860
     ],
-    "at": 0.25
+    "at": "word:9",
+    "dur": 0.3
    },
    {
     "type": "bubble",
@@ -391,7 +396,8 @@
      700,
      860
     ],
-    "at": "word:5"
+    "at": "word:12",
+    "dur": 0.3
    },
    {
     "type": "cross",
@@ -399,8 +405,8 @@
     "y": 760,
     "size": 190,
     "width": 24,
-    "at": "word:9",
-    "dur": 0.55,
+    "at": 2.85,
+    "dur": 0.45,
     "allow_overlap": true
    },
    {
@@ -415,8 +421,8 @@
     "y": 760,
     "size": 190,
     "width": 24,
-    "at": "word:12",
-    "dur": 0.55,
+    "at": 3.92,
+    "dur": 0.45,
     "allow_overlap": true
    }
   ]
@@ -446,7 +452,8 @@
    },
    {
     "type": "credit",
-    "text": "Image: NASA, ESA"
+    "text": "Image: NASA, ESA",
+    "anim": "none"
    },
    {
     "type": "kid",
@@ -573,7 +580,8 @@
    },
    {
     "type": "credit",
-    "text": "Image: NASA"
+    "text": "Image: NASA",
+    "anim": "none"
    },
    {
     "type": "headline",
@@ -644,7 +652,8 @@
    },
    {
     "type": "credit",
-    "text": "Image: NASA"
+    "text": "Image: NASA",
+    "anim": "none"
    },
    {
     "type": "kid",
