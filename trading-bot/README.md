@@ -43,3 +43,37 @@ strategy is guaranteed to make money.
 To pause: disable the workflow in the Actions tab, or commit a `STOP` file.
 Note: this repo is public, so run logs (account value, orders) are visible to anyone.
 Make the repo private before ever using real money.
+
+# Binance version (Bitcoin)
+Same strategy on Bitcoin: hold BTC while its daily close is >3% above the
+200-day average, hold the stablecoin (USDT, or USDC) when >3% below.
+Backtest since 2018 incl. fees: ~31%/yr vs ~24%/yr holding BTC; worst drop -51% vs -77%.
+Crypto is far more volatile than stocks: expect big swings even with the filter.
+
+- Test dummy: `python3 -m bot.dummy --config config_binance.json` (add `--real` for real BTC history)
+- Backtest:   `python3 -m bot.backtest --config config_binance.json`
+- Bot run:    `python3 -m bot.binance_run` (`--dry-run` to only show orders)
+
+**Must run outside the USA.** Binance.com (and its testnet) refuse US connections
+(HTTP 451), which includes GitHub's free Actions servers. Run it on your own
+computer or a small server outside the US. Running it several times a day is
+harmless: it only trades when the signal changes.
+
+## Setup
+1. Testnet (fake money) keys: log in at https://testnet.binance.vision with GitHub,
+   "Generate HMAC_SHA256 Key". You get a test balance automatically.
+2. On the computer that will run it (Python 3.10+):
+   ```
+   git clone https://github.com/reejenterprises5/backend && cd backend/trading-bot
+   pip install pandas numpy
+   export BINANCE_API_KEY=...  BINANCE_API_SECRET=...   # Windows: set VAR=...
+   python3 -m bot.binance_run --dry-run
+   ```
+3. Schedule it daily after 00:00 UTC: cron `10 0 * * *` (Linux/Mac) or Task Scheduler (Windows).
+4. In the EU/EEA, USDT is restricted: set `"quote_asset": "USDC"`, `"symbol": "BTCUSDC"` in config_binance.json.
+
+## Real money (only after weeks on testnet, and only your decision)
+- Create the key on binance.com with **"Enable Spot Trading" only - never enable withdrawals** -
+  and restrict it to your computer's IP address.
+- Set `"mode": "live"` in config_binance.json AND env `BINANCE_ALLOW_LIVE=yes`.
+- `max_trade_quote` (default 1000) caps how much one buy can spend. Start small.
