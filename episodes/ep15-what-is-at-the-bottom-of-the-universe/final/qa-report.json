@@ -1,0 +1,88 @@
+{
+  "checked": "2026-12-20T05:05:00+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 56.33s audio 56.32s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "56.33s vs plan 56.37s"
+    },
+    {
+      "check": "episode.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 56.33s audio 56.32s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "56.33s vs plan 56.37s"
+    },
+    {
+      "check": "episode-no-subs.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "Shorts length <= 3:00",
+      "pass": true,
+      "detail": "56.3s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 54.9s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "n/a for Shorts (no chapter markers)"
+    },
+    {
+      "check": "loudness -14 LUFS +-1 LU (Shorts)",
+      "pass": true,
+      "detail": "-14.4 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": false,
+  "owner_watched": false
+}
