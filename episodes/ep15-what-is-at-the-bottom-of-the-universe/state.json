@@ -10,7 +10,7 @@
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -26,7 +26,10 @@
       "at": "2026-12-19T12:34:27+00:00",
       "note": ""
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-20T03:34:58+00:00",
+      "note": ""
+    },
     "final_watch": null
   },
   "log": [
@@ -117,7 +120,23 @@
     {
       "t": "2026-12-19T18:49:19+00:00",
       "msg": "Voice QA 8/8 pass (0% error); pause warnings p002 ~4.9 s, p006 ~4.6 s. Sent owner preview.mp3 (30 s) + full-narration.mp3 (54.4 s). Waiting for voice_preview gate."
+    },
+    {
+      "t": "2026-12-20T03:34:58+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-20T03:34:58+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-20T03:34:58+00:00",
+      "msg": "Owner approved voice preview (gate 3); no retakes; end hold unchanged"
+    },
+    {
+      "t": "2026-12-20T03:35:04+00:00",
+      "msg": "timing built: 56.4s"
     }
   ],
-  "updated": "2026-12-19T18:49:19+00:00"
+  "updated": "2026-12-20T03:35:04+00:00"
 }
