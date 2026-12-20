@@ -1015,6 +1015,95 @@ def draw_chamber(pen, el, p, t):
     pen.line([(gx, gy), (gx - 20, gy + 12)], "red", 5)
 
 
+# ---- Ep15: orange arrow ("which way is down"). The stickman `arrow` (from/to) still works: elements with
+# `from` are handed to stickman.draw_arrow.
+ARROW_PIVOTS = ("tail", "center", "tip")
+
+
+def _arrow_dims(el, ts):
+    """(length, scale, shaft width, head width, head length) at ts seconds after speech start."""
+    L = max(1.0, keyed(el.get("length", 240), ts, 240))
+    s = max(0.01, keyed(el.get("scale", 1.0), ts, 1.0))
+    sw = el.get("width", 44)
+    hw, hl = sw * 2.5, min(L * 0.55, sw * 2.1)
+    return L, s, sw, hw, hl
+
+
+def arrow_angle(el, ts):
+    """Pointing direction in degrees: 0 = down, clockwise on screen (90 = left, 180 = up, -90 = right)."""
+    return keyed(el.get("angle", 0), ts, 0.0) + el.get("spin", 0) * ts
+
+
+def _arrow_reach(el, ts):
+    """Distance from the pivot to the far end (tail/tip) and the half-width, in frame px."""
+    L, s, sw, hw, hl = _arrow_dims(el, ts)
+    piv = el.get("pivot", "tail")
+    far = L if piv in ("tail", "tip") else L / 2
+    m = el.get("outline", 7) + 4
+    return far * s + m, hw / 2 * s + m
+
+
+def arrow_bbox(el):
+    if "from" in el:   # stickman arrow: not size-checked (as before)
+        return None
+    x, y = el["x"], el["y"]
+    keys = [k[0] for v in (el.get("angle"), el.get("scale"), el.get("length")) if isinstance(v, list) for k in v] or [0.0]
+    ts_all = sorted(set(keys))
+    far = max(_arrow_reach(el, ts)[0] for ts in ts_all)
+    half = max(_arrow_reach(el, ts)[1] for ts in ts_all)
+    if el.get("spin"):
+        r = far
+        return (x - r, y - r, x + r, y + r)
+    angs = [arrow_angle(el, ts) for ts in ts_all]
+    a0, a1 = min(angs), max(angs)
+    samples = [a0 + (a1 - a0) * i / 24 for i in range(25)] if a1 > a0 else [a0]
+    piv = el.get("pivot", "tail")
+    xs, ys = [], []
+    for a in samples:
+        # local frame: arrow along +y from the pivot (tail) / centred / ending at the pivot (tip)
+        m = el.get("outline", 7) + 4
+        y0, y1 = {"tail": (-m, far), "center": (-far, far), "tip": (-far, m)}[piv]
+        for lx, ly in ((-half, y0), (half, y0), (-half, y1), (half, y1)):
+            px, py = rot(lx, ly, 0, 0, a)
+            xs.append(x + px); ys.append(y + py)
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def draw_arrow(pen, el, p, t):
+    """Thick orange arrow with a dark outline. (x, y) = pivot (`pivot`: tail (default) | center | tip);
+    angle 0 = pointing down, clockwise (90 = left, 180 = up, -90 = right); angle/scale/length may be keyframes
+    [[s, v], ...]; spin = extra degrees per second (seconds after the line's speech start)."""
+    ts = getattr(pen, "ts", t)
+    L, s, sw, hw, hl = _arrow_dims(el, ts)
+    ow = el.get("outline", 7)
+    piv = el.get("pivot", "tail")
+    off = {"tail": 0.0, "center": -L / 2, "tip": -L}[piv]      # where the tail sits relative to the pivot
+    size = 2 * (max(abs(off), abs(off + L)) + hw / 2 + 2 * ow + 8)
+    img, lp = sub_layer(size, size, pen.ss)
+    y0, yb, y1 = off, off + L - hl, off + L
+    shape = [(-sw / 2, y0), (sw / 2, y0), (sw / 2, yb), (hw / 2, yb), (0, y1), (-hw / 2, yb), (-sw / 2, yb)]
+    # dark outline: the shape filled + stroked with round joins (cheap; no per-frame image filters)
+    q = [lp.P(*v) for v in shape]
+    oc = rgba(el.get("outline_color", "ink"))
+    lp.d.polygon(q, fill=oc)
+    lp.d.line(q + [q[0]], fill=oc, width=lp.w(2 * ow), joint="curve")
+    r = ow * lp.ss
+    for vx, vy in q:
+        lp.d.ellipse([vx - r, vy - r, vx + r, vy + r], fill=oc)
+    lp.poly(shape, el.get("color", "accent"))
+    if L - hl > sw * 0.6:   # lighter stripe on the shaft
+        lp.poly([(-sw / 2 + sw * 0.16, y0 + sw * 0.22), (-sw / 2 + sw * 0.34, y0 + sw * 0.22),
+                 (-sw / 2 + sw * 0.34, yb - sw * 0.12), (-sw / 2 + sw * 0.16, yb - sw * 0.12)],
+                _mix(el.get("color", "accent"), "white", 0.38))
+    if abs(s - 1) > 1e-3:
+        img = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.BICUBIC)
+    paste_rotated(pen, img, el["x"], el["y"], arrow_angle(el, ts))
+
+
+def arrow_live(el):
+    return bool(el.get("spin")) or any(is_keyed(el.get(k)) for k in ("angle", "scale", "length"))
+
+
 # type: (bbox, draw, default anim, live(el) -> bool, draw uses p itself, anchor for scaling)
 _c = lambda el: ((lambda b: ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))(SPECS[el["type"]]["bbox"](el)))
 _feet = lambda el: (el["x"], el["y"])
@@ -1055,6 +1144,7 @@ SPECS = {
     "icon":     dict(bbox=icon_bbox, draw=draw_icon, anim="pop", anchor=lambda el: (el["x"], el["y"])),
     "heat":     dict(bbox=heat_bbox, draw=draw_heat, anim="fade", live=lambda el: True),
     "chamber":  dict(bbox=chamber_bbox, draw=draw_chamber, anim="pop", anchor=_feet),
+    "arrow":    dict(bbox=arrow_bbox, draw=draw_arrow, anim="pop", live=arrow_live, anchor=_feet),
 }
 BACKDROP = {"photo", "panel", "ground", "ocean"}   # no overlap / safe-area checks
 TEXTY = {"headline", "tag", "bubble", "button", "credit"}
@@ -1132,7 +1222,7 @@ def draw_element(cv, el, p, t):
         elif anim.startswith("slide"):
             d = (1 - k) * el.get("slide", 160)
             dx, dy = {"slide_up": (0, d), "slide_down": (0, -d), "slide_left": (d, 0), "slide_right": (-d, 0)}[anim]
-            alpha = k
+            alpha = k if el.get("slide_fade", True) else 1.0   # slide_fade: false = move in fully visible
     if alpha <= 0.01 or scale <= 0.02:
         return
     if el["type"] == "dish" and el.get("glow"):
@@ -1156,3 +1246,5 @@ def draw_element(cv, el, p, t):
 
 sm.DRAW.update({t: draw_element for t in SPECS})
 sm.DRAW["photo"] = draw_photo
+_stick_arrow = sm.draw_arrow
+sm.DRAW["arrow"] = lambda cv, el, p, t: (_stick_arrow if "from" in el else draw_element)(cv, el, p, t)

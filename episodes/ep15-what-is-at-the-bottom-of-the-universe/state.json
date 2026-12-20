@@ -4,14 +4,14 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-19T10:28:17+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -136,7 +136,19 @@
     {
       "t": "2026-12-20T03:35:04+00:00",
       "msg": "timing built: 56.4s"
+    },
+    {
+      "t": "2026-12-20T04:35:45+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-20T05:02:02+00:00",
+      "msg": "render_scenes: 1 scenes rendered"
+    },
+    {
+      "t": "2026-12-20T05:03:04+00:00",
+      "msg": "step visuals -> done"
     }
   ],
-  "updated": "2026-12-20T03:35:04+00:00"
+  "updated": "2026-12-20T05:03:04+00:00"
 }

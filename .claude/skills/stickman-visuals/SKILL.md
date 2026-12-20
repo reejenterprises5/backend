@@ -63,7 +63,8 @@ can be waived per element with `"allow_overlap": true`.
 
 **Animation keys (cartoon elements):** `anim`: pop (default) | scale | fade |
 slide_up/down/left/right | none; `out: true` (or seconds) plays it backwards
-before `until` (beam: shrinks). `at`/`until`/`dur` as above.
+before `until` (beam: shrinks). `slide_fade: false` = slide in fully visible (seamless hand-off from an
+identical element that ends at the same moment, e.g. a kid that moves sideways). `at`/`until`/`dur` as above.
 
 | type | keys (defaults) |
 |---|---|
@@ -90,6 +91,7 @@ before `until` (beam: shrinks). `at`/`until`/`dur` as above.
 | icon | kind tank/filter/snow, x, y, size 120 - round badge |
 | heat | x, y, w 420, h 520 - orange heat shimmer lines (fade in/out) |
 | chamber | x, y (bottom centre), w 560, h 600 - cartoon vacuum chamber; window centre (x, y-0.5h) |
+| arrow | thick orange arrow, #222 outline (ep15). x, y = pivot (`pivot` tail (default) / center / tip), angle 0 = down, clockwise (90 left, 180 up, -90 right), length 240, width 44 (shaft), scale 1; angle/scale/length take keyframes [[s, v], ...]; spin (deg/s). Ex: `{"type": "arrow", "x": 540, "y": 1120, "angle": 0, "length": 220, "at": "word:2"}`; spinning + shrinking: `"pivot": "center", "angle": [[2.6, 0], [6.3, 225]], "scale": [[2.6, 1], [6.3, 0.5]]`. With `from`/`to` it is still the plain stickman arrow |
 
 Kid extras (ep14): `suit: true` (white spacesuit, glass helmet, backpack), `float: true` (bobs, no shadow; smooth across scenes),
 `puff` 0-1 and `eyes` 1 (open) - 0 (closed), both a number or keyframes [[s, v], ...]; moods also `calm`, `puff`.
