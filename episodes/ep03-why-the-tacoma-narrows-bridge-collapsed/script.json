@@ -12,8 +12,8 @@
     {
       "id": "p002",
       "chapter": "Hook",
-      "text": "The bridge was so bouncy that people gave it a nickname, Galloping Gertie. For four months she rolled and swayed, and drivers came just to ride her. Then, one autumn morning, in a wind that wasn't even very strong, she began to twist, and she never stopped.",
-      "tts_text": "The bridge was so bouncy that people gave it a nickname, Galloping Gertie. For four months she rolled and swayed, and drivers came just to ride her. Then, one autumn morning, in a wind that wasn't even very strong, she began to twist, and she never stopped.",
+      "text": "The bridge was so bouncy that people gave it a nickname, Galloping Gertie. For four months she rolled and swayed, and drivers came just to ride her. Then, one autumn morning, in a steady wind that was nowhere near hurricane strength, she began to twist, and she never stopped.",
+      "tts_text": "The bridge was so bouncy that people gave it a nickname, Galloping Gertie. For four months she rolled and swayed, and drivers came just to ride her. Then, one autumn morning, in a steady wind that was nowhere near hurricane strength, she began to twist, and she never stopped.",
       "visual": "Beat 1: the deck drawn side-on as a long thin line that rolls in gentle waves, label \"Galloping Gertie\". Beat 2: a stickman car dips into a wave and bobs up, the driver grinning. Beat 3: the waves turn into a twist, the deck drawn end-on and tilting, the orange spark flickering at its centre.",
       "pause_after": 0.35
     },
@@ -236,8 +236,8 @@
     {
       "id": "p030",
       "chapter": "Galloping Gertie",
-      "text": "Some of the fixes helped a little. None of them stopped the galloping. So the state also called in Frederick Farquharson, an engineering professor at the University of Washington in Seattle, to work out what was going on.",
-      "tts_text": "Some of the fixes helped a little. None of them stopped the galloping. So the state also called in Frederick Farquharson, an engineering professor at the University of Washington in Seattle, to work out what was going on.",
+      "text": "None of the fixes worked for long. The tie-down cables snapped, and the galloping went on. So the state also called in Frederick Farquharson, an engineering professor at the University of Washington in Seattle, to work out what was going on.",
+      "tts_text": "None of the fixes worked for long. The tie-down cables snapped, and the galloping went on. So the state also called in Frederick Farquharson, an engineering professor at the University of Washington in Seattle, to work out what was going on.",
       "visual": "Beat 1: the deck keeps rolling despite the fixes, and a stickman engineer scratches his head. Beat 2: a stickman professor with round glasses arrives, labelled \"Prof. Farquharson, University of Washington\". Beat 3: he holds up a notebook and a small toy-sized bridge.",
       "pause_after": 0.35
     },
@@ -276,8 +276,8 @@
     {
       "id": "p035",
       "chapter": "The morning of November 7, 1940",
-      "text": "That morning, Gertie's bounce is much bigger than usual, and the bridge is closed to traffic. Farquharson is out on the deck with a camera and instruments, measuring and filming. What he's been studying for months is happening right in front of him.",
-      "tts_text": "That morning, Gertie's bounce is much bigger than usual, and the bridge is closed to traffic. Farquharson is out on the deck with a camera and instruments, measuring and filming. What he's been studying for months is happening right in front of him.",
+      "text": "That morning, Gertie's bounce is much bigger than usual, and before long the bridge will be closed to traffic. Farquharson is out on the deck with his cameras, filming the motion. What he's been studying for months is happening right in front of him.",
+      "tts_text": "That morning, Gertie's bounce is much bigger than usual, and before long the bridge will be closed to traffic. Farquharson is out on the deck with his cameras, filming the motion. What he's been studying for months is happening right in front of him.",
       "visual": "Beat 1: a stickman official swings a barrier closed at the end of the bridge, sign \"CLOSED\". Beat 2: Farquharson on the rolling deck with a film camera on a tripod. Beat 3: a close-up of his notebook as he jots lines of numbers.",
       "pause_after": 0.35
     },
@@ -380,8 +380,8 @@
     {
       "id": "p048",
       "chapter": "The fall",
-      "text": "For the people watching from the shore, it was hard to believe. A bridge that had taken nearly two years to build, and had been open for only a summer and a bit of autumn, had come down in a single morning.",
-      "tts_text": "For the people watching from the shore, it was hard to believe. A bridge that had taken nearly two years to build, and had been open for only a summer and a bit of autumn, had come down in a single morning.",
+      "text": "For the people watching from the shore, it was hard to believe. A bridge that had taken about nineteen months to build, and had been open for only a summer and a bit of autumn, had come down in a single morning.",
+      "tts_text": "For the people watching from the shore, it was hard to believe. A bridge that had taken about nineteen months to build, and had been open for only a summer and a bit of autumn, had come down in a single morning.",
       "visual": "Beat 1: a row of small stickman figures stand quietly on the shore, seen from behind, hats in hands. Beat 2: a drawn calendar strip from late 1938 to November 1940 shrinks to one small clock face. Beat 3: the clock's hands stop at just after eleven.",
       "pause_after": 0.35
     },
@@ -452,8 +452,8 @@
     {
       "id": "p057",
       "chapter": "It wasn't resonance",
-      "text": "One more clue. True resonance peaks at one particular wind speed and dies down on either side. Gertie's twisting did the opposite. The stronger the wind blew, the worse it got.",
-      "tts_text": "One more clue. True resonance peaks at one particular wind speed and dies down on either side. Gertie's twisting did the opposite. The stronger the wind blew, the worse it got.",
+      "text": "One more clue. True resonance peaks at one particular wind speed and dies down on either side. Flutter like Gertie's does the opposite. Once it starts, the stronger the wind blows, the worse it gets.",
+      "tts_text": "One more clue. True resonance peaks at one particular wind speed and dies down on either side. Flutter like Gertie's does the opposite. Once it starts, the stronger the wind blows, the worse it gets.",
       "visual": "Beat 1: a simple graph, wind speed along the bottom, shaking up the side, with a single hill-shaped peak labelled \"resonance\". Beat 2: a second line in orange climbs steadily upward, labelled \"Gertie\". Beat 3: a stickman points at the orange line, surprised.",
       "pause_after": 0.35
     },
@@ -518,14 +518,14 @@
       "chapter": "It wasn't resonance",
       "text": "The report, and the engineers who studied it after, pointed to a deck far too flexible, shaped so the wind could feed its motion. The wind didn't break Gertie on its own. Her own motion did.",
       "tts_text": "The report, and the engineers who studied it after, pointed to a deck far too flexible, shaped so the wind could feed its motion. The wind didn't break Gertie on its own. Her own motion did.",
-      "visual": "Beat 1: the 1941 report page and the Billah and Scanlan paper side by side. Beat 2: a magnifying glass over the end-on solid girder. Beat 3: the orange metronome inside the deck pulses.",
+      "visual": "Beat 1: two drawn citation cards side by side, \"1941 report\" and \"Billah and Scanlan, 1991\", no scanned pages. Beat 2: a magnifying glass over the end-on solid girder. Beat 3: the orange metronome inside the deck pulses.",
       "pause_after": 0.35
     },
     {
       "id": "p066",
       "chapter": "It wasn't resonance",
-      "text": "To be fair, experts still debate the fine details. A twenty twenty-two study in the Journal of Fluid Mechanics argued that more than one effect was at work. But they agree on the big picture. It was not simple resonance with the wind.",
-      "tts_text": "To be fair, experts still debate the fine details. A twenty twenty-two study in the Journal of Fluid Mechanics argued that more than one effect was at work. But they agree on the big picture. It was not simple resonance with the wind.",
+      "text": "To be fair, experts still debate the fine details. A twenty twenty-two study in the Journal of Fluid Mechanics argued that more than one effect was at work. But they agree on the big picture. The twisting that brought her down was not simple resonance with the wind.",
+      "tts_text": "To be fair, experts still debate the fine details. A twenty twenty-two study in the Journal of Fluid Mechanics argued that more than one effect was at work. But they agree on the big picture. The twisting that brought her down was not simple resonance with the wind.",
       "visual": "Beat 1: two stickman scientists at a whiteboard, gently disagreeing, with arrows and question marks. Beat 2: a paper slides in labelled \"Journal of Fluid Mechanics, 2022\". Beat 3: both scientists point at one line on the board: \"not simple resonance\".",
       "pause_after": 1.4
     },
@@ -674,6 +674,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 3378,
-  "estimated_minutes": 22.5
+  "word_count": 3393,
+  "estimated_minutes": 22.6
 }

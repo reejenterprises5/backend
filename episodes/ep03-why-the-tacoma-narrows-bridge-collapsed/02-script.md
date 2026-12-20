@@ -7,7 +7,7 @@
 You've crossed bridges your whole life, but have you ever wondered why one tore itself apart? Most people think the wind matched its rhythm, but the reality is completely different. Its name was the Tacoma Narrows Bridge, in Washington State, and in nineteen forty it was brand new.
 Visual: Beat 1: a stickman drives a tiny car across a simple drawn bridge, waving. Beat 2: a big orange question mark pops above the bridge. Beat 3: a wind arrow and a metronome side by side, stamped "MYTH?" in black. Beat 4: film still of the twisting deck, Elliott and Monroe collapse film, 1940, rights pending, with a small orange spark glowing at mid-span and the label "Tacoma Narrows, 1940".
 
-The bridge was so bouncy that people gave it a nickname, Galloping Gertie. For four months she rolled and swayed, and drivers came just to ride her. Then, one autumn morning, in a wind that wasn't even very strong, she began to twist, and she never stopped.
+The bridge was so bouncy that people gave it a nickname, Galloping Gertie. For four months she rolled and swayed, and drivers came just to ride her. Then, one autumn morning, in a steady wind that was nowhere near hurricane strength, she began to twist, and she never stopped.
 Visual: Beat 1: the deck drawn side-on as a long thin line that rolls in gentle waves, label "Galloping Gertie". Beat 2: a stickman car dips into a wave and bobs up, the driver grinning. Beat 3: the waves turn into a twist, the deck drawn end-on and tilting, the orange spark flickering at its centre.
 
 By the end, you'll know the real reason Gertie fell, why it isn't the story many of us learned in school, and why every big bridge since is built differently because of her.
@@ -94,7 +94,7 @@ Visual: Beat 1: the side-on ribbon, small orange waves running along the line. B
 The engineers weren't laughing, though. They tried to calm her down. Cables were tied from the side spans down to heavy concrete blocks on the shore. Hydraulic buffers were fitted near the towers to soak up movement. Diagonal stays were added where the cables met the middle of the deck.
 Visual: Beat 1: a drawn side span gets tie-down lines to a block on shore, labelled "tie-downs". Beat 2: a small piston icon at the base of a tower, labelled "buffers". Beat 3: short diagonal lines appear at mid-span between cable and deck, labelled "stays".
 
-Some of the fixes helped a little. None of them stopped the galloping. So the state also called in Frederick Farquharson, an engineering professor at the University of Washington in Seattle, to work out what was going on.
+None of the fixes worked for long. The tie-down cables snapped, and the galloping went on. So the state also called in Frederick Farquharson, an engineering professor at the University of Washington in Seattle, to work out what was going on.
 Visual: Beat 1: the deck keeps rolling despite the fixes, and a stickman engineer scratches his head. Beat 2: a stickman professor with round glasses arrives, labelled "Prof. Farquharson, University of Washington". Beat 3: he holds up a notebook and a small toy-sized bridge.
 
 Farquharson built a scale model of the bridge and tested it in a wind tunnel. That's a long tube where fans blow air past a model, so you can watch how the real thing would behave. And the model galloped, just like Gertie did.
@@ -110,7 +110,7 @@ Visual: Beat 1: a wall calendar flips from July to November. Beat 2: plans with 
 It's Thursday, the seventh of November, nineteen forty. A steady wind is blowing down the Narrows at about forty-two miles an hour, or about sixty-eight kilometres an hour. That's a strong wind, the kind that makes walking hard work. But it's nothing like a hurricane.
 Visual: Beat 1: a calendar page reading "Thursday, November 7, 1940". Beat 2: steady straight wind lines stream down the drawn Narrows, labelled "about 42 mph". Beat 3: a stickman on the shore leans into the wind, holding onto his hat.
 
-That morning, Gertie's bounce is much bigger than usual, and the bridge is closed to traffic. Farquharson is out on the deck with a camera and instruments, measuring and filming. What he's been studying for months is happening right in front of him.
+That morning, Gertie's bounce is much bigger than usual, and before long the bridge will be closed to traffic. Farquharson is out on the deck with his cameras, filming the motion. What he's been studying for months is happening right in front of him.
 Visual: Beat 1: a stickman official swings a barrier closed at the end of the bridge, sign "CLOSED". Beat 2: Farquharson on the rolling deck with a film camera on a tripod. Beat 3: a close-up of his notebook as he jots lines of numbers.
 
 Then something small gives way. Near the middle of the span, a cable band slips on one of the main cables. A cable band is a steel clamp that grips the main cable and holds the hangers in place. And when it slips, Gertie's motion changes.
@@ -152,7 +152,7 @@ Tubby and the car went down with the deck, and neither was ever found. Tubby was
 Visual: Beat 1: a quiet drawing of an empty, calm stretch of water under the gap, no wreckage shown. Beat 2: a small outline of a dog's collar, drawn softly, fades away. Beat 3: plain text on off-white: "No person died."
 Pause: 1.5
 
-For the people watching from the shore, it was hard to believe. A bridge that had taken nearly two years to build, and had been open for only a summer and a bit of autumn, had come down in a single morning.
+For the people watching from the shore, it was hard to believe. A bridge that had taken about nineteen months to build, and had been open for only a summer and a bit of autumn, had come down in a single morning.
 Visual: Beat 1: a row of small stickman figures stand quietly on the shore, seen from behind, hats in hands. Beat 2: a drawn calendar strip from late 1938 to November 1940 shrinks to one small clock face. Beat 3: the clock's hands stop at just after eleven.
 
 Afterwards, photographs showed the strangest sight of all. Two towers, still standing tall, with their cables hanging over an empty gap where a road had been that morning.
@@ -180,7 +180,7 @@ Visual: Beat 1: a steady stream of wind arrows, all the same length. Beat 2: a f
 What about swirling air? Wind flowing past a solid shape peels off in little whirlpools, top, then bottom, in a steady beat. But that beat didn't match the slow rhythm of Gertie's twist.
 Visual: Beat 1: wind lines flow past the end-on solid girder and roll into small alternating swirls behind it. Beat 2: a fast little drum labelled "swirls" beats beside a slow big drum labelled "twist". Beat 3: the two beats flash out of step.
 
-One more clue. True resonance peaks at one particular wind speed and dies down on either side. Gertie's twisting did the opposite. The stronger the wind blew, the worse it got.
+One more clue. True resonance peaks at one particular wind speed and dies down on either side. Flutter like Gertie's does the opposite. Once it starts, the stronger the wind blows, the worse it gets.
 Visual: Beat 1: a simple graph, wind speed along the bottom, shaking up the side, with a single hill-shaped peak labelled "resonance". Beat 2: a second line in orange climbs steadily upward, labelled "Gertie". Beat 3: a stickman points at the orange line, surprised.
 
 So if the wind wasn't keeping time, what was? Here's the twist. Gertie was. She made her own rhythm.
@@ -205,9 +205,9 @@ But once the twisting began, the tap beat the leak. More energy came in with eac
 Visual: Beat 1: the orange tap opens wider while the grey leak stays the same. Beat 2: the orange level rises fast. Beat 3: orange spills over the rim, and a small drawing of the falling deck appears beside it.
 
 The report, and the engineers who studied it after, pointed to a deck far too flexible, shaped so the wind could feed its motion. The wind didn't break Gertie on its own. Her own motion did.
-Visual: Beat 1: the 1941 report page and the Billah and Scanlan paper side by side. Beat 2: a magnifying glass over the end-on solid girder. Beat 3: the orange metronome inside the deck pulses.
+Visual: Beat 1: two drawn citation cards side by side, "1941 report" and "Billah and Scanlan, 1991", no scanned pages. Beat 2: a magnifying glass over the end-on solid girder. Beat 3: the orange metronome inside the deck pulses.
 
-To be fair, experts still debate the fine details. A twenty twenty-two study in the Journal of Fluid Mechanics argued that more than one effect was at work. But they agree on the big picture. It was not simple resonance with the wind.
+To be fair, experts still debate the fine details. A twenty twenty-two study in the Journal of Fluid Mechanics argued that more than one effect was at work. But they agree on the big picture. The twisting that brought her down was not simple resonance with the wind.
 Visual: Beat 1: two stickman scientists at a whiteboard, gently disagreeing, with arrows and question marks. Beat 2: a paper slides in labelled "Journal of Fluid Mechanics, 2022". Beat 3: both scientists point at one line on the board: "not simple resonance".
 
 ## How Gertie changed every bridge
