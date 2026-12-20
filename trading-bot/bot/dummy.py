@@ -59,18 +59,26 @@ def simulate(risk, safe, cfg, cash=10_000.0):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--real", action="store_true", help="replay real history (needs Yahoo Finance access)")
+    p.add_argument("--config", default=str(ROOT / "config.json"), help="config.json or config_binance.json")
     a = p.parse_args()
-    cfg = json.loads((ROOT / "config.json").read_text())
+    cfg = json.loads(Path(a.config).read_text())
+    if "base_asset" in cfg:  # Binance config: trade BTC vs the stablecoin
+        cfg = {**cfg, "risk_asset": cfg["base_asset"], "safe_asset": cfg["quote_asset"],
+               "max_invested_fraction": cfg["invest_fraction"], "min_trade_value": 10}
     if a.real:
         from bot.data import daily_closes
-        risk = daily_closes(cfg["risk_asset"])
-        safe = daily_closes(cfg["safe_asset"]).reindex(risk.index).ffill().fillna(1.0)
+        risk = daily_closes(cfg.get("data_symbol", cfg["risk_asset"]))
+        if cfg.get("data_symbol"):  # stablecoin: flat at $1
+            safe = risk * 0 + 1.0
+        else:
+            safe = daily_closes(cfg["safe_asset"]).reindex(risk.index).ffill().fillna(1.0)
         report = {"real_history": simulate(risk, safe, cfg)}
     else:
         report = {k: simulate(*synthetic(k), cfg) for k in ("bull", "crash", "chop")}
     print(json.dumps(report, indent=2))
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / ("dummy_real.json" if a.real else "dummy_synthetic.json")).write_text(json.dumps(report, indent=2))
+    tag = "" if Path(a.config).name == "config.json" else "_" + Path(a.config).stem.replace("config_", "")
+    (ROOT / "results" / (f"dummy_real{tag}.json" if a.real else f"dummy_synthetic{tag}.json")).write_text(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

@@ -36,10 +36,10 @@ def stats(equity: pd.Series) -> dict:
     daily = equity.pct_change().dropna()
     dd = equity / equity.cummax() - 1
     sd = daily.std()
-    return {"cagr_pct": round((equity.iloc[-1] ** (1 / years) - 1) * 100, 2),
-            "max_drawdown_pct": round(dd.min() * 100, 1),
-            "sharpe": round(daily.mean() / sd * math.sqrt(252), 2) if sd else 0.0,
-            "growth_of_10k": round(10_000 * equity.iloc[-1])}
+    return {"cagr_pct": float(round((equity.iloc[-1] ** (1 / years) - 1) * 100, 2)),
+            "max_drawdown_pct": float(round(dd.min() * 100, 1)),
+            "sharpe": float(round(daily.mean() / sd * math.sqrt(252), 2)) if sd else 0.0,
+            "growth_of_10k": int(round(10_000 * equity.iloc[-1]))}
 
 
 def report(res: pd.DataFrame) -> dict:
@@ -51,11 +51,13 @@ def report(res: pd.DataFrame) -> dict:
 
 def main():
     from bot.data import daily_closes
-    cfg = json.loads((ROOT / "config.json").read_text())
     p = argparse.ArgumentParser()
     p.add_argument("--start", default=None, help="e.g. 2000-01-01")
+    p.add_argument("--config", default=str(ROOT / "config.json"), help="config.json or config_binance.json")
     a = p.parse_args()
-    risk, safe = daily_closes(cfg["risk_asset"]), daily_closes(cfg["safe_asset"])
+    cfg = json.loads(Path(a.config).read_text())
+    risk = daily_closes(cfg.get("data_symbol", cfg.get("risk_asset")))
+    safe = daily_closes(cfg["safe_asset"]) if cfg.get("safe_asset") else None
     if a.start:
         risk = risk[a.start:]
     res = run(risk, safe, cfg["sma_days"], cfg["band"], cfg["cost_per_switch"])
@@ -63,8 +65,9 @@ def main():
     print(json.dumps(rep, indent=2))
     out = ROOT / "results"
     out.mkdir(exist_ok=True)
-    (out / "backtest.json").write_text(json.dumps(rep, indent=2))
-    res[["strategy", "buy_hold"]].to_csv(out / "equity.csv")
+    tag = "" if Path(a.config).name == "config.json" else "_" + Path(a.config).stem.replace("config_", "")
+    (out / f"backtest{tag}.json").write_text(json.dumps(rep, indent=2))
+    res[["strategy", "buy_hold"]].to_csv(out / f"equity{tag}.csv")
 
 
 if __name__ == "__main__":
