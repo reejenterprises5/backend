@@ -69,7 +69,9 @@ harmless: it only trades when the signal changes.
    export BINANCE_API_KEY=...  BINANCE_API_SECRET=...   # Windows: set VAR=...
    python3 -m bot.binance_run --dry-run
    ```
-3. Schedule it daily after 00:00 UTC: cron `10 0 * * *` (Linux/Mac) or Task Scheduler (Windows).
+   **Windows (easiest):** download the repo, open PowerShell in `trading-bot`, run
+   `powershell -ExecutionPolicy Bypass -File windows\install.ps1` - it does steps 2-3 for you.
+3. Schedule it daily after 00:00 UTC (05:00 Pakistan time): cron `10 0 * * *` (Linux/Mac) or Task Scheduler (Windows).
 4. In the EU/EEA, USDT is restricted: set `"quote_asset": "USDC"`, `"symbol": "BTCUSDC"` in config_binance.json.
 
 ## Real money (only after weeks on testnet, and only your decision)
