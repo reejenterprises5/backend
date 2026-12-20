@@ -13,7 +13,7 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -30,7 +30,10 @@
       "at": "2026-12-20T03:34:58+00:00",
       "note": ""
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-20T14:56:33+00:00",
+      "note": ""
+    }
   },
   "log": [
     {
@@ -208,7 +211,19 @@
     {
       "t": "2026-12-20T05:45:32+00:00",
       "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-20T14:56:33+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-20T14:56:33+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-20T14:56:33+00:00",
+      "msg": "Owner approved final watch-through (2026-12-20)"
     }
   ],
-  "updated": "2026-12-20T05:45:32+00:00"
+  "updated": "2026-12-20T14:56:33+00:00"
 }
