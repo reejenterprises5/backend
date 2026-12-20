@@ -11,12 +11,38 @@ Script format (written by the scriptwriter agent):
 
 Numbers are converted to words for TTS ("1831" -> "eighteen thirty-one");
 any digits that remain are reported so the writer can fix them by hand.
+
+Length estimate: words at the episode voice's measured pace (VOICE_WPM) + the lead-in,
+the pause after every line and the end hold (the same values build_timing.py uses).
+Shorts (short_vertical) WARN above 55 s. `--wpm N` overrides the pace.
 """
 import argparse
+import math
 import re
 import sys
 
-from common import PAUSES, episode_dir, save_json, log_event
+from common import PAUSES, episode_dir, episode_format, log_event, save_json, voice_config
+
+# Measured speaking pace (words per minute of speech, from voice QA). Not voice settings:
+# only used for the length estimate. Keyed by the voice the episode will use.
+VOICE_WPM = {
+    "elevenlabs:Adam - Dominant, Firm": 154,   # ep14 143 w / 55.6 s, ep15 133 w / 51.9 s
+    "kokoro:am_adam": 150,                     # ep13 (speed 0.85)
+    "kokoro:af_heart": 150,                    # long-video default assumption
+}
+DEFAULT_WPM = 150
+LEAD_IN = 0.5          # build_timing.py --lead-in default
+SHORT_MAX_S = 55.0
+
+
+def episode_voice(ep) -> str:
+    """The voice this episode will be read with (channel/voice/config.json; read only)."""
+    fmt = episode_format(ep)
+    cfg = voice_config(fmt)
+    if fmt == "short_vertical" and "elevenlabs_shorts" in cfg:
+        return "elevenlabs:" + cfg["elevenlabs_shorts"].get("voice_name", "?")
+    eng = cfg.get("engine", "kokoro")
+    return f"{eng}:{cfg.get(eng, {}).get('voice', '?')}"
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -138,6 +164,7 @@ def parse(md: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
+    ap.add_argument("--wpm", type=float, help="speaking pace for the length estimate (default: per voice)")
     a = ap.parse_args()
     ep = episode_dir(a.episode)
     title, paras = parse((ep / "02-script.md").read_text())
@@ -169,9 +196,20 @@ def main():
                     "visual": p.get("visual", ""), "pause_after": pause})
 
     words = sum(len(p["tts_text"].split()) for p in out)
+    voice = episode_voice(ep)
+    wpm = a.wpm or VOICE_WPM.get(voice, DEFAULT_WPM)
+    speech = words / wpm * 60
+    gaps = LEAD_IN + sum(p["pause_after"] for p in out)
+    est = speech + gaps
     save_json(ep / "script.json", {"title": title, "paragraphs": out, "word_count": words,
-                                   "estimated_minutes": round(words / 150, 1)})
-    print(f"{len(out)} paragraphs, {words} words, ~{words / 150:.1f} min at 150 wpm")
+                                   "estimated_minutes": round(est / 60, 1), "estimated_seconds": round(est, 1),
+                                   "estimate_wpm": wpm})
+    print(f"{len(out)} paragraphs, {words} words, ~{est:.1f} s (~{est / 60:.1f} min): {speech:.1f} s speech at "
+          f"{wpm:g} wpm ({voice}) + {gaps:.1f} s lead-in, line gaps and end hold")
+    if episode_format(ep) == "short_vertical" and est > SHORT_MAX_S:
+        cut = math.ceil((est - SHORT_MAX_S) * wpm / 60)
+        problems.append(f"Short estimate {est:.1f} s is over {SHORT_MAX_S:.0f} s - cut about {cut} words "
+                        f"(target 50-55 s)")
     for pr in problems:
         print("WARN", pr)
     log_event(ep, f"prep_script: {len(out)} paragraphs, {len(problems)} warnings")
