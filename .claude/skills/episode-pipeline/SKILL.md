@@ -39,6 +39,14 @@ python3 pipeline/state.py EP step <step> done     # or failed
 ```
 Step names: setup idea script voiceover voice_check visuals assembly final_check delivered cleaned.
 
+**Final-QA brief:** tell final-qa-inspector to mark `final_check` done **only after the owner's
+`final_watch` approval** - an automated PASS alone is not enough (final-qa skill; ep15 brief got this wrong).
+
+**Waits that are not gates** (worker restart, download retry, permission prompt, stalled subagent):
+log them so the retrospective can explain the gap -
+`python3 pipeline/state.py EP log --wait "voice: waiting for ElevenLabs download"` (logged as
+`WAIT: ...`; the next log line ends it). Ep15 had 2 h and 4 h gaps with no reason logged.
+
 ## Approval gates (owner decisions)
 Ask the owner in one short message with exactly what to decide:
 - **outline**: show title options, hook, chapter list. "Approve or change?"

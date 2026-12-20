@@ -25,8 +25,10 @@ Canvas 1920x1080. Keep everything inside x 40-1880, y 40-940 (bottom is subtitle
 
 **Timing** (`at`, optional `until`, `dur` = draw-in, default 0.5 s):
 `1.5` = seconds after this paragraph's speech starts, `"40%"` = 40% through the
-spoken line, `"word:9"` = around the 9th word. Make things appear when they're
-said.
+spoken line, `"word:9"` = around the 9th word, `"word:edge"` = the START of the spoken
+word "edge" (`"word:no#2"` = its 2nd use; matched in `tts_text`, so write numbers as
+spoken). Make things appear when they're said: **any pop that names a word uses
+`"word:<that word>"`** (ep15: EDGE?/CENTER? bubbles came 2 s early).
 
 **Elements**
 | type | keys |
@@ -69,7 +71,7 @@ identical element that ends at the same moment, e.g. a kid that moves sideways).
 | type | keys (defaults) |
 |---|---|
 | photo | path (repo-relative or absolute), darken 0.3, desat 0.25, blur 0, brighten 0, zoom [1.0,1.08] (Ken Burns over the scene), pan [[fx,fy],[fx,fy]] or focus [0.5,0.5] (0-1 of the image), continuous (true = zoom/pan over the whole episode, so the same photo in consecutive scenes does not jump - use identical zoom/pan in each), anim none/fade |
-| credit | text "Image: NASA", size 26; pill at top-right (x = right edge, y = top) |
+| credit | text "Image: NASA", size 26; pill at top-right (x = right edge, y = top). Default anim: **none in Shorts** (a fading pill blinks at every cut - ep15 final QA failure), fade in 16:9. `--check` WARNs if a Short's credit animates |
 | headline | text (\n for 2 lines), x W/2, y 13% of H, size 96 (auto-shrinks to max_w W-120), color white, shadow true |
 | tag | text, x, y, size 40, fill white/accent, `to` [x,y] leader line - small labels on photos |
 | panel | xy [x0,y0,x1,y1], r 32, border 8, border_color, fill + fill_alpha, or photo (+ focus, photo_zoom, darken 0.1), ground (strip height px), shadow true |
@@ -99,7 +101,16 @@ Keyframe times `s` = seconds after the line's speech start (same as a numeric `a
 
 Colours: any #hex or ink, accent/orange, white, teal, red, blue, navy, skin,
 water, ocean, grey, yellow, purple, green, pink, sand. Code: `pipeline/cartoon.py`.
-Render speed (vertical, --ss 2): ~4 s of render per 1 s of video with a moving photo.
+Render speed (vertical, --ss 2): about 3-4 s of render per 1 s of video with a moving photo
+(measured 2026-12-20 on ep15 p004/p007 after the photo-cache fix: 3.9 s/s; it was 11-23 s/s).
+**Never use `ImageFilter` outlines** (MaxFilter/GaussianBlur on a layer or frame) on a per-frame
+element: they cost seconds per frame (ep15 arrow stalled the render). Draw outlines as stroked shapes
+(`pen.poly(..., ow=)`, `pen.oline`), or draw once on a cached (non-live) layer.
+
+**Photo assets:** images-api.nasa.gov, science.nasa.gov and svs.gsfc.nasa.gov are blocked by the
+proxy (403) - do not try them. Use Wikimedia Commons: the file URL on upload.wikimedia.org works.
+Commons often returns HTTP 429: retry with backoff (3 tries, about 5/15/45 s) and a generic
+User-Agent with no personal details. No photo -> draw a cartoon stand-in.
 
 ## 2. Check layout (fast) - repeat until 0 issues
 ```bash
@@ -113,7 +124,12 @@ credit" -> list backdrops first), and a prop listed after a `kid` that covers >=
 of the kid's head box ("covers the kid's head"). A held object in the `hold` pose
 (table above) passes. Waive a deliberate case with `"allow_overlap": true`.
 `word:N` = just after the Nth word: real Whisper word times when `timing.json`
-has `words` for the line (from voice QA), else an even spread.
+has `words` for the line (from voice QA), else an even spread. `word:<text>` for a word
+not spoken in the line is an ISSUE.
+**WARN lines** (`work/frames/layout-warnings.json`, not blocking - read and fix or accept each):
+a pop whose text is spoken in its line but lands > 0.3 s outside that word (use
+`"word:<word>"`, or `"sync": false` on an element deliberately shown away from its word);
+a Shorts credit that animates; a line with no Whisper word times (`word:` times are estimates).
 Then **Read `work/frames/contact-sheet-*.png` and look**: does each frame match
 its Visual note? readable? balanced? Fix and re-check.
 
@@ -122,6 +138,11 @@ its Visual note? readable? balanced? Fix and re-check.
 pipeline/heavy.sh python3 pipeline/render_scenes.py EP > EP/work/renders/render.log 2>&1
 ```
 Resumable (skips existing). Re-render one scene: `--only p007 --force`.
+Each scene prints its speed; after the first one the render prints an ETA and WARNs if the run
+will pass ~540 s. A tool call times out at 600 s: render about **540 / (s per video s)** seconds
+of video per call (at 3.5 s/s: about 150 s of video, so a whole Short fits) with `--only`, or run
+the full render in the background through `pipeline/heavy.sh` with the log above.
+Benchmark/A-B test into a scratch folder (not logged): `--only p004 --force --out /tmp/x`.
 Draft speed: `--ss 1` (aliased edges, ~3x faster) - never for the final.
 Done: `python3 pipeline/state.py EP step visuals done`.
 

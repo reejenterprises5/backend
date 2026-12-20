@@ -13,9 +13,10 @@ description: Safely turn lessons, analytics and retrospective proposals into tes
    - recurring QA failures -> checks in `check_voice.py`, `render_scenes.py`, `final_check.py`
    - slowness -> `pipeline/*.py` (caching, fewer encodes), never by running jobs in parallel
    - new visual needs -> `stickman.py` + `stickman-visuals` element table
-3. **Test** on a scratch episode (fake voice works for everything but steps 3-4):
+3. **Test** on a scratch episode (always `--number 9x`: without it the scratch takes the NEXT real
+   episode number, which another session may be about to create) (fake voice works for everything but steps 3-4):
    ```bash
-   EP=$(python3 pipeline/new_episode.py "zz test" --minutes 1)   # add --format short_vertical to test a Short
+   EP=$(python3 pipeline/new_episode.py "zz test" --number 97 --minutes 1)   # add --format short_vertical to test a Short
    # write a 3-4 paragraph 02-script.md and scenes.json, then:
    python3 pipeline/prep_script.py $EP
    for p in p001 p002 p003; do ffmpeg -v error -f lavfi -i sine=d=3 -ar 24000 $EP/work/voice/$p.wav; done
