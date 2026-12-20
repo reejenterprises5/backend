@@ -9,7 +9,7 @@
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-20T05:43:21+00:00",
       "note": "Owner: 'Yes' (2026-12-20) to script + recommended picture choices: draw the 4 collapse-film stills as stickman scenes; replace UW photos with HAER WA-99 (LoC) photos or drawings; drop Farquharson wind-tunnel photo; draw the 1941 report cover; 1950 bridge = HAER or credited Commons photo; keep p065 report wording."
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-20T14:56:22+00:00",
+      "note": "Owner: 'Yh good' (2026-12-20) after hearing preview.mp3 (hook) and names check (Moisseiff, Farquharson, von Karman, Ammann)."
+    },
     "final_watch": null
   },
   "log": [
@@ -124,7 +127,15 @@
     {
       "t": "2026-12-20T06:01:14+00:00",
       "msg": "check_voice: 2 lines need regenerating"
+    },
+    {
+      "t": "2026-12-20T14:56:22+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-20T14:56:22+00:00",
+      "msg": "step voice_check -> done"
     }
   ],
-  "updated": "2026-12-20T06:01:14+00:00"
+  "updated": "2026-12-20T14:56:22+00:00"
 }
