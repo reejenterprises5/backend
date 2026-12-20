@@ -17,6 +17,9 @@ What it does:
    normalized to -14 LUFS.
 2. Picture: scene clips concatenated (stream copy - they're already timed).
 3. `final/captions.srt` from the script text (not the TTS text), max 2 lines of 42 chars.
+   Cue times come from the Whisper word times in timing.json (each cue starts on its first word); a line
+   without them falls back to a word-count spread and prints `WARN captions pNNN` - report those lines.
+   Quick caption check without encoding: `python3 pipeline/assemble.py EP --cues-only /tmp/dir`.
 4. `final/episode-no-subs.mp4` (clean version) and `final/episode.mp4` (subtitles burned in).
 5. `final/chapters.txt` (starts at 0:00) and `final/script.md`.
 

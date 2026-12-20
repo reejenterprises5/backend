@@ -15,6 +15,10 @@ Shorts also get: two-pass loudnorm (lands within +-1 LU of -14 LUFS; one pass ga
 caption lines that never end on an article/preposition ("out of" / "Earth's oceans" on ep13).
 The burned-subtitle style actually used (font, size, colours read back from the ASS/force_style) is
 printed as "subtitles: ..." and logged - quote that line in reports, do not guess colours.
+Caption cue times (both formats): each cue starts on its first word's Whisper time (timing.json "words"),
+ends at the next cue's start (last cue of a line: end of its last word). Lines without word times, or whose
+words cannot be matched, fall back to the old spread by word count with a WARN (ep15: cues up to 1.34 s late).
+`--cues-only DIR` writes just captions.srt (+ the Shorts .ass) to DIR - a quick, non-heavy caption check.
 
 HEAVY JOB: run through pipeline/heavy.sh.
 """
@@ -113,9 +117,8 @@ def split_line(line: str, avoid_weak=False, line_chars=42) -> str:
     return line[:cut] + "\n" + line[cut + 1:]
 
 
-def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42, comma_break=None, sentence_min=30,
-             avoid_weak=False):
-    words = text.split()
+def chunk_words(words: list, max_chars=84, line_chars=42, comma_break=None, sentence_min=30, avoid_weak=False):
+    """Group a line's words into cues (the grouping rules; timing is done by cues_for)."""
     chunks, cur = [], []
     for i, w in enumerate(words):
         if cur and (len(" ".join(cur + [w])) > max_chars or re.search(r"[.?!]$", cur[-1]) and len(" ".join(cur)) > sentence_min
@@ -127,15 +130,83 @@ def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42, c
         cur.append(w)
     if cur:
         chunks.append(cur)
-    total = sum(len(c) for c in chunks) or 1
-    t = start
+    return chunks
+
+
+def word_cue_starts(chunks, word_times, spoken: str, dur: float):
+    """Cue (start, end) offsets from the line's Whisper word times, or (None, reason).
+
+    word_times = timing.json "words": start of every word of `spoken` (tts_text) + the line end, seconds from
+    speech_start. Display words are matched to spoken words by sequence alignment after normalisation
+    (case, punctuation, "46" -> "forty six"), so text/tts_text differences do not shift the cues."""
+    from check_voice import align        # same normalisation + alignment the voice QA used for word_starts
+    sw = spoken.split()
+    if not word_times or len(word_times) != len(sw) + 1:
+        return None, "no word times" if not word_times else f"{len(word_times)} word times for {len(sw)} words"
+    if any(b < a for a, b in zip(word_times, word_times[1:])) or word_times[0] < 0 or word_times[-1] > dur + 0.1:
+        return None, "word times not increasing / outside the line"
+    disp = [w for c in chunks for w in c]
+    m = align(disp, sw)
+    out, i = [], 0
     for c in chunks:
-        d = dur * len(c) / total
+        j0, j1 = m.get(i), m.get(i + len(c) - 1)
+        if j0 is None:
+            return None, f"cue word '{c[0]}' not matched to the spoken text"
+        end_j = (j1 + 1) if j1 is not None else None
+        out.append([word_times[j0], word_times[end_j] if end_j is not None else None])
+        i += len(c)
+    for k in range(len(out)):            # end = start of the next cue; last cue = end of its last word
+        if k + 1 < len(out):
+            out[k][1] = out[k + 1][0]
+        elif out[k][1] is None:
+            out[k][1] = word_times[-1]
+        if out[k][1] <= out[k][0]:
+            return None, f"cue {k + 1} has no duration in the word times"
+    return out, None
+
+
+def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42, comma_break=None, sentence_min=30,
+             avoid_weak=False, word_times=None, spoken=None, label=""):
+    """(start, end, text) cues for one line. With Whisper word times (timing.json "words") each cue starts on
+    its first word; otherwise (or if the words cannot be matched) the old character-count spread + a WARN."""
+    chunks = chunk_words(text.split(), max_chars, line_chars, comma_break, sentence_min, avoid_weak)
+    times, why = word_cue_starts(chunks, word_times, spoken or text, dur)
+    if times is None:
+        print(f"WARN captions {label}: {why} - cue times spread by word count (may drift from the speech)")
+        total = sum(len(c) for c in chunks) or 1
+        times, t = [], start            # absolute times, computed exactly as before this change
+        for c in chunks:
+            d = dur * len(c) / total
+            times.append((t, t + d)); t += d
+    else:
+        times = [(round(start + a, 3), round(start + b, 3)) for a, b in times]
+    out = []
+    for c, (a, b) in zip(chunks, times):
         line = " ".join(c)
         if len(line) > line_chars:  # break into two balanced lines
             line = split_line(line, avoid_weak, line_chars)
-        yield t, t + d, line
-        t += d
+        out.append((a, b, line))
+    return out
+
+
+def build_cues(script, timing, vertical: bool) -> list:
+    """All caption cues of the episode - the SAME list feeds captions.srt and the burned-in .ass/.srt."""
+    by_id = {p["id"]: p for p in script["paragraphs"]}
+    lim = dict(max_chars=V_CUE_CHARS, line_chars=V_LINE_CHARS, comma_break=20, sentence_min=10,
+               avoid_weak=True) if vertical else {}
+    cues = []
+    for seg in timing["segments"]:
+        p = by_id[seg["id"]]
+        cues += cues_for(p["text"], seg["speech_start"], seg["speech"], word_times=seg.get("words"),
+                         spoken=p.get("tts_text") or p["text"], label=seg["id"], **lim)
+    return cues
+
+
+def write_srt(cues, path: Path):
+    lines = []
+    for n, (s, e, txt) in enumerate(cues, 1):
+        lines += [str(n), f"{srt_ts(s)} --> {srt_ts(e)}", txt, ""]
+    path.write_text("\n".join(lines))
 
 
 # Shorts subtitle style (owner reference 2026-12-18): dark #222 bold text, off-white #F7F4EC outline,
@@ -200,12 +271,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--skip-burn", action="store_true")
+    ap.add_argument("--cues-only", metavar="DIR", help="only write captions.srt (+ subs-vertical.ass for Shorts) "
+                    "to DIR and print the cue times - no audio/video work, not a heavy job")
     a = ap.parse_args()
     ep = episode_dir(a.episode)
     vertical = episode_format(ep) == "short_vertical"
     script = load_script(ep)
     timing = load_json(ep / "work" / "timing.json")
     renders, final = ep / "work" / "renders", ep / "final"
+    if a.cues_only:
+        out = Path(a.cues_only); out.mkdir(parents=True, exist_ok=True)
+        cues = build_cues(script, timing, vertical)
+        write_srt(cues, out / "captions.srt")
+        if vertical:
+            write_ass(cues, out / "subs-vertical.ass", *frame_size(ep))
+        for s, e, txt in cues:
+            print(f"{s:7.2f} {e:7.2f}  {txt!r}")
+        print("cues written to", out)
+        return
     final.mkdir(exist_ok=True)
 
     scene_files = [renders / "scenes" / f"{s['id']}.mp4" for s in timing["segments"]]
@@ -225,18 +308,10 @@ def main():
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst.name, "-c", "copy", picture])
     Path(lst.name).unlink()
 
-    # 3. captions
-    by_id = {p["id"]: p for p in script["paragraphs"]}
-    n, lines, cues = 1, [], []
-    lim = dict(max_chars=V_CUE_CHARS, line_chars=V_LINE_CHARS, comma_break=20, sentence_min=10,
-               avoid_weak=True) if vertical else {}
-    for seg in timing["segments"]:
-        for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"], **lim):
-            lines += [str(n), f"{srt_ts(s)} --> {srt_ts(e)}", txt, ""]
-            cues.append((s, e, txt))
-            n += 1
+    # 3. captions (cue times from the Whisper word times when timing.json has them)
+    cues = build_cues(script, timing, vertical)
     srt = final / "captions.srt"
-    srt.write_text("\n".join(lines))
+    write_srt(cues, srt)
 
     # 4. clean version
     clean = final / "episode-no-subs.mp4"
