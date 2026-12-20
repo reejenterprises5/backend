@@ -1,0 +1,15 @@
+{
+  "mode": "testnet",
+  "base_asset": "BTC",
+  "quote_asset": "USDT",
+  "symbol": "BTCUSDT",
+  "data_symbol": "BTC-USD",
+  "sma_days": 200,
+  "band": 0.03,
+  "invest_fraction": 0.98,
+  "max_trade_quote": 1000,
+  "cost_per_switch": 0.002,
+  "testnet_url": "https://testnet.binance.vision",
+  "live_url": "https://api.binance.com",
+  "market_data_url": "https://data-api.binance.vision"
+}

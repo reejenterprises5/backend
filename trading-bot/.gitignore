@@ -1,0 +1,4 @@
+logs/
+STOP
+__pycache__/
+.pytest_cache/

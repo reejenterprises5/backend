@@ -1,0 +1,140 @@
+{
+  "bull": {
+    "start_cash": 10000.0,
+    "end_equity": 10555.7,
+    "trades": 47,
+    "bot": {
+      "cagr_pct": 1.1,
+      "max_drawdown_pct": -17.9,
+      "sharpe": 0.15,
+      "growth_of_10k": 10561
+    },
+    "buy_and_hold": {
+      "cagr_pct": -0.89,
+      "max_drawdown_pct": -42.3,
+      "sharpe": 0.04,
+      "growth_of_10k": 9564
+    },
+    "final_positions": {
+      "SPY": 133.985
+    },
+    "last_trades": [
+      {
+        "symbol": "SPY",
+        "side": "sell",
+        "qty": 138.4362,
+        "price": 74.41
+      },
+      {
+        "symbol": "BIL",
+        "side": "buy",
+        "qty": 86.4421,
+        "price": 118.81
+      },
+      {
+        "symbol": "BIL",
+        "side": "sell",
+        "qty": 86.4421,
+        "price": 118.84
+      },
+      {
+        "symbol": "SPY",
+        "side": "buy",
+        "qty": 133.9851,
+        "price": 76.6
+      }
+    ]
+  },
+  "crash": {
+    "start_cash": 10000.0,
+    "end_equity": 11506.47,
+    "trades": 35,
+    "bot": {
+      "cagr_pct": 2.87,
+      "max_drawdown_pct": -24.4,
+      "sharpe": 0.29,
+      "growth_of_10k": 11512
+    },
+    "buy_and_hold": {
+      "cagr_pct": -17.86,
+      "max_drawdown_pct": -79.7,
+      "sharpe": -0.72,
+      "growth_of_10k": 3754
+    },
+    "final_positions": {
+      "SPY": 373.432
+    },
+    "last_trades": [
+      {
+        "symbol": "SPY",
+        "side": "sell",
+        "qty": 389.4446,
+        "price": 23.38
+      },
+      {
+        "symbol": "BIL",
+        "side": "buy",
+        "qty": 79.1756,
+        "price": 115.03
+      },
+      {
+        "symbol": "BIL",
+        "side": "sell",
+        "qty": 79.1756,
+        "price": 115.84
+      },
+      {
+        "symbol": "SPY",
+        "side": "buy",
+        "qty": 373.4316,
+        "price": 24.53
+      }
+    ]
+  },
+  "chop": {
+    "start_cash": 10000.0,
+    "end_equity": 8337.83,
+    "trades": 41,
+    "bot": {
+      "cagr_pct": -3.57,
+      "max_drawdown_pct": -23.4,
+      "sharpe": -0.33,
+      "growth_of_10k": 8342
+    },
+    "buy_and_hold": {
+      "cagr_pct": -13.01,
+      "max_drawdown_pct": -57.5,
+      "sharpe": -0.69,
+      "growth_of_10k": 4994
+    },
+    "final_positions": {
+      "BIL": 68.425
+    },
+    "last_trades": [
+      {
+        "symbol": "BIL",
+        "side": "sell",
+        "qty": 71.0199,
+        "price": 118.53
+      },
+      {
+        "symbol": "SPY",
+        "side": "buy",
+        "qty": 218.3306,
+        "price": 38.52
+      },
+      {
+        "symbol": "SPY",
+        "side": "sell",
+        "qty": 218.3306,
+        "price": 37.22
+      },
+      {
+        "symbol": "BIL",
+        "side": "buy",
+        "qty": 68.425,
+        "price": 118.71
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "bull": {
+    "start_cash": 10000.0,
+    "end_equity": 10964.51,
+    "trades": 15,
+    "bot": {
+      "cagr_pct": 1.91,
+      "max_drawdown_pct": -17.7,
+      "sharpe": 0.21,
+      "growth_of_10k": 10986
+    },
+    "buy_and_hold": {
+      "cagr_pct": -0.89,
+      "max_drawdown_pct": -42.3,
+      "sharpe": 0.04,
+      "growth_of_10k": 9564
+    },
+    "final_positions": {
+      "BTC": 139.821
+    },
+    "last_trades": [
+      {
+        "symbol": "BTC",
+        "side": "sell",
+        "qty": 148.4309,
+        "price": 63.77
+      },
+      {
+        "symbol": "USDT",
+        "side": "buy",
+        "qty": 82.8203,
+        "price": 113.75
+      },
+      {
+        "symbol": "USDT",
+        "side": "sell",
+        "qty": 82.8203,
+        "price": 116.02
+      },
+      {
+        "symbol": "BTC",
+        "side": "buy",
+        "qty": 139.8207,
+        "price": 68.43
+      }
+    ]
+  },
+  "crash": {
+    "start_cash": 10000.0,
+    "end_equity": 12307.96,
+    "trades": 15,
+    "bot": {
+      "cagr_pct": 4.3,
+      "max_drawdown_pct": -19.5,
+      "sharpe": 0.4,
+      "growth_of_10k": 12332
+    },
+    "buy_and_hold": {
+      "cagr_pct": -17.86,
+      "max_drawdown_pct": -79.7,
+      "sharpe": -0.72,
+      "growth_of_10k": 3754
+    },
+    "final_positions": {
+      "BTC": 400.361
+    },
+    "last_trades": [
+      {
+        "symbol": "BTC",
+        "side": "sell",
+        "qty": 415.8134,
+        "price": 23.81
+      },
+      {
+        "symbol": "USDT",
+        "side": "buy",
+        "qty": 85.8033,
+        "price": 115.04
+      },
+      {
+        "symbol": "USDT",
+        "side": "sell",
+        "qty": 85.8033,
+        "price": 115.85
+      },
+      {
+        "symbol": "BTC",
+        "side": "buy",
+        "qty": 400.3605,
+        "price": 24.73
+      }
+    ]
+  },
+  "chop": {
+    "start_cash": 10000.0,
+    "end_equity": 7966.23,
+    "trades": 21,
+    "bot": {
+      "cagr_pct": -4.43,
+      "max_drawdown_pct": -28.4,
+      "sharpe": -0.42,
+      "growth_of_10k": 7982
+    },
+    "buy_and_hold": {
+      "cagr_pct": -13.01,
+      "max_drawdown_pct": -57.5,
+      "sharpe": -0.69,
+      "growth_of_10k": 4994
+    },
+    "final_positions": {
+      "USDT": 65.567
+    },
+    "last_trades": [
+      {
+        "symbol": "USDT",
+        "side": "sell",
+        "qty": 70.5464,
+        "price": 118.11
+      },
+      {
+        "symbol": "BTC",
+        "side": "buy",
+        "qty": 211.8057,
+        "price": 39.18
+      },
+      {
+        "symbol": "BTC",
+        "side": "sell",
+        "qty": 211.8057,
+        "price": 36.87
+      },
+      {
+        "symbol": "USDT",
+        "side": "buy",
+        "qty": 65.5672,
+        "price": 118.74
+      }
+    ]
+  }
+}
