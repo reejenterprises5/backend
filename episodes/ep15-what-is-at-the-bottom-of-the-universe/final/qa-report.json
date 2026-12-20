@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-20T05:05:00+00:00",
-  "pass": true,
+  "checked": "2026-12-20T05:06:12+00:00",
+  "pass": false,
   "checks": [
     {
       "check": "exists: episode.mp4",
@@ -83,6 +83,22 @@
       "detail": "-14.4 LUFS"
     }
   ],
-  "frames_reviewed_by_claude": false,
-  "owner_watched": false
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "automated_pass": true,
+  "claude_verdict": "FAIL",
+  "claude_loudness_remeasured": {
+    "integrated_lufs": -14.4,
+    "true_peak_dbtp": -1.8,
+    "lra_lu": 2.2,
+    "note": "ffmpeg ebur128 peak=true on episode.mp4; measurement only, Claude cannot hear audio"
+  },
+  "claude_notes": [
+    "FAIL (step 6 assembly): burned captions are spread by character count (assemble.py cues_for), not by Whisper word times. Worst: 40.23-41.57 s the screen still shows 'The only limit is / how far we can see,' while 'about forty-six billion' is spoken and the '46 BILLION LIGHT-YEARS' tag is already up (1.34 s late). 4.74-5.45 s shows '...what's at the bottom' while 'of the universe' is spoken (0.71 s late). Other cue edges drift 0.3-0.47 s (6.16, 8.68, 14.89, 21.40, 28.49, 31.55, 36.38, 42.99 s). Fix: time cue starts and ends from timing.json word starts, then re-burn episode.mp4 and rewrite captions.srt.",
+    "FAIL (step 5 visuals): the credit pill blinks out for 1-2 frames and fades back over about 0.25 s at every cut: 11.38, 18.37, 26.32, 32.67, 37.38, 45.97 and 50.60 s. p001 has credit anim 'none'; p002-p008 use the default fade-in. Fix: set \"anim\": \"none\" on the credit element in p002-p008 (or make it the credit default), re-render those scenes, then reassemble.",
+    "PASS: every scene matches its line at the right words (timing.json): p001 arrow on 'down', UP?/DOWN? bubble on 'up', cross on 'completely'; p002 DOWN arrows and tags on 'down' and 'across'; p003 slide on 'moving', headline on 'falling'; p004 spinning and shrinking arrow, qmark, WHICH WAY IS DOWN?; p005 crosses on 'edge' and 'center'; p006 headline LIMIT OF WHAT WE SEE on 'limit', tag on 'forty-six', qmarks on 'Probably more universe'; p007 NO BOTTOM, arrow swings down on 'gravity'.",
+    "PASS: end-card buttons pop on their words. LIKE at 52.20 s ('like' 52.15), COMMENT at 52.70 s ('comment' 52.67), SUBSCRIBE at 53.55 s ('subscribe' 53.51).",
+    "PASS: credit text is right per line (NASA, ESA on p001 and p004-p006; NASA on p002, p003, p007, p008). ASS style is #222222 text with #F7F4EC outline (from subs-vertical.ass). Captions are readable, nothing overlaps the subtitle band or headlines, nothing is cut off at the edges, no black or frozen frames (blackdetect and freezedetect found none).",
+    "Minor: the crosses are red (renderer default 'xred'), but the VISUAL notes say black. The p005 EDGE?/CENTER? bubbles appear about 2 s before their words. The p006 VISUAL note says 'EDGE OF WHAT WE SEE' but the brief and the render say 'LIMIT OF WHAT WE SEE'. p007 has no ground strip (the kid stands on Earth, which looks fine). A very faint textured band at y~1010-1060 above Earth's limb in p007/p008, likely from the Blue Marble asset."
+  ]
 }

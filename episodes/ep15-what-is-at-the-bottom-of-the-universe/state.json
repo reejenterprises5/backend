@@ -13,7 +13,7 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "pending",
+    "final_check": "failed",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -164,7 +164,47 @@
     {
       "t": "2026-12-20T05:05:10+00:00",
       "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-20T05:06:04+00:00",
+      "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-20T05:10:06+00:00",
+      "msg": "step final_check -> failed"
+    },
+    {
+      "t": "2026-12-20T05:10:06+00:00",
+      "msg": "final_check FAIL: caption sync drift up to 1.34 s (assembly) + credit pill blinks at every cut (visuals). See final/qa-report.json claude_notes."
+    },
+    {
+      "t": "2026-12-20T05:16:22+00:00",
+      "msg": "render_scenes: 3 scenes rendered"
+    },
+    {
+      "t": "2026-12-20T05:18:29+00:00",
+      "msg": "render_scenes: 2 scenes rendered"
+    },
+    {
+      "t": "2026-12-20T05:21:59+00:00",
+      "msg": "render_scenes: 2 scenes rendered"
+    },
+    {
+      "t": "2026-12-20T05:43:54+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-20T05:44:40+00:00",
+      "msg": "burned subtitles: Inter 58 px bold text #222222, outline #F7F4EC 5 px, shadow 2, text bottom at y 1540 (from subs-vertical.ass)"
+    },
+    {
+      "t": "2026-12-20T05:44:40+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-20T05:44:54+00:00",
+      "msg": "step assembly -> done"
     }
   ],
-  "updated": "2026-12-20T05:05:10+00:00"
+  "updated": "2026-12-20T05:44:54+00:00"
 }
