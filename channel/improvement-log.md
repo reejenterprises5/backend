@@ -38,3 +38,55 @@ date | change | why / evidence | files | how tested | rollback
 - **Tested (no encode - a scene re-render was running):** `assemble.py ep15 --cues-only <scratch>`: same 24 cues/texts as before; every cue start = its first word's time (max error 0.000 s), .ass and .srt times identical. "about forty-six billion" 41.57 -> 40.23 s; "of the universe?" 5.45 -> 4.74 s. Unit checks: display "46" vs spoken "forty-six" matches; no word times -> WARN + output identical to the old code; unmatched words / wrong count -> WARN + fallback. Long-form (16:9 limits): no older timing.json left in the repo, so used a scratch long_horizontal ep97 (fake voice, `--cues-only`): without word times captions.srt byte-identical to the old code; with fake qa.json word times cues land on the word times (incl. "46" text vs "forty-six" tts). Same 16:9 limits on ep15 timing OK. Scratch ep deleted. Not committed (manager commits).
 - **Measure:** ep15 final QA caption-sync check after reassembly; next long episode with word times.
 - **Rollback:** revert pipeline/assemble.py (commit hash: see `git log -- pipeline/assemble.py`, manager commits), or pass `word_times=None` in `build_cues` to restore the old spread.
+
+## 2026-12-20 - Ep15 retrospective proposals (pipeline-optimizer)
+Source: channel/lessons.md, Episode 15 section (commit 8c72f9f). Code commits: 447de9f (render), 0d5cdbf (prep_script/state), bd00063 (skills). Scratch episodes used: ep97 (Short, Ep15 script, 3 s sine voice) and ep98 (long, ep02 script). Note: the 2026-12-18 rows appear twice above (a duplicated block after the 2026-12-19 section); left as is on purpose.
+
+### 1. Photo cache keyed on the element's max zoom (proposal 1, TOP)
+- **What:** `cartoon.photo_view` prepares the photo for the element's LARGEST zoom (`draw_photo` passes `max_zoom=max(zoom)`) and rounds the prepared height up to a 256 px step (`PREP_STEP`), so `_prepared` (lru_cache) hits on every frame; each frame only crops + resizes.
+- **Why:** the key was `int(out_h*ss*zoom*1.1)` with the per-frame zoom, so a Ken Burns zoom reopened, resized and darkened the full photo on every frame. Ep15 rendered at about 11 s per video second (skill said ~4).
+- **Measured (Ep15 real scenes, --ss 2, heavy.sh, `--out` scratch dir, not work/renders/scenes):** p004 (HUDF 3840x3840, zoom 1.0-1.6) 10.7 -> 3.8 s/s; p007 (Blue Marble 3000x9000, zoom 1.104-1.65) 23.3 -> 4.0 s/s; both 175 s -> 42 s for 10.9 s of video (16.0 -> 3.9 s/s). Scratch Short ep97 (8 scenes, moving photo): 2.9 s/s.
+- **Same output:** p004 SSIM 1.000 on all 190 frames and 4 lossless frames pixel-identical (the photo is never downscaled there). p007 SSIM 0.994, lossless frames PSNR 47-52 dB, max diff 8-16 levels (bilinear crop now downsamples from a larger prepared image) - side by side identical by eye.
+- **Rollback:** revert the `photo_view`/`draw_photo` hunks of 447de9f (pipeline/cartoon.py).
+
+### 2. Shorts credit pill defaults to `anim: none` + WARN (proposal 2, TOP)
+- **What:** in a vertical frame a `credit` without an explicit `anim` is drawn with no animation (16:9 keeps fade). `render_scenes.py --check` prints `WARN pNNN: credit ... animates` for a Short's credit with explicit anim other than none, or `out`.
+- **Why:** Ep15 final QA failed: p002-p008 credits faded in at every cut (557 s re-render + QA loop).
+- **Tested:** ep97: pill luma at frames 0/3/20 = 174/174/173 (p001, default) and 172/172/172 (p003); explicit `"anim": "fade"` on p002 = 6/85/171 and WARNed. 16:9 unit check: pill still faded at p=0.1.
+- **Rollback:** revert the credit lines in `cartoon.draw_element` and `scene_warnings` (447de9f).
+
+### 3. Word-timed pops: `word:<text>` + 0.3 s sync WARN (proposal 3)
+- **What:** builds on `word:N`. `"at": "word:edge"` = start of the spoken word "edge" in `tts_text` (`"word:no#2"` = 2nd use), real Whisper time when timing.json has `words`, else even spread. Unknown word = ISSUE (blocks the render). `--check` WARNs when an element's text (headline/tag/bubble/button/label...) is spoken in its line but its `at` is more than 0.3 s before that word starts or after the next word starts; `"sync": false` waives it. WARNs go to `work/frames/layout-warnings.json` and never change the exit code.
+- **Tested:** Ep15 pre-fix scenes (f10b8be^) with real word times: EDGE? 2.37 s early and CENTER? 2.24 s early flagged; current Ep15 scenes: those gone. Also flagged (owner-approved, would need `sync: false` or a fix): p001 headline 0.58 s early, p002 DOWN tag 3.8 s after "down". `word:edge`/`word:center`/`word:no#2` resolve to 2.62/3.68/3.42 s (= Whisper starts). ep97: `word:nope` -> ISSUE, exit 1, render refused (a crash in --check frames for such a scene was fixed). Lines without word times WARN that `word:` is an estimate.
+- **Rollback:** revert `resolve_time`/`word_index`/`scene_warnings` in 447de9f.
+
+### 4. Render ETA, timeout warning, `--out` (proposal 4)
+- **What:** each scene prints `rendered pNNN (Xs video in Ys, Z s/s)`; after the first scene an ETA; WARN when the run will pass ~540 s with the video seconds that fit in one 600 s call; a total line. `--out DIR` renders into a scratch folder without logging to state.json. Skill: batch by video seconds = 540 / measured rate.
+- **Why:** Ep15 full render was cut off at p008 by the 600 s tool timeout; fixes were split into 3 batches by hand.
+- **Tested:** real ETA printed on Ep15 runs and ep97; simulated 25 s/s clock on ep97: "about 711s ... Render about 22s of video per call". Old "rendered pNNN" text was not parsed anywhere (grep).
+- **Rollback:** revert the main() render loop in 447de9f.
+
+### 5. stickman-visuals skill text (proposals 5, 9)
+- **What:** render speed now about 3-4 s per video second (measured numbers above); never use `ImageFilter` outlines per frame (stroked shapes instead); batching by video seconds; images-api.nasa.gov, science.nasa.gov, svs.gsfc.nasa.gov blocked (403) - use upload.wikimedia.org, Commons retry with backoff 5/15/45 s; `word:<text>`, `sync`, WARN lines; Shorts credit default. Network allowlist NOT changed.
+- **Tested:** text only, read against the code. **Rollback:** revert the file in bd00063.
+
+### 6. episode-pipeline: final-QA brief + non-gate waits (proposals 7, 11)
+- **What:** "mark `final_check` done only after the owner's `final_watch` approval" in the step section the manager briefs from (the gate itself is unchanged; yt-channel-manager.md not edited). `state.py EP log --wait "reason"` logs `WAIT: reason`; the next log line ends it.
+- **Why:** Ep15 brief said to mark it on an automated pass; Ep15 had unexplained 2 h and 4 h gaps.
+- **Tested:** ep97: `log --wait "test wait"` then `log "wait over"` -> `WAIT: test wait` / `wait over` in `state.py show`. **Rollback:** revert pipeline/state.py in 0d5cdbf and the skill text in bd00063.
+
+### 7. Length estimate per voice + Shorts 55 s WARN (proposal 8; Ep14 proposal 3)
+- **What:** `prep_script.py` estimates `words / wpm` (table `VOICE_WPM`: ElevenLabs Adam 154, Kokoro am_adam 150, af_heart 150; voice picked from channel/voice/config.json read-only) + 0.5 s lead-in + every line's `pause_after` (line gaps and end hold, same values as build_timing). WARN above 55 s for short_vertical with words to cut. `--wpm` override; script.json gains `estimated_seconds`, `estimate_wpm`. The wpm table lives in the code, not in config.json, so the voice settings file is unchanged.
+- **Tested:** Ep15 script in ep97 -> "133 words, ~56.3 s: 51.8 s speech at 154 wpm + 4.4 s" + "WARN ... cut about 4 words" (real Ep15 final 56.37 s). ep98 (ep02 long script): 15.7 min (old fixed estimate 15.2 min; difference = gaps now counted).
+- **Rollback:** revert pipeline/prep_script.py in 0d5cdbf.
+
+### 8. pipeline-improvement skill: scratch episodes use `--number 9x`
+- **Why:** while testing, `new_episode.py` without `--number` created a scratch **ep16** - the number of the real next episode another session is starting. It was removed at once (nothing else touched) and the tests moved to ep97/ep98. **Rollback:** revert the skill in bd00063.
+
+### Not done (need owner/manager or separate task)
+- Proposal 6 (pre-allow Bash commands for pipeline-optimizer): permission change - for the manager/owner.
+- Adding the blocked NASA hosts to the network allowlist: owner OK needed.
+- Proposal 10 (ElevenLabs import mode): separate task.
+- Scratch folders episodes/ep97-zz-test-opt and episodes/ep98-zz-test-long are still on disk (untracked, not committed) pending the owner's OK to delete them.
+
+**Measure:** the Ep16 retrospective should report the render s/s (target <= 4), whether any credit/pop sync bug reached final QA, and the Short length estimate vs the final.
