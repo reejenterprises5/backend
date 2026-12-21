@@ -11,7 +11,7 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -128,7 +128,43 @@
     {
       "t": "2026-12-21T16:18:19+00:00",
       "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-21T16:18:55+00:00",
+      "msg": "timing built: 54.7s"
+    },
+    {
+      "t": "2026-12-21T16:18:55+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-21T16:35:35+00:00",
+      "msg": "render_scenes: 3 scenes rendered"
+    },
+    {
+      "t": "2026-12-21T16:38:37+00:00",
+      "msg": "render_scenes: 3 scenes rendered"
+    },
+    {
+      "t": "2026-12-21T16:39:49+00:00",
+      "msg": "render_scenes: 2 scenes rendered"
+    },
+    {
+      "t": "2026-12-21T16:41:23+00:00",
+      "msg": "render_scenes: 1 scenes rendered"
+    },
+    {
+      "t": "2026-12-21T16:41:39+00:00",
+      "msg": "visuals: images NASA PD via upload.wikimedia.org - Apollo 17 Blue Marble (File:The_Earth_seen_from_Apollo_17.jpg, NASA/Apollo 17 crew, public domain) and SDO/AIA Sun 2010-08-19 (File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA's_Solar_Dynamics_Observatory_-_20100819.jpg, NASA/SDO (AIA), public domain); composited on a drawn starfield in work/assets/bg-*.jpg; on-screen credit 'Image: NASA' (anim none)"
+    },
+    {
+      "t": "2026-12-21T16:41:39+00:00",
+      "msg": "visuals: render 400 s total for 54.7 s (7.3 s/s; p004/p006 ~11 s/s from per-frame tilting arrow / sunbeam+torch+snow layers)"
+    },
+    {
+      "t": "2026-12-21T16:41:39+00:00",
+      "msg": "step visuals -> done"
     }
   ],
-  "updated": "2026-12-21T16:18:19+00:00"
+  "updated": "2026-12-21T16:41:39+00:00"
 }

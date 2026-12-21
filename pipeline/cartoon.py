@@ -410,7 +410,11 @@ def kid_bob(el, t):
 def draw_kid(pen, el, p, t):
     ts = getattr(pen, "ts", t)
     h, x, y = el.get("h", 420), el["x"], el["y"] + kid_bob(el, getattr(pen, "tg", t))
-    el = dict(el, y=y)
+    if el.get("shiver"):   # cold: fast small side-to-side jitter (px amplitude, true = 3)
+        amp = 3 if el["shiver"] is True else el["shiver"]
+        tg = getattr(pen, "tg", t)
+        x += amp * (math.sin(tg * 47) + 0.5 * math.sin(tg * 83))
+    el = dict(el, x=x, y=y)
     u = h / 100
     suit = bool(el.get("suit"))
     puff = keyed(el.get("puff"), ts, 0.0)          # 0 = normal, 1 = puffed up (cheeks, hands, body)
@@ -448,12 +452,17 @@ def draw_kid(pen, el, p, t):
     pen.ellipse(X(0), Y(-80), hd * u, hd * u, skin, ow)  # head
     if suit:   # neck ring instead of the scarf
         pen.rrect(X(-16) if fx > 0 else X(16), Y(-67), X(16) if fx > 0 else X(-16), Y(-59), 4 * u, "#C9D3DC", ow)
-    else:
+    elif el.get("scarf", True):
         pen.rrect(X(-15) if fx > 0 else X(15), Y(-67), X(15) if fx > 0 else X(-15), Y(-59), 4 * u, "red", ow)  # scarf
-    dome = ellipse_pts(X(0), Y(-88), 17 * u, 14 * u, 180, 360, 30)
-    pen.poly(dome, hat, ow)
-    pen.rrect(X(-18) if fx > 0 else X(18), Y(-92), X(18) if fx > 0 else X(-18), Y(-84), 4 * u, "darkred", ow)
-    pen.ellipse(X(0), Y(-103), 5.5 * u, 5.5 * u, hat, ow * 0.9)
+    if el.get("hat") == "none":   # no beanie (summer): short brown hair
+        hair = col(el.get("hair"), "#5A3A22")
+        cap = ellipse_pts(X(0), Y(-83), 16.6 * u, 14 * u, 180, 360, 30)
+        pen.poly(cap + [(X(10), Y(-85)), (X(3), Y(-88)), (X(-5), Y(-85)), (X(-12), Y(-86))], hair, ow)
+    else:
+        dome = ellipse_pts(X(0), Y(-88), 17 * u, 14 * u, 180, 360, 30)
+        pen.poly(dome, hat, ow)
+        pen.rrect(X(-18) if fx > 0 else X(18), Y(-92), X(18) if fx > 0 else X(-18), Y(-84), 4 * u, "darkred", ow)
+        pen.ellipse(X(0), Y(-103), 5.5 * u, 5.5 * u, hat, ow * 0.9)
     # face
     look_up = el.get("pose") == "look_up" or el.get("look") == "up"
     ey = -79.5 if look_up else -77
@@ -470,6 +479,11 @@ def draw_kid(pen, el, p, t):
         blush = pen.overlay()
         blush.ellipse(X(sx * (1.6 + 0.25 * puff)), Y(-71.5), ck * u, (1.8 + 2.6 * puff) * u, "pink")
         pen.merge(blush, 0.55 + 0.25 * puff)
+    if el.get("shades"):   # sunglasses over the eyes
+        for sx in (-5.5, 5.5):
+            pen.rrect(X(sx) - 4.6 * u, Y(ey - 3.2), X(sx) + 4.6 * u, Y(ey + 2.8), 2.2 * u, INK)
+            pen.line([(X(sx) - 2.4 * u, Y(ey - 1.6)), (X(sx) - 0.6 * u, Y(ey - 1.6))], "white", 0.9 * u, alpha=0.8)
+        pen.line([(X(-1.2), Y(ey - 1.5)), (X(1.2), Y(ey - 1.5))], INK, 1.4 * u)
     mood = el.get("mood", "wow" if look_up else "smile")
     if puff > 0.5 and mood != "smile":   # puffed cheeks: small round closed mouth
         mood = "puff"
@@ -704,7 +718,8 @@ def draw_bubble(pen, el, p, t):
 
 
 def cross_bbox(el):
-    s = el.get("size", 260) / 2 + 12
+    w = el.get("width", el.get("size", 260) * 0.12)
+    s = el.get("size", 260) / 2 + w / 2 + (13 if el.get("outline_color") else 6)
     return (el["x"] - s, el["y"] - s, el["x"] + s, el["y"] + s)
 
 
@@ -713,10 +728,14 @@ def draw_cross(pen, el, p, t):
     w = el.get("width", el.get("size", 260) * 0.12)
     c = col(el.get("color"), "xred")
     k1, k2 = ease(min(1, p * 2)), ease(max(0, p * 2 - 1))
-    if k1 > 0:
-        pen.oline([(x - s, y - s), (x - s + 2 * s * k1, y - s + 2 * s * k1)], c, w, 5)
-    if k2 > 0:
-        pen.oline([(x + s, y - s), (x + s - 2 * s * k2, y - s + 2 * s * k2)], c, w, 5)
+    oc = el.get("outline_color")
+    for k, (sx, ex) in ((k1, (x - s, 1)), (k2, (x + s, -1))):
+        if k <= 0:
+            continue
+        pts = [(sx, y - s), (sx + ex * 2 * s * k, y - s + 2 * s * k)]
+        if oc:   # e.g. a black cross with a white rim, readable on a dark photo
+            pen.line(pts, oc, w + 16)
+        pen.oline(pts, c, w, 5)
 
 
 BUTTON_TEXT = {"like": "LIKE", "comment": "COMMENT", "subscribe": "SUBSCRIBE"}
@@ -1114,6 +1133,184 @@ def arrow_live(el):
     return bool(el.get("spin")) or any(is_keyed(el.get(k)) for k in ("angle", "scale", "length"))
 
 
+
+# ---- Ep16 seasons props: parallel sunbeam with its lit patch, orbit ellipse, torch-on-paper, falling snow.
+def _sunbeam_geom(el, ts):
+    """(angle deg, footprint width, intensity 0..1) at ts. Footprint = width / cos(angle): a slanted beam
+    spreads the same light over more ground, so the patch gets longer and paler (the episode's key idea)."""
+    a = keyed(el.get("angle", 12), ts, 12)
+    c = max(0.12, math.cos(math.radians(a)))
+    return a, el.get("width", 220) / c, el.get("intensity", 1.0) * c
+
+
+def sunbeam_bbox(el):
+    """Checked box = the lit patch on the ground only (the beam itself is translucent light that runs off-frame
+    towards the Sun, like the radio `beam`). Widest patch over the angle keyframes."""
+    angs = [k[1] for k in el["angle"]] if isinstance(el.get("angle"), list) else [el.get("angle", 12)]
+    fw = max(el.get("width", 220) / max(0.12, math.cos(math.radians(a))) for a in angs)
+    x, y, d = el["x"], el["y"], el.get("depth", 44)
+    return (x - fw / 2 - 6, y - d / 2 - 6, x + fw / 2 + 6, y + d / 2 + 6)
+
+
+def sunbeam_draw_bbox(el):
+    """Drawing layer: the beam over all its angles, clipped to the frame."""
+    angs = [k[1] for k in el["angle"]] if isinstance(el.get("angle"), list) else [el.get("angle", 12)]
+    x, y, L = el["x"], el["y"], el.get("length", 1700)
+    xs, ys = [], []
+    for a in angs:
+        fw = el.get("width", 220) / max(0.12, math.cos(math.radians(a)))
+        dx, dy = math.sin(math.radians(a)), -math.cos(math.radians(a))
+        for px in (x - fw / 2, x + fw / 2):
+            xs += [px, px + dx * L]
+            ys += [y, y + dy * L]
+    b = sunbeam_bbox(el)
+    return (max(0, min(xs + [b[0]])), max(0, min(ys + [b[1]])), min(sm.W, max(xs + [b[2]])), min(sm.H, max(ys + [b[3]])))
+
+
+def draw_sunbeam(pen, el, p, t):
+    """Parallel orange sunbeam coming down onto a patch of ground. x, y = patch centre on the ground line;
+    angle = degrees from straight down (+ = light comes from the upper right; keyframes allowed); width = beam
+    cross-section; length; intensity; patch (0..1 or keyframes) = how strongly the lit patch shows; pulse
+    (speech time at which the patch flashes brighter once)."""
+    ts = getattr(pen, "ts", t)
+    a, fw, inten = _sunbeam_geom(el, ts)
+    x, y = el["x"], el["y"]
+    L = el.get("length", 1700)
+    dx, dy = math.sin(math.radians(a)), -math.cos(math.radians(a))
+    k = ease(p)
+    top = lambda px: (px + dx * L, y + dy * L)
+    reach = lambda px: (px + dx * L * (1 - k), y + dy * L * (1 - k))   # grows from the Sun down to the ground
+    c = el.get("color", "accent")
+    l0, r0 = x - fw / 2, x + fw / 2
+    band = pen.overlay()
+    band.poly([top(l0), top(r0), reach(r0), reach(l0)], c)
+    pen.merge(band, 0.35 + 0.45 * inten)
+    core = pen.overlay()
+    q0, q1 = x - fw * 0.22, x + fw * 0.22
+    core.poly([top(q0), top(q1), reach(q1), reach(q0)], "#FFB273")
+    pen.merge(core, 0.25 + 0.45 * inten)
+    if k < 0.97:
+        return
+    pa = keyed(el.get("patch", 1.0), ts, 1.0)
+    pt = el.get("pulse")
+    if pt is not None:
+        pa *= 1 + 0.6 * max(0.0, 1 - abs(ts - pt - 0.25) / 0.35)
+    if pa <= 0:
+        return
+    d = el.get("depth", 44)
+    lit = pen.overlay()
+    lit.rrect(l0, y - d / 2, r0, y + d / 2, 10, c)
+    pen.merge(lit, min(1.0, (0.25 + 0.75 * inten) * pa))
+    hot = pen.overlay()
+    hot.rrect(l0 + fw * 0.1, y - d * 0.3, r0 - fw * 0.1, y + d * 0.3, 8, "#FFE7C8")
+    pen.merge(hot, min(1.0, max(0.0, inten - 0.35) * 1.4 * pa))
+    pen.rrect(l0, y - d / 2, r0, y + d / 2, 10, None, 3, "ink")
+
+
+def orbit_bbox(el):
+    w = el.get("width", 6) + 8
+    return (el["x"] - el["rx"] - w, el["y"] - el["ry"] - w, el["x"] + el["rx"] + w, el["y"] + el["ry"] + w)
+
+
+def draw_orbit(pen, el, p, t):
+    """Orbit ellipse: x, y centre, rx, ry, color white, width 6, dash (bool), start (deg, 0 = right, 90 = down).
+    trace true (default) = drawn around progressively over `dur`; false = whole (use anim fade)."""
+    k = ease(p) if el.get("trace", True) else 1.0
+    if k <= 0.01:
+        return
+    a0 = el.get("start", -90)
+    n = max(8, int(160 * k))
+    pts = ellipse_pts(el["x"], el["y"], el["rx"], el["ry"], a0, a0 + 360 * k, n)
+    c, w = el.get("color", "white"), el.get("width", 6)
+    if el.get("dash"):
+        for i in range(0, len(pts) - 1, 2):
+            pen.oline(pts[i:i + 2], c, w, 2)
+    else:
+        pen.oline(pts, c, w, 2.5)
+
+
+TORCH_BODY, TORCH_DIST = 110, 165
+
+
+def _torch_pts(el, ts):
+    a = keyed(el.get("tilt", 0), ts, 0.0)
+    s = el.get("size", 1.0)
+    dx, dy = math.sin(math.radians(a)), -math.cos(math.radians(a))
+    x, y = el["x"], el["y"]
+    lens = (x + dx * TORCH_DIST * s, y + dy * TORCH_DIST * s)
+    back = (lens[0] + dx * TORCH_BODY * s, lens[1] + dy * TORCH_BODY * s)
+    return a, s, lens, back
+
+
+def torch_bbox(el):
+    s = el.get("size", 1.0)
+    angs = [k[1] for k in el["tilt"]] if isinstance(el.get("tilt"), list) else [el.get("tilt", 0)]
+    xs, ys = [el["x"] - 190 * s, el["x"] + 190 * s], [el["y"] + 45 * s]
+    for a in (min(angs), max(angs), (min(angs) + max(angs)) / 2):
+        _, _, lens, back = _torch_pts(dict(el, tilt=a), 0)
+        for px, py in (lens, back):
+            xs += [px - 34 * s, px + 34 * s]
+            ys += [py - 34 * s, py + 34 * s]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def draw_torch(pen, el, p, t):
+    """Torch (flashlight) shining on a sheet of paper (seen from the side, slightly above). x, y = spot centre on
+    the paper; tilt = degrees from straight down (+ = torch leans to the right; keyframes allowed); size scale.
+    Upright = small bright circle, tilted = long dim oval (same light spread over more paper)."""
+    ts = getattr(pen, "ts", t)
+    a, s, lens, back = _torch_pts(el, ts)
+    x, y = el["x"], el["y"]
+    c = max(0.15, math.cos(math.radians(a)))
+    pw, pd = 180 * s, 34 * s
+    pen.poly([(x - pw, y - pd * 0.6), (x + pw, y - pd * 0.6), (x + pw * 0.9, y + pd), (x - pw * 0.9, y + pd)],
+             "#FFFFFF", 4)                                                   # paper
+    r = 50 * s
+    rx, ry = min(r / c, pw * 0.95), r * 0.42
+    cone = pen.overlay()
+    perp = (math.cos(math.radians(a)), math.sin(math.radians(a)))
+    lw = 30 * s
+    cone.poly([(lens[0] - perp[0] * lw, lens[1] - perp[1] * lw), (lens[0] + perp[0] * lw, lens[1] + perp[1] * lw),
+               (x + rx, y), (x - rx, y)], "#FFD9B0")
+    pen.merge(cone, 0.35 * c + 0.1)
+    spot = pen.overlay()
+    spot.ellipse(x, y, rx, ry, el.get("color", "accent"))
+    pen.merge(spot, 0.25 + 0.75 * c)
+    hot = pen.overlay()
+    hot.ellipse(x, y, rx * 0.55, ry * 0.55, "#FFE3C4")
+    pen.merge(hot, max(0.0, c - 0.4) * 1.4)
+    img, lp = sub_layer((TORCH_BODY + 40) * s * 2, (TORCH_BODY + 40) * s * 2, pen.ss)
+    # torch drawn pointing down from its lens (local 0,0), body going up; then rotated by the tilt
+    lp.rrect(-22 * s, -TORCH_BODY * s, 22 * s, -26 * s, 8 * s, "#5B6573", 4)
+    lp.poly([(-22 * s, -30 * s), (22 * s, -30 * s), (32 * s, 0), (-32 * s, 0)], "#9AA5B1", 4)
+    lp.rrect(-32 * s, -5 * s, 32 * s, 5 * s, 3 * s, "#FFE9A8", 3)
+    lp.rrect(-8 * s, -86 * s, 8 * s, -64 * s, 3 * s, "accent", 3)            # switch
+    paste_rotated(pen, img, lens[0], lens[1], a)
+
+
+def snowfall_bbox(el):
+    return tuple(el["xy"])
+
+
+def draw_snowfall(pen, el, p, t):
+    """Falling snowflakes inside xy [x0, y0, x1, y1]; n flakes (40), size (9), speed px/s (110). Uses episode time,
+    so the snow does not jump at a cut."""
+    x0, y0, x1, y1 = el["xy"]
+    tg = getattr(pen, "tg", t)
+    n, sz, sp = el.get("n", 40), el.get("size", 9), el.get("speed", 110)
+    h = y1 - y0
+    for i in range(n):
+        u = (i * 0.618034 + 0.13) % 1.0
+        ph = (i * 0.414214 + 0.37) % 1.0
+        r = sz * (0.55 + 0.45 * ((i * 0.7548) % 1.0))
+        yy = y0 + ((ph + tg * sp * (0.7 + 0.3 * r / sz) / h) % 1.0) * h
+        xx = x0 + r + u * (x1 - x0 - 2 * r) + 14 * math.sin(tg * 1.3 + i)
+        xx = min(max(xx, x0 + r), x1 - r)
+        f = min(1.0, (yy - y0) / 60, (y1 - yy) / 60)
+        if f > 0:
+            pen.ellipse(xx, yy, r, r, "white", alpha=0.9 * f)
+
+
 # type: (bbox, draw, default anim, live(el) -> bool, draw uses p itself, anchor for scaling)
 _c = lambda el: ((lambda b: ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))(SPECS[el["type"]]["bbox"](el)))
 _feet = lambda el: (el["x"], el["y"])
@@ -1127,7 +1324,8 @@ SPECS = {
     "ground":   dict(bbox=lambda el: (el["xy"][0] - 4, el["xy"][1] - 4, el["xy"][2] + 4, el["xy"][3] + 10),
                      draw=draw_ground, anim="fade"),
     "kid":      dict(bbox=kid_bbox, draw=draw_kid, anim="pop",
-                     live=lambda el: el.get("pose") == "wave" or bool(el.get("float")) or is_keyed(el.get("puff"))
+                     live=lambda el: el.get("pose") == "wave" or bool(el.get("float")) or bool(el.get("shiver"))
+                     or is_keyed(el.get("puff"))
                      or is_keyed(el.get("eyes")),
                      anchor=_feet),
     "dish":     dict(bbox=dish_bbox, draw=draw_dish, anim="pop", live=lambda el: bool(el.get("glow")),
@@ -1155,6 +1353,13 @@ SPECS = {
     "heat":     dict(bbox=heat_bbox, draw=draw_heat, anim="fade", live=lambda el: True),
     "chamber":  dict(bbox=chamber_bbox, draw=draw_chamber, anim="pop", anchor=_feet),
     "arrow":    dict(bbox=arrow_bbox, draw=draw_arrow, anim="pop", live=arrow_live, anchor=_feet),
+    "sunbeam":  dict(bbox=sunbeam_bbox, draw_bbox=sunbeam_draw_bbox, draw=draw_sunbeam, anim="none", uses_p=True,
+                     live=lambda el: is_keyed(el.get("angle")) or is_keyed(el.get("patch"))
+                     or el.get("pulse") is not None),
+    "orbit":    dict(bbox=orbit_bbox, draw=draw_orbit, anim="none", uses_p=True, anchor=lambda el: (el["x"], el["y"])),
+    "torch":    dict(bbox=torch_bbox, draw=draw_torch, anim="pop", live=lambda el: is_keyed(el.get("tilt")),
+                     anchor=lambda el: (el["x"], el["y"])),
+    "snowfall": dict(bbox=snowfall_bbox, draw=draw_snowfall, anim="fade", live=lambda el: True),
 }
 BACKDROP = {"photo", "panel", "ground", "ocean"}   # no overlap / safe-area checks
 TEXTY = {"headline", "tag", "bubble", "button", "credit"}
@@ -1206,7 +1411,7 @@ def draw_element(cv, el, p, t):
     anim = el.get("anim", spec["anim"])
     if el["type"] == "credit" and "anim" not in el and sm.H > sm.W:
         anim = "none"   # Shorts: the credit pill must not fade in at every cut (ep15 final QA)
-    x0, y0, x1, y1 = spec["bbox"](el)
+    x0, y0, x1, y1 = spec.get("draw_bbox", spec["bbox"])(el)
     ss = cv.ss
     inner = p if spec.get("uses_p") else 1.0
     key = None if (inner < 1 or is_live(el)) else (json.dumps(el, sort_keys=True), ss, sm.W, sm.H)

@@ -94,7 +94,12 @@ identical element that ends at the same moment, e.g. a kid that moves sideways).
 | heat | x, y, w 420, h 520 - orange heat shimmer lines (fade in/out) |
 | chamber | x, y (bottom centre), w 560, h 600 - cartoon vacuum chamber; window centre (x, y-0.5h) |
 | arrow | thick orange arrow, #222 outline (ep15). x, y = pivot (`pivot` tail (default) / center / tip), angle 0 = down, clockwise (90 left, 180 up, -90 right), length 240, width 44 (shaft), scale 1; angle/scale/length take keyframes [[s, v], ...]; spin (deg/s). Ex: `{"type": "arrow", "x": 540, "y": 1120, "angle": 0, "length": 220, "at": "word:2"}`; spinning + shrinking: `"pivot": "center", "angle": [[2.6, 0], [6.3, 225]], "scale": [[2.6, 1], [6.3, 0.5]]`. With `from`/`to` it is still the plain stickman arrow |
+| sunbeam | x, y (lit patch centre on the ground line), angle (deg from straight down, + = from upper right; keyframes), width 220 (beam cross-section), length 1700, depth 44, intensity, patch (0-1 or keyframes), pulse (speech time of one flash). Patch width = width/cos(angle) and it dims by cos(angle) (ep16 seasons). Checked box = the patch only (the beam is light that runs off-frame); list it before the kid |
+| orbit | x, y, rx, ry, color white, width 6, dash, start; traces around over `dur` (`trace: false` + `anim: fade` for a ghost) |
+| torch | x, y (spot on the paper), tilt (deg, keyframes), size - torch-on-paper: upright = small bright circle, tilted = long dim oval |
+| snowfall | xy box, n 40, size 9, speed 110 - falling flakes (episode time, no jump at cuts). Keep the box out of the Shorts-button zone (split into two boxes) |
 
+Kid extras (ep16): `hat: "none"` (+ `hair` colour), `scarf: false`, `shades: true`, `shiver` (true or px). Cross: `outline_color` (e.g. white rim on a black cross).
 Kid extras (ep14): `suit: true` (white spacesuit, glass helmet, backpack), `float: true` (bobs, no shadow; smooth across scenes),
 `puff` 0-1 and `eyes` 1 (open) - 0 (closed), both a number or keyframes [[s, v], ...]; moods also `calm`, `puff`.
 Keyframe times `s` = seconds after the line's speech start (same as a numeric `at`).

@@ -1,0 +1,963 @@
+{
+ "p001": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep16-earth-is-closest-to-the-sun-in-january-so-why-is-i/work/assets/bg-sun-top.jpg",
+    "darken": 0.3,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "continuous": true,
+    "anim": "none"
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA",
+    "anim": "none"
+   },
+   {
+    "type": "ground",
+    "color": "#DCE5EE",
+    "line": "#FFFFFF",
+    "anim": "none",
+    "xy": [
+     0,
+     1240,
+     1080,
+     1920
+    ]
+   },
+   {
+    "type": "snowfall",
+    "xy": [
+     40,
+     470,
+     1040,
+     955
+    ],
+    "n": 30,
+    "at": -0.5,
+    "dur": 0.01,
+    "allow_overlap": true
+   },
+   {
+    "type": "snowfall",
+    "xy": [
+     40,
+     900,
+     935,
+     1236
+    ],
+    "n": 16,
+    "at": -0.5,
+    "dur": 0.01,
+    "allow_overlap": true
+   },
+   {
+    "type": "kid",
+    "x": 330,
+    "y": 1255,
+    "h": 460,
+    "pose": "hold",
+    "mood": "worried",
+    "shiver": 3,
+    "at": -0.5,
+    "anim": "none"
+   },
+   {
+    "type": "headline",
+    "text": "JANUARY",
+    "y": 250,
+    "size": 120,
+    "at": "word:January"
+   },
+   {
+    "type": "planet",
+    "x": 790,
+    "y": 690,
+    "r": 48,
+    "color": "blue",
+    "bands": false,
+    "at": "word:Earth"
+   },
+   {
+    "type": "arrow",
+    "x": 790,
+    "y": 628,
+    "angle": 180,
+    "length": 170,
+    "width": 40,
+    "at": "word:closest"
+   },
+   {
+    "type": "tag",
+    "text": "CLOSEST?",
+    "x": 560,
+    "y": 560,
+    "size": 44,
+    "at": "word:closest"
+   }
+  ]
+ },
+ "p002": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep16-earth-is-closest-to-the-sun-in-january-so-why-is-i/work/assets/bg-sun-small.jpg",
+    "darken": 0.3,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "continuous": true,
+    "anim": "none"
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA",
+    "anim": "none"
+   },
+   {
+    "type": "orbit",
+    "x": 700,
+    "y": 696,
+    "rx": 280,
+    "ry": 230,
+    "at": 0,
+    "dur": 0.8,
+    "allow_overlap": true
+   },
+   {
+    "type": "planet",
+    "x": 420,
+    "y": 696,
+    "r": 30,
+    "color": "blue",
+    "bands": false,
+    "at": "word:seasons"
+   },
+   {
+    "type": "tag",
+    "text": "SUMMER",
+    "x": 420,
+    "y": 600,
+    "size": 40,
+    "at": "word:seasons"
+   },
+   {
+    "type": "planet",
+    "x": 980,
+    "y": 696,
+    "r": 30,
+    "color": "blue",
+    "bands": false,
+    "at": "word:come"
+   },
+   {
+    "type": "tag",
+    "text": "WINTER",
+    "x": 900,
+    "y": 790,
+    "size": 40,
+    "at": "word:come"
+   },
+   {
+    "type": "headline",
+    "text": "DISTANCE?",
+    "y": 250,
+    "at": "word:distance"
+   },
+   {
+    "type": "cross",
+    "x": 660,
+    "y": 680,
+    "size": 440,
+    "color": "ink",
+    "outline_color": "white",
+    "at": "word:completely",
+    "dur": 0.6,
+    "allow_overlap": true
+   }
+  ]
+ },
+ "p003": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep16-earth-is-closest-to-the-sun-in-january-so-why-is-i/work/assets/bg-sun-small.jpg",
+    "darken": 0.3,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "continuous": true,
+    "anim": "none"
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA",
+    "anim": "none"
+   },
+   {
+    "type": "orbit",
+    "x": 700,
+    "y": 696,
+    "rx": 280,
+    "ry": 230,
+    "dash": true,
+    "trace": false,
+    "color": "#C9D3DC",
+    "width": 4,
+    "anim": "fade",
+    "at": 0,
+    "until": 5.33,
+    "out": 0.45,
+    "allow_overlap": true
+   },
+   {
+    "type": "orbit",
+    "x": 533.7,
+    "y": 696,
+    "rx": 380,
+    "ry": 379.9,
+    "at": 0,
+    "dur": 1.0,
+    "allow_overlap": true
+   },
+   {
+    "type": "planet",
+    "x": 533.7,
+    "y": 316,
+    "r": 24,
+    "color": "blue",
+    "bands": false,
+    "at": 0.3
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      610,
+      696
+     ],
+     [
+      913.7,
+      696
+     ]
+    ],
+    "color": "#FFFFFF",
+    "width": 6,
+    "at": "word:distance",
+    "dur": 0.5
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      913.7,
+      674
+     ],
+     [
+      913.7,
+      718
+     ]
+    ],
+    "color": "#FFFFFF",
+    "width": 6,
+    "at": "word:from"
+   },
+   {
+    "type": "tag",
+    "text": "147M km",
+    "x": 760,
+    "y": 640,
+    "size": 36,
+    "at": "word:distance"
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      470,
+      696
+     ],
+     [
+      153.7,
+      696
+     ]
+    ],
+    "color": "#FFFFFF",
+    "width": 6,
+    "at": "word:Sun",
+    "dur": 0.5
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      153.7,
+      674
+     ],
+     [
+      153.7,
+      718
+     ]
+    ],
+    "color": "#FFFFFF",
+    "width": 6,
+    "at": "word:changes"
+   },
+   {
+    "type": "tag",
+    "text": "152M km",
+    "x": 318,
+    "y": 640,
+    "size": 36,
+    "at": "word:Sun"
+   },
+   {
+    "type": "tag",
+    "text": "~3%",
+    "x": 540,
+    "y": 1185,
+    "size": 72,
+    "at": "word:three"
+   }
+  ]
+ },
+ "p004": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep16-earth-is-closest-to-the-sun-in-january-so-why-is-i/work/assets/bg-earth.jpg",
+    "darken": 0.3,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "continuous": true,
+    "anim": "none"
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA",
+    "anim": "none"
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      540,
+      590
+     ],
+     [
+      540,
+      215
+     ]
+    ],
+    "color": "#FFFFFF",
+    "width": 5,
+    "at": "word:tilted",
+    "dur": 0.4
+   },
+   {
+    "type": "arrow",
+    "x": 540,
+    "y": 590,
+    "pivot": "center",
+    "length": 860,
+    "width": 22,
+    "angle": [
+     [
+      1.34,
+      180
+     ],
+     [
+      1.94,
+      203.4
+     ]
+    ],
+    "at": "word:Earth"
+   },
+   {
+    "type": "path",
+    "points": [
+     [
+      540.0,
+      260.0
+     ],
+     [
+      551.2,
+      260.2
+     ],
+     [
+      562.4,
+      260.8
+     ],
+     [
+      573.6,
+      261.7
+     ],
+     [
+      584.8,
+      263.1
+     ],
+     [
+      595.9,
+      264.8
+     ],
+     [
+      606.9,
+      266.9
+     ],
+     [
+      617.9,
+      269.3
+     ],
+     [
+      628.7,
+      272.2
+     ],
+     [
+      639.5,
+      275.4
+     ],
+     [
+      650.2,
+      278.9
+     ],
+     [
+      660.7,
+      282.9
+     ],
+     [
+      671.1,
+      287.1
+     ]
+    ],
+    "color": "#FFFFFF",
+    "width": 6,
+    "at": "word:twenty-three",
+    "dur": 0.4
+   },
+   {
+    "type": "tag",
+    "text": "TILT 23°",
+    "x": 900,
+    "y": 330,
+    "size": 48,
+    "at": "word:twenty-three"
+   },
+   {
+    "type": "panel",
+    "xy": [
+     70,
+     1052,
+     1010,
+     1385
+    ],
+    "fill": "#14203A",
+    "fill_alpha": 0.9,
+    "border": 6,
+    "at": "word:always",
+    "dur": 0.4
+   },
+   {
+    "type": "orbit",
+    "x": 540,
+    "y": 1218,
+    "rx": 330,
+    "ry": 100,
+    "width": 4,
+    "at": "word:always",
+    "dur": 0.6
+   },
+   {
+    "type": "planet",
+    "x": 540,
+    "y": 1218,
+    "r": 36,
+    "color": "yellow",
+    "bands": false,
+    "at": "word:always"
+   },
+   {
+    "type": "planet",
+    "x": 210,
+    "y": 1218,
+    "r": 26,
+    "color": "blue",
+    "bands": false,
+    "at": 3.7
+   },
+   {
+    "type": "arrow",
+    "x": 210,
+    "y": 1218,
+    "pivot": "center",
+    "angle": 203.4,
+    "length": 84,
+    "width": 10,
+    "outline": 4,
+    "at": 3.7
+   },
+   {
+    "type": "planet",
+    "x": 540,
+    "y": 1118,
+    "r": 26,
+    "color": "blue",
+    "bands": false,
+    "at": 3.85
+   },
+   {
+    "type": "arrow",
+    "x": 540,
+    "y": 1118,
+    "pivot": "center",
+    "angle": 203.4,
+    "length": 84,
+    "width": 10,
+    "outline": 4,
+    "at": 3.85
+   },
+   {
+    "type": "planet",
+    "x": 870,
+    "y": 1218,
+    "r": 26,
+    "color": "blue",
+    "bands": false,
+    "at": 4.0
+   },
+   {
+    "type": "arrow",
+    "x": 870,
+    "y": 1218,
+    "pivot": "center",
+    "angle": 203.4,
+    "length": 84,
+    "width": 10,
+    "outline": 4,
+    "at": 4.0
+   },
+   {
+    "type": "planet",
+    "x": 540,
+    "y": 1318,
+    "r": 26,
+    "color": "blue",
+    "bands": false,
+    "at": 4.15
+   },
+   {
+    "type": "arrow",
+    "x": 540,
+    "y": 1318,
+    "pivot": "center",
+    "angle": 203.4,
+    "length": 84,
+    "width": 10,
+    "outline": 4,
+    "at": 4.15
+   }
+  ]
+ },
+ "p005": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep16-earth-is-closest-to-the-sun-in-january-so-why-is-i/work/assets/bg-earth.jpg",
+    "darken": 0.3,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "continuous": true,
+    "anim": "none"
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA",
+    "anim": "none"
+   },
+   {
+    "type": "ground",
+    "xy": [
+     0,
+     1240,
+     1080,
+     1920
+    ],
+    "color": "#4CA65E",
+    "line": "#8FD39F",
+    "anim": "none"
+   },
+   {
+    "type": "sunbeam",
+    "x": 470,
+    "y": 1254,
+    "width": 220,
+    "length": 1700,
+    "depth": 64,
+    "angle": 12,
+    "patch": [
+     [
+      0,
+      0
+     ],
+     [
+      4.48,
+      0
+     ],
+     [
+      4.68,
+      1
+     ]
+    ],
+    "pulse": 4.48,
+    "at": "word:light",
+    "dur": 0.7
+   },
+   {
+    "type": "kid",
+    "x": 470,
+    "y": 1252,
+    "h": 420,
+    "pose": "look_up",
+    "mood": "smile",
+    "hat": "none",
+    "scarf": false,
+    "jacket": "teal",
+    "at": 0
+   },
+   {
+    "type": "headline",
+    "text": "SUMMER",
+    "y": 250,
+    "size": 120,
+    "at": "word:summer"
+   },
+   {
+    "type": "tag",
+    "text": "STEEP",
+    "x": 860,
+    "y": 520,
+    "size": 44,
+    "to": [
+     680,
+     600
+    ],
+    "at": "word:steep"
+   }
+  ]
+ },
+ "p006": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep16-earth-is-closest-to-the-sun-in-january-so-why-is-i/work/assets/bg-earth.jpg",
+    "darken": 0.3,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "continuous": true,
+    "anim": "none"
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA",
+    "anim": "none"
+   },
+   {
+    "type": "ground",
+    "color": "#DCE5EE",
+    "line": "#FFFFFF",
+    "anim": "none",
+    "xy": [
+     0,
+     1240,
+     1080,
+     1920
+    ]
+   },
+   {
+    "type": "snowfall",
+    "xy": [
+     40,
+     300,
+     1040,
+     955
+    ],
+    "n": 34,
+    "at": 0,
+    "dur": 0.6,
+    "allow_overlap": true
+   },
+   {
+    "type": "snowfall",
+    "xy": [
+     40,
+     900,
+     935,
+     1236
+    ],
+    "n": 14,
+    "at": 0,
+    "dur": 0.6,
+    "allow_overlap": true
+   },
+   {
+    "type": "panel",
+    "xy": [
+     60,
+     330,
+     470,
+     720
+    ],
+    "fill": "#14203A",
+    "fill_alpha": 0.92,
+    "border": 6,
+    "at": "word:lean",
+    "dur": 0.4
+   },
+   {
+    "type": "torch",
+    "x": 240,
+    "y": 640,
+    "size": 0.8,
+    "tilt": [
+     [
+      2.84,
+      0
+     ],
+     [
+      3.6,
+      62
+     ]
+    ],
+    "at": "word:lean"
+   },
+   {
+    "type": "sunbeam",
+    "x": 470,
+    "y": 1254,
+    "width": 220,
+    "length": 1700,
+    "depth": 64,
+    "angle": [
+     [
+      2.84,
+      12
+     ],
+     [
+      3.6,
+      62
+     ]
+    ],
+    "at": -0.1,
+    "dur": 0.05
+   },
+   {
+    "type": "kid",
+    "x": 470,
+    "y": 1252,
+    "h": 400,
+    "pose": "stand",
+    "mood": "worried",
+    "shiver": 2,
+    "at": 0,
+    "anim": "none"
+   },
+   {
+    "type": "headline",
+    "text": "WINTER",
+    "y": 250,
+    "size": 120,
+    "at": "word:winter"
+   },
+   {
+    "type": "tag",
+    "text": "SPREAD THIN",
+    "x": 470,
+    "y": 1342,
+    "size": 40,
+    "at": "word:spreads"
+   }
+  ]
+ },
+ "p007": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep16-earth-is-closest-to-the-sun-in-january-so-why-is-i/work/assets/bg-earth.jpg",
+    "darken": 0.3,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "continuous": true,
+    "anim": "none"
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA",
+    "anim": "none"
+   },
+   {
+    "type": "ocean",
+    "xy": [
+     0,
+     1150,
+     1080,
+     1262
+    ],
+    "anim": "none"
+   },
+   {
+    "type": "ground",
+    "xy": [
+     0,
+     1240,
+     1080,
+     1920
+    ],
+    "color": "sand",
+    "line": "#FFF1C2",
+    "anim": "none"
+   },
+   {
+    "type": "sunbeam",
+    "x": 400,
+    "y": 1254,
+    "width": 220,
+    "length": 1700,
+    "depth": 64,
+    "angle": 12,
+    "at": "word:leans",
+    "dur": 0.6
+   },
+   {
+    "type": "kid",
+    "x": 400,
+    "y": 1255,
+    "h": 400,
+    "pose": "cheer",
+    "mood": "smile",
+    "hat": "none",
+    "scarf": false,
+    "shades": true,
+    "jacket": "pink",
+    "hair": "#D9A441",
+    "at": "word:Australia"
+   },
+   {
+    "type": "tag",
+    "text": "AUSTRALIA: SUMMER",
+    "x": 540,
+    "y": 755,
+    "size": 40,
+    "at": "word:Australia"
+   },
+   {
+    "type": "tag",
+    "text": "DISTANCE",
+    "x": 770,
+    "y": 560,
+    "size": 50,
+    "at": "word:distance"
+   },
+   {
+    "type": "cross",
+    "x": 770,
+    "y": 560,
+    "size": 170,
+    "width": 10,
+    "color": "ink",
+    "at": 6.5,
+    "dur": 0.45,
+    "allow_overlap": true
+   },
+   {
+    "type": "headline",
+    "text": "ANGLE",
+    "y": 250,
+    "size": 160,
+    "at": "word:angle"
+   }
+  ]
+ },
+ "p008": {
+  "elements": [
+   {
+    "type": "photo",
+    "path": "episodes/ep16-earth-is-closest-to-the-sun-in-january-so-why-is-i/work/assets/bg-earth.jpg",
+    "darken": 0.3,
+    "desat": 0.15,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "continuous": true,
+    "anim": "none"
+   },
+   {
+    "type": "credit",
+    "text": "Image: NASA",
+    "anim": "none"
+   },
+   {
+    "type": "ground",
+    "color": "#DCE5EE",
+    "line": "#FFFFFF",
+    "anim": "none",
+    "xy": [
+     0,
+     1350,
+     1080,
+     1920
+    ]
+   },
+   {
+    "type": "kid",
+    "x": 540,
+    "y": 1360,
+    "h": 380,
+    "pose": "wave",
+    "mood": "smile",
+    "at": 0
+   },
+   {
+    "type": "button",
+    "kind": "like",
+    "x": 540,
+    "y": 520,
+    "at": "word:like"
+   },
+   {
+    "type": "button",
+    "kind": "comment",
+    "x": 540,
+    "y": 680,
+    "at": "word:comment"
+   },
+   {
+    "type": "button",
+    "kind": "subscribe",
+    "x": 540,
+    "y": 840,
+    "at": "word:subscribe"
+   }
+  ]
+ }
+}
