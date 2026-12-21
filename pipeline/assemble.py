@@ -89,6 +89,15 @@ def build_narration(ep, timing, out: Path, two_pass=False):
 # conjunctions, possessives. "out" only counts in "out of".
 WEAK_END = set("a an the of to in on at for from with by into onto about than as and or but nor "
                "my your our their its his her this that".split())
+# Number words stay with their unit ("about three" | "percent" -> "three percent"); hyphenated forms
+# ("twenty-three") and digits count too. Only without trailing punctuation (weak_end checks that first).
+NUMBER_WORDS = set("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                   "sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety "
+                   "hundred thousand million billion half quarter".split())
+
+
+def is_number_word(lw: str) -> bool:
+    return bool(re.fullmatch(r"\d[\d,.]*", lw)) or all(part in NUMBER_WORDS for part in lw.split("-"))
 
 
 def weak_end(words: list, i: int) -> bool:
@@ -98,7 +107,7 @@ def weak_end(words: list, i: int) -> bool:
         return False
     lw = w.lower().strip("\"'")
     nxt = words[i + 1].lower() if i + 1 < len(words) else ""
-    return lw in WEAK_END or (lw == "out" and nxt.startswith("of"))
+    return lw in WEAK_END or is_number_word(lw) or (lw == "out" and nxt.startswith("of"))
 
 
 def split_line(line: str, avoid_weak=False, line_chars=42) -> str:
@@ -180,6 +189,16 @@ def cues_for(text: str, start: float, dur: float, max_chars=84, line_chars=42, c
             times.append((t, t + d)); t += d
     else:
         times = [(round(start + a, 3), round(start + b, 3)) for a, b in times]
+    if avoid_weak:   # Shorts: fold a lone short word ("ground.", 0.7 s on ep16) into the previous cue if it fits
+        k = 1
+        while k < len(chunks):
+            c, (a, b) = chunks[k], times[k]
+            if len(c) == 1 and b - a < 1.0 and len(" ".join(chunks[k - 1] + c)) <= max_chars + 6:
+                chunks[k - 1] = chunks[k - 1] + c
+                times[k - 1] = (times[k - 1][0], b)
+                del chunks[k], times[k]
+            else:
+                k += 1
     out = []
     for c, (a, b) in zip(chunks, times):
         line = " ".join(c)
