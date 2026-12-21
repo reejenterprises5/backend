@@ -1,0 +1,109 @@
+{
+  "checked": "2026-12-21T16:45:38+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 54.73s audio 54.74s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "54.73s vs plan 54.74s"
+    },
+    {
+      "check": "episode.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 54.73s audio 54.74s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "54.73s vs plan 54.74s"
+    },
+    {
+      "check": "episode-no-subs.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "Shorts length <= 3:00",
+      "pass": true,
+      "detail": "54.7s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 53.2s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "n/a for Shorts (no chapter markers)"
+    },
+    {
+      "check": "loudness -14 LUFS +-1 LU (Shorts)",
+      "pass": true,
+      "detail": "-14.3 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "frames_reviewed": [
+    "work/frames/final-check/final-contact-sheet.png",
+    "work/frames/final-check/scan/scan2s-sheet.png",
+    "work/frames/final-check/scan/cuts-sheet.png",
+    "work/frames/final-check/scan/words-sheet.png",
+    "work/frames/final-check/scan/distance-crop.png",
+    "work/frames/final-check/scan/endcard-54.70-full.png"
+  ],
+  "claude_notes": [
+    "Visual verdict PASS. I reviewed the 8-tile contact sheet, a 2-s scan (0-54 s plus 54.6 s), frames at 4 times around each of the 7 scene cuts, and frames just before and after each word-timed pop.",
+    "Every tile matches its VISUAL and SAYS text. p001 shows the cold kid under the Sun, p002 the orbit with SUMMER/WINTER and DISTANCE?, p003 152M/147M km with ~3%, p004 TILT 23 deg with the orbit inset, p005 SUMMER with a steep beam and patch, p006 WINTER with the torch inset and a low beam, p007 AUSTRALIA: SUMMER on the beach, DISTANCE crossed out and ANGLE, p008 the end card.",
+    "Every pop lands on its word, within about 0.1 s or one frame: JANUARY 5.08, SUMMER tag 9.64, cross 12.82, ~3% 17.13, TILT 23 22.56, STEEP 31.03, SPREAD THIN 38.08, AUSTRALIA 40.95, DISTANCE 46.25, ANGLE 47.67, SUBSCRIBE 51.80.",
+    "The Image: NASA credit pill stays steady across all 7 cuts, with no fade or blink. The p001 and p006 kids have anim none and do not blink. The kid pops in at 27.47 s (p005, teal summer kid after p004, which has no kid) and at 48.92 s (p008, blue kid after p007's pink kid). Both are a different character entering, not the same element blinking. This is advisory only; if the owner wants it, give the p008 kid anim none (visual-artist).",
+    "p007: the DISTANCE tag pops at 46.25 s. The X is drawn at 46.59 s and covers 'TA', so 'DIS...NCE' stays readable as a word being crossed out (distance-crop.png). The X arms are dark on dark Earth outside the pill, which gives lower contrast, but this is acceptable.",
+    "p008: the LIKE, COMMENT and SUBSCRIBE buttons are fully inside the frame from 51.8 s to the last frame at 54.70 s. Nothing is clipped, and nothing overlaps the subtitle or the kid.",
+    "Subtitles are dark text with a light outline in the lower band (about y 1450-1500). They are readable on the snow, grass, sand and black backgrounds and do not cover the main drawing. The p006 SPREAD THIN tag sits just above the subtitle without touching it.",
+    "Minor: at the 34.06 s and 48.92 s cuts the new subtitle appears about one frame (33 ms) before the picture changes. This cannot be seen.",
+    "Small scene-start transitions: the p003 orbit redraws and the dashed orbit fades in over about 0.3 s at 14.61 s, and the p002 orbit traces in over 0.8 s at 8.82 s. Both are intended animations.",
+    "No black frames, frozen frames or cut-off text were found.",
+    "Audio: -14.3 LUFS integrated, true peak -1.4 dBTP, LRA 2.2 LU (ffmpeg ebur128). Claude cannot hear audio, so the owner must watch and listen once (final_watch gate) before posting."
+  ]
+}
