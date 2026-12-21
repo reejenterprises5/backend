@@ -40,6 +40,15 @@ said.
 | circle | x, y, r, label |
 | path | points [[x,y],...] drawn progressively (wires, paths, graphs) |
 | image | path, x, y, w (use sparingly; must match the style) |
+| car | x, y (wheels), s (length), ang (deg), flip, driver, dog - small side-view car |
+| ribbon | x0, x1, y, amp, waves, period, pin (both/left/none), mode (travel/stand), breathe, grow, energy (orange crests), cars [u], car_speed, men [u] + man_h/wear - a deck/flag/strip that moves in waves |
+| deck | x, y, w, d, kind (girder/solid/truss/box), angle (static, + = left edge up), amp/period/grow (twist), centre (dashed level line), man (u: tiny figure at the rail), push (+push_static) wind push that follows the turn, pool (s: orange energy pools in) - end-on deck section |
+| swing | x, y (pivot), L, amp, period, grow, pump, rider |
+| metronome | x, y (base), h, amp, period, tilt (90 = fallen), kind (metronome/post = lamp post), color |
+
+Stickman extra: `wear` = hat / hardhat / glasses / bowtie / cap (or a list) to tell recurring characters apart;
+`face: false` draws a figure seen from behind. Moving types redraw every frame; give static ones `"still": true`.
+`grow`/`pool` need `at_s` (scene seconds of `at`) - the ep03 generator (`scenes-src/lib.py`) sets it automatically.
 
 **Style rules:** off-white background, black ink, orange ONLY for the spark /
 the one key idea; <= 3 labels on screen; big empty space; one new visual beat

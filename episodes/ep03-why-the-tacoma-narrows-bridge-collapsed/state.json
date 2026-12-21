@@ -3,14 +3,14 @@
   "topic": "why the tacoma narrows bridge collapsed",
   "target_minutes": 22.0,
   "created": "2026-12-19T09:25:29+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -135,7 +135,15 @@
     {
       "t": "2026-12-20T14:56:22+00:00",
       "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-20T14:56:27+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-20T14:56:55+00:00",
+      "msg": "timing built: 1304.4s"
     }
   ],
-  "updated": "2026-12-20T14:56:22+00:00"
+  "updated": "2026-12-20T14:56:55+00:00"
 }

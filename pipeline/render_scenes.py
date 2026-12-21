@@ -68,6 +68,27 @@ def element_bbox(el):
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
     if t == "circle":
         return (el["x"] - el["r"], el["y"] - el["r"], el["x"] + el["r"], el["y"] + el["r"])
+    if t == "deck" and not el.get("amp"):  # static deck: its (tilted) outline
+        import math
+        a = math.radians(el.get("angle", 0))
+        hw, d = el["w"] / 2, el.get("d", el["w"] * 0.08)
+        dy = abs(math.sin(a)) * hw
+        return (el["x"] - hw, el["y"] - dy - 8, el["x"] + hw, el["y"] + dy + d * math.cos(a) + 8)
+    if t == "deck":  # sweeps a circle as it twists
+        r = el["w"] / 2 + (el.get("man_h", 90) if el.get("man") is not None else 0) * 0.6
+        return (el["x"] - r, el["y"] - r * 0.6, el["x"] + r, el["y"] + r * 0.6)
+    if t == "ribbon":
+        a = el.get("amp", 40) + (el.get("car", 70) * 0.6 if el.get("cars") else 0)
+        return (el["x0"], el["y"] - a, el["x1"], el["y"] + el.get("amp", 40))
+    if t == "car":
+        s = el.get("s", 160)
+        return (el["x"] - s / 2, el["y"] - s * 0.75, el["x"] + s / 2, el["y"] + s * 0.1)
+    if t == "swing":
+        L = el.get("L", 300)
+        return (el["x"] - L * 0.7, el["y"], el["x"] + L * 0.7, el["y"] + L * 1.15)
+    if t == "metronome":
+        h = el.get("h", 200)
+        return (el["x"] - h * 0.4, el["y"] - h * 1.05, el["x"] + h * 0.4, el["y"])
     return None
 
 
@@ -121,7 +142,7 @@ def frame_state(els, t, seg, words):
         if "until" in el and t >= resolve_time(el["until"], seg, words):
             continue
         p = min(1.0, (t - a0) / el.get("dur", 0.5))
-        if p < 1 or el["type"] in CONTINUOUS or el.get("pose") == "walk":
+        if p < 1 or (el["type"] in CONTINUOUS and not el.get("still")) or el.get("pose") == "walk":
             anim = True
         state.append((el, p))
     return state, anim
