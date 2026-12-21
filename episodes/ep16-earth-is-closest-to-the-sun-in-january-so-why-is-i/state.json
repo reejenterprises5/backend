@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-21T12:02:39+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "pending",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -93,7 +93,27 @@
     {
       "t": "2026-12-21T15:04:40+00:00",
       "msg": "voice: 8 ElevenLabs Adam lines, 1 take each, 746 credits (usage 1591 -> ~2337/10000)"
+    },
+    {
+      "t": "2026-12-21T15:05:03+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-21T15:05:34+00:00",
+      "msg": "check_voice: 0 lines need regenerating, 1 pause warnings"
+    },
+    {
+      "t": "2026-12-21T15:05:38+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-21T15:05:49+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-21T15:05:49+00:00",
+      "msg": "voice QA: 8/8 pass (0% WER), warn p001 comma after January; preview 33.8 s sent; waiting for owner voice_preview gate"
     }
   ],
-  "updated": "2026-12-21T15:04:40+00:00"
+  "updated": "2026-12-21T15:05:49+00:00"
 }
