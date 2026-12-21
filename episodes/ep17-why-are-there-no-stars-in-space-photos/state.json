@@ -7,7 +7,7 @@
   "step": "idea",
   "steps": {
     "setup": "done",
-    "idea": "pending",
+    "idea": "done",
     "script": "pending",
     "voiceover": "pending",
     "voice_check": "pending",
@@ -31,7 +31,15 @@
     {
       "t": "2026-12-21T18:26:59+00:00",
       "msg": "setup: setup_env.sh ~10s, all checks pass"
+    },
+    {
+      "t": "2026-12-21T18:30:45+00:00",
+      "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-21T18:30:45+00:00",
+      "msg": "idea: outline written (8 lines, ~54.5 s); awaiting owner outline gate"
     }
   ],
-  "updated": "2026-12-21T18:26:59+00:00"
+  "updated": "2026-12-21T18:30:45+00:00"
 }
