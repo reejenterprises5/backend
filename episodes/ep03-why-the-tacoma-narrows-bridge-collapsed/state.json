@@ -10,7 +10,7 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -143,7 +143,15 @@
     {
       "t": "2026-12-20T14:56:55+00:00",
       "msg": "timing built: 1304.4s"
+    },
+    {
+      "t": "2026-12-21T09:09:16+00:00",
+      "msg": "render_scenes: 84 scenes rendered"
+    },
+    {
+      "t": "2026-12-21T09:10:01+00:00",
+      "msg": "step visuals -> done"
     }
   ],
-  "updated": "2026-12-20T14:56:55+00:00"
+  "updated": "2026-12-21T09:10:01+00:00"
 }
