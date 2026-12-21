@@ -1,0 +1,29 @@
+# Ep16 fact-check: "Earth Is Closest to the Sun in January. So Why Is It Cold?"
+
+**Summary: 12 claims checked. 0 FIX (script unchanged). 9 OK (some simplified). 3 CHECK for the owner (#2, #9, #11).**
+
+Script unchanged, so the length is unchanged: 8 spoken lines, 127 words by the pipeline's count (126 if "twenty-three" counts as one word), about 54.4 s, under the 55 s limit.
+
+Network: these hosts could not be reached from this session: nasa.gov, arxiv.org and psu.edu (blocked by the proxy), plus aa.usno.navy.mil and www.nesdis.noaa.gov (DNS failed). For those sites I used the search-result summaries and did not open the pages.
+
+| # | Paragraph | Claim | Verdict | Source | Suggested wording |
+|---|-----------|-------|---------|--------|-------------------|
+| 1 | L1 | Earth is closest to the Sun (perihelion) in January | OK | [EarthSky](https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/), [timeanddate](https://timeanddate.com/astronomy/perihelion-aphelion-solstice.html). Next perihelion is 3 Jan 2027, 02:33 UTC (still 2 Jan in the Americas), about 147.1 M km | Keep. The script only says "January" with no exact date, so the UTC/Americas date split does not matter |
+| 2 | L1 | "You've felt winter your whole life... cold in January" (assumes a Northern Hemisphere viewer) | CHECK | Factual for the NH only. Line 7 covers the south | Owner decides. Option with the same word count: keep as is. The NH framing is intended and line 7 sets it right. Adding "up north" would make it longer (+2 words, with about 0.6 s of margin) |
+| 3 | L2 | Most people think seasons come from distance | OK (simplified) | A well-known misconception ([Ohio State AST161](https://www.astronomy.ohio-state.edu/thompson.1847/161/seasons.html) calls it out specifically; Harvard's "A Private Universe" survey). "Most" is not a measured figure | Optional hedge with the same word count: "Many people think..." (style choice for the owner, not a factual error) |
+| 4 | L3 | Distance changes by about three percent | OK | Perihelion about 147.1 M km, aphelion about 152.1 M km, so a 3.3% difference ([Ohio State](https://www.astronomy.ohio-state.edu/gaudi.1/AST161/Unit2/lecture7.html), [Scientific American](https://www.scientificamerican.com/article/earths-aphelion-isnt-the-reason-for-the-seasons/)). USNO FAQ (via search summary) says "about 3%" | Keep |
+| 5 | L3 | "too little to cause seasons" | OK (simplified) | Sunlight is about 7% stronger at perihelion ([Ohio State](https://www.astronomy.ohio-state.edu/gaudi.1/AST161/Unit2/lecture7.html); inverse-square from the distances gives about 6.9%). Distance has a small effect on temperature but does not cause seasons. The proof is that the two hemispheres have opposite seasons at the same distance ([Scientific American](https://www.scientificamerican.com/article/earths-aphelion-isnt-the-reason-for-the-seasons/)) | Keep. The wording is fair: it says too little to *cause* seasons, not "no effect" |
+| 6 | L4 | Tilted about twenty-three degrees | OK (simplified) | 23.44 deg (NOAA via search: 23.45; often rounded to 23.5, [EBSCO](https://www.ebsco.com/research-starters/earth-and-atmospheric-sciences/earth-motions)). "About twenty-three" rounds correctly | Keep. ("twenty-three and a half" would add 2 words; do not use) |
+| 7 | L4 | Always leans the same way in space | OK (simplified) | True over a year and a lifetime. Precession takes about 26,000 years and does not matter here ([NASA Space Place](https://spaceplace.nasa.gov/seasons/en), via search) | Keep |
+| 8 | L5-L6 | Summer: you lean toward the Sun, steep light packed into a small patch. Winter: low light spread over more ground | OK (simplified) | [EBSCO Seasons](https://www.ebsco.com/research-starters/earth-and-atmospheric-sciences/seasons): oblique light is "spread out... less effective in delivering heat". [NWS](https://www.weather.gov/fsd/season) | Keep |
+| 9 | L5-L7 | Seasons explained by angle only. Day length is left out ("they're about angle") | CHECK | Tilt causes seasons through **both** sun angle and day length ([Ohio State](https://www.astronomy.ohio-state.edu/thompson.1847/161/seasons.html): tilt "affects the amount of direct sunlight... and the length of the day". [NWS](https://www.weather.gov/fsd/season)) | Owner decides. Leaving it out is a common Shorts simplification and not wrong. Option with the same word count: "...they're about **tilt**." That covers both angle and day length, but it would change the planned "ANGLE" headline (Beat 3) to "TILT" |
+| 10 | L7 | Australia leans toward the Sun, so January is summer there | OK | All of Australia is in the Southern Hemisphere. Australian summer is Dec-Feb ([NWS](https://www.weather.gov/fsd/season): the southern hemisphere has the opposite pattern) | Keep. Fair shorthand for the Southern Hemisphere |
+| 11 | L7 | "Seasons aren't about distance" (absolute) | CHECK | Same point as #5: distance has a small (~7% sunlight) effect but does not *drive* seasons | Owner decides whether this strong closing line is acceptable. I think it is fine for a Short. An optional hedge would add words ("mostly"), and the margin is about 0.6 s |
+| 12 | Notes (L8 comment) | Fact notes: 147.1 / 152.1 M km, sunlight ~6-7%, tilt ~23.4 deg | OK | As in #4-#6 | Keep (not spoken) |
+
+## CHECK list for the owner
+1. **#2 Northern Hemisphere framing** (L1). Keep it as intended, or accept that southern viewers get the twist in line 7.
+2. **#9 Day length left out / "about angle"** (L5-L7). Keep "angle", or swap to "tilt" (same word count; the "ANGLE" headline would need to change).
+3. **#11 "Seasons aren't about distance"** is absolute. Keep it (recommended for punch), or hedge (costs words and time).
+
+Optional style item (not a CHECK): #3 "Most people" could become "Many people" (same length).

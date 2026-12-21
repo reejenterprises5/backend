@@ -4,11 +4,11 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-21T12:02:39+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "pending",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-21T13:23:30+00:00",
+      "note": "owner: 'Yes' - outline as is, title 1, same Ep13/Ep15 short_vertical look, ElevenLabs Adam"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -43,7 +46,35 @@
     {
       "t": "2026-12-21T12:04:52+00:00",
       "msg": "outline ready; waiting for owner outline gate"
+    },
+    {
+      "t": "2026-12-21T13:23:30+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-21T13:23:30+00:00",
+      "msg": "step script -> running"
+    },
+    {
+      "t": "2026-12-21T13:24:43+00:00",
+      "msg": "prep_script: 8 paragraphs, 1 warnings"
+    },
+    {
+      "t": "2026-12-21T13:25:02+00:00",
+      "msg": "prep_script: 8 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-21T13:26:44+00:00",
+      "msg": "prep_script: 8 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-21T13:26:49+00:00",
+      "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-21T13:26:49+00:00",
+      "msg": "script + factcheck ready (127 words, ~54.4 s, 0 errors, 3 CHECK); waiting for owner script gate"
     }
   ],
-  "updated": "2026-12-21T12:04:52+00:00"
+  "updated": "2026-12-21T13:26:49+00:00"
 }
