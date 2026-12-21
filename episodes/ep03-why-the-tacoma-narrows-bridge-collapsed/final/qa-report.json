@@ -1,0 +1,82 @@
+{
+  "checked": "2026-12-21T09:22:16+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 1304.17s audio 1304.15s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "1304.17s vs plan 1304.39s"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 1304.17s audio 1304.15s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "1304.17s vs plan 1304.39s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 1302.9s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "9 chapters"
+    },
+    {
+      "check": "loudness about -14 LUFS",
+      "pass": true,
+      "detail": "-14.7 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Visual check PASS. Reviewed the 8 contact-sheet tiles (93, 550, 630, 786, 818, 846, 969, 1012 s) plus 13 extra frames in work/frames/final-check/extra/ (15, 30, 270, 450, 690, 722, 750, 900, 903, 1100, 1250, 1300, 1303.5 s). All 9 chapters are covered, with 11 frames in ch. 5-7.",
+    "Every frame matches the caption on screen at that moment (checked against captions.srt) and the VISUAL beat for its segment. No black, frozen, or cut-off frames. The off-white stickman style with the orange spark is consistent throughout.",
+    "Subtitles are 1-2 lines (46 chars max), dark text centred in the lower third, inside the frame and readable. No cue overlaps.",
+    "Rights: no photos or film stills appear. Every 'rights pending' beat (p001, p021, p023, p025, p031, p038, p044, p045, p049, p075) is drawn, and scenes-src/ contains no image files.",
+    "Minor, no fix needed: at 1100 s (p072) the subtitle word 'energy' touches the end of the grey dashed 'big leak' line.",
+    "Minor, no fix needed: at 93 s (p006) the orange glow on 'the Narrows' has already faded (beat 1), and a third stickman stands on the left with no ground line.",
+    "Claude cannot hear audio. Loudness (-14.7 LUFS) and A/V length were measured, but the narration and its sync were not listened to. The owner must watch the whole video once (final_watch gate)."
+  ]
+}
