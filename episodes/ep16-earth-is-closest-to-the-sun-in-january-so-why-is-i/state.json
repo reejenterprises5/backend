@@ -4,12 +4,12 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-21T12:02:39+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "done",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -22,7 +22,10 @@
       "at": "2026-12-21T13:23:30+00:00",
       "note": "owner: 'Yes' - outline as is, title 1, same Ep13/Ep15 short_vertical look, ElevenLabs Adam"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-21T13:58:45+00:00",
+      "note": "owner: 'Approved' - as written, 3 CHECK items kept as is"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -74,7 +77,23 @@
     {
       "t": "2026-12-21T13:26:49+00:00",
       "msg": "script + factcheck ready (127 words, ~54.4 s, 0 errors, 3 CHECK); waiting for owner script gate"
+    },
+    {
+      "t": "2026-12-21T13:58:45+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-21T13:58:45+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-21T15:04:40+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-21T15:04:40+00:00",
+      "msg": "voice: 8 ElevenLabs Adam lines, 1 take each, 746 credits (usage 1591 -> ~2337/10000)"
     }
   ],
-  "updated": "2026-12-21T13:26:49+00:00"
+  "updated": "2026-12-21T15:04:40+00:00"
 }
