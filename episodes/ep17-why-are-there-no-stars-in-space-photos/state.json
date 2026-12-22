@@ -156,7 +156,11 @@
     {
       "t": "2026-12-22T15:06:38+00:00",
       "msg": "3D animation built: animatic + 2.5s motion test ready for owner; full render not started (est. ~2h, up to 3.5h)"
+    },
+    {
+      "t": "2026-12-22T16:10:45+00:00",
+      "msg": "Owner approved the 3D motion and full render, with white subtitles (dark outline) for this video only"
     }
   ],
-  "updated": "2026-12-22T15:06:38+00:00"
+  "updated": "2026-12-22T16:10:45+00:00"
 }
