@@ -1,6 +1,6 @@
 # Outline - about 10 minutes, about 1,000 words
 
-STATUS: waiting for owner approval
+STATUS: approved by owner 2026-12-22 (story + voice George)
 
 Title options
 1. They Came for His Chicks. They Picked the Wrong Bird.

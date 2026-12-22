@@ -3,7 +3,7 @@
 Owner decision 2026-12-22: built from scratch, does not use `episodes/`, `pipeline/`, the Kokoro voice or the stickman style.
 
 - Long videos, target 2 per month, story-driven wildlife documentary style
-- Voice: ElevenLabs (voice to be chosen by owner)
+- Voice: ElevenLabs **George** (voice_id JBFqnCBsd6RMkjVDRZzb, eleven_multilingual_v2), chosen by owner 2026-12-22. Sample pace about 165 words/min; about 1 credit per character
 - Clips: Google Flow, made by the owner a few per day from our prompts
 - Assembly: here (ffmpeg)
 - Always label as AI-generated; animal facts must be checked; no fake "real footage" claims
