@@ -1,0 +1,43 @@
+{
+  "episode": 3,
+  "topic": "cassowary flow test",
+  "target_minutes": 1.0,
+  "created": "2026-12-22T13:29:11+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "pending",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": {
+      "at": "2026-12-22T13:29:11+00:00",
+      "note": "Owner: I'm happy (test script shown in chat; clips to be made in Google Flow). Line 6 reworded after fact check"
+    },
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-22T13:29:11+00:00",
+      "msg": "prep_script: 12 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-22T13:29:11+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-22T13:29:11+00:00",
+      "msg": "Outline gate not run separately: 60 s test, owner saw the full script and plan"
+    }
+  ],
+  "updated": "2026-12-22T13:29:11+00:00"
+}
