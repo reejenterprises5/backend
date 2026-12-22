@@ -1,6 +1,6 @@
 # Script - They Came for His Chicks. They Picked the Wrong Bird.
 
-STATUS: waiting for owner approval. Do not record before that.
+STATUS: approved by owner 2026-12-22. Changes after this mean re-recording lines.
 Voice: ElevenLabs George. `[quiet Ns]` = no voice, only forest sound; it is not read aloud.
 On screen for the first 5 seconds (added in the edit): "AI-generated story. Animal facts are checked."
 
