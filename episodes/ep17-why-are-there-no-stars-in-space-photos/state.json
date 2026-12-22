@@ -30,7 +30,10 @@
       "at": "2026-12-22T07:32:38+00:00",
       "note": ""
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-22T18:17:01+00:00",
+      "note": ""
+    }
   },
   "log": [
     {
@@ -196,7 +199,11 @@
     {
       "t": "2026-12-22T18:06:00+00:00",
       "msg": "Final QA passed; planned pauses of 1.03 s (7.0 s) and 1.58 s (end) accepted by manager. Waiting for owner final watch"
+    },
+    {
+      "t": "2026-12-22T18:17:01+00:00",
+      "msg": "owner approved final_watch"
     }
   ],
-  "updated": "2026-12-22T18:06:00+00:00"
+  "updated": "2026-12-22T18:17:01+00:00"
 }
