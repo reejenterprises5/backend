@@ -4,7 +4,7 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-21T18:26:55+00:00",
-  "step": "visuals",
+  "step": "final_check",
   "steps": {
     "setup": "done",
     "idea": "done",
@@ -12,8 +12,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "pending",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -168,7 +168,35 @@
     {
       "t": "2026-12-22T18:02:18+00:00",
       "msg": "Full 3D render done: 8/8 scenes, 1258 frames, contact sheets reviewed by manager"
+    },
+    {
+      "t": "2026-12-22T18:02:26+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-22T18:03:09+00:00",
+      "msg": "burned subtitles: Inter 58 px bold text #FFFFFF, outline #141414 5 px, shadow 2, text bottom at y 1540 (from subs-vertical.ass)"
+    },
+    {
+      "t": "2026-12-22T18:03:09+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-22T18:03:13+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-22T18:03:56+00:00",
+      "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-22T18:06:00+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-22T18:06:00+00:00",
+      "msg": "Final QA passed; planned pauses of 1.03 s (7.0 s) and 1.58 s (end) accepted by manager. Waiting for owner final watch"
     }
   ],
-  "updated": "2026-12-22T18:02:18+00:00"
+  "updated": "2026-12-22T18:06:00+00:00"
 }
