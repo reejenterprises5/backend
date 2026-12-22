@@ -232,6 +232,8 @@ def write_srt(cues, path: Path):
 # bottom of the text block at y = 1920 - V_SUB_MARGIN_V (~1540), so 2 lines fill ~1400-1540.
 V_SUB = {"font": "Inter", "size": 58, "outline": 5, "shadow": 2, "margin_v": 380, "margin_lr": 90,
          "primary": "&H00222222", "outline_colour": "&H00ECF4F7", "back": "&H78000000"}
+# --light-subs: white text, dark outline, for one-off Shorts with dark pictures (Ep17 3D space look, owner OK).
+V_SUB_LIGHT = {"primary": "&H00FFFFFF", "outline_colour": "&H00141414"}
 V_CUE_CHARS, V_LINE_CHARS = 56, 30   # ~22 px/char at size 58 -> a 30-char line is ~670 px wide
 
 
@@ -292,8 +294,14 @@ def main():
     ap.add_argument("--skip-burn", action="store_true")
     ap.add_argument("--cues-only", metavar="DIR", help="only write captions.srt (+ subs-vertical.ass for Shorts) "
                     "to DIR and print the cue times - no audio/video work, not a heavy job")
+    ap.add_argument("--light-subs", action="store_true", help="Shorts only: white text with a dark outline, for "
+                    "dark pictures (default stays the channel's dark text with a light outline)")
     a = ap.parse_args()
     ep = episode_dir(a.episode)
+    if a.light_subs:
+        if episode_format(ep) != "short_vertical":
+            sys.exit("--light-subs is only for short_vertical episodes")
+        V_SUB.update(V_SUB_LIGHT)
     vertical = episode_format(ep) == "short_vertical"
     script = load_script(ep)
     timing = load_json(ep / "work" / "timing.json")
