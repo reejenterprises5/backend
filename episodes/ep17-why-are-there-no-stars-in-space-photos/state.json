@@ -148,7 +148,15 @@
     {
       "t": "2026-12-22T08:01:02+00:00",
       "msg": "3D style frames A/B/C done; render est. ~4.7 h at 720x1280/16spp (2-3 h with held frames); awaiting owner look check"
+    },
+    {
+      "t": "2026-12-22T13:17:02+00:00",
+      "msg": "owner approved 3D look; defaults apply: kid keeps jacket, beanie red/blue (star only orange), smooth Moon edge, small 'Illustration' tag on Artemis shot; motion test clip to owner before full render"
+    },
+    {
+      "t": "2026-12-22T15:06:38+00:00",
+      "msg": "3D animation built: animatic + 2.5s motion test ready for owner; full render not started (est. ~2h, up to 3.5h)"
     }
   ],
-  "updated": "2026-12-22T08:01:02+00:00"
+  "updated": "2026-12-22T15:06:38+00:00"
 }

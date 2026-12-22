@@ -1,20 +1,14 @@
 #!/usr/bin/env python3
-"""Ep17 in 3D (Blender / Cycles). Reusable assets + one function per shot.
+"""Ep17 in 3D (Blender / Cycles): the asset library. anim3d.py animates and renders the shots.
 
-  pipeline/heavy.sh ~/.cache/blender-venv/bin/python EP/scene3d.py --shot A \
-      --res 1080x1920 --samples 96 --out EP/style3d/A.png
-
---res is the 3D render size. The picture is then scaled to 1080x1920, and glow and
-text are added at full size, so labels stay sharp even with a cheap 720x1280 render.
 Positions on screen are given in 1080x1920 pixels: view.at(px, py, y) gives the world
 point seen at that pixel, y units behind the subject plane (negative = nearer).
 World axes: +X right, +Y away from the viewer, +Z up. 1 unit is about 267 px at y = 0.
 """
-import argparse, math, os, tempfile, time
+import math
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1920
 ACCENT = "#FF7A1A"
@@ -169,8 +163,17 @@ def ball(name, loc, r, mat, parent=None, rot=None, n=32):
     return ob
 
 
-def tube(name, pts, radii, mat, parent=None, n=24, steps=14, puffs=0, attrs=None):
+def tube(name, pts, radii, mat, parent=None, **kw):
     """Round-ended tube through pts (smooth). puffs = number of padded-jacket bulges."""
+    return grid(name, tube_verts(pts, radii, **kw), mat, parent)
+
+
+def reshape(ob, V):
+    """Give a grid() object new vertex positions (same topology)."""
+    ob.data.vertices.foreach_set("co", V.astype(np.float32).ravel()); ob.data.update()
+
+
+def tube_verts(pts, radii, n=24, steps=14, puffs=0):
     P, R = np.array(pts, float), np.array(radii, float)
     t = np.linspace(0, len(P) - 1, steps * (len(P) - 1) + 1)
     ext = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]])
@@ -189,9 +192,7 @@ def tube(name, pts, radii, mat, parent=None, n=24, steps=14, puffs=0, attrs=None
     for c, rr, tt in zip(C, r, T):
         n0 = n0 - tt * n0.dot(tt); n0 /= np.linalg.norm(n0)
         V.append(c + rr * (np.cos(ang) * n0 + np.sin(ang) * np.cross(tt, n0)))
-    at = {k: np.repeat(np.interp(np.linspace(0, 1, len(C)), np.linspace(0, 1, len(v)), v)[:, None], n, 1)
-          for k, v in (attrs or {}).items()}
-    return grid(name, np.array(V), mat, parent, attrs=at)
+    return np.array(V)
 
 
 def box(name, size, loc, mat, parent=None, bevel=.1, rot=None):
@@ -317,19 +318,6 @@ def orange_star(loc, size=.3, glow=1.0):
     return no_light(ob)
 
 
-def dotted_star(loc, size=.3, dots=30):
-    """The missing star: glowing orange beads along the same outline."""
-    root = empty("dotted_star", loc)
-    m = material("dots", ACCENT, .4, emit=1.0); m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0, 0, 0, 1)
-    fine = np.linspace(0, 2 * math.pi, 2001) + math.pi / 2
-    r = star_radius(fine, size)
-    P = np.stack([r * np.cos(fine), r * np.sin(fine)], 1)
-    L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
-    for d in np.arange(dots) / dots * L[-1]:              # evenly spaced along the outline
-        ball("dot", (np.interp(d, L, P[:, 0]), 0, np.interp(d, L, P[:, 1])), size * .066, m, root, n=12)
-    return root
-
-
 def craters(points, centres, radii, depth=.16):
     """Soft toy-like craters. Returns (height, floor 0-1) at each point."""
     h, floor = np.zeros(points.shape[:-1]), np.zeros(points.shape[:-1])
@@ -391,76 +379,114 @@ def lunar_ground(z=0, curve=55, seed=3, keep_flat=(0, 0, 1.2), shade=.42, near=-
         D = np.stack([np.cos(q) * np.cos(a), np.cos(q) * np.sin(a), np.sin(q) * np.ones_like(a)[None]], -1)
         o = grid("rock", D * (s * (1 + .16 * waves(D, rng, 2.6)))[..., None] * [1.4, 1, .75], m)
         o.location, o.rotation_euler = (x, y, h[j, i] + z + s * .2), (0, 0, rng.uniform(0, 6))
+    return lambda x, y: float(h[np.abs(gy - y).argmin(), np.abs(gx - x).argmin()] + z)     # height at a spot
 
 
-def kid(loc, turn=0, height=2.4, look=(0, 0), hands=None, mouth="o", lean=0):
-    """The beanie kid. Built from joints (empties), so it can be posed or keyframed:
-      turn  = body turn in degrees (+ = towards screen right)
-      look  = (head up, head turn) in degrees
-      hands = {"L"/"R": [elbow, hand]} in body units, x outwards / y forward (-) / z up
-    Returns the joints: root, body, head."""
-    root = empty("kid", loc); root.scale = (height / 2.4,) * 3; root.rotation_euler = (0, 0, math.radians(turn))
-    body = empty("kid_body", (0, 0, .5), root); body.rotation_euler = (math.radians(lean), 0, 0)
-    head = empty("kid_head", (0, -.02, .56), body)
-    head.rotation_euler = (math.radians(-look[0]), 0, math.radians(look[1]))
-    skin = material("skin", "#F6C39B", .45, Subsurface_Weight=.12, Subsurface_Scale=.08)
-    coat = material("coat", "#2F74C0", .55, Sheen_Weight=.25)
-    trim = material("trim", "#F4EFE4", .8, bump=.25, bump_scale=60)
-    wool = material("wool", ACCENT, .85, bump=.35, bump_scale=70, Sheen_Weight=.3)
-    navy, boot = material("navy", "#26324F", .7), material("boot", "#4B3A34", .5)
-    dark, white = material("eye", "#15120F", .12, Coat_Weight=1), material("glint", "#FFFFFF", .3, emit=1)
-    blush, lip = material("blush", "#F0906F", .6), material("lip", "#8C3B2E", .5)
+class Kid:
+    """The beanie kid with a simple rig. pose(**p) sets everything at once; all fields are numbers or
+    (x, y, z) hands, so poses can be blended (see REST for the fields and neutral values):
+      turn / lean / tilt  body turn (+ = screen right), forward lean, sideways lean, degrees
+      up / side / roll    head up, head turn, head tilt, degrees
+      L, R                hand position in body units: x outwards, y forward (-), z up. L = screen right
+      blink 0-1, smile 0-1 (0 = small round "oh" mouth), point_L / point_R 0-1 (index finger)
+      hop (up), squash (0 = none, + = flatter and wider), breathe (-1..1)"""
+    REST = dict(turn=0, lean=0, tilt=0, up=0, side=0, roll=0, L=(.60, -.14, .02), R=(.60, -.14, .02), blink=0, smile=1,
+                point_L=0, point_R=0, hop=0, squash=0, breathe=0)
+    SHOULDER = Vector((.27, -.01, .45))
 
-    for s in (-1, 1):                                                        # legs and boots
-        tube("leg", [(s * .19, 0, .52), (s * .2, 0, .16)], [.175, .15], navy, root)
-        ball("boot", (s * .21, -.07, .10), (.17, .245, .125), boot, root)
-        ball("sole", (s * .21, -.07, .035), (.168, .243, .05), trim, root, n=16)
-    z = np.linspace(0, 1, 60)                                                # padded jacket
-    prof = np.interp(z, [0, .06, .3, .7, .92, 1], [.02, .36, .43, .37, .25, .02]) * (.9 + .11 * np.abs(np.sin(z * math.pi * 4)) ** .5)
-    lathe("jacket", np.stack([prof, -.1 + z * .74], 1), coat, body, squash=.86)
-    a = np.linspace(0, 2 * math.pi, 9)
-    tube("scarf", [(.27 * math.cos(t), .25 * math.sin(t) - .01, .575) for t in a], [.105] * 9, trim, body)
-    tube("scarf_end", [(.13, -.25, .56), (.17, -.38, .42), (.17, -.405, .24)], [.085, .09, .1], trim, body)
+    def __init__(self, loc, height=2.4, hat_color="#C4183C"):
+        self.loc, self.k = Vector(loc), height / 2.4
+        root = self.root = empty("kid", loc)
+        body = self.body = empty("kid_body", (0, 0, .5), root)
+        head = self.head = empty("kid_head", (0, -.02, .56), body)
+        skin = material("skin", "#F4C3A0", .45, Subsurface_Weight=.12, Subsurface_Scale=.08)
+        coat = material("coat", "#2F74C0", .55, Sheen_Weight=.25)
+        trim = material("trim", "#F4EFE4", .8, bump=.25, bump_scale=60)
+        wool = material("wool", hat_color, .85, bump=.35, bump_scale=70, Sheen_Weight=.15)
+        navy, boot = material("navy", "#26324F", .7), material("boot", "#4A3B3B", .5)
+        dark, white = material("eye", "#15120F", .12, Coat_Weight=1), material("glint", "#FFFFFF", .3, emit=1)
+        blush, lip = material("blush", "#EC8A98", .6), material("lip", "#7E2B34", .5)
 
-    pose = {"L": [(.56, -.02, .26), (.62, -.12, .02)], "R": [(.56, -.02, .26), (.62, -.12, .02)]}
-    pose.update(hands or {})
-    for side, s in (("L", 1), ("R", -1)):                                    # L = screen right
-        el, ha = [Vector((s * x, y, zz)) for x, y, zz in pose[side]]
-        tube("arm", [(s * .26, 0, .46), el, ha], [.145, .14, .125], coat, body, puffs=4)
-        d = (ha - el).normalized()
-        hand = empty("hand_" + side, ha + d * .1, body); aim(hand, d, "Z", "Y")
-        ball("cuff", (0, 0, -.045), (.135, .135, .06), trim, hand)
-        ball("mitten", (0, 0, .09), (.125, .10, .155), trim, hand)
-        ball("thumb", (-s * .115, -.02, .05), (.05, .05, .085), trim, hand, rot=(0, -s * .6, 0))
+        for s in (-1, 1):                                                    # legs and boots
+            tube("leg", [(s * .19, 0, .52), (s * .2, 0, .16)], [.175, .15], navy, root)
+            ball("boot", (s * .21, -.07, .10), (.17, .245, .125), boot, root)
+            ball("sole", (s * .21, -.07, .035), (.168, .243, .05), trim, root, n=16)
+        z = np.linspace(0, 1, 60)                                            # padded jacket
+        prof = np.interp(z, [0, .06, .3, .7, .92, 1], [.02, .36, .43, .37, .25, .02]) * (.9 + .11 * np.abs(np.sin(z * math.pi * 4)) ** .5)
+        lathe("jacket", np.stack([prof, -.1 + z * .74], 1), coat, body, squash=.86)
+        a = np.linspace(0, 2 * math.pi, 9)
+        tube("scarf", [(.27 * math.cos(t), .25 * math.sin(t) - .01, .575) for t in a], [.105] * 9, trim, body)
+        self.scarf = empty("scarf_joint", (.13, -.25, .56), body)
+        tube("scarf_end", [(0, 0, 0), (.04, -.13, -.14), (.04, -.155, -.32)], [.085, .09, .1], trim, self.scarf)
 
-    c = Vector((0, 0, .46)); R = Vector((.60, .54, .53))                      # head
-    ball("skull", c, R, skin, head, n=48)
-    def on(az, el, out=0):
-        az, el = math.radians(az), math.radians(el)
-        d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
-        return c + Vector((d.x * R.x, d.y * R.y, d.z * R.z)) + d * out, d
-    def stick(name, az, el, r, mat, out=0):
-        p, d = on(az, el, out); o = ball(name, p, r, mat, head); aim(o, d); return o
-    for s in (-1, 1):
-        stick("eye", s * 22, -3, (.066, .035, .092), dark)
-        stick("glint", s * 22 + 3, 1.5, (.02, .012, .024), white, .032)
-        stick("cheek", s * 38, -20, (.10, .012, .065), blush, -.002)
-        tube("brow", [on(s * x, e, .01)[0] for x, e in ((15, 13), (22, 15.5), (29, 13))], [.018, .022, .016], boot, head, n=12)
-    stick("nose", 0, -11, (.055, .055, .048), skin, .012)
-    if mouth == "o":
-        stick("mouth", 0, -29, (.05, .018, .062), lip)
-    else:
-        tube("mouth", [on(x, e, .004)[0] for x, e in ((-11, -25), (-5, -29), (5, -29), (11, -25))], [.016] * 4, lip, head, n=12)
+        self.arms = {}
+        for side, s in (("L", 1), ("R", -1)):
+            arm = tube("arm", [(s * .26, 0, .46), (s * .5, 0, .2), (s * .6, -.1, 0)], [.145, .14, .125], coat, body, puffs=4)
+            hand = empty("hand_" + side, parent=body)
+            ball("cuff", (0, 0, -.045), (.135, .135, .06), trim, hand)
+            ball("mitten", (0, 0, .09), (.125, .10, .155), trim, hand)
+            ball("thumb", (-s * .115, -.02, .05), (.05, .05, .085), trim, hand, rot=(0, -s * .6, 0))
+            finger = ball("finger", (s * .03, 0, .20), (.05, .05, .13), trim, hand)
+            self.arms[side] = (arm, hand, finger, s)
 
-    hat = empty("beanie", (0, .02, .635), head); hat.rotation_euler = (math.radians(-9), 0, 0)
-    q = np.linspace(0, math.pi / 2, 30)
-    lathe("beanie_top", np.stack([.625 * np.cos(q) ** .9, .60 * np.sin(q)], 1), wool, hat, n=360, ribs=36, rib_depth=.012, squash=.92)
-    t = np.linspace(0, 2 * math.pi, 28)
-    lathe("beanie_brim", np.stack([.62 + .062 * np.cos(t), .03 + .125 * np.sin(t)], 1), wool, hat, n=360, ribs=44, rib_depth=.017, squash=.92)
-    rng = np.random.default_rng(1); u = np.linspace(0, 2 * math.pi, 120, endpoint=False); v = np.linspace(-math.pi / 2, math.pi / 2, 60)[:, None]
-    D = np.stack([np.cos(v) * np.cos(u), np.cos(v) * np.sin(u), np.sin(v) * np.ones_like(u)[None]], -1)
-    pom = grid("pompom", D * (.165 * (1 + .07 * waves(D, rng, 16)))[..., None], wool, hat); pom.location = (0, 0, .69)
-    return {"root": root, "body": body, "head": head}
+        c = Vector((0, 0, .46)); R = Vector((.60, .54, .53))                  # head
+        ball("skull", c, R, skin, head, n=48)
+        def on(az, el, out=0):
+            az, el = math.radians(az), math.radians(el)
+            d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
+            return c + Vector((d.x * R.x, d.y * R.y, d.z * R.z)) + d * out, d
+        def stick(name, az, el, r, mat, out=0):
+            p, d = on(az, el, out); o = ball(name, p, r, mat, head); aim(o, d); return o
+        self.eyes, self.glints = [], []
+        for s in (-1, 1):
+            self.eyes.append(stick("eye", s * 22, -3, (.066, .035, .092), dark))
+            self.glints.append(stick("glint", s * 22 + 3, 1.5, (.02, .012, .024), white, .032))
+            stick("cheek", s * 38, -20, (.10, .012, .065), blush, -.002)
+            tube("brow", [on(s * x, e, .01)[0] for x, e in ((15, 15.5), (22, 17), (29, 14))], [.018, .022, .016], boot, head, n=12)
+        stick("nose", 0, -11, (.055, .055, .048), skin, .012)
+        self.oh = stick("mouth_oh", 0, -29, (.05, .018, .062), lip)
+        self.grin = empty("grin", on(0, -26)[0], head)
+        g = tube("mouth_smile", [on(x, e, .004)[0] - self.grin.location for x, e in ((-14, -23), (-6, -28), (6, -28), (14, -23))], [.017] * 4, lip, self.grin, n=12)
+
+        hat = self.hat = empty("beanie", (0, .02, .655), head)
+        q = np.linspace(0, math.pi / 2, 30)
+        lathe("beanie_top", np.stack([.625 * np.cos(q) ** .9, .60 * np.sin(q)], 1), wool, hat, n=360, ribs=36, rib_depth=.012, squash=.92)
+        t = np.linspace(0, 2 * math.pi, 28)
+        lathe("beanie_brim", np.stack([.62 + .062 * np.cos(t), .03 + .125 * np.sin(t)], 1), wool, hat, n=360, ribs=44, rib_depth=.017, squash=.92)
+        rng = np.random.default_rng(1); u = np.linspace(0, 2 * math.pi, 120, endpoint=False); v = np.linspace(-math.pi / 2, math.pi / 2, 60)[:, None]
+        D = np.stack([np.cos(v) * np.cos(u), np.cos(v) * np.sin(u), np.sin(v) * np.ones_like(u)[None]], -1)
+        self.pom = grid("pompom", D * (.165 * (1 + .07 * waves(D, rng, 16)))[..., None], wool, hat)
+        self.pose()
+
+    def pose(self, **kw):
+        p = {**self.REST, **kw}; rad = math.radians
+        sq, br = p["squash"], p["breathe"]
+        self.root.location = self.loc + Vector((0, 0, p["hop"]))
+        self.root.scale = (self.k * (1 + .5 * sq), self.k * (1 + .5 * sq), self.k * (1 - sq))
+        self.root.rotation_euler = (0, 0, rad(p["turn"]))
+        self.body.rotation_euler = (rad(p["lean"]), rad(p["tilt"]), 0)
+        self.body.scale = (1 + .010 * br, 1 + .016 * br, 1 + .008 * br)
+        self.head.rotation_euler = (rad(-p["up"]), rad(p["roll"]), rad(p["side"]))
+        self.scarf.rotation_euler = (rad(-2 + 3 * br), rad(-p["tilt"] * 1.5), 0)
+        self.hat.rotation_euler = (rad(-9), 0, 0)
+        self.pom.location = (.02 * math.sin(rad(p["roll"] * 4)), 0, .69 - .10 * sq)
+        for e, g in zip(self.eyes, self.glints):
+            e.scale = (.066, .035 * (1 - .3 * p["blink"]), .092 * (1 - .9 * p["blink"]))
+            g.scale = tuple(np.array((.02, .012, .024)) * (0.001 + max(0, 1 - 1.6 * p["blink"])))
+        s = p["smile"]
+        self.grin.scale = (max(.001, 2 * s - 1),) * 3          # one mouth at a time
+        self.oh.scale = tuple(np.array((.05, .018, .062)) * max(.001, 1 - 2 * s))
+        self.state = [round(float(x), 4) for h in "LR" for x in p[h]]
+        for side, (arm, hand, finger, sx) in self.arms.items():
+            S = Vector((sx * self.SHOULDER.x, self.SHOULDER.y, self.SHOULDER.z))
+            H = Vector((sx * p[side][0], p[side][1], p[side][2]))
+            d = H - S; L = max(d.length, .05); half = max(.31, L / 2 * 1.02)   # two equal bones, slight stretch
+            hint = Vector((sx * .7, .25, -.6)); hint -= d * hint.dot(d) / d.dot(d); hint.normalize()
+            el = S + d / 2 + hint * math.sqrt(max(0, half**2 - (L / 2) ** 2))
+            reshape(arm, tube_verts([S, el, H], [.145, .14, .125], puffs=4))
+            f = (H - el).normalized()
+            hand.location = H + f * .1; aim(hand, f, "Z", "Y")
+            k = p["point_" + side]; finger.scale = (.05, .05, .02 + .12 * k)
 
 
 def photo_camera(loc, look_at, scale=1.0, opening=.45):
@@ -468,6 +494,7 @@ def photo_camera(loc, look_at, scale=1.0, opening=.45):
     Shutter: set_shutter(blades, 0..1)."""
     root = empty("camera", loc); root.scale = (scale,) * 3
     aim(root, Vector(look_at) - Vector(loc))
+    glow = material("glowdisc", "#FFFFFF", 1, emit=1.6)
     body, cream = material("body", "#2C7F94", .42, Coat_Weight=.35), material("cream", "#F1EADC", .38, Coat_Weight=.4)
     black, steel = material("black", "#23262C", .38, Coat_Weight=.3), material("steel", "#C9CED6", .28, Metallic=.85)
     box("body", (2.22, .82, 1.42), (0, 0, 0), body, root, .2)
@@ -484,7 +511,7 @@ def photo_camera(loc, look_at, scale=1.0, opening=.45):
     lathe("focus", [(.60, .16), (.70, .16), (.70, .40), (.60, .40)], black, lens, n=288, ribs=48, rib_depth=.022, round_=2)
     lathe("front", [(.47, .20), (.53, .62), (.56, .78), (.64, .78), (.66, .70), (.66, .48), (.55, .48)], cream, lens, round_=2)
     lathe("inner", [(.54, .66), (.50, .52), (.50, .44), (.46, .44), (.46, .2), (0, .2)], material("inner", "#0C0E12", .5), lens)
-    lathe("sensor_glow", [(0, .215), (.40, .215)], material("glowdisc", "#FFFFFF", 1, emit=1.6), lens)
+    lathe("sensor_glow", [(0, .215), (.40, .215)], glow, lens)
     blade_m = [material("blade%d" % i, c, .38, Metallic=.35) for i, c in enumerate(("#596271", "#6D7788"))]
     blades = []
     for k in range(7):                       # each blade = a disc segment sliding in and out
@@ -502,7 +529,7 @@ def photo_camera(loc, look_at, scale=1.0, opening=.45):
     q = np.linspace(0, 1, 24)
     glass = lathe("glass", np.stack([.52 * q, .60 + .11 * (1 - q**2)], 1), g, lens); glass.visible_shadow = False
     bpy.context.view_layer.update()
-    return {"root": root, "blades": blades, "front": lens.matrix_world @ Vector((0, 0, .74)), "mouth": .5 * scale,
+    return {"root": root, "blades": blades, "lens": lens, "glow": glow.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"], "front": lens.matrix_world @ Vector((0, 0, .74)), "mouth": .5 * scale,
             "foot": root.matrix_world @ Vector((0, 0, -.76))}
 
 
@@ -532,22 +559,12 @@ def light_beam(a, ra, b, rb, color="#FFFFFF", strength=.5, soft=1.6, fade=(1, 1)
     return no_light(ob)
 
 
-def trickle(a, b, start=.19, reach=.62, size=.036, n=9, phase=0):
-    """Starlight: a thin stream of orange light drops from a towards b, dying out at `reach`.
-    Animate phase 0..1 to make it flow."""
-    a, b = Vector(a), Vector(b); m = material("trickle", ACCENT, .5, emit=1)
-    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0, 0, 0, 1)
-    for i in range(n):
-        u = (i + phase) / n
-        no_light(ball("drop", a.lerp(b, start + (reach - start) * u), size * (1 - u) ** .7 + .004, m, n=12))
-
-
 def orion(loc, axis, scale=1.0, roll=45):
     """Small Orion-like capsule: cone, service module, engine, four solar wings. axis = nose direction."""
     root = empty("orion", loc); root.scale = (scale,) * 3; aim(root, axis, "Z", "Y")
     spin = empty("spin", parent=root); spin.rotation_euler = (0, 0, math.radians(roll))
     hull, grey = material("hull", "#E9ECF0", .4, Coat_Weight=.3), material("grey", "#8A919C", .35, Metallic=.6)
-    dark, cell = material("dark", "#22262E", .4), material("cell", "#27468C", .25, Coat_Weight=.6)
+    dark, cell = material("dark", "#22262E", .4), material("cell", "#27468C", .5, Coat_Weight=.15)
     lamp = material("cabin", "#FFF1CF", .5, emit=1.6)
     lathe("cone", [(0, .74), (.17, .74), (.19, .68), (.47, .12), (.49, .04), (.42, 0), (0, 0)], hull, spin, round_=3)
     lathe("hatch", [(0, .80), (.11, .80), (.13, .76), (.13, .72)], grey, spin, round_=2)
@@ -570,167 +587,87 @@ def orion(loc, axis, scale=1.0, roll=45):
     return root
 
 
-def corona(loc, moon_radius, size=3.4, strength=1.0, seed=4):
-    """Light of the hidden Sun around the Moon: bright thin rim, soft streamers."""
-    n = 1400; rng = np.random.default_rng(seed)
-    y, x = np.mgrid[1:-1:n * 1j, -1:1:n * 1j] * size
-    r, a = np.hypot(x, y), np.arctan2(y, x)
-    ray = sum(rng.uniform(.4, 1) / k**.6 * np.cos(k * a + rng.uniform(0, 7)) for k in range(2, 15)) / 3
-    d = np.maximum(r - .985, 0)
-    I = 1.5 * np.exp(-d / .035) + .50 * np.exp(-d / (.17 * (1 + .28 * ray))) + .085 * np.exp(-d / (.60 * (1 + .45 * ray)))
-    I *= (1 + .12 * np.cos(a - .5)) * smooth(size, size * .7, r)
-    rgb = I[..., None] * np.array([1, .975, .95]) * [1, 1, 1] + (.03 * np.exp(-d / .7) * smooth(size, size * .7, r))[..., None] * [.4, .6, 1]
-    return plane("corona", loc, (moon_radius * size,) * 2, picture_material("corona", rgb, strength))
-
-
-def star_field(view, y=40, n=230, seed=11, avoid=(), res=(1620, 2880)):
-    """Small white stars on a far backdrop (sharp dots, varied size). avoid = [(px, py, r)] kept empty."""
-    rng = np.random.default_rng(seed); w, h = res; k = w / W
-    im = np.zeros((h, w), np.float32); yy, xx = np.mgrid[-14:15, -14:15]
-    for _ in range(n):
-        px, py = rng.uniform(15, W - 15), rng.uniform(15, H - 15)
-        if any(math.hypot(px - ax, py - ay) < ar for ax, ay, ar in avoid): continue
-        b = min(1.6, .22 * rng.uniform(.01, 1) ** -.45); s = (.9 + 1.3 * b) * k * .72
-        cx, cy = int(px * k), int(py * k)
-        if not (14 <= cx < w - 15 and 14 <= cy < h - 15): continue
-        im[cy - 14:cy + 15, cx - 14:cx + 15] += b * np.exp(-(xx**2 + yy**2) / (2 * s * s))
-    u = view.unit(y)
-    return plane("stars", view.at(W / 2, H / 2, y), (W / 2 / u, H / 2 / u),
-                 picture_material("stars", im[..., None] * np.array([1, 1, 1.03]), 1, additive=False))
-
-
-def plane(name, loc, half, mat):
-    """Upright picture facing the viewer."""
+def plane(name, loc, half, mat, parent=None):
+    """Upright picture facing -Y (the viewer)."""
     x, z = half
     me = bpy.data.meshes.new(name)
     me.from_pydata([(-x, 0, -z), (x, 0, -z), (x, 0, z), (-x, 0, z)], [], [(0, 1, 2, 3)])
     uv = me.uv_layers.new()
     for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): uv.data[i].uv = c
-    ob = link(bpy.data.objects.new(name, me), mat=mat); ob.location = loc
+    ob = link(bpy.data.objects.new(name, me), parent=parent, mat=mat); ob.location = loc
     return no_light(ob)
 
 
-# ---------------------------------------------------------------- shots
-# Each returns the 2D finishing list: ("glow", px, py, radius, colour, alpha) /
-#   ("dim", y0, y1, amount) / ("text", str, px, py, size)
-def shot_A():
-    """Line 1: the kid on the Moon looks up; the star is missing."""
-    v = View(eye=.95, horizon=1105)
-    lunar_ground(keep_flat=(-.35, 0, .55), shade=.36, seed=12, spots=190)
-    k = kid(v.at(440, 1357), turn=24, height=2.75, look=(27, 10), mouth="o",
-        hands={"L": [(.55, -.10, .24), (.68, -.26, .10)], "R": [(.55, .0, .24), (.64, -.08, .0)]})
-    dotted_star(v.at(*STAR_PX), .40)
-    sun((.84, .36, -.42), 4.4, "#FFF8F0", 3)
-    area((3.4, 4.2, 4.0), (-.3, 0, 1.5), 800, 2.5, "#9CC4FF", [k["root"]])   # cool rim, on the kid only
-    area((-1, -8, 3.5), (-.3, 0, 1.3), 170, 5, "#EAF0FF")            # soft fill
-    return [("dim", 1380, 1920, .55), ("glow", *STAR_PX, 170, ACCENT, .22), ("text", "NO STARS?", 540, 285, 138)]
+def beam_strength(ob):
+    """The value socket that dims a light_beam (for animation)."""
+    return next(n for n in ob.data.materials[0].node_tree.nodes if n.type == "MATH" and n.operation == "MULTIPLY" and not n.inputs[1].is_linked).inputs[1]
 
 
-def shot_B():
-    """Line 4: Moonlight floods the lens; the starlight does not make it."""
-    v = View()
-    mx, my, mr, my_depth = 270, 655, 195, -2.1
-    m = moon(v.at(mx, my, my_depth), mr / v.unit(my_depth))
-    m.rotation_euler = (.3, .2, 1.1)
-    sun((-.62, .68, -.42), 2.05, only=[m])
-    pos = v.at(618, 1168)
-    cam = photo_camera(pos, m.location, .90, opening=.42)
-    foot = v.at(618, 1675).z
-    lunar_ground(z=foot, curve=5, seed=8, keep_flat=(pos.x, 0, 1.0), shade=.30, near=-3.5, far=9, wide=7, spots=90, rocks=14)
-    tripod(cam["foot"], foot + .06, .80)
-    for q in (1, .82, .64, .46):                                     # nested cones = soft-edged light
-        light_beam(m.location, m.scale.x * .97 * q, cam["front"], cam["mouth"] * q, strength=.24, soft=2.6, fade=(.7, 1, .6))
-    star = orange_star(v.at(*STAR_PX, -1.2), .30)
-    trickle(star.location, cam["front"])
-    near = Vector(cam["front"]).lerp(m.location, .75)
-    area(near, pos, 75, 1.0)                                         # moonlight on the lens
-    area((3.2, 3.0, 3.0), pos, 420, 2.5, "#9CC4FF")                  # rim
-    area((1.5, -7, 1.0), pos, 330, 4, "#EEF3FF")                     # fill
-    return [("glow", mx, my, 400, "#EAF1FF", .40), ("glow", *STAR_PX, 190, ACCENT, .5), ("text", "BLINK", 540, 285, 160)]
+def question_mark(loc, height=1.1):
+    """Solid 3D question mark, soft white."""
+    c = bpy.data.curves.new("qmark", "FONT"); c.body = "?"
+    c.font = bpy.data.fonts.load(FONT)
+    c.size, c.extrude, c.bevel_depth, c.bevel_resolution, c.align_x, c.align_y = height * 1.35, .11, .035, 4, "CENTER", "CENTER"
+    c.materials.append(material("qmark", "#FFFFFF", .35, emit=.12, Coat_Weight=.4))
+    ob = link(bpy.data.objects.new("qmark", c)); ob.location = loc; ob.rotation_euler = (math.pi / 2, 0, 0)
+    return ob
 
 
-def shot_C():
-    """Line 6: the Moon hides the Sun, so faint stars show (illustration)."""
-    set_ambient(.012)                                                # almost no fill: we are in the Moon's shadow
-    v = View()
-    mx, my, mr = 500, 875, 320
-    star_field(v, avoid=[(mx, my, mr + 70), (*STAR_PX, 75), *[(x, 285, 85) for x in range(170, 920, 60)]])
-    m = moon(v.at(mx, my, 4), mr / v.unit(4), relief=.16); m.rotation_euler = (.2, .1, 2.4)
-    corona(v.at(mx, my, 4.3), (mr / v.unit(4)) * (v.d + 4.3) / (v.d + 4))
-    sun((.9, .45, -.2), .05, "#C4CFE6", 10, only=[m])                # faint earthshine
-    orange_star(v.at(*STAR_PX, 1), .33)
-    pos = v.at(600, 1120, -1.5)
-    ship = [orion(pos, (.62, -.50, .55), .50, roll=18)]
-    area(pos + Vector((-1.2, 3.5, 2.6)), pos, 330, 2.0, "#F4F6FF", ship)      # corona light from behind
-    area((-3, -6, 1), pos, 60, 3, "#8FB2FF", ship)                   # blue earthshine
-    area((3.5, -5, 2.5), pos, 150, 3, "#FFFFFF", ship)
-    return [("glow", *STAR_PX, 190, ACCENT, .5), ("text", "ARTEMIS II", 540, 285, 138)]
+def rounded_slab(name, w, h, depth, r, mat, parent=None):
+    """Thin upright slab with round corners, facing -Y."""
+    c = bpy.data.curves.new(name, "CURVE"); c.dimensions = "2D"; c.fill_mode = "BOTH"
+    a = np.linspace(0, math.pi / 2, 10); P = []
+    for k, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+        P += [(sx * (w / 2 - r) + r * math.cos(t + k * math.pi / 2), sy * (h / 2 - r) + r * math.sin(t + k * math.pi / 2)) for t in a]
+    sp = c.splines.new("POLY"); sp.points.add(len(P) - 1); sp.use_cyclic_u = True
+    for q, (x, y) in zip(sp.points, P): q.co = (x, y, 0, 1)
+    b = min(.02, depth * .3); c.extrude, c.bevel_depth, c.bevel_resolution, c.offset = depth / 2 - b, b, 3, -b
+    ob = link(bpy.data.objects.new(name, c), parent, mat); ob.rotation_euler = (math.pi / 2, 0, 0)
+    return ob
 
 
-def star_own_light():
-    """Every general lamp skips the orange star, so its colour is the same in all shots."""
-    col = bpy.data.collections.new("not_star")
-    for o in bpy.context.scene.objects:
-        if o.type == "MESH" and not o.name.startswith("star") or o.name.startswith("stars"): col.objects.link(o)
-    for o in bpy.context.scene.objects:
-        if o.type == "LIGHT" and not o.light_linking.receiver_collection: o.light_linking.receiver_collection = col
+def photo_card(loc, picture, width=1.3):
+    """Instant-photo print. picture = sRGB float array (square). Returns the root joint."""
+    root = empty("card", loc)
+    h = width * 1.2
+    rounded_slab("card_paper", width, h, .05, .05, material("paper", "#F6F4EF", .5), root)
+    half = width * .44
+    lin_pic = np.where(picture <= .04045, picture / 12.92, ((picture + .055) / 1.055) ** 2.4)
+    plane("card_picture", (0, -.035, h / 2 - width * .06 - half), (half, half), picture_material("card_picture", lin_pic, .95, additive=False), root)
+    return root
 
 
-SHOTS = {"A": shot_A, "B": shot_B, "C": shot_C}
+def phone(loc, w=1.24, h=2.3):
+    """Big toy phone, screen towards -Y. Returns root and the four screen corners (local)."""
+    root = empty("phone", loc)
+    rounded_slab("phone_body", w, h, .16, .17, material("phone_body", "#D9DEE6", .3, Metallic=.5), root)
+    f = rounded_slab("phone_front", w - .05, h - .05, .10, .15, material("phone_front", "#0A0B0E", .2), root); f.location = (0, -.04, 0)
+    a, b = w / 2 - .085, h / 2 - .085
+    return root, [Vector((x, -.095, z)) for x, z in ((-a, b), (a, b), (a, -b), (-a, -b))]
 
 
-# ---------------------------------------------------------------- 2D finish (always 1080x1920)
-def finish(raw, out, items, text=True):
-    im = np.asarray(Image.open(raw).convert("RGB").resize((W, H), Image.LANCZOS), np.float32) / 255
-    # soft bloom from the brightest areas
-    hot = Image.fromarray((np.clip(im - .72, 0, 1) / .28 * im * 255).astype(np.uint8))
-    for r, k in ((14, .16), (60, .14)):
-        im = 1 - (1 - im) * (1 - k * np.asarray(hot.filter(ImageFilter.GaussianBlur(r)), np.float32) / 255)
-    yy, xx = np.mgrid[0:H, 0:W]
-    for _, y0, y1, k in (i for i in items if i[0] == "dim"):       # calmer, darker subtitle area
-        im = im * (1 - k * smooth(y0 - 250, y1, yy))[..., None]
-    for _, x, y, r, c, k in (i for i in items if i[0] == "glow"):
-        d = np.hypot(xx - x, yy - y) / r
-        g = k * np.clip(1 - d, 0, 1) ** 2.2
-        rgb = np.array([int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)])
-        im = 1 - (1 - im) * (1 - g[..., None] * rgb)
-    im += np.random.default_rng(0).uniform(-.5, .5, im.shape) / 255 * (im > .004)          # hides banding in the glows
-    pic = Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8))
-    if text:
-        for _, s, x, y, size in (i for i in items if i[0] == "text"):
-            draw_label(pic, s, x, y, size)
-    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    pic.save(out)
+def street_lamp(foot, height, reach):
+    """Curved street lamp; reach = arm length to the right. Returns lamp point, bulb socket."""
+    m = material("lamp_post", "#56657C", .4, Metallic=.3); x, y, z = foot
+    tube("post", [(x, y, z), (x, y, z + height * .5), (x, y, z + height * .86), (x + reach * .35, y, z + height), (x + reach, y, z + height)], [.085, .07, .06, .055, .055], m)
+    lathe("post_foot", [(0, .3), (.12, .3), (.16, .1), (.2, 0)], m, round_=2).location = foot
+    top = Vector((x + reach, y, z + height))
+    lathe("shade", [(0, .12), (.12, .12), (.2, .02), (.34, -.12), (.31, -.13), (0, -.05)], m, round_=2).location = top
+    bulb = material("bulb", "#FFF6E0", .5, emit=0)
+    ball("bulb", top + Vector((0, 0, -.13)), (.2, .2, .11), bulb)
+    return top + Vector((0, 0, -.16)), bulb.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 
 
-def draw_label(pic, s, x, y, size):
-    """Bold white label with a short solid edge below it, so it sits with the 3D picture."""
-    f = ImageFont.truetype(FONT, size); d = ImageDraw.Draw(pic)
-    for i in range(round(size * .075), 0, -1):
-        d.text((x, y + i), s, font=f, fill="#6F7F9C", anchor="mm")
-    d.text((x, y), s, font=f, fill="white", anchor="mm")
-
-
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--shot", choices=SHOTS, required=True)
-    ap.add_argument("--res", default="1080x1920"); ap.add_argument("--samples", type=int, default=96)
-    ap.add_argument("--out", required=True); ap.add_argument("--no-text", action="store_true")
-    ap.add_argument("--seed", type=int, default=0, help="noise pattern (keep it fixed within a shot)")
-    ap.add_argument("--repeat", type=int, default=1, help="render N times, to time a frame without set-up")
-    a = ap.parse_args()
-    t = time.time(); s = stage(tuple(map(int, a.res.split("x"))), a.samples)
-    items = SHOTS[a.shot](); star_own_light()
-    s.cycles.seed = a.seed
-    print(f"[scene3d] {a.shot} built in {time.time() - t:.1f} s", flush=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        s.render.filepath = os.path.join(tmp, "raw.png")
-        for _ in range(a.repeat):
-            t = time.time(); bpy.ops.render.render(write_still=True)
-            print(f"[scene3d] {a.shot} {a.res} {a.samples} samples: {time.time() - t:.1f} s", flush=True)
-        t = time.time(); finish(s.render.filepath, a.out, items, not a.no_text)
-        print(f"[scene3d] finish {time.time() - t:.1f} s -> {a.out}", flush=True)
-
-
-if __name__ == "__main__":
-    main()
+def street(z=0):
+    """Night pavement, road edge and a few sleepy houses."""
+    box("pavement", (30, 5.2, .5), (0, -.4, z - .25), material("pavement", "#59637A", .85, bump=.2, bump_scale=8), bevel=.06)
+    box("road", (30, 14, .4), (0, -9.8, z - .46), material("road", "#2C3242", .9, bump=.25, bump_scale=12), bevel=.02)
+    seam = material("seam", "#3A4254", .9)
+    for i in range(-6, 7): box("seam", (.035, 5.0, .02), (i * 1.5 + .4, -.4, z + .001), seam, bevel=.005)
+    rng = np.random.default_rng(4); lit = material("window", "#E6D9A0", .5, emit=.32); off = material("window_off", "#1E2840", .3)
+    for i, (x, w, h) in enumerate(((-3.9, 2.1, 2.9), (-1.7, 1.9, 2.2), (.4, 2.0, 2.7), (2.6, 2.0, 2.0), (4.6, 1.9, 3.0))):
+        wall = material("house%d" % i, ("#46557A", "#525A80", "#3F4F76", "#5A6187", "#4A587E")[i], .8)
+        box("house", (w, 1.5, h), (x, 6, z + h / 2), wall, bevel=.12)
+        for cx in (-.5, .1, .7)[:3]:
+            for cz in np.arange(.7, h - .3, .75):
+                box("window", (.3, .05, .38), (x + cx * w * .5 - .05, 5.24, z + cz), lit if rng.uniform() < .3 else off, bevel=.02)
