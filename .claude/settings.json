@@ -63,7 +63,13 @@
       "mcp__vidIQ__vidiq_title_thumbnail_wins",
       "mcp__vidIQ__vidiq_score_title",
       "mcp__vidIQ__vidiq_score_thumbnail",
-      "mcp__vidIQ__vidiq_youtube_search"
+      "mcp__vidIQ__vidiq_youtube_search",
+      "mcp__ElevenLabs__account_get_usage",
+      "mcp__ElevenLabs__creative_list_voices",
+      "mcp__ElevenLabs__creative_get_model_guide",
+      "mcp__ElevenLabs__creative_get_flow_node_types",
+      "mcp__ElevenLabs__creative_get_flow_run_status",
+      "mcp__ElevenLabs__creative_get_generations"
     ],
     "ask": [
       "Bash(rm:*)",
@@ -82,6 +88,9 @@
       "mcp__ElevenLabs__creative_generate_speech",
       "mcp__ElevenLabs__creative_generate_image",
       "mcp__ElevenLabs__creative_generate_video",
+      "mcp__ElevenLabs__creative_edit_image",
+      "mcp__ElevenLabs__creative_generate_in_flow",
+      "mcp__ElevenLabs__creative_run_flow_nodes",
       "mcp__Canva__generate-design",
       "mcp__Canva__generate-image",
       "mcp__Tella__publish_to_social",
