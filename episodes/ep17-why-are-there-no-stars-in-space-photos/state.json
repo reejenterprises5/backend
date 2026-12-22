@@ -4,11 +4,11 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-21T18:26:55+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-22T07:23:44+00:00",
+      "note": ""
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -39,7 +42,31 @@
     {
       "t": "2026-12-21T18:30:45+00:00",
       "msg": "idea: outline written (8 lines, ~54.5 s); awaiting owner outline gate"
+    },
+    {
+      "t": "2026-12-22T07:23:44+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-22T07:23:44+00:00",
+      "msg": "owner approved outline (title 1, usual Shorts look, ElevenLabs Adam)"
+    },
+    {
+      "t": "2026-12-22T07:23:53+00:00",
+      "msg": "step script -> running"
+    },
+    {
+      "t": "2026-12-22T07:24:22+00:00",
+      "msg": "prep_script: 8 paragraphs, 1 warnings"
+    },
+    {
+      "t": "2026-12-22T07:24:34+00:00",
+      "msg": "prep_script: 8 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-22T07:27:26+00:00",
+      "msg": "script: 127 words ~54.4 s; fact-check 14 items: 11 OK, 3 for owner; awaiting script gate"
     }
   ],
-  "updated": "2026-12-21T18:30:45+00:00"
+  "updated": "2026-12-22T07:27:26+00:00"
 }
