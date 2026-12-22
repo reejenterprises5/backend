@@ -10,7 +10,7 @@
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -105,7 +105,23 @@
     {
       "t": "2026-12-22T07:29:30+00:00",
       "msg": "voice backup: ElevenLabs flow wzwhRMMGoSd9NypESASM (work/ is not committed; re-download from there, never regenerate)"
+    },
+    {
+      "t": "2026-12-22T07:29:38+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-22T07:30:15+00:00",
+      "msg": "check_voice: 0 lines need regenerating, 2 pause warnings"
+    },
+    {
+      "t": "2026-12-22T07:30:56+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-22T07:30:56+00:00",
+      "msg": "voice QA: 8/8 pass, 0 retakes; full-narration preview sent; awaiting owner voice_preview gate"
     }
   ],
-  "updated": "2026-12-22T07:29:30+00:00"
+  "updated": "2026-12-22T07:30:56+00:00"
 }
