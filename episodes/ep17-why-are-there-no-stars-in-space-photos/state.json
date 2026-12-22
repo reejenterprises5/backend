@@ -11,7 +11,7 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -160,7 +160,15 @@
     {
       "t": "2026-12-22T16:10:45+00:00",
       "msg": "Owner approved the 3D motion and full render, with white subtitles (dark outline) for this video only"
+    },
+    {
+      "t": "2026-12-22T18:02:18+00:00",
+      "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-22T18:02:18+00:00",
+      "msg": "Full 3D render done: 8/8 scenes, 1258 frames, contact sheets reviewed by manager"
     }
   ],
-  "updated": "2026-12-22T16:10:45+00:00"
+  "updated": "2026-12-22T18:02:18+00:00"
 }
