@@ -9,3 +9,4 @@ __pycache__/
 .claude/settings.local.json
 .DS_Store
 yt-agent-system.zip
+wildlife/*/work/
