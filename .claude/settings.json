@@ -69,7 +69,14 @@
       "mcp__ElevenLabs__creative_get_model_guide",
       "mcp__ElevenLabs__creative_get_flow_node_types",
       "mcp__ElevenLabs__creative_get_flow_run_status",
-      "mcp__ElevenLabs__creative_get_generations"
+      "mcp__ElevenLabs__creative_get_generations",
+      "mcp__ElevenLabs__creative_generate_speech",
+      "mcp__ElevenLabs__creative_generate_image",
+      "mcp__ElevenLabs__creative_generate_video",
+      "mcp__ElevenLabs__creative_edit_image",
+      "mcp__ElevenLabs__creative_generate_in_flow",
+      "mcp__ElevenLabs__creative_run_flow_nodes",
+      "mcp__ElevenLabs__creative_create_flow"
     ],
     "ask": [
       "Bash(rm:*)",
@@ -85,12 +92,6 @@
       "mcp__vidIQ__vidiq_generate_thumbnail",
       "mcp__vidIQ__vidiq_generate_video",
       "mcp__vidIQ__vidiq_voiceover_generate",
-      "mcp__ElevenLabs__creative_generate_speech",
-      "mcp__ElevenLabs__creative_generate_image",
-      "mcp__ElevenLabs__creative_generate_video",
-      "mcp__ElevenLabs__creative_edit_image",
-      "mcp__ElevenLabs__creative_generate_in_flow",
-      "mcp__ElevenLabs__creative_run_flow_nodes",
       "mcp__Canva__generate-design",
       "mcp__Canva__generate-image",
       "mcp__Tella__publish_to_social",

@@ -31,6 +31,7 @@ explainers voiced by an AI voice (Kokoro "af_heart"). The process follows the
 6. Delete production materials only via `pipeline/cleanup.py` (asset-cleaner).
 7. Claude cannot hear audio - say so whenever audio quality is in question.
 8. Never publish, upload, post or spend paid credits without the owner's OK.
+   Exception (owner, 2026-12-22): ElevenLabs credits may be used without asking.
 
 ## Layout
 - `pipeline/` - the tools (python3 pipeline/<tool>.py --help)

@@ -24,6 +24,8 @@ tools (vidIQ stats, comments, keyword research).
 **Ask first** (`ask` list): plain `rm`, `git reset --hard`, publishing/uploading
 or editing live YouTube videos, posting/replying to comments, social posts,
 anything that spends paid credits (image/video/voice generation on paid services).
+**Exception (owner, 2026-12-22):** ElevenLabs generation (speech, image, video) needs no
+prompt. Plan upgrades, purchases and publishing still do.
 
 **Never** (`deny` list): force push, `rm -rf` at root/home, reading `.env` or
 key files, deleting `channel/voice/`.
