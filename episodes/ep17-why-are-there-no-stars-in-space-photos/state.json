@@ -14,7 +14,7 @@
     "visuals": "done",
     "assembly": "done",
     "final_check": "done",
-    "delivered": "pending",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -203,7 +203,15 @@
     {
       "t": "2026-12-22T18:17:01+00:00",
       "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-22T18:18:26+00:00",
+      "msg": "step delivered -> done"
+    },
+    {
+      "t": "2026-12-22T18:18:26+00:00",
+      "msg": "Metadata written; 3D code copied to pipeline/three_d/ before cleanup"
     }
   ],
-  "updated": "2026-12-22T18:17:01+00:00"
+  "updated": "2026-12-22T18:18:26+00:00"
 }
