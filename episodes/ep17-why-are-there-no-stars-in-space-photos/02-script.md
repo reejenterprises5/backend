@@ -21,7 +21,7 @@ Visual: Background: plain black cartoon space, no photo. Beat 1: the dotted outl
 The camera blinks for a split second, set for the bright Moon. Too short for faint starlight.
 Visual: Background: plain black cartoon space, no photo. Beat 1: a large cartoon `camera` in the centre, its shutter snaps open and shut at word:blinks; headline "BLINK" pops at word:split. Beat 2: the white Moon flood pours into the lens at word:bright, while the thin orange trickle from the star stops short of it. Beat 3: a photo card slides out of the camera at word:short, showing a bright Moon, a black sky and the dotted orange outline where the star should be.
 
-Your phone does it too: near a street light, stars vanish.
+Your phone does it too: near street lights, stars can vanish.
 Visual: Background: plain dark cartoon night street, no photo. Beat 1: the kid holds up a phone (pose hold_up), its large screen showing the orange star and a few white ones; `tag` "SAME THING" pops at word:too. Beat 2: a street light beside him switches on with a wide pale glow at word:street. Beat 3: on the phone screen, the white stars and then the orange star fade out at word:vanish, leaving the dotted orange outline.
 
 In April twenty twenty-six, the Moon hid the Sun from the Artemis Two crew, and their photos showed stars.

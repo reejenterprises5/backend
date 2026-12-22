@@ -36,8 +36,8 @@
     {
       "id": "p005",
       "chapter": "Why are there no stars?",
-      "text": "Your phone does it too: near a street light, stars vanish.",
-      "tts_text": "Your phone does it too: near a street light, stars vanish.",
+      "text": "Your phone does it too: near street lights, stars can vanish.",
+      "tts_text": "Your phone does it too: near street lights, stars can vanish.",
       "visual": "Background: plain dark cartoon night street, no photo. Beat 1: the kid holds up a phone (pose hold_up), its large screen showing the orange star and a few white ones; `tag` \"SAME THING\" pops at word:too. Beat 2: a street light beside him switches on with a wide pale glow at word:street. Beat 3: on the phone screen, the white stars and then the orange star fade out at word:vanish, leaving the dotted orange outline.",
       "pause_after": 0.35
     },

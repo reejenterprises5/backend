@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-21T18:26:55+00:00",
-  "step": "script",
+  "step": "voice_check",
   "steps": {
     "setup": "done",
     "idea": "done",
-    "script": "running",
-    "voiceover": "pending",
-    "voice_check": "pending",
+    "script": "done",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -22,7 +22,10 @@
       "at": "2026-12-22T07:23:44+00:00",
       "note": ""
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-22T07:28:00+00:00",
+      "note": ""
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -66,7 +69,43 @@
     {
       "t": "2026-12-22T07:27:26+00:00",
       "msg": "script: 127 words ~54.4 s; fact-check 14 items: 11 OK, 3 for owner; awaiting script gate"
+    },
+    {
+      "t": "2026-12-22T07:28:00+00:00",
+      "msg": "prep_script: 8 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-22T07:28:00+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-22T07:28:00+00:00",
+      "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-22T07:28:01+00:00",
+      "msg": "owner approved script with line 5 fix ('near street lights, stars can vanish'); unedited Apollo original to be used"
+    },
+    {
+      "t": "2026-12-22T07:28:01+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-22T07:29:22+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-22T07:29:22+00:00",
+      "msg": "voice: 8 ElevenLabs Adam lines, 1 take each, 715 credits (usage 2337 -> ~3052/10000)"
+    },
+    {
+      "t": "2026-12-22T07:29:22+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-22T07:29:30+00:00",
+      "msg": "voice backup: ElevenLabs flow wzwhRMMGoSd9NypESASM (work/ is not committed; re-download from there, never regenerate)"
     }
   ],
-  "updated": "2026-12-22T07:27:26+00:00"
+  "updated": "2026-12-22T07:29:30+00:00"
 }
