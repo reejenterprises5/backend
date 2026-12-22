@@ -21,7 +21,7 @@ On screen for the first 5 seconds (added in the edit): "AI-generated story. Anim
 11. Only one thing stands between them.
 12. A bird that cannot fly.
 
-## Part 2 - The father (0:45-2:15)
+## Part 2 - The father (0:45-2:05)
 13. He is a southern cassowary, one of the largest birds on Earth.
 14. On his own, he has kept these three chicks alive since the day they hatched.
 15. It began with a nest on the forest floor.
@@ -47,7 +47,7 @@ On screen for the first 5 seconds (added in the edit): "AI-generated story. Anim
 30. Late, wet, and very loud.
 [quiet 3s]
 
-## Part 3 - Learning the forest (2:15-3:45)
+## Part 3 - Learning the forest (2:05-3:29)
 31. Now there are three of them, and one of him.
 32. Everything they learn, they learn from him.
 33. Lesson one. Look down.
@@ -72,7 +72,7 @@ On screen for the first 5 seconds (added in the edit): "AI-generated story. Anim
 47. This time, he was close.
 48. Remember that whistle.
 
-## Part 4 - The pack (3:45-5:00)
+## Part 4 - The pack (3:29-4:38)
 49. Now, back to the trail. And the dogs.
 [quiet 3s]
 50. Dogs do not belong in this forest. But they are here.
@@ -94,7 +94,7 @@ On screen for the first 5 seconds (added in the edit): "AI-generated story. Anim
 62. The smallest one is still out on the trail.
 63. And the tan dog starts to run.
 
-## Part 5 - The chase (5:00-6:30)
+## Part 5 - The chase (4:38-6:11)
 [quiet 3s]
 64. The father gets there first.
 65. He crashes between them, and the chicks scatter.
@@ -122,7 +122,7 @@ On screen for the first 5 seconds (added in the edit): "AI-generated story. Anim
 81. But so are dogs.
 [quiet 5s]
 
-## Part 6 - The twist (6:30-8:00)
+## Part 6 - The twist (6:11-7:43)
 82. On the far bank, he climbs out. He is free. He could keep running.
 83. So why does he stop?
 [quiet 4s]
@@ -149,7 +149,7 @@ On screen for the first 5 seconds (added in the edit): "AI-generated story. Anim
 98. And one by one, the forest takes them.
 [quiet 4s]
 
-## Part 7 - Counting chicks (8:00-9:00)
+## Part 7 - Counting chicks (7:43-8:49)
 99. But he does not rest. He swims back.
 [quiet 4s]
 100. Under the root. One chick.
@@ -170,7 +170,7 @@ On screen for the first 5 seconds (added in the edit): "AI-generated story. Anim
 [quiet 3s]
 111. Three chicks.
 
-## Part 8 - The last lesson (9:00-10:00)
+## Part 8 - The last lesson (8:49-10:00)
 112. In a few months, the stripes will fade.
 113. The smallest one will not be small for long.
 [quiet 4s]

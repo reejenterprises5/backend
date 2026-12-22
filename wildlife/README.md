@@ -10,3 +10,6 @@ Owner decision 2026-12-22: built from scratch, does not use `episodes/`, `pipeli
 - ElevenLabs free plan is non-commercial only: needs a paid plan before a monetized upload
 
 `00-old-60s-test/` = the earlier 60-second test (kept for its prompts).
+
+## Video 1: `01-cassowary-father/`
+`script.md` (needs owner approval), `factcheck.md`, `shotlist.md`, `flow-prompts.md` (daily batches of 5), `schedule.md`. Change prompts in `build_shots.py`, then run it.
