@@ -15,6 +15,7 @@
 | Stripes fade at about 3-6 months | OK | San Diego Zoo fact sheet |
 | Chicks whistle when they lose sight of the father | OK | [San Diego Zoo fact sheet (behaviour)](https://ielc.libguides.com/sdzg/factsheets/cassowary/behavior), [Discover the Daintree](https://discoverthedaintree.com/?p=243779) |
 | A father was seen calling and walking back and forth until a lost chick came back | OK, but one observer. Script says "has been seen" | Discover the Daintree |
+| Fathers make a very low booming call | OK | San Diego Zoo fact sheet (behaviour), National Geographic |
 | Cassowaries spread rainforest seeds in their droppings | OK. Script says "many" and gives no number, because counts differ (about 100 to 230+ plants) | [Charles Darwin University](https://www.cdu.edu.au/news/cassowaries-still-crucial-seed-dispersal-study-shows), [Austral Ecology 2023](https://ui.adsabs.harvard.edu/abs/2023AusEc..48..787C) |
 | Runs up to about 50 km/h | OK | [Perth Zoo](https://perthzoo.wa.gov.au/article/wild,-wacky,-and-wonderful-cassowary-facts), [Artis Zoo](https://www.artis.nl/en/artis-zoo/what-to-explore-in-artis-zoo/southern-cassowary) |
 | Jumps about 1.5 m from standing | OK. Others say nearly 2 m. Script uses the lower figure | Artis Zoo, [Animal Diversity Web](https://animaldiversity.org/accounts/Casuariidae/), [San Diego Zoo](https://animals.sandiegozoo.org/animals/cassowary) |
