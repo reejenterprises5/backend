@@ -15,7 +15,7 @@
     "assembly": "done",
     "final_check": "done",
     "delivered": "done",
-    "cleaned": "pending"
+    "cleaned": "done"
   },
   "approvals": {
     "outline": {
@@ -211,7 +211,30 @@
     {
       "t": "2026-12-22T18:18:26+00:00",
       "msg": "Metadata written; 3D code copied to pipeline/three_d/ before cleanup"
+    },
+    {
+      "t": "2026-12-22T18:18:48+00:00",
+      "msg": "cleanup: deleted 9 items, freed 4438.0 MB"
+    },
+    {
+      "t": "2026-12-22T18:19:11+00:00",
+      "msg": "step cleaned -> done"
     }
   ],
-  "updated": "2026-12-22T18:18:26+00:00"
+  "updated": "2026-12-22T18:19:11+00:00",
+  "cleaned": {
+    "at": "2026-12-22T18:18:48+00:00",
+    "freed_mb": 4438.0,
+    "deleted": [
+      "01-outline.md",
+      "02-factcheck.md",
+      "02-script.md",
+      "__pycache__",
+      "anim3d.py",
+      "scene3d.py",
+      "script.json",
+      "style3d",
+      "work"
+    ]
+  }
 }
