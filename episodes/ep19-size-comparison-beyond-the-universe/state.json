@@ -4,12 +4,12 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-23T17:48:52+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -22,7 +22,10 @@
       "at": "2026-12-23T17:53:38+00:00",
       "note": "Owner: 'Yes' (Short, usual look, ElevenLabs Adam, title 1)"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-23T18:07:55+00:00",
+      "note": "Owner: 'Yes, keep 250'"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -70,7 +73,15 @@
     {
       "t": "2026-12-23T17:57:11+00:00",
       "msg": "WAIT: owner: script gate"
+    },
+    {
+      "t": "2026-12-23T18:07:55+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-23T18:07:55+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-12-23T17:57:11+00:00"
+  "updated": "2026-12-23T18:07:55+00:00"
 }
