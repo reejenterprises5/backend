@@ -1,0 +1,45 @@
+{
+  "episode": 18,
+  "topic": "Why doesn't the ocean drain into the Earth",
+  "target_minutes": 1.0,
+  "format": "short_vertical",
+  "created": "2026-12-23T12:05:43+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "done",
+    "idea": "done",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-23T12:05:43+00:00",
+      "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-23T12:05:43+00:00",
+      "msg": "Owner chose topic + short in chat: 'Why doesn't the Ocean drain into the earth ,a short vid'"
+    },
+    {
+      "t": "2026-12-23T12:07:51+00:00",
+      "msg": "step setup -> done"
+    },
+    {
+      "t": "2026-12-23T12:07:51+00:00",
+      "msg": "step idea -> done"
+    }
+  ],
+  "updated": "2026-12-23T12:07:51+00:00"
+}
