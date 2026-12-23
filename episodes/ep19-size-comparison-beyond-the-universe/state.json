@@ -81,7 +81,15 @@
     {
       "t": "2026-12-23T18:07:55+00:00",
       "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-23T18:08:36+00:00",
+      "msg": "voice: ElevenLabs flow qade5mHY7FrCm5HVNWXn started (972 credits before). After any restart look there first, never regenerate existing lines"
+    },
+    {
+      "t": "2026-12-23T18:08:49+00:00",
+      "msg": "WAIT: voice: ElevenLabs free generations busy on p001, not charged; retry in 5 min"
     }
   ],
-  "updated": "2026-12-23T18:07:55+00:00"
+  "updated": "2026-12-23T18:08:49+00:00"
 }
