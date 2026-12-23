@@ -4,11 +4,11 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-23T17:48:52+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-23T17:53:38+00:00",
+      "note": "Owner: 'Yes' (Short, usual look, ElevenLabs Adam, title 1)"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -39,7 +42,15 @@
     {
       "t": "2026-12-23T17:51:33+00:00",
       "msg": "WAIT: owner: outline gate"
+    },
+    {
+      "t": "2026-12-23T17:53:38+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-23T17:53:38+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-23T17:51:33+00:00"
+  "updated": "2026-12-23T17:53:38+00:00"
 }
