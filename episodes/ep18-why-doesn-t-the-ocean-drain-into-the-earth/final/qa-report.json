@@ -84,6 +84,6 @@
     }
   ],
   "frames_reviewed_by_claude": true,
-  "owner_watched": false,
-  "notes": "76 stills reviewed by final-qa-inspector, no blocking problems. Drawn sea instead of photo in p001-p003, p007, p009. Audio not heard; owner watch pending."
+  "owner_watched": true,
+  "notes": "76 stills reviewed by final-qa-inspector, no blocking problems. Drawn sea instead of photo in p001-p003, p007, p009. Audio not heard; owner approved the video 2026-12-23."
 }
