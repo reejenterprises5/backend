@@ -4,15 +4,15 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-23T12:05:43+00:00",
-  "step": "voice_check",
+  "step": "assembly",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
-    "visuals": "pending",
-    "assembly": "pending",
+    "voice_check": "done",
+    "visuals": "done",
+    "assembly": "running",
     "final_check": "pending",
     "delivered": "pending",
     "cleaned": "pending"
@@ -26,7 +26,10 @@
       "at": "2026-12-23T13:52:43+00:00",
       "note": "Owner: 'approve the script, record the voice'"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-23T15:55:48+00:00",
+      "note": "Owner: 'Yh' to 'Does the voice sound right to you?'"
+    },
     "final_watch": null
   },
   "log": [
@@ -121,7 +124,47 @@
     {
       "t": "2026-12-23T15:40:15+00:00",
       "msg": "voice QA 9/9 pass, 0 retakes; full narration sent; awaiting owner voice_preview gate"
+    },
+    {
+      "t": "2026-12-23T15:55:48+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-23T15:55:48+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-23T15:55:48+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-23T15:55:49+00:00",
+      "msg": "timing built: 55.7s"
+    },
+    {
+      "t": "2026-12-23T16:13:06+00:00",
+      "msg": "render_scenes: 3 scenes rendered"
+    },
+    {
+      "t": "2026-12-23T16:26:45+00:00",
+      "msg": "render_scenes: 1 scenes rendered"
+    },
+    {
+      "t": "2026-12-23T17:27:34+00:00",
+      "msg": "render_scenes: 5 scenes rendered"
+    },
+    {
+      "t": "2026-12-23T17:28:34+00:00",
+      "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-23T17:28:34+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-23T17:28:34+00:00",
+      "msg": "visuals: 9 scenes, 2 real photos (p005, p008), drawn sea in p001-p003, p007, p009 because Wikimedia returned 429"
     }
   ],
-  "updated": "2026-12-23T15:40:15+00:00"
+  "updated": "2026-12-23T17:28:34+00:00"
 }

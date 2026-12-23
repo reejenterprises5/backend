@@ -1465,3 +1465,822 @@ sm.DRAW.update({t: draw_element for t in SPECS})
 sm.DRAW["photo"] = draw_photo
 _stick_arrow = sm.draw_arrow
 sm.DRAW["arrow"] = lambda cv, el, p, t: (_stick_arrow if "from" in el else draw_element)(cv, el, p, t)
+
+
+# ---- Ep18 ocean props (whirlpool, bath plug, sea cutaway, rock walls, vents, sinking slab, hair + lens, loop arrow).
+# These are drawn DIRECTLY on the frame (no full-frame layer, no image filters), so big moving shapes stay cheap.
+# Every number marked (k) may be keyframes [[s, v], ...] in seconds after the line's speech start.
+class FramePen(Pen):
+    """Pen on the frame itself, with an optional zoom `s` about (ax, ay). Translucent fills blend."""
+
+    def __init__(self, cv, s=1.0, ax=0.0, ay=0.0):
+        self.img, self.ss, self.s, self.ax, self.ay, self.ox, self.oy = cv.img, cv.ss, s, ax, ay, 0, 0
+        self.d = ImageDraw.Draw(cv.img, "RGBA")
+        seg = getattr(cv, "seg", None)
+        self.off = (seg["speech_start"] - seg["start"]) if seg else 0.0
+        self.start = seg["start"] if seg else 0.0
+
+    def P(self, x, y):
+        return ((self.ax + (x - self.ax) * self.s) * self.ss, (self.ay + (y - self.ay) * self.s) * self.ss)
+
+    def w(self, v):
+        return max(1, int(round(v * self.ss * self.s)))
+
+
+def smooth(v, ts, default=0.0):
+    """keyed(), but eased in and out between the keyframes (no jerky starts and stops)."""
+    if not isinstance(v, list):
+        return default if v is None else v
+    if ts <= v[0][0]:
+        return v[0][1]
+    for (t0, v0), (t1, v1) in zip(v, v[1:]):
+        if ts < t1:
+            u = (ts - t0) / max(t1 - t0, 1e-6)
+            return v0 + (v1 - v0) * u * u * (3 - 2 * u)
+    return v[-1][1]
+
+
+def _kvals(v, default=0.0):
+    return [k[1] for k in v] if isinstance(v, list) else [default if v is None else v]
+
+
+def _moving_box(el, box_at, size_key):
+    """Union of box_at(x, y, size) over every keyframe time of a moving element. `"check": false` = no layout check
+    (only for something that deliberately passes through or leaves the frame - look at the frames instead)."""
+    if el.get("check") is False:
+        return None
+    times = sorted({k[0] for key in ("x", "y", size_key) if isinstance(el.get(key), list) for k in el[key]} or {0.0})
+    bs = [box_at(smooth(el["x"], q), smooth(el["y"], q), smooth(el.get(size_key), q)) for q in times]
+    return (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs))
+
+
+def _frame_box(el):
+    return (0, 0, sm.W, sm.H)
+
+
+@lru_cache(maxsize=64)
+def _rnd(seed, n):
+    import random
+    r = random.Random(seed)
+    return [r.random() for _ in range(n)]
+
+
+def _pool_pt(x, y, rx, ry, depth, f, a):
+    """Point on the funnel wall: f = 1 rim .. 0 hole, a = angle (rad)."""
+    return x + rx * f * math.cos(a), y + depth * max(0.0, 1 - f) ** 1.6 + ry * f * math.sin(a)
+
+
+def draw_whirlpool(pen, el, p, t, ts, tg):
+    """Giant draining whirlpool. x, y centre of the rim, rx, ry, depth (keep < 0.8 ry), period (s per turn),
+    grow (k) size factor. Turning from the first frame."""
+    x, y, g = el["x"], el["y"], smooth(el.get("grow", 1.0), ts, 1.0)
+    rx, ry = el.get("rx", 480) * g, el.get("ry", 250) * g
+    dep = el.get("depth", 170) * g
+    w = 2 * math.pi / el.get("period", 3.0) * tg
+    n = 72
+    for i in range(3, 0, -1):          # ripples running in from the open sea
+        k = 1.0 + 0.10 * (i - (tg * 0.7) % 1.0)
+        pen.line([_pool_pt(x, y, rx, ry, 0, k + 0.012 * math.sin(5 * a + w), a) for a in
+                  (2 * math.pi * j / n for j in range(n + 1))], "#E9FCFF", 7, alpha=0.55)
+    rings = 9
+    for i in range(rings):
+        f = 1 - i / rings * 0.9
+        wob = 0.018 * f
+        pts = [_pool_pt(x, y, rx, ry, dep, f + wob * math.sin(5 * a + w + i), a) for a in
+               (2 * math.pi * j / n for j in range(n))]
+        pen.poly(pts, _mix("#4FD0DE", "#0B3E78", (i / (rings - 1)) ** 0.9))
+        if i == 0:
+            rim = pts + pts[:1]
+    for arm in range(6):                # tapering foam arms spiralling down the drain
+        a0 = arm * math.pi / 3 + w
+        prev = None
+        for j in range(34):
+            f = 0.97 - 0.86 * j / 33
+            q = _pool_pt(x, y, rx, ry, dep, f, a0 + 2.6 * (1 - f) ** 0.8 * (1 + 0.6 * (1 - f)))
+            if prev:
+                pen.line([prev, q], "#FFFFFF" if arm % 2 == 0 else "#A5ECF4", (30 if arm % 2 == 0 else 20) * f ** 1.1 * g + 2)
+            prev = q
+    hx, hy = _pool_pt(x, y, rx, ry, dep, 0, 0)
+    pen.ellipse(hx, hy, rx * 0.115, ry * 0.13, "#06224A", 6)
+    pen.line(rim, INK, 9)
+    pen.line([(a, b - 7) for a, b in rim], "#FFFFFF", 8)
+
+
+def draw_plug(pen, el, p, t, ts, tg):
+    """Giant bath plug hanging on a chain from above the frame. x, y (k) = bottom of the plug, size 1,
+    clip_y = it is hidden below this line (rising out of the drain), swing deg."""
+    s = el.get("size", 1.0)
+    x, y = smooth(el["x"], ts), smooth(el["y"], ts)
+    clip = el.get("clip_y", 99999)
+    sw = el.get("swing", 5) * math.sin(tg * 2.6)
+    piv = (x, y - 1300 * s)
+    R = lambda px, py: rot(x + px * s, y + py * s, piv[0], piv[1], sw)
+    top = y - 190 * s
+    for i in range(int(max(0, top + 60) / (46 * s)) + 2):         # chain links
+        cy = -205 - i * 46
+        a, b = R(0, cy - 16), R(0, cy + 16)
+        if b[1] > clip:
+            continue
+        pen.line([a, b], INK, (30 if i % 2 else 18) * s)
+        pen.line([a, b], "#D9E2EA", (18 if i % 2 else 8) * s)
+    if y - 60 * s > clip:
+        return
+    flat = lambda pts: [(a, min(b, clip)) for a, b in pts]
+    ring = [R(*q) for q in ellipse_pts(0, -160, 30, 34, 0, 360, 24)]
+    pen.line(flat(ring), INK, 26 * s)
+    pen.line(flat(ring), "#D9E2EA", 13 * s)
+    body = [R(*q) for q in [(-128, -112), (128, -112)] + ellipse_pts(0, -22, 100, 22, 0, 180, 20)]
+    pen.poly(flat(body), "#4A5868", 8 * s)
+    cap = [R(*q) for q in ellipse_pts(0, -112, 150, 36, 0, 360, 40)]
+    pen.poly(flat(cap), "#6D7E90", 8 * s)
+    pen.line(flat([R(*q) for q in ellipse_pts(0, -114, 118, 22, 195, 300, 16)]), "#B9C7D3", 8 * s)
+    for i in range(5):                                             # drips falling off it
+        f = (tg * 1.3 + i * 0.23) % 1.0
+        q = R(-90 + 45 * i, 10)
+        yy = q[1] + f * 170
+        if yy < clip:
+            pen.ellipse(q[0], yy, 8 * s, 12 * s, "#6FE0EE", 3)
+
+
+def _actor_at(el, ts, tg):
+    """(x, y, h, tilt) of an actor. orbit: {x, y, rx, ry, depth, f, period, phase} = rides a whirlpool."""
+    h = smooth(el.get("h", 420), ts)
+    tilt = smooth(el.get("tilt", 0), ts)
+    if el.get("orbit"):
+        o = el["orbit"]
+        a = 2 * math.pi * tg / o.get("period", 3.0) + o.get("phase", 0)
+        x, y = _pool_pt(o["x"], o["y"], o["rx"], o["ry"], o.get("depth", 170), o.get("f", 0.72), a)
+        k = 0.92 + 0.16 * math.sin(a)
+        return x, y + 0.03 * h, h * k, 9 * math.cos(a) + tilt
+    bob = el.get("bob", 0)
+    x, y = smooth(el["x"], ts), smooth(el["y"], ts) + bob * math.sin(tg * el.get("bob_speed", 2.4))
+    return x, y, h, tilt + el.get("rock", 0) * math.sin(tg * el.get("bob_speed", 2.4) + 0.8)
+
+
+@lru_cache(maxsize=48)
+def _actor_sprite(spec, ss, wave_t):
+    """Kid with extras on a layer. Origin (anchor) = the layer centre: waist for ring kids, body middle for divers."""
+    el = json.loads(spec)
+    h = el["h"]
+    u = h / 100
+    img, lp = sub_layer(1.7 * h, 2.3 * h, ss)
+    ring = el.get("ring")
+    ay = 26 * u if ring else 52 * u                  # feet position so that the anchor is at (0, 0)
+    kid = dict(el, x=0, y=ay, h=h, shadow=False, float=False)
+    if ring:
+        bands = [ellipse_pts(0, -3 * u, 44 * u, 16 * u, a0, a0 + 27, 8) +       # white stripes, all the way round
+                 ellipse_pts(0, -7 * u, 27 * u, 6 * u, a0 + 27, a0, 8) for a0 in range(18, 360, 54)]
+        lp.ellipse(0, -3 * u, 46 * u, 18 * u, "#F04A3E", 2.2 * u)                # whole rubber ring
+        for band in bands:
+            lp.poly(band, "white")
+        lp.ellipse(0, -7 * u, 27 * u, 6.5 * u, "#1E86B8", 2 * u)
+    body, bp = sub_layer(1.7 * h, 2.3 * h, ss)
+    draw_kid(bp, kid, 1.0, wave_t)
+    if ring:                                         # legs are under water
+        ImageDraw.Draw(body).rectangle(bp.box(-h, 0, h, h), fill=(0, 0, 0, 0))
+    lp.img.alpha_composite(body)
+    if el.get("mask"):                               # diving mask + snorkel
+        fx = -1 if el.get("flip") else 1
+        X, Y = (lambda v: fx * v * u), (lambda v: ay + v * u)
+        lp.oline([(X(12), Y(-70)), (X(24), Y(-72)), (X(25), Y(-108))], "#FFD23F", 4.5 * u, 2 * u)
+        lp.rrect(-14.5 * u, Y(-85.5), 14.5 * u, Y(-69.5), 6 * u, "#FFD23F", 2 * u)
+        lp.rrect(-11.5 * u, Y(-83), 11.5 * u, Y(-72), 4 * u, "#C9F3FF", 1.4 * u)
+        for sx in (-5, 5):
+            lp.ellipse(sx * u, Y(-77), 2 * u, 2.4 * u, INK)
+        lp.line([(-8 * u, Y(-81)), (-5 * u, Y(-81))], "white", 1.6 * u)
+    if ring:                                         # near side: red ring with white bands
+        lp.poly(ellipse_pts(0, -3 * u, 45 * u, 17 * u, 0, 180, 30) + ellipse_pts(0, -7 * u, 26 * u, 6 * u, 180, 0, 30),
+                "#F04A3E")
+        for band in bands[:3]:
+            lp.poly(band, "white")
+        lp.line(ellipse_pts(0, -3 * u, 45 * u, 17 * u, 0, 180, 30), INK, 2.2 * u)
+        lp.line(ellipse_pts(0, -7 * u, 26 * u, 6 * u, 180, 0, 30), INK, 2.0 * u)
+    if el.get("glass"):                              # big magnifying glass held in the raised hand
+        fx = -1 if el.get("flip") else 1
+        _, _, hand = kid_hand(kid, "right", 0)
+        gx, gy = hand[0] + fx * 21 * u, hand[1] - 15 * u
+        lp.oline([(hand[0] - fx * 4 * u, hand[1] + 5 * u), (gx - fx * 11 * u, gy + 9 * u)], "#8A5A2B", 5 * u, 1.8 * u)
+        lens = lp.overlay()
+        lens.ellipse(gx, gy, 16 * u, 16 * u, "#CFF4FF")
+        lp.merge(lens, 0.55)
+        lp.ellipse(gx, gy, 17.5 * u, 17.5 * u, None, 5.6 * u)
+        lp.ellipse(gx, gy, 16.6 * u, 16.6 * u, None, 3 * u, "#D9E2EA")
+        lp.ellipse(hand[0], hand[1], 4.4 * u, 4.4 * u, col(el.get("skin"), "skin"), 1.8 * u)
+    return img
+
+
+ACTOR_KEYS = ("pose", "mood", "flip", "ring", "mask", "glass", "hat", "hair", "jacket", "skin", "shades", "scarf", "look")
+
+
+def draw_actor(pen, el, p, t, ts, tg):
+    """The beanie kid with props and free movement. x, y, h, tilt (k). ring: in a rubber ring (x, y = waist at the
+    waterline); otherwise x, y = body middle. mask: diving mask; glass: magnifying glass in the hand; orbit (see
+    _actor_at) with half "back"/"front" to list it once behind and once in front of something; bob, rock = px / deg."""
+    x, y, h, tilt = _actor_at(el, ts, tg)
+    if el.get("half") and el.get("orbit"):
+        o = el["orbit"]
+        front = math.sin(2 * math.pi * tg / o.get("period", 3.0) + o.get("phase", 0)) >= 0
+        if front != (el["half"] == "front"):
+            return
+    hq = max(8, round(h / 4) * 4)
+    spec = json.dumps({k: el[k] for k in ACTOR_KEYS if k in el} | {"h": hq}, sort_keys=True)
+    # waving arm: 24 steps per wave, so its sprites are cached
+    wt = round((tg * 7 / (2 * math.pi) % 1.0) * 24) / 24 * 2 * math.pi / 7 if el.get("pose") == "wave" else 0.0
+    img = _actor_sprite(spec, pen.ss, wt)
+    if abs(tilt) > 0.2:
+        img = img.rotate(-tilt, resample=Image.BILINEAR)
+    k = pen.s * (back(p) if p < 1 and el.get("anim") != "none" else 1.0) * (h / hq)
+    if k < 0.03:
+        return
+    if abs(k - 1) > 0.004:
+        img = img.resize((max(1, int(img.width * k)), max(1, int(img.height * k))), Image.BILINEAR)
+    cx, cy = pen.P(x, y)
+    pen.img.paste(img, (int(cx - img.width / 2), int(cy - img.height / 2)), img)
+
+
+def actor_bbox(el):
+    up, dn = (0.88 + (0.1 if el.get("glass") else 0), 0.17) if el.get("ring") else (0.62, 0.56)
+    side = 0.46 if el.get("ring") else 0.42
+    if el.get("orbit"):
+        if el.get("check") is False:
+            return None
+        o, h = el["orbit"], max(_kvals(el.get("h", 420)))
+        f = o.get("f", 0.72)
+        cy = o["y"] + o.get("depth", 170) * (1 - f) ** 1.6
+        return (o["x"] - o["rx"] * f - side * h, cy - o["ry"] * f - up * h,
+                o["x"] + o["rx"] * f + side * h, cy + o["ry"] * f + dn * h * 1.1)
+    b = el.get("bob", 0)
+    return _moving_box(dict(el, h=el.get("h", 420)), lambda x, y, h: (x - side * h, y - up * h - b, x + side * h, y + dn * h + b), "h")
+
+
+def draw_bigwave(pen, el, p, t, ts, tg):
+    """One big rolling cartoon wave layer, full width. y (k) = mean crest line, amp 34, wavelength 420, speed px/s,
+    color, bottom. Stack several (back to front) and put actors between them."""
+    y, amp, wl = smooth(el["y"], ts), el.get("amp", 34), el.get("wavelength", 420)
+    if y > sm.H + 60:
+        return
+    v, ph = el.get("speed", 150), el.get("phase", 0.0)
+    yy = lambda xx: y + amp * (math.sin(2 * math.pi * (xx - v * tg) / wl + ph)
+                               + 0.35 * math.sin(4 * math.pi * (xx - v * tg) / wl + 2 * ph + 0.9)) \
+        + amp * 0.35 * math.sin(tg * 1.9 + ph)
+    top = [(-20 + (sm.W + 40) * i / 90, yy(-20 + (sm.W + 40) * i / 90)) for i in range(91)]
+    c = col(el.get("color"), "#27B3CF")
+    b = el.get("bottom", sm.H + 10)
+    pen.poly(top + [(sm.W + 20, b), (-20, b)], c)
+    lo = _mix(c, "#0E4C86", 0.28)
+    pen.poly([(a, q + 95) for a, q in top] + [(sm.W + 20, b), (-20, b)], lo)
+    pen.line([(a, q + 15) for a, q in top], "#FFFFFF", 14, alpha=0.92)
+    pen.line(top, INK, 8)
+
+
+def _tub(x, floor):
+    """Seafloor line, shaped like the bottom of a bathtub (rises at both sides)."""
+    return floor - 230 * abs(2 * x / 1080 - 1) ** 5
+
+
+@lru_cache(maxsize=4)
+def _cracks(seed, drop_x):
+    """Seafloor cracks: [(start 0..0.6, points [(x, dy, half width), ...], mouth x, seep delay)], left to right.
+    One wide, deep crack runs under drop_x."""
+    r = _rnd(seed, 900)
+    k, out = 0, []
+    xs = [140, 270, 415, drop_x, 745, 850, 945]
+    for i, x0 in enumerate(xs):
+        main = i == 3
+        L = 1500 if main else 420 + 330 * r[k]
+        w0 = 33 if main else 17 + 9 * r[k + 1]
+        k += 2
+        n = int(L / 62)
+        x, pts = x0, []
+        for j in range(n + 1):
+            pts.append((x, j * L / n, w0 * (1 - (0.35 if main else 0.85) * j / n)))
+            x += (r[k] - 0.5) * (46 if main else 74)
+            k += 1
+        out.append((0.6 * i / (len(xs) - 1), pts, x0, 0.0))
+        for b in ((3, 7) if not main else (4, 9, 15)):
+            if b >= n:
+                continue
+            bx, by, bw = pts[b]
+            sd = 1 if r[k] > 0.5 else -1
+            k += 1
+            br = [(bx, by, bw * 0.6)]
+            for j in range(1, 5):
+                br.append((bx + sd * j * (34 + 16 * r[k]), by + j * (34 + 26 * r[k + 1]), bw * 0.6 * (1 - j / 4.4)))
+                k += 2
+            out.append((0.6 * i / (len(xs) - 1) + 0.18, br, x0, b / n))
+    return out
+
+
+def crack_x(seed, drop_x, dy):
+    """x of the drop's crack at depth dy below the floor (to steer a drop down it)."""
+    pts = max(_cracks(seed, drop_x), key=lambda c: len(c[1]))[1]
+    for (x0, y0, _), (x1, y1, _) in zip(pts, pts[1:]):
+        if dy <= y1:
+            return x0 + (x1 - x0) * max(0, dy - y0) / (y1 - y0)
+    return pts[-1][0]
+
+
+def _cut_poly(pts, k):
+    """Partial tapered crack polygon (k = 0..1 of its length)."""
+    m = k * (len(pts) - 1)
+    q = list(pts[:int(m) + 1])
+    if int(m) < len(pts) - 1:
+        a, b, u = pts[int(m)], pts[int(m) + 1], m - int(m)
+        q.append(tuple(a[i] + (b[i] - a[i]) * u for i in range(3)))
+    return q
+
+
+ROCKS = ("#C98A5B", "#B87548", "#A9643C", "#985433", "#8A4A2E")
+
+
+def draw_seacut(pen, el, p, t, ts, tg):
+    """Bright cutaway: sea above, warm rock below with a bathtub-shaped floor. top (k) = y of the water surface
+    (everything moves with it), depth = water depth (sea floor at top + depth), crack (k) 0..1 = cracks race from
+    left to right, seep (k) 0..1 = blue water creeps down the cracks, drop_x = where the wide crack is, rim true =
+    smooth pale tub lining. surface false = no wavy surface line (camera already under water)."""
+    top = smooth(el["top"], ts)
+    fl = top + el.get("depth", 700)
+    W, H = sm.W, sm.H
+    c0, c1 = "#5FDCE8", "#1D7FBE"
+    wave = lambda xx: top + 20 * math.sin(xx / 95 - tg * 2.2) + 9 * math.sin(xx / 41 + tg * 1.7)
+    surf = [(W * i / 60, wave(W * i / 60)) for i in range(61)]
+    if fl > 0:
+        pen.poly(surf + [(W, H), (0, H)], c0)
+        for i in range(1, 7):
+            yy = top + (fl - top) * i / 7
+            if yy < H:
+                pen.poly([(a, max(yy + 0.6 * (b - top), b)) for a, b in surf] + [(W, H), (0, H)], _mix(c0, c1, i / 6))
+        for i in range(4):                      # sun rays swaying through the water
+            rx = 130 + 270 * i + 60 * math.sin(tg * 0.8 + i)
+            pen.poly([(rx, top + 34), (rx + 95, top + 34), (rx + 10 + 60 * math.sin(tg * 0.6 + i), fl - 60),
+                      (rx - 190 + 60 * math.sin(tg * 0.6 + i), fl - 60)], "#FFFFFF", alpha=0.13)
+        for i in range(12):                     # rising bubbles
+            f = (tg * 0.22 + i * 0.382) % 1.0
+            r = 7 + 9 * ((i * 0.618) % 1)
+            pen.ellipse(60 + (i * 0.618 % 1) * 960 + 14 * math.sin(tg * 2 + i), fl - 80 - f * (fl - top - 130), r, r,
+                        "#FFFFFF", 3, "#E8FDFF", alpha=0.35)
+        if el.get("surface", True):
+            pen.line([(a, b + 14) for a, b in surf], "#FFFFFF", 12)
+            pen.line(surf, INK, 8)
+    fpts = [(W * i / 60, _tub(W * i / 60, fl)) for i in range(61)]
+    if fl - 260 < H:
+        pen.poly(fpts + [(W, H), (0, H)], ROCKS[0])
+    off = -fl                                    # strata and stones are fixed in the rock
+    for i in range(14):
+        yy = fl + 130 + i * 190
+        if yy > H + 60 or yy < -260:
+            continue
+        band = [(W * j / 30, yy + 26 * math.sin(j * 0.42 + i * 1.9) + 10 * math.sin(j * 1.1 + i)) for j in range(31)]
+        pen.poly(band + [(W, H + 5), (0, H + 5)], ROCKS[(i + 1) % 5])
+        pen.line(band, _mix(ROCKS[(i + 1) % 5], "#FFFFFF", 0.22), 6)
+    r = _rnd(5, 260)
+    for i in range(80):
+        yy = fl + 70 + i * 34
+        if not -60 < yy < H + 60:
+            continue
+        xx, s = r[3 * i] * W, 13 + 24 * r[3 * i + 1]
+        pen.poly([(xx - s, yy), (xx - 0.4 * s, yy - 0.6 * s), (xx + 0.6 * s, yy - 0.5 * s), (xx + s, yy + 0.1 * s),
+                  (xx + 0.3 * s, yy + 0.6 * s), (xx - 0.6 * s, yy + 0.5 * s)],
+                 "#E0AE82" if r[3 * i + 2] > 0.5 else "#77402A", 4)
+    k = smooth(el.get("crack", 0), ts)
+    if el.get("rim", True) and fl - 300 < H:
+        pen.line(fpts, INK, 52)
+        pen.line(fpts, "#FFF3DC", 36)
+        pen.line([(a, b - 8) for a, b in fpts], "#FFFFFF", 9)
+    if k <= 0:
+        return
+    sp = smooth(el.get("seep", 0), ts)
+    dx = el.get("drop_x", 600)
+    todo = []
+    for st, pts, mx, wait in _cracks(el.get("seed", 3), dx):
+        g = max(0.0, min(1.0, (k - st) / 0.22))
+        if g > 0:
+            my = _tub(mx, fl) - 14
+            q = [(a, my + b, w) for a, b, w in _cut_poly(pts, g)]
+            if q[0][1] < H + 50:
+                todo.append((q, pts, my, wait))
+    outline = lambda q, m=0: [(a - w - m, b) for a, b, w in q] + [(a + w + m, b) for a, b, w in reversed(q)]
+    for q, *_ in todo:
+        pen.poly(outline(q, 8), INK)
+        pen.line([(a, b) for a, b, _ in q], INK, 9)
+    for q, *_ in todo:
+        pen.poly(outline(q), "#5E3020")
+    if sp > 0:
+        for q, pts, my, wait in todo:
+            g = max(0.0, min(1.0, (sp - wait) / (1.001 - wait)))
+            if g <= 0:
+                continue
+            wq = [(a, my + b, w * 0.86) for a, b, w in _cut_poly(pts, g)]
+            pen.poly(outline(wq), "#2FA8E0")
+            m = len(wq)
+            for j in range(m - 1):                # slow light ripples creeping down
+                if (j - int(tg * 2.2)) % 4 == 0:
+                    pen.line([(wq[j][0], wq[j][1]), (wq[j + 1][0], wq[j + 1][1])], "#BDEEFF", max(3, wq[j][2] * 0.5))
+            pen.ellipse(wq[-1][0], wq[-1][1], wq[-1][2] + 2, wq[-1][2] * 1.3 + 2, "#2FA8E0")
+
+
+def _drop_pts(x, y, s, deg=0, sq=0.0):
+    body = ellipse_pts(0, 0, s * (1 + sq), s * (1 - sq), -38, 218, 30)
+    tip = [(-s * 0.36, -s * 1.18), (0, -s * 1.75 * (1 - 0.4 * sq)), (s * 0.36, -s * 1.18)]
+    return [rot(x + a, y + b, x, y, deg) for a, b in body + tip]
+
+
+def draw_drop(pen, el, p, t, ts, tg):
+    """THE drop we follow. x, y, size (k); tilt; eyes true; color; squash (k); solid (time) = from then on it is a
+    small angular speck (water locked in minerals, no longer liquid); trail true = little bubbles behind it."""
+    x, y, s = smooth(el["x"], ts), smooth(el["y"], ts), smooth(el.get("size", 40), ts)
+    s *= back(p) if p < 1 and el.get("anim") != "none" else 1
+    if s < 2:
+        return
+    c = col(el.get("color"), "accent")
+    ow = max(4, s * 0.13)
+    if el.get("solid") is not None and ts >= el["solid"]:
+        k = min(1.0, (ts - el["solid"]) / 0.35)
+        halo = s * (1.75 + 1.5 * (1 - ease(k)))
+        pen.ellipse(x, y, halo, halo, None, 6, "#FFFFFF")
+        g = [(-1, -0.25), (-0.35, -1), (0.6, -0.85), (1, 0.05), (0.45, 0.9), (-0.6, 0.8)]
+        pen.poly([(x + a * s, y + b * s) for a, b in g], c)
+        pen.poly([(x + a * s, y + b * s) for a, b in (g[0], g[1], g[2], (0, -0.1))], _mix(c, "white", 0.4))
+        pen.poly([(x + a * s, y + b * s) for a, b in (g[3], g[4], g[5], (0, -0.1))], _mix(c, INK, 0.18))
+        q = [(x + a * s, y + b * s) for a, b in g]
+        pen.line(q + q[:1], INK, ow)
+        return
+    if el.get("trail"):
+        for i in range(4):
+            f = (tg * 1.6 + i / 4) % 1.0
+            pen.ellipse(x + 0.7 * s * math.sin(i * 2.4 + tg), y - s * (1.6 + 2.4 * f), s * 0.16, s * 0.16, "#FFFFFF",
+                        3, "#E8FDFF", alpha=0.4)
+    sq = smooth(el.get("squash", 0), ts) + 0.05 * math.sin(tg * 6)
+    d = smooth(el.get("tilt", 0), ts)
+    q = _drop_pts(x, y, s, d, sq)
+    pen.line(q + q[:1], INK, ow * 2)
+    pen.poly(q, c)
+    hl = rot(x - 0.45 * s, y - 0.4 * s, x, y, d)
+    pen.ellipse(*hl, s * 0.17, s * 0.24, "#FFE3C4")
+    if el.get("eyes", True):
+        for sx in (-0.3, 0.3):
+            e = rot(x + sx * s, y - 0.05 * s, x, y, d)
+            pen.ellipse(*e, s * 0.12, s * 0.19, INK)
+            pen.ellipse(e[0] + s * 0.03, e[1] - s * 0.07, s * 0.045, s * 0.055, "white")
+        if el.get("mood") == "wow":
+            pen.ellipse(x, y + 0.48 * s, s * 0.2, s * 0.22, INK)
+            pen.ellipse(x, y + 0.56 * s, s * 0.12, s * 0.09, "#E8564A")
+        else:
+            pen.line([(x - 0.18 * s, y + 0.42 * s), (x, y + 0.5 * s), (x + 0.18 * s, y + 0.42 * s)], INK, s * 0.08)
+
+
+def drop_bbox(el):
+    return _moving_box(dict(el, size=el.get("size", 40)), lambda x, y, s: (x - 1.2 * s, y - 1.9 * s, x + 1.2 * s, y + 1.2 * s), "size")
+
+
+def _pocket(cx, cy, rx, ry, seed):
+    r = _rnd(seed, 12)
+    return [(cx + rx * (0.86 + 0.28 * r[i]) * math.cos(math.pi * i / 6),
+             cy + ry * (0.86 + 0.28 * r[i]) * math.sin(math.pi * i / 6)) for i in range(12)]
+
+
+def draw_rockwalls(pen0, el, p, t, ts, tg):
+    """Two huge rock walls that close in. gap (k) = px between them (0 = squeezed shut: only the pocket for the drop
+    at x, y stays open), zoom (k) about the pocket, full (time) = the blue drops in all the small separate
+    pockets jump. The pockets never join up: this is damp rock, not a pool. shake (k) px."""
+    x, y = el["x"], el["y"]
+    z = smooth(el.get("zoom", 1.0), ts, 1.0)
+    pen = FramePen.__new__(FramePen)
+    pen.__dict__.update(pen0.__dict__)
+    pen.s, pen.ax, pen.ay = z, x, y
+    gap = max(0.0, smooth(el.get("gap", 0), ts))
+    sh = smooth(el.get("shake", 0), ts) * math.sin(tg * 47)
+    W, H = sm.W, sm.H
+    pen0.d.rectangle(pen0.box(0, 0, W, H), fill=rgba("#7A4129"))
+    flow = (tg * 60) % 120                       # a hint of the crack running on down behind the walls
+    for i in range(-1, 18):
+        pen.line([(x - 260, i * 120 + flow), (x, i * 120 + 50 + flow), (x + 260, i * 120 + flow)], "#8C5034", 14)
+    r = _rnd(21, 400)
+    seam = [(x + (r[j] - 0.5) * 95, -60 + j * 78) for j in range(28)]
+    seam = [(a, b) for a, b in seam if abs(b - y) > 120]
+    pr = 84
+    for side in (-1, 1):
+        edge = []
+        for a, b in seam:
+            edge.append((a + side * gap / 2 + sh, b))
+        arc = [(x + side * (gap / 2 + pr * math.sin(math.pi * i / 10)) + sh, y - 118 + 23.6 * i) for i in range(11)]
+        edge = sorted(edge + arc, key=lambda q: q[1])
+        far = x + side * 1300
+        c = "#C4683F" if side < 0 else "#B95C38"
+        pen.poly(edge + [(far, edge[-1][1]), (far, edge[0][1])], c)
+        for i in range(12):                      # strata inside the wall
+            yy = 40 + i * 165 + 40 * r[i + 40]
+            base = x + side * (gap / 2 + 70) + sh
+            pts = [(base + side * j * 60, yy + 20 * math.sin(j * 0.8 + i * 1.3) + (30 * j if i % 2 else -14 * j) * 0.4)
+                   for j in range(14)]
+            pen.line(pts, "#8E4329" if i % 2 else "#E08A5C", 12 if i % 2 else 9)
+        pen.line(edge, INK, 13)
+        pen.line([(a + side * 15, b) for a, b in edge], "#F0A477", 8)
+        jump = el.get("full")
+        for i in range(17):                      # small, separate, already full gaps
+            row, colu = i // 2, i % 2
+            px = x + side * (gap / 2 + 165 + 185 * colu + 50 * r[60 + i + (30 if side > 0 else 0)]) + sh
+            py = 130 + row * 205 + 95 * colu + 40 * r[100 + i + (30 if side > 0 else 0)]
+            rr = 34 + 11 * r[140 + i]
+            pen.poly(_pocket(px, py, rr * 1.3, rr * 1.5, 300 + i + (50 if side > 0 else 0)), "#54281B", 8)
+            d = 0.0
+            if jump is not None:
+                dt = ts - jump - 0.03 * (abs(py - y) / 100)
+                d = math.exp(-3.2 * dt) * abs(math.sin(dt * 9)) if dt > 0 else 0.0
+            s = rr * (0.80 + 0.35 * d)
+            q = _drop_pts(px, py + rr * 0.32, s, 4 * math.sin(tg * 3 + i), 0.05 * math.sin(tg * 5 + i))
+            pen.line(q + q[:1], INK, 9)
+            pen.poly(q, "#38B6EE")
+            pen.ellipse(px - 0.4 * s, py + rr * 0.32 - 0.35 * s, 0.16 * s, 0.24 * s, "#E6FAFF")
+
+
+def draw_billow(pen, el, p, t, ts, tg):
+    """Big cartoon plume of rolling clouds rising from (x, y). height (k) px, width (k) = cloud radius at the top,
+    lean px to the right at the top, n, speed (climbs/s), color, shade, curl. Shrinks away at the very top."""
+    x, y, h, w = el["x"], smooth(el["y"], ts), smooth(el["height"], ts), smooth(el.get("width", 130), ts)
+    if h < 20:
+        return
+    n, sp, lean = el.get("n", 22), el.get("speed", 0.55), el.get("lean", 0)
+    c = col(el.get("color"), "white")
+    shade = col(el.get("shade"), "#C3D3DE")
+    blobs = []
+    for i in range(n):
+        f = (tg * sp + i / n) % 1.0
+        side = 1 if i % 2 else -1
+        k = 0.30 + 0.70 * f ** 0.75
+        end = min(1.0, (1 - f) / 0.14) if el.get("taper", True) else 1.0
+        rr = w * k * (0.8 + 0.3 * ((i * 0.618) % 1)) * end * min(1.0, f / 0.04 + 0.3) * min(1.0, h / 300)
+        cx = x + lean * f ** 1.3 + side * w * k * 0.55 + 16 * math.sin(tg * 2 + i)
+        blobs.append((cx, y - f * h, rr, i))
+    spine = [(f, x + lean * f ** 1.3, y - f * h, w * (0.30 + 0.70 * f ** 0.75) * 0.6 * min(1.0, h / 300))
+             for f in (j / 12 * (0.84 if el.get("taper", True) else 1.0) for j in range(1, 13))]
+    for cx, cy, rr, _ in blobs:
+        pen.ellipse(cx, cy, rr + 8, rr + 8, INK)
+    pen.poly([(a - q, b) for _, a, b, q in spine] + [(a + q, b) for _, a, b, q in reversed(spine)], c)   # no holes
+    for cx, cy, rr, _ in blobs:
+        pen.ellipse(cx, cy, rr, rr, shade)
+    for cx, cy, rr, _ in blobs:
+        pen.ellipse(cx - rr * 0.10, cy - rr * 0.14, rr * 0.80, rr * 0.80, c)
+
+
+def draw_hotrock(pen, el, p, t, ts, tg):
+    """Seafloor mound with a vent chimney at x; its cracks glow red and pulse. y (k) = chimney mouth, heat (k) 0..1,
+    shake (k) px."""
+    sh = smooth(el.get("shake", 0), ts) * math.sin(tg * 53)
+    x, y, hot = el["x"] + sh, smooth(el["y"], ts), smooth(el.get("heat", 1.0), ts)
+    W, H = sm.W, sm.H
+    pul = hot * (0.72 + 0.28 * math.sin(tg * 5.5))
+    base = y + 270
+    ground = [(W * i / 24, base + 38 * math.sin(i * 0.9) + 22 * math.sin(i * 2.3) - 70 * math.exp(-((W * i / 24 - x) / 260) ** 2))
+              for i in range(25)]
+    pen.poly(ground + [(W + 20, H + 20), (-20, H + 20)], _mix("#7D5A50", "#A8503C", pul))
+    for k, a in ((3, 0.12), (2, 0.16), (1, 0.22)):                    # red glow around the vent
+        pen.ellipse(x, y + 170, 150 + 105 * k, 120 + 75 * k, "#FF3B24", alpha=a * pul)
+    pen.line(ground, INK, 9)
+    chim = [(x - 180, base + 10), (x - 128, y + 150), (x - 96, y + 96), (x - 82, y), (x + 82, y), (x + 100, y + 84),
+            (x + 126, y + 160), (x + 185, base + 10)]
+    pen.poly(chim, _mix("#6B4A42", "#C4442E", pul))
+    pen.line(chim, INK, 9)
+    glow = _mix("#8A3A2A", "#FFE04A", pul)
+    rim = _mix("#5A2C22", "#E5261C", pul)
+    veins = [[(x - 40, y + 40), (x - 10, y + 100), (x - 46, y + 160), (x - 14, y + 235)],
+             [(x + 46, y + 30), (x + 30, y + 110), (x + 74, y + 180), (x + 60, y + 250)]]
+    r = _rnd(9, 80)
+    for i in range(7):
+        px, py = 60 + i * 160, base + 70 + 60 * r[i]
+        veins.append([(px, py), (px + 60, py + 34 * (r[i + 10] - 0.3)), (px + 105, py + 60 * r[i + 20]),
+                      (px + 170, py + 40 * r[i + 30])])
+        veins.append([(px + 60, py + 20), (px + 40, py + 90), (px + 95, py + 170 + 80 * r[i + 40])])
+    for v in veins:
+        pen.line(v, rim, 26)
+    for v in veins:
+        pen.line(v, glow, 11)
+    pen.ellipse(x, y, 84, 24, _mix("#3A1C16", "#FF5A2C", pul), 8)
+
+
+SLAB_T = 215
+
+
+def slab_pt(el, s, d=0.0):
+    """Point on the sinking plate: s = distance along its top from the left frame edge, d = depth inside it."""
+    x0, y0, R, A = el.get("bend_x", 270), el.get("floor", 640), 330, math.radians(el.get("dip", 47))
+    if s <= x0:
+        return s, y0 + d
+    a = min((s - x0) / R, A)
+    px, py = x0 + R * math.sin(a), y0 + R * (1 - math.cos(a))
+    rest = s - x0 - R * a
+    if rest > 0:
+        px, py = px + rest * math.cos(A), py + rest * math.sin(A)
+    return px - d * math.sin(a), py + d * math.cos(a)
+
+
+def draw_subduct(pen, el, p, t, ts, tg):
+    """Sinking seafloor plate: sea on top, warm solid rock below (no water down there), a giant slab that slides
+    down at a slant. slide (k) = px it has moved, tip = length at slide 0. Points on it: slab_pt()."""
+    W, H = sm.W, sm.H
+    y0, sl = el.get("floor", 640), smooth(el.get("slide", 0), ts)
+    for i in range(8):
+        pen.d.rectangle(pen.box(0, y0 * i / 8 - 1, W, H), fill=rgba(_mix("#6FE3EC", "#1D7FBE", i / 7)))
+    for i in range(4):
+        rx = 100 + 290 * i + 70 * math.sin(tg * 0.8 + i)
+        pen.poly([(rx, -10), (rx + 110, -10), (rx - 30 + 60 * math.sin(tg * 0.6 + i), y0), (rx - 230 + 60 * math.sin(tg * 0.6 + i), y0)],
+                 "#FFFFFF", alpha=0.14)
+    pen.d.rectangle(pen.box(0, y0 + 30, W, H), fill=rgba("#C9593A"))      # solid mantle rock
+    for i in range(9):
+        yy = y0 + 190 + i * 150
+        band = [(W * j / 24, yy + 34 * math.sin(j * 0.45 + i * 1.7 + tg * 0.25)) for j in range(25)]
+        pen.poly(band + [(W, H), (0, H)], ("#BE4F34", "#D16543", "#B4472F")[i % 3])
+        pen.line(band, "#E58A62", 6)
+    tip = el.get("tip", 620) + sl
+    ss_ = [-60 + (tip + 60) * i / 60 for i in range(61)]
+    up = [slab_pt(el, s) for s in ss_]
+    lo = [slab_pt(el, s, SLAB_T) for s in ss_]
+    r = _rnd(33, 60)
+    nose = [slab_pt(el, tip + 26 * r[i] + 18 * math.sin(math.pi * i / 6), SLAB_T * i / 6) for i in range(1, 6)]
+    pen.poly(up + nose + lo[::-1], "#8C6A5C")
+    mid = [slab_pt(el, s, SLAB_T * 0.36) for s in ss_]
+    pen.poly(up + mid[::-1], "#B08D74")
+    pen.line(mid, "#6B4C41", 7)
+    k0 = int((-200 - sl) / 118) - 1
+    for k in range(k0, k0 + 30):                                           # joints and stones that ride along
+        s = k * 118 + sl + 60
+        if -80 < s < tip - 10:
+            j = 34 * r[k % 40]
+            pen.line([slab_pt(el, s, 8), slab_pt(el, s - 20 + j, SLAB_T * 0.34)], "#6B4C41", 7)
+            pen.line([slab_pt(el, s + 50, SLAB_T * 0.42), slab_pt(el, s + 30 + j, SLAB_T * 0.7)], "#70524A", 7)
+            q = slab_pt(el, s + 8, SLAB_T * (0.62 + 0.2 * r[k % 37]))
+            pen.ellipse(*q, 15, 11, "#A98474", 4)
+    pen.line(up + nose + lo[::-1], INK, 11)
+    pen.line([slab_pt(el, s, 14) for s in ss_ if s < tip - 8], "#E9CFB4", 9)
+    s0 = el.get("bend_x", 270) + 120                                        # overriding plate, wedge on the right
+    wedge = [slab_pt(el, s0 + i * 24, -3) for i in range(14)]
+    crest = [(W + 20, y0 - 70), (W - 150, y0 - 88), (W - 300, y0 - 60), (W - 440, y0 - 66), (wedge[0][0] + 50, y0 - 14)]
+    shape = wedge + [(wedge[-1][0] + 160, wedge[-1][1] + 34), (W + 20, wedge[-1][1] - 6)] + crest
+    pen.poly(shape, "#D99A62")
+    pen.poly([(wedge[5][0] + 30, wedge[5][1] - 28), (W + 20, y0 + 40), (W + 20, y0 + 110), (wedge[8][0] + 60, wedge[8][1] - 20)], "#C98450")
+    pen.line(shape + shape[:1], INK, 10)
+    pen.line([(a, b + 16) for a, b in crest], "#FFE0B0", 9)
+
+
+def draw_hair(pen, el, p, t, ts, tg):
+    """One giant human hair standing upright. x, y0 (tip), y1 (root end), w; sway px."""
+    x, y0, y1, w = el["x"], smooth(el["y0"], ts), smooth(el["y1"], ts), el.get("w", 74)
+    n = 30
+    c = [(x + (el.get("sway", 14) * math.sin(tg * 1.8) * (1 - i / n) ** 1.5) + 34 * math.sin(i / n * 5.2), y0 + (y1 - y0) * i / n)
+         for i in range(n + 1)]
+    hw = [w / 2 for i in range(n + 1)]
+    L = [(a - q, b) for (a, b), q in zip(c, hw)]
+    R = [(a + q, b) for (a, b), q in zip(c, hw)]
+    pen.poly(L + R[::-1], "#6B4226")
+    pen.poly([(a - 0.55 * q, b) for (a, b), q in zip(c, hw)] + [(a - 0.05 * q, b) for (a, b), q in reversed(list(zip(c, hw)))], "#A9713F")
+    for i in range(2, n, 3):                        # overlapping scales, like under a microscope
+        a, b = c[i]
+        q = hw[i]
+        pen.line([(a - q, b), (a - 0.2 * q, b + 11), (a + q, b - 9)], "#5A3620", 3)
+    pen.line(L + R[::-1] + L[:1], INK, 9)
+
+
+def draw_lens(pen, el, p, t, ts, tg):
+    """Big magnifying glass close-up: a thick hair next to two waterlines with a sliver between them. x, y, r (k)."""
+    x, y, r = smooth(el["x"], ts), smooth(el["y"], ts), smooth(el["r"], ts)
+    if r < 8:
+        return
+    u = r / 100
+    a = math.radians(el.get("handle", 128))
+    dx, dy = math.cos(a), math.sin(a)
+    pen.oline([(x + dx * r * 1.02, y + dy * r * 1.02), (x + dx * r * el.get("handle_len", 1.55), y + dy * r * el.get("handle_len", 1.55))],
+              "#8A5A2B", 20 * u, 4 * u)
+    img, lp = sub_layer(2 * r, 2 * r, pen.ss)
+    lp.d.rectangle([0, 0, img.width, img.height], fill=rgba("#DDF7FF"))
+    g = el.get("gap", 7) * u                         # hair is 58 units wide: the gap is about 1/8 of it
+    wl = 8 * u
+    wob = lambda xx, s: 1.6 * u * math.sin(xx / (17 * u) + tg * 2.5 + s)
+    xs = [-110 * u + i * 5.5 * u for i in range(41)]
+    lp.poly([(q, wl + g + wob(q, 0)) for q in xs] + [(110 * u, 110 * u), (-110 * u, 110 * u)], "#2FA8D8")
+    lp.poly([(q, wl + g + 26 * u + wob(q, 1)) for q in xs] + [(110 * u, 110 * u), (-110 * u, 110 * u)], "#1F86BE")
+    lp.poly([(q, wl + wob(q, 0)) for q in xs] + [(q, wl + g + wob(q, 0)) for q in reversed(xs)], "#FFE04A")
+    lp.line([(q, wl + g + wob(q, 0)) for q in xs], INK, 2.2 * u)
+    for i in range(0, 40, 2):
+        lp.line([(xs[i], wl + wob(xs[i], 0)), (xs[i + 1], wl + wob(xs[i + 1], 0))], INK, 2.2 * u)
+    hx = -34 * u
+    lp.poly([(hx - 29 * u, -110 * u), (hx + 29 * u, -110 * u), (hx + 29 * u, 110 * u), (hx - 29 * u, 110 * u)], "#7A4A28", 3.4 * u)
+    lp.poly([(hx - 19 * u, -110 * u), (hx - 6 * u, -110 * u), (hx - 6 * u, 110 * u), (hx - 19 * u, 110 * u)], "#A9713F")
+    for i in range(-5, 6):
+        yy = i * 20 * u
+        lp.line([(hx - 27 * u, yy), (hx, yy + 8 * u), (hx + 27 * u, yy - 2 * u)], "#52301A", 2.4 * u)
+    m = Image.new("L", img.size, 0)
+    ImageDraw.Draw(m).ellipse([0, 0, img.width - 1, img.height - 1], fill=255)
+    cx, cy = pen.P(x, y)
+    pen.img.paste(img.convert("RGB"), (int(cx - img.width / 2), int(cy - img.height / 2)), m)
+    pen.ellipse(x, y, r * 1.09, r * 1.09, None, 13 * u)
+    pen.ellipse(x, y, r * 1.06, r * 1.06, None, 7 * u, "#D9E2EA")
+    pen.arc(x, y, r * 0.86, r * 0.86, 195, 240, "white", 5 * u)
+
+
+def lens_bbox(el):
+    return _moving_box(el, lambda x, y, r: (x - 1.1 * r, y - 1.1 * r, x + 1.1 * r, y + 1.1 * r), "r")
+
+
+def draw_looparrow(pen, el, p, t, ts, tg):
+    """Big orange loop arrow around (x, y): rx, ry, width, start deg (0 = right, clockwise). Sweeps round over `dur`
+    until it closes, then keeps turning from spin_from (speech time) at spin deg/s."""
+    k = 1 - (1 - p) ** 1.6
+    x, y, rx, ry, w = el["x"], el["y"], el["rx"], el["ry"], el.get("width", 54)
+    a0 = el.get("start", -200) + el.get("spin", 60) * max(0.0, ts - el.get("spin_from", 1e9))
+    head = 24                                       # degrees taken by the arrow head
+    a1 = a0 + max(4.0, (360 - head - 5) * k)
+    c = col(el.get("color"), "accent")
+    pts = ellipse_pts(x, y, rx, ry, a0, a1, max(6, int(90 * k)))
+    q = lambda a, f=1.0: (x + rx * f * math.cos(math.radians(a)), y + ry * f * math.sin(math.radians(a)))
+    m, tip = q(a1), q(a1 + head)
+    dx, dy = tip[0] - m[0], tip[1] - m[1]
+    L = math.hypot(dx, dy) or 1
+    nx, ny = -dy / L * w * 1.25, dx / L * w * 1.25
+    tri = [(m[0] + nx, m[1] + ny), tip, (m[0] - nx, m[1] - ny)]
+    pen.line(pts, INK, w + 18)
+    pen.line(tri + tri[:1], INK, 20)
+    pen.line(pts, c, w)
+    pen.poly(tri, c)
+    pen.line(ellipse_pts(x, y, rx + w * 0.22, ry + w * 0.22, a0 + 3, a1 - 2, max(6, int(90 * k))), "#FFB273", w * 0.14)
+
+
+def draw_rain(pen, el, p, t, ts, tg):
+    """Big blue raindrops falling inside xy; n, size, speed px/s."""
+    x0, y0, x1, y1 = el["xy"]
+    n, s, sp = el.get("n", 16), el.get("size", 15), el.get("speed", 620)
+    for i in range(n):
+        f = ((tg * sp / (y1 - y0)) + i * 0.618) % 1.0
+        xx = x0 + _rnd(12, 80)[i % 80] * (x1 - x0)
+        k = s * min(1.0, f * 8, (1 - f) * 10) * (p if p < 1 else 1)
+        if k < 3:
+            continue
+        q = _drop_pts(xx, y0 + f * (y1 - y0), k)
+        pen.line(q + q[:1], INK, 7)
+        pen.poly(q, "#38B6EE")
+
+
+def draw_volcano(pen, el, p, t, ts, tg):
+    """Cartoon volcano: x, y (base centre), w, h; crater at (x, y - h). shake (k)."""
+    x, y, w, h = el["x"] + smooth(el.get("shake", 0), ts) * math.sin(tg * 50), el["y"], el.get("w", 700), el.get("h", 460)
+    L = [(x - w / 2, y), (x - w * 0.31, y - h * 0.38), (x - w * 0.17, y - h * 0.76), (x - w * 0.11, y - h)]
+    R = [(x + w * 0.11, y - h), (x + w * 0.18, y - h * 0.74), (x + w * 0.33, y - h * 0.36), (x + w / 2, y)]
+    pen.poly(L + R, "#8B6B5C")
+    pen.poly([R[0], R[1], R[2], R[3], (x + w * 0.2, y), (x + w * 0.08, y - h * 0.5)], "#725548")
+    pen.line([(x - w * 0.05, y - h * 0.7), (x - w * 0.1, y - h * 0.4), (x - w * 0.04, y - h * 0.12)], "#A88877", 12)
+    pen.line(L + R, INK, 10)
+    pen.ellipse(x, y - h, w * 0.112, h * 0.05, "#4A2A22", 8)
+
+
+def draw_skysea(pen, el, p, t, ts, tg):
+    """Drawn stand-in for a bright sea photo: sunny sky with drifting clouds and a turquoise sea with moving glints.
+    horizon (y, 360), clouds 4. No photo, so no credit pill is needed."""
+    W, H, hz = sm.W, sm.H, el.get("horizon", 360)
+    n = 24
+    for i in range(n):
+        pen.d.rectangle(pen.box(0, hz * i / n - 1, W, hz * (i + 1) / n + 2), fill=rgba(_mix("#3FA9F0", "#CDEFFF", i / (n - 1))))
+    sx, sy = el.get("sun", [170, 210])
+    for i in range(12):                                   # slowly turning sun rays
+        a = math.radians(i * 30 + tg * 14)
+        pen.line([(sx + 100 * math.cos(a), sy + 100 * math.sin(a)), (sx + 134 * math.cos(a), sy + 134 * math.sin(a))], "#FFE27A", 13)
+    pen.ellipse(sx, sy, 78, 78, "#FFD84D", 7)
+    r = _rnd(41, 60)
+    for i in range(el.get("clouds", 4)):
+        cx = (r[i] * 1500 + i * 390 + tg * (26 + 12 * r[i + 9])) % (W + 520) - 260
+        cy, k = 90 + (hz - 170) * ((i * 0.618) % 1), 0.8 + 0.6 * r[i + 20]
+        parts = [(-88, 14, 44), (-32, -14, 60), (38, -8, 52), (90, 16, 40), (0, 20, 50)]
+        for c, m in ((INK, 6), ("#FFFFFF", 0)):
+            for dx, dy, rr in parts:
+                pen.ellipse(cx + dx * k, cy + dy * k, rr * k + m, rr * k * 0.8 + m, c)
+    for i in range(n):
+        f = i / (n - 1)
+        pen.d.rectangle(pen.box(0, hz + (H - hz) * (i / n) ** 1.4, W, hz + (H - hz) * ((i + 1) / n) ** 1.4 + 2), fill=rgba(_mix("#22A6CF", "#5FE0E2", min(1, f * 1.6)) if f < 0.62 else _mix("#5FE0E2", "#2CB7D2", (f - 0.62) / 0.38)))
+    pen.line([(-5, hz), (W + 5, hz)], INK, 6)
+    for i in range(46):                                   # glints: small far away, long and slow up close
+        f = ((i * 0.618) % 1.0) ** 1.5
+        yy = hz + 24 + (H - hz - 40) * f
+        L = 26 + 150 * f
+        xx = (r[i % 60] * 1700 + tg * (18 + 95 * f) * (1 if i % 2 else -0.6)) % (W + 2 * L) - L
+        al = 0.45 + 0.4 * math.sin(tg * 2.2 + i * 1.7)
+        pen.line([(xx - L / 2, yy), (xx - L / 6, yy - 7 * f - 2), (xx + L / 6, yy + 4 * f), (xx + L / 2, yy - 3 * f)],
+                 "#FFFFFF", 4 + 9 * f, alpha=max(0.12, al))
+
+
+def _direct(fn):
+    def draw(cv, el, p, t):
+        pen = FramePen(cv)
+        return fn(pen, el, p, t, t - pen.off, t + pen.start)
+    return draw
+
+
+OCEAN_PROPS = {   # type: (draw, bbox or None = full-frame backdrop)
+    "whirlpool": (draw_whirlpool, None), "seacut": (draw_seacut, None), "bigwave": (draw_bigwave, None),
+    "rockwalls": (draw_rockwalls, None), "subduct": (draw_subduct, None), "hotrock": (draw_hotrock, None),
+    "billow": (draw_billow, None), "hair": (draw_hair, None), "plug": (draw_plug, None), "rain": (draw_rain, None),
+    "volcano": (draw_volcano, None), "skysea": (draw_skysea, None), "looparrow": (draw_looparrow, None),
+    "actor": (draw_actor, actor_bbox), "drop": (draw_drop, drop_bbox), "lens": (draw_lens, lens_bbox),
+}
+for _n, (_f, _b) in OCEAN_PROPS.items():
+    SPECS[_n] = dict(bbox=_b or _frame_box, draw=_f, anim="none", uses_p=True, live=lambda el: True)
+    sm.DRAW[_n] = _direct(_f)
+    if _b is None:
+        BACKDROP.add(_n)
