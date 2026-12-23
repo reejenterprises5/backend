@@ -1,0 +1,81 @@
+{
+  "title": "Why Doesn't the Ocean Drain Into the Earth?",
+  "paragraphs": [
+    {
+      "id": "p001",
+      "chapter": "Why doesn't the ocean drain?",
+      "text": "You've watched bathtubs drain your whole life, but have you ever wondered why the ocean doesn't drain into the Earth?",
+      "tts_text": "You've watched bathtubs drain your whole life, but have you ever wondered why the ocean doesn't drain into the Earth?",
+      "visual": "Bright sunlit turquoise sea photo fills the frame. Beat 1 (frame one, no fade-in): a huge cartoon whirlpool is already turning like a draining bathtub, and the beanie kid spins around it in a rubber ring. Beat 2: a giant bath plug on a chain lifts up out of the swirl. Beat 3: headline \"NO DRAIN?\" pops at word:ocean. The swirl keeps turning through the whole line.",
+      "pause_after": 0.8
+    },
+    {
+      "id": "p002",
+      "chapter": "Why doesn't the ocean drain?",
+      "text": "Most people think the seafloor is sealed tight, but the reality is completely different.",
+      "tts_text": "Most people think the seafloor is sealed tight, but the reality is completely different.",
+      "visual": "Beat 1: the water surface slides up to show a bright cutaway, blue sea on top and warm brown seafloor below, drawn as a smooth bathtub bottom. Beat 2: `tag` \"SEALED?\" pops at word:sealed. Beat 3: at word:completely, big cracks race across the whole floor from side to side and a thick black `cross` lands on the tag.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p003",
+      "chapter": "Why doesn't the ocean drain?",
+      "text": "It's full of cracks, and water soaks in. Follow this drop.",
+      "tts_text": "It's full of cracks, and water soaks in. Follow this drop.",
+      "visual": "Same cutaway. Beat 1: `tag` \"CRACKS\" pops at word:cracks while blue water seeps slowly down the cracks. Beat 2: at word:Follow, the orange drop sinks past the kid (diving mask on) and slips into a crack. Beat 3: the whole view moves down with it, brown rock sliding up past the frame.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p004",
+      "chapter": "Why doesn't the ocean drain?",
+      "text": "Deeper down, heavy rock squeezes cracks shut, and any gaps left are already full.",
+      "tts_text": "Deeper down, heavy rock squeezes cracks shut, and any gaps left are already full.",
+      "visual": "Bright red-brown rock fills the frame. Beat 1: two huge rock walls close in from left and right; `tag` \"SQUEEZED\" pops at word:squeezes. Beat 2: the orange drop is stuck in a small gap between them. Beat 3: every small gap around it already holds a blue drop; `tag` \"FULL\" pops at word:full. The gaps are tiny and separate, never one pool.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p005",
+      "chapter": "Why doesn't the ocean drain?",
+      "text": "Near underwater volcanoes, hot rock blasts water back into the sea.",
+      "tts_text": "Near underwater volcanoes, hot rock blasts water back into the sea.",
+      "visual": "Background: real deep-sea hydrothermal vent (black smoker) photo, brightened, credit pill (anim none). Beat 1: the rock at the bottom glows red and pulses; headline \"HOT ROCK\" pops at word:hot. Beat 2: at word:blasts, a big plume shoots up the full height of the frame and carries the orange drop with it into blue water.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p006",
+      "chapter": "Why doesn't the ocean drain?",
+      "text": "But the ocean really is leaking. Sinking seafloor plates carry water down, locked in rock.",
+      "tts_text": "But the ocean really is leaking. Sinking seafloor plates carry water down, locked in rock.",
+      "visual": "Bright cutaway, blue sea above warm red-brown rock. Beat 1: headline \"IT LEAKS\" pops at word:leaking as the orange drop lands on the seafloor. Beat 2: at word:plates, a giant slab of seafloor slides down at a slant across the whole frame, carrying the drop. Beat 3: at word:locked, the drop becomes a small orange speck set inside the solid slab (no longer liquid) and `tag` \"LOCKED IN ROCK\" pops. No water pool anywhere below.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p007",
+      "chapter": "Why doesn't the ocean drain?",
+      "text": "Even if none came back, the sea would drop less than a hair's width a year.",
+      "tts_text": "Even if none came back, the sea would drop less than a hair's width a year.",
+      "visual": "Bright close-up at the sea surface, big waves rolling behind. Beat 1: one giant hair stands beside the waterline and the kid leans in with a big magnifying glass. Beat 2: at word:drop, the lens zooms in on a tiny gap between two waterlines, clearly thinner than the hair. Beat 3: `tag` \"1 YEAR\" pops at word:year.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p008",
+      "chapter": "Why doesn't the ocean drain?",
+      "text": "But much comes back, some through volcanoes. So it's not a drain. It's a slow loop.",
+      "tts_text": "But much comes back, some through volcanoes. So it's not a drain. It's a slow loop.",
+      "visual": "Background: bright daytime volcano photo with a steam plume, credit pill (anim none), cartoon sea in front. Beat 1: at word:volcanoes, a big burst of steam erupts and the orange drop flies out, then falls as rain into the sea. Beat 2: headline \"NOT A DRAIN\" pops at word:drain. Beat 3: at word:loop, a big orange loop arrow sweeps around the whole scene and closes, and headline \"A LOOP\" replaces the first one.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p009",
+      "chapter": "Why doesn't the ocean drain?",
+      "text": "If that surprised you, like, comment, and subscribe for more.",
+      "tts_text": "If that surprised you, like, comment, and subscribe for more.",
+      "visual": "End card on the bright turquoise sea photo from line 1, waves moving. The kid waves from the rubber ring, bobbing up and down, hands well inside the frame. Three stacked orange pill `button`s pop in one by one on the spoken words: LIKE at word:like, COMMENT at word:comment, SUBSCRIBE at word:subscribe.",
+      "pause_after": 1.5
+    }
+  ],
+  "word_count": 127,
+  "estimated_minutes": 0.9,
+  "estimated_seconds": 54.7,
+  "estimate_wpm": 154
+}
