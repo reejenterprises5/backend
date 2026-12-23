@@ -23,6 +23,8 @@ Scores 1-5: C = curiosity, D = demand, G = gap, F = fit, E = evergreen.
 | 13 | Are We Alone in the Universe? | S |
 | 14 | How Long Could You Survive in Space Without a Suit? | S |
 | 15 | What Is at the Bottom of the Universe? (no up/down, edge or centre) | S |
+| 16 | Earth Is Closest to the Sun in January. So Why Is It Cold? (backlog 1) | S |
+| 17 | Why Are There No Stars in Space Photos? (backlog 5, one-off 3D look) | S |
 
 (Episodes 3-12 have no folders in `episodes/`. The repo history shows that Ep13
 was numbered by hand, so 3-12 were probably never made here. If the owner

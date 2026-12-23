@@ -3,6 +3,11 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## Episode 17 follow-up (2026-12-23)
+- Owner says the 3D Short "didn't work as good". No numbers seen: vidIQ has no YouTube channel connected and
+  `channel/analytics/` is empty, and the video had been out less than a day. The cause is unknown; do not record a guess as fact.
+- Action: go back to the usual Shorts look (cartoons on photo backgrounds, dark subtitles). No 3D unless the owner asks for it.
+
 ## Hook rule (owner, 2026-11-28)
 - Every video opens: "You've used X your whole life, but have you ever wondered...? Most people think..., but the reality is completely different." See `channel/hook-examples.md`. Applies from Episode 2 on; Episode 1 unchanged.
 
