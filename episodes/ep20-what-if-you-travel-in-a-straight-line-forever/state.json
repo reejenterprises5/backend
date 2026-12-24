@@ -1,0 +1,45 @@
+{
+  "episode": 20,
+  "topic": "what if you travel in a straight line forever",
+  "target_minutes": 1.0,
+  "format": "short_vertical",
+  "created": "2026-12-24T07:45:45+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "done",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-24T07:45:45+00:00",
+      "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-24T07:45:45+00:00",
+      "msg": "Owner's own topic: 'What if you travel in a straight line forever'. Format not stated; manager assumed Short (confirm at outline gate)"
+    },
+    {
+      "t": "2026-12-24T07:48:06+00:00",
+      "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-24T07:48:06+00:00",
+      "msg": "WAIT: owner: outline gate"
+    }
+  ],
+  "updated": "2026-12-24T07:48:06+00:00"
+}
