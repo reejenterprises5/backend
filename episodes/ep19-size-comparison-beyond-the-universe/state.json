@@ -89,7 +89,19 @@
     {
       "t": "2026-12-23T18:08:49+00:00",
       "msg": "WAIT: voice: ElevenLabs free generations busy on p001, not charged; retry in 5 min"
+    },
+    {
+      "t": "2026-12-23T18:31:06+00:00",
+      "msg": "voice: p001 done (generation H87svCbB2Q5o6MC4oHgB, 175 credits), never regenerate"
+    },
+    {
+      "t": "2026-12-23T19:19:25+00:00",
+      "msg": "voice: p002 (session PsJdMxYUSzAjsZN1JKEz) and p003 (session 9F7RyJdFAR7em7kWiYjp) generated in the same flow, never regenerate"
+    },
+    {
+      "t": "2026-12-24T06:02:21+00:00",
+      "msg": "voice: p004 baafRUu7OmHdkHmkUnOM, p005 tiRXOs0CaAlOqqssgW9R generated, p006 started; same flow, never regenerate. Gaps are session restarts/pauses"
     }
   ],
-  "updated": "2026-12-23T18:08:49+00:00"
+  "updated": "2026-12-24T06:02:21+00:00"
 }
