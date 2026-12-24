@@ -1,0 +1,81 @@
+{
+  "title": "What If You Travel in a Straight Line Forever?",
+  "paragraphs": [
+    {
+      "id": "p001",
+      "chapter": "What if you travel in a straight line forever?",
+      "text": "You've walked in straight lines your whole life, but have you ever wondered where one ends in space? Many expect an edge or a loop home, but the reality is completely different.",
+      "tts_text": "You've walked in straight lines your whole life, but have you ever wondered where one ends in space? Many expect an edge or a loop home, but the reality is completely different.",
+      "visual": "Drawn deep-blue sky, drawn Earth at the bottom. Beat 1 (frame one, no fade-in): the kid's ship is already shooting up from Earth with the orange line streaming behind it, stars sliding down past. Beat 2: headline \"WHERE DOES IT END?\" pops at word:where. Beat 3: at word:edge, the headline goes and a giant cartoon brick wall drops in ahead of the ship with `tag` \"EDGE?\". Beat 4: at word:loop, a dashed white loop swings back to Earth with `tag` \"LOOP?\". Beat 5: at word:completely, a thick black `cross` lands on both the wall and the loop.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p002",
+      "chapter": "What if you travel in a straight line forever?",
+      "text": "At Voyager's speed, you pass the Moon in six hours. The nearest star? Seventy-five thousand years.",
+      "tts_text": "At Voyager's speed, you pass the Moon in six hours. The nearest star? Seventy-five thousand years.",
+      "visual": "Drawn dark star field. Beat 1: at word:Moon, the NASA Moon photo, cut out as a big disc, sweeps down past the ship, credit pill (anim none) only while the Moon is in frame; `tag` \"6 HOURS\" pops at word:six. Beat 2: at word:nearest, the Moon and its credit are gone, and one small star far ahead twinkles but never gets bigger. Beat 3: at word:Seventy-five, a big year counter spins up and stops on \"75,000 YEARS\" while the orange line keeps growing behind the ship.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p003",
+      "chapter": "What if you travel in a straight line forever?",
+      "text": "You'd almost certainly never crash. It's that empty.",
+      "tts_text": "You'd almost certainly never crash. It's that empty.",
+      "visual": "Close on the ship from the side, the orange line streaming out behind. Beat 1: the kid squeezes both eyes shut and grips the controls, braced for a crash. Beat 2: at word:never, nothing happens; the kid opens one eye. Beat 3: at word:empty, the view pulls back fast until the ship is tiny in a wide dark sky, a few stars slide by far off to each side, and `tag` \"SO EMPTY\" pops.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p004",
+      "chapter": "What if you travel in a straight line forever?",
+      "text": "But gravity bends your line into a giant orbit. You're stuck in our galaxy.",
+      "tts_text": "But gravity bends your line into a giant orbit. You're stuck in our galaxy.",
+      "visual": "A huge drawn spiral galaxy (one still image, soft blue and white) fills the upper two thirds and turns slowly. Beat 1: at word:bends, the straight orange line starts to curve. Beat 2: at word:orbit, the line sweeps a long way around the galaxy's center, the ship at its tip; `tag` \"GIANT ORBIT\" pops. Beat 3: at word:stuck, the ship is still curving along inside the galaxy; `tag` \"OUR GALAXY\" pops. The curve stays open: no Earth in this scene, and the line never meets its own start.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p005",
+      "chapter": "What if you travel in a straight line forever?",
+      "text": "So cheat. Pretend you fly at light speed.",
+      "tts_text": "So cheat. Pretend you fly at light speed.",
+      "visual": "Same spiral galaxy. Beat 1: at word:cheat, the kid slams a big button in a close-up panel. Beat 2: at word:Pretend, headline \"PRETEND\" pops, large and clear, and stays to the end of the scene. Beat 3: at word:light, the bent orange line snaps straight, white light streaks shoot down past the ship, and it bursts out of the galaxy, which shrinks away below.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p006",
+      "chapter": "What if you travel in a straight line forever?",
+      "text": "You escape, but space keeps stretching. Over ninety percent of galaxies we see are already out of reach.",
+      "tts_text": "You escape, but space keeps stretching. Over ninety percent of galaxies we see are already out of reach.",
+      "visual": "Background: Hubble deep-field photo, dimmed towards the bottom so the subtitles stay clear, credit pill (anim none) only while the photo is visible. Small `tag` \"PRETEND: LIGHT SPEED\" stays on. Beat 1: the ship flies up with its straight orange line. Beat 2: at word:stretching, a sheet of drawn galaxies ahead (one still image) scales up slowly, so the gaps between them widen and they drift out of the ship's reach. Beat 3: at word:ninety, headline \"OVER 90%\" pops and a grey copy of the sheet crossfades in, leaving only a few galaxies near the ship bright. Beat 4: at word:reach, `tag` \"OUT OF REACH\" pops over the grey ones.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p007",
+      "chapter": "What if you travel in a straight line forever?",
+      "text": "No known wall, and no loop you could finish.",
+      "tts_text": "No known wall, and no loop you could finish.",
+      "visual": "Plain drawn star field, no photo, no credit. Beat 1: the cartoon wall from line 1 stands ahead as a dashed outline; at word:known it puffs away, `tag` \"NO KNOWN WALL\" pops, and the ship and its orange line fly straight through where it was. Beat 2: at word:loop, the dashed white loop from line 1 starts drawing itself around towards a tiny drawn Earth. Beat 3: at word:finish, it stops far short with a wide gap, `tag` \"LOOP?\" pops, and the orange line runs straight on.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p008",
+      "chapter": "What if you travel in a straight line forever?",
+      "text": "So where do you end up? Still flying. Forever has no last stop.",
+      "tts_text": "So where do you end up? Still flying. Forever has no last stop.",
+      "visual": "Calm, dark drawn star field, the ship in the center with the orange line running down out of the frame. Beat 1: at word:where, a bus-stop sign reading \"LAST STOP?\" drifts in from above and the kid looks at it. Beat 2: at word:flying, the ship passes it without slowing. Beat 3: at word:Forever, the sign tips over and falls away below. Beat 4: at word:last, the view pulls back and the orange line stretches from the bottom of the frame out through the top, headline \"STILL FLYING\" beside it.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p009",
+      "chapter": "What if you travel in a straight line forever?",
+      "text": "If that surprised you, like, comment, and subscribe for more.",
+      "tts_text": "If that surprised you, like, comment, and subscribe for more.",
+      "visual": "End card on the NASA Earth photo, bright and slowly zooming, credit pill (anim none). The kid leans out of the ship and waves, hands well inside the frame, while the orange line curls in behind the ship from the side of the frame. Three stacked orange pill `button`s pop in one by one on the spoken words: LIKE at word:like, COMMENT at word:comment, SUBSCRIBE at word:subscribe.",
+      "pause_after": 1.5
+    }
+  ],
+  "word_count": 128,
+  "estimated_minutes": 0.9,
+  "estimated_seconds": 54.7,
+  "estimate_wpm": 154
+}
