@@ -22,7 +22,10 @@
       "at": "2026-12-24T07:53:23+00:00",
       "note": "Owner: 'Yes, approve the outline' (Short, usual look, ElevenLabs Adam, title 1)"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-24T16:53:48+00:00",
+      "note": "Owner: 'Yes' (script as shown, line 3 kept)"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -74,7 +77,15 @@
     {
       "t": "2026-12-24T07:57:38+00:00",
       "msg": "WAIT: owner: script gate"
+    },
+    {
+      "t": "2026-12-24T16:53:48+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-24T16:53:48+00:00",
+      "msg": "WAIT: ElevenLabs credit reset 16:48 UTC"
     }
   ],
-  "updated": "2026-12-24T07:57:38+00:00"
+  "updated": "2026-12-24T16:53:48+00:00"
 }
