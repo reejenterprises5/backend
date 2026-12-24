@@ -113,7 +113,19 @@
     {
       "t": "2026-12-24T06:05:51+00:00",
       "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-24T06:05:57+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-24T06:06:25+00:00",
+      "msg": "check_voice: 0 lines need regenerating, 0 pause warnings"
+    },
+    {
+      "t": "2026-12-24T06:06:49+00:00",
+      "msg": "WAIT: owner: voice preview gate"
     }
   ],
-  "updated": "2026-12-24T06:05:51+00:00"
+  "updated": "2026-12-24T06:06:49+00:00"
 }
