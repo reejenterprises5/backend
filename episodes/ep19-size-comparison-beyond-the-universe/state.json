@@ -13,7 +13,7 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -30,7 +30,10 @@
       "at": "2026-12-24T06:09:08+00:00",
       "note": "Owner: 'Yes, start the pictures'"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-24T06:54:18+00:00",
+      "note": "Owner: 'Yes, approve the final video'"
+    }
   },
   "log": [
     {
@@ -188,7 +191,15 @@
     {
       "t": "2026-12-24T06:51:49+00:00",
       "msg": "WAIT: owner: final watch gate (automated check 16/16)"
+    },
+    {
+      "t": "2026-12-24T06:54:18+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-24T06:54:18+00:00",
+      "msg": "step final_check -> done"
     }
   ],
-  "updated": "2026-12-24T06:51:49+00:00"
+  "updated": "2026-12-24T06:54:18+00:00"
 }

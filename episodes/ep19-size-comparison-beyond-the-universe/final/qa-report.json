@@ -84,7 +84,7 @@
     }
   ],
   "frames_reviewed_by_claude": true,
-  "owner_watched": false,
+  "owner_watched": true,
   "claude_notes": [
     "PASS. Reviewed the contact sheet (it has no tile for p008), stills at 4 fps over the whole video, 8 consecutive frames at each of the 8 joins, and frames around 18 word-timed cues. No black frames, cut-off text or broken joins found.",
     "On-screen cues start on or within about 0.15 s of their timing.json word. New York pin 20.44, Florida pin 20.96, AT LEAST 250 at 35.79 with ESTIMATE about 0.25 s later, ONLY AN IDEA 42.02. FOREVER? is gone before the jars rise (about 40.5).",
