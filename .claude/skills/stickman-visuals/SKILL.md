@@ -98,11 +98,23 @@ identical element that ends at the same moment, e.g. a kid that moves sideways).
 | orbit | x, y, rx, ry, color white, width 6, dash, start; traces around over `dur` (`trace: false` + `anim: fade` for a ghost) |
 | torch | x, y (spot on the paper), tilt (deg, keyframes), size - torch-on-paper: upright = small bright circle, tilted = long dim oval |
 | snowfall | xy box, n 40, size 9, speed 110 - falling flakes (episode time, no jump at cuts). Keep the box out of the Shorts-button zone (split into two boxes) |
+| still | ep19. Full-frame drawn backdrop, painted once: kind park / map (US East Coast) / city / pavement, mound (lower part only, the kid stands on it) / plain / dim (space); x, y = slide px (k), zoom (k, about `about` [540, 1290]), alpha (k). (k) = number or keyframes [[s, v], ...] |
+| swap | ep19. Huge thing that shrinks into the orange marble: kind earth / solar / galaxy / cosmos (glowing bubble, soft rim); x, y, r (k), shrink = start second (always 1 s), to [540, 822]; photo + mix (k) cross-fades to a real photo (earth: "path\|cx\|cy\|r" as fractions of its width). List before the kid |
+| marble | ep19. Always radius 42; x, y (k), color accent, glow (k, 0-1), burst = [seconds] of the "pop" strokes. In the hand of kid pose `marble`: (x + 0.274h, y - 0.952h) |
+| pile | ep19. Grey-blue marbles: mode heap (exactly count 250; drop [first, last landing s]; fill = s when the rest of the frame fills) or endless (x, y (k) slide, dim (k)). List a `marble` after it |
+| sundisc | ep19. Real Sun photo cut to a disc, d = diameter, bottom on y, photo "path\|cx\|cy\|r"; drops in and bounces over `dur`; with `out` give settled = a second after landing |
+| grownup | ep19. Adult exactly h tall from sole (y) to hair; level = px of dashed "same height" line to the left; flip |
+| pin | ep19. Map pin without text, tip at x, y; size 90. Place names to pixels: `cartoon.map_pt(lon, lat)` |
+| jar | ep19. Imagined jar: x, y (bottom centre), w 400, h 480; dashed outline, pale marbles, question mark |
+| streaks | ep19. Light streaks flying in to x, y: n 16, r 1100, start (s), period 0.75 |
 
 Kid extras (ep16): `hat: "none"` (+ `hair` colour), `scarf: false`, `shades: true`, `shiver` (true or px). Cross: `outline_color` (e.g. white rim on a black cross).
 Kid extras (ep14): `suit: true` (white spacesuit, glass helmet, backpack), `float: true` (bobs, no shadow; smooth across scenes),
 `puff` 0-1 and `eyes` 1 (open) - 0 (closed), both a number or keyframes [[s, v], ...]; moods also `calm`, `puff`.
 Keyframe times `s` = seconds after the line's speech start (same as a numeric `at`).
+
+Kid extras (ep19): pose `marble` (one hand raised), `marble_wave` (marble in one hand, the other waves). Any cached element: `drift`
+[[s, dx, dy], ...] moves it along with something (tag + arrow on a sliding pile).
 
 Colours: any #hex or ink, accent/orange, white, teal, red, blue, navy, skin,
 water, ocean, grey, yellow, purple, green, pink, sand. Code: `pipeline/cartoon.py`.

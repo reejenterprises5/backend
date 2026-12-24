@@ -373,6 +373,8 @@ KID_POSES = {  # (upper, lower) angle per arm; 0 = down, + = towards viewer's ri
     "hold_up": ((-160, -175), (160, 175)), "wave": ((-12, -6), (140, 160)),
     "hold": ((-40, 0), (40, 0)),  # holding something in front at waist height, hands ~(x +-0.25h, y-0.36h)
     "shrug": ((-60, -140), (60, 140)), "cheer": ((-150, -165), (150, 165)),
+    "marble": ((-12, -6), (150, 160)),          # ep19: one hand raised, `marble` centre at (x + 0.274h, y - 0.952h)
+    "marble_wave": ((-150, -160), (140, 160)),  # ep19: marble in one hand, the other waves
 }
 
 
@@ -390,7 +392,7 @@ def kid_hand(el, side="right", t=0.0):
     fx = -1 if el.get("flip") else 1
     pose = KID_POSES.get(el.get("pose", "stand"), KID_POSES["stand"])
     (lu, ll), (ru, rl) = pose
-    if el.get("pose") == "wave":
+    if el.get("pose") in ("wave", "marble_wave"):
         rl = 160 + 28 * math.sin(t * 7)
     up, low, sx = ((ru, rl, 16) if side == "right" else (lu, ll, -16))
     ex, ey = sx + math.sin(math.radians(up)) * 14, -60 + math.cos(math.radians(up)) * 14
@@ -1324,7 +1326,7 @@ SPECS = {
     "ground":   dict(bbox=lambda el: (el["xy"][0] - 4, el["xy"][1] - 4, el["xy"][2] + 4, el["xy"][3] + 10),
                      draw=draw_ground, anim="fade"),
     "kid":      dict(bbox=kid_bbox, draw=draw_kid, anim="pop",
-                     live=lambda el: el.get("pose") == "wave" or bool(el.get("float")) or bool(el.get("shiver"))
+                     live=lambda el: el.get("pose") in ("wave", "marble_wave") or bool(el.get("float")) or bool(el.get("shiver"))
                      or is_keyed(el.get("puff"))
                      or is_keyed(el.get("eyes")),
                      anchor=_feet),
@@ -1402,6 +1404,8 @@ def is_live(el) -> bool:
     t = el.get("type")
     if t == "photo":
         return photo_live(el)
+    if el.get("drift"):
+        return True
     spec = SPECS.get(t)
     return bool(spec and spec.get("live", lambda e: False)(el))
 
@@ -1414,7 +1418,7 @@ def draw_element(cv, el, p, t):
     x0, y0, x1, y1 = spec.get("draw_bbox", spec["bbox"])(el)
     ss = cv.ss
     inner = p if spec.get("uses_p") else 1.0
-    key = None if (inner < 1 or is_live(el)) else (json.dumps(el, sort_keys=True), ss, sm.W, sm.H)
+    key = None if (inner < 1 or is_live({k: v for k, v in el.items() if k != "drift"})) else (json.dumps(el, sort_keys=True), ss, sm.W, sm.H)
     layer = _CACHE.get(key) if key else None
     if layer is None:
         layer = Image.new("RGBA", (max(1, math.ceil((x1 - x0) * ss)), max(1, math.ceil((y1 - y0) * ss))), (0, 0, 0, 0))
@@ -1440,6 +1444,10 @@ def draw_element(cv, el, p, t):
             d = (1 - k) * el.get("slide", 160)
             dx, dy = {"slide_up": (0, d), "slide_down": (0, -d), "slide_left": (d, 0), "slide_right": (-d, 0)}[anim]
             alpha = k if el.get("slide_fade", True) else 1.0   # slide_fade: false = move in fully visible
+    if el.get("drift"):   # [[s, dx, dy], ...]: rides along with something that moves (ep19: arrow + tag on the pile)
+        ts = t - ((cv.seg["speech_start"] - cv.seg["start"]) if getattr(cv, "seg", None) else 0.0)
+        dx += smooth([[k[0], k[1]] for k in el["drift"]], ts)
+        dy += smooth([[k[0], k[2]] for k in el["drift"]], ts)
     if alpha <= 0.01 or scale <= 0.02:
         return
     if el["type"] == "dish" and el.get("glow"):
@@ -2284,3 +2292,727 @@ for _n, (_f, _b) in OCEAN_PROPS.items():
     sm.DRAW[_n] = _direct(_f)
     if _b is None:
         BACKDROP.add(_n)
+
+
+# ---- Ep19 size-comparison props. Speed rule: every picture (park, map, city, pile, galaxy, bubble) is drawn ONCE
+# to a still (`_tex`, about 2 texture px per frame px, fixed random seeds). A frame only crops, slides and scales it
+# at 1x and doubles the pixels: the 2x supersampled frame is box-reduced by 2 at the end, so nothing is lost.
+MARBLE_R = 42                       # the one orange marble: the same on-screen size in every scene
+PITCH, ROW = 2 * MARBLE_R, 2 * MARBLE_R * math.sqrt(3) / 2
+PILE_X0, PILE_Y0, PILE_X1, PILE_Y1 = -430, -640, 1510, 2010    # frame area covered by the endless pile still
+
+
+def _blit(cv, tex, x, y, z=1.0, k=2.0, alpha=1.0):
+    """Draw texture `tex` (k texture px per frame px) with its top-left at frame point (x, y), scaled by z.
+    See-through textures should be premultiplied ("RGBa", see _pm): resizing RGBA converts the whole texture each time."""
+    f = z / k                                            # frame px per texture px
+    px0, py0 = max(0, math.floor(x)), max(0, math.floor(y))
+    px1, py1 = min(sm.W, math.ceil(x + tex.width * f)), min(sm.H, math.ceil(y + tex.height * f))
+    if px1 <= px0 or py1 <= py0 or alpha <= 0.004:
+        return
+    box = (max(0.0, (px0 - x) / f), max(0.0, (py0 - y) / f),
+           min(float(tex.width), (px1 - x) / f), min(float(tex.height), (py1 - y) / f))
+    if box[2] - box[0] < 0.01 or box[3] - box[1] < 0.01:
+        return
+    im = tex.resize((px1 - px0, py1 - py0), Image.BILINEAR, box=box)
+    if im.mode == "RGBa":
+        im = im.convert("RGBA")
+    ss = cv.ss
+    if ss != 1:
+        im = im.resize((im.width * ss, im.height * ss), Image.NEAREST)
+    m = im.getchannel("A") if im.mode == "RGBA" else None
+    if alpha < 1:
+        m = m.point(lambda v: int(v * alpha)) if m else Image.new("L", im.size, int(255 * alpha))
+    cv.img.paste(im, (px0 * ss, py0 * ss), m)
+
+
+def _pm(im):
+    return im.convert("RGBa") if im.mode == "RGBA" else im
+
+
+def _sheet(w, h, k=2.0, bg=None, ox=0, oy=0):
+    """(image, pen) for a still: w x h frame px at k texture px per frame px, top-left at frame point (ox, oy)."""
+    im = Image.new("RGBA", (int(w * k), int(h * k)), rgba(bg) if bg else (0, 0, 0, 0))
+    return im, Pen(im, ox, oy, k)
+
+
+def _marble_art(pen, x, y, c, r=MARBLE_R):
+    pen.ellipse(x, y, r, r, INK)
+    pen.ellipse(x, y, r - 5, r - 5, _mix(c, INK, 0.22))
+    pen.ellipse(x - 0.09 * r, y - 0.09 * r, r * 0.76, r * 0.76, c)
+    pen.ellipse(x - 0.34 * r, y - 0.38 * r, r * 0.23, r * 0.17, _mix(c, "white", 0.85))
+
+
+PLAIN = ("#A9BCCB", "#9DB2C4", "#B4C5D2", "#94AABD")          # grey-blue marbles
+
+
+def _slots(x0, y0, x1, y1, cx, cy):
+    """Centres of the marble packing (rows touching) that has one marble exactly at (cx, cy)."""
+    out = []
+    for j in range(math.ceil((y0 - cy) / ROW), math.floor((y1 - cy) / ROW) + 1):
+        off = MARBLE_R if j % 2 else 0
+        for i in range(math.ceil((x0 - cx - off) / PITCH), math.floor((x1 - cx - off) / PITCH) + 1):
+            out.append((cx + off + i * PITCH, cy + j * ROW, i, j))
+    return out
+
+
+def _pile_sheet(slots, box, k=2.0, others=()):
+    """Still of these marbles. `others` = the other slots of the packing: the gap shade is cut out there, so that stills
+    laid on top of each other look exactly like one drawing."""
+    im, pen = _sheet(box[2] - box[0], box[3] - box[1], k, None, box[0], box[1])
+    for x, y, i, j in slots:
+        pen.ellipse(x, y + 6, MARBLE_R + 7, MARBLE_R + 5, "#55687A")     # shade that closes the gaps
+    for x, y, i, j in others:
+        pen.ellipse(x, y, MARBLE_R, MARBLE_R, "#000000", alpha=0)
+    for x, y, i, j in slots:
+        _marble_art(pen, x, y, PLAIN[(i * 7 + j * 13 + (i * j) % 5) % 4])
+    return im
+
+
+@lru_cache(maxsize=4)
+def _heap(count, cx, cy, chunks):
+    """(falling chunks, landed stills, rest): each a list of (still, frame x, frame y). landed[i] = chunks 0..i in one still, so
+    a frame never has to stack them; rest = the marbles that fill the rest of the frame. Exactly `count` marbles."""
+    frame = (-MARBLE_R, -90, sm.W + MARBLE_R, sm.H + MARBLE_R - 20)
+    sl = _slots(-20, -60, sm.W + 20, sm.H + 5, cx, cy)
+    r = _rnd(19, len(sl))
+    order = sorted(range(len(sl)), key=lambda n: -sl[n][1] + 165 * (abs(sl[n][0] - cx) / 540) ** 2 + 8 * r[n])
+    heap, rest = order[:count], order[count:]
+    # drop order: from the bottom up, but ragged, so the chunks do not look like straight shelves
+    heap = sorted(heap, key=lambda n: -sl[n][1] + 190 * r[(n * 31) % len(r)])
+    n = math.ceil(len(heap) / chunks)
+    parts = [_pile_sheet([sl[q] for q in heap[i:i + n]], frame, others=sl) for i in range(0, len(heap), n)]
+
+    def cut(im):                                             # crop to what is drawn: small stills are quick to slide
+        b = im.getbbox()
+        b = (b[0] & ~1, b[1] & ~1, b[2], b[3])
+        return _pm(im.crop(b)), frame[0] + b[0] / 2, frame[1] + b[1] / 2
+    landed, acc = [], None
+    for im in parts:
+        acc = im.copy() if acc is None else Image.alpha_composite(acc, im)
+        landed.append(cut(acc))
+    return [cut(im) for im in parts], landed, cut(_pile_sheet([sl[q] for q in rest], frame, others=sl))
+
+
+def _paint_park(pen):
+    W, H = 1080, 1920
+    for i in range(60):
+        pen.d.rectangle(pen.box(0, i * 13, W, i * 13 + 14), fill=rgba(_mix("#7CCBF2", "#DDF3FB", i / 59)))
+    for cx, cy, s in ((905, 400, 0.9), (120, 250, 0.7), (610, 215, 0.55)):
+        for dx, dy, r in ((-70, 8, 40), (-25, -16, 54), (35, -8, 48), (78, 12, 34)):
+            pen.ellipse(cx + dx * s, cy + dy * s, r * s, r * 0.8 * s, "white")
+        pen.rrect(cx - 105 * s, cy + 6 * s, cx + 108 * s, cy + 42 * s, 18 * s, "white")
+    pen.poly(ellipse_pts(140, 760, 480, 170, 180, 360) + [(620, 900), (-340, 900)], "#9AD6A0", 6)
+    pen.poly(ellipse_pts(960, 760, 430, 150, 180, 360) + [(1390, 900), (530, 900)], "#8CCB95", 6)
+    lawn = [(-10, 700), (200, 692), (540, 688), (860, 692), (1090, 702)]
+    pen.poly(lawn + [(1090, 1930), (-10, 1930)], "#86CF72", 0)
+    pen.line(lawn, INK, 7)
+    pen.poly([(905, 704), (950, 704), (985, 850), (900, 1010), (760, 1180), (800, 1400), (420, 1400), (560, 1130), (800, 960),
+              (890, 840)], "#F0DDAE", 5)                      # path that winds towards us (depth)
+    r = _rnd(5, 120)
+    for i in range(38):
+        x, y = r[i] * W, 760 + r[i + 40] * 520
+        c = ("#FFFFFF", "#FFD23F", "#F27BA4")[i % 3]
+        pen.line([(x, y), (x, y + 10)], "#4C9A45", 3)
+        pen.ellipse(x, y, 5, 5, c)
+    for x, y, s in ((62, 905, 1.0), (1012, 900, 0.95), (1000, 1190, 1.35), (110, 1230, 1.3)):     # trees
+        pen.ellipse(x, y + 2 * s, 60 * s, 10 * s, "#5FA850")
+        pen.rrect(x - 12 * s, y - 80 * s, x + 12 * s, y, 5 * s, "#9A6A3F", 5)
+        for dx, dy, r in ((-38, -105, 46), (38, -105, 46), (0, -150, 56)):
+            pen.ellipse(x + dx * s, y + dy * s, r * s, r * s, "#3FA45B", 5)
+        pen.ellipse(x, y - 118 * s, 52 * s, 40 * s, "#3FA45B")
+        pen.ellipse(x - 14 * s, y - 165 * s, 18 * s, 12 * s, "#6CC47D")
+
+
+# rough US East Coast, (lon, lat)
+COAST = [(-60, 47), (-61, 45.6), (-63.5, 44.6), (-65.6, 43.5), (-66, 44.6), (-64.6, 45.6), (-67, 44.8), (-69, 44.0),
+         (-70.4, 43.4), (-70.8, 42.6), (-70.9, 42.2), (-70.5, 41.8), (-70.0, 42.05), (-70.0, 41.6), (-71.2, 41.5),
+         (-72.8, 41.25), (-73.7, 40.95), (-72.0, 41.0), (-73.9, 40.55), (-74.1, 39.8), (-74.9, 38.95), (-75.4, 39.5),
+         (-75.1, 38.5), (-75.9, 37.2), (-76.2, 38.6), (-76.3, 37.0), (-75.6, 35.3), (-76.6, 34.6), (-77.9, 33.9),
+         (-79.1, 33.2), (-80.8, 32.1), (-81.4, 30.8), (-81.2, 29.6), (-80.55, 28.4), (-80.05, 26.9), (-80.15, 25.75),
+         (-80.6, 25.15), (-81.2, 25.2), (-81.8, 26.1), (-82.5, 27.3), (-82.75, 28.2), (-82.8, 29.1), (-83.9, 30.05),
+         (-85.3, 29.7), (-86.5, 30.4), (-88.1, 30.35), (-89.4, 30.2), (-89.3, 29.1), (-91.3, 29.4), (-93.8, 29.7),
+         (-95.2, 29.0), (-97.2, 27.6), (-97.4, 25.5), (-97.8, 22.3), (-96.2, 19.2), (-94.4, 18.2), (-92, 18.6),
+         (-90.6, 19.6), (-90.2, 21.0), (-87.2, 21.5), (-87.6, 19.6), (-88.4, 17.6), (-88.6, 15.8), (-85.8, 15.9),
+         (-83.3, 15.0), (-83.7, 11.5), (-82.0, 9.1), (-79.6, 9.5), (-77.2, 8.4), (-75.5, 10.6), (-72, 12), (-70, 11.5),
+         (-66, 10.4), (-60, 8), (-60, 0), (-110, 0), (-110, 60), (-60, 60)]
+ISLANDS = [[(-84.8, 21.9), (-83, 23.0), (-80.5, 23.0), (-77.2, 21.6), (-74.3, 20.2), (-77.6, 19.9), (-78, 20.7),
+            (-81.5, 22.1)],
+           [(-74.3, 18.5), (-73, 19.9), (-69.8, 19.7), (-68.4, 18.6), (-71.5, 17.8)], [(-78.2, 18.4), (-76.4, 18.1), (-77.4, 17.8)],
+           [(-78.3, 25.1), (-77.8, 25.0), (-77.7, 24.0), (-78.2, 24.4)], [(-77.9, 26.8), (-77.0, 26.4), (-77.3, 26.1)],
+           [(-74, 40.6), (-72, 41.05), (-72.4, 40.85)]]
+LAKES = [[(-92, 46.7), (-88.5, 48.4), (-84.8, 46.8), (-87.5, 46.5)], [(-87.8, 42), (-86.4, 42.2), (-85.3, 45), (-87.8, 44.8)],
+         [(-83.8, 45.8), (-81, 45.8), (-81.8, 43.2), (-83.3, 44)], [(-83.2, 41.7), (-81, 41.6), (-78.9, 42.8), (-81.3, 42.5)],
+         [(-79.7, 43.3), (-76.4, 43.5), (-76.6, 44.1), (-79, 43.8)]]
+MAP_K = 48.0                                                   # frame px per degree of latitude
+
+
+def map_pt(lon, lat):
+    """Frame position of a place on the `still` kind "map" (New York (890, 350), Miami (642, 1066))."""
+    return 890 + (lon + 74.0) * MAP_K * 0.835, 350 - (lat - 40.7) * MAP_K
+
+
+def _paint_map(pen):
+    pen.d.rectangle(pen.box(0, 0, 1080, 1920), fill=rgba("#8FD3EE"))
+    for k, c in ((70, "#9FDBF2"), (34, "#B4E5F6")):              # pale shelves along the coast
+        q = [map_pt(*v) for v in COAST[:-4]]
+        pen.line(q, c, k)
+        for isl in ISLANDS[:-1]:
+            pen.line([map_pt(*v) for v in isl + isl[:1]], c, k * 0.7)
+    r = _rnd(8, 60)
+    for i in range(16):                                         # little wave marks
+        x, y = 760 + r[i] * 330, 520 + i * 52 + r[i + 20] * 20
+        pen.line([(x, y), (x + 13, y - 8), (x + 26, y), (x + 39, y - 8), (x + 52, y)], "white", 5, alpha=0.9)
+    for pts in [COAST] + ISLANDS:
+        q = [map_pt(*v) for v in pts]
+        pen.poly(q, "#F3E3B3")
+        pen.line(q + q[:1], INK, 6)
+    for lake in LAKES:
+        q = [map_pt(*v) for v in lake]
+        pen.poly(q, "#8FD3EE")
+        pen.line(q + q[:1], INK, 4)
+    for lon, lat in ((-84, 35.2), (-82.6, 36.2), (-81.2, 37.4), (-80, 38.6), (-78.6, 39.9), (-85.2, 34.2)):   # mountains
+        x, y = map_pt(lon, lat)
+        pen.poly([(x - 26, y + 20), (x, y - 24), (x + 26, y + 20)], "#CBB27C", 4)
+        pen.poly([(x - 8, y - 10), (x, y - 24), (x + 8, y - 10)], "white")
+    for i in range(26):                                         # woods
+        lon, lat = -95 + r[i] * 13, 31.5 + r[i + 30] * 15
+        if lat > 41 and lon > -93:                              # not in the lakes
+            continue
+        x, y = map_pt(lon, lat)
+        pen.ellipse(x, y, 13, 13, "#8CC97B", 3)
+
+
+def _tower(pen, x0, y0, x1, y1, c, seed, win="#FFF2B8", roof=0):
+    pen.rrect(x0, y0, x1, y1 + 20, 6, c, 6)
+    pen.d.rectangle(pen.box(x1 - (x1 - x0) * 0.2, y0 + 6, x1 - 6, y1 + 10), fill=rgba(_mix(c, INK, 0.16)))
+    r = _rnd(seed, 60)
+    nx = max(2, int((x1 - x0 - 20) // 30))
+    step = (x1 - x0 - 20) / nx
+    y, n = y0 + 24, 0
+    while y < y1 - 40:
+        for i in range(nx):
+            n += 1
+            wx = x0 + 10 + step * i + step * 0.2
+            pen.rrect(wx, y, wx + step * 0.6, y + 22, 3, win if r[n % 60] > 0.3 else "#5F7C93", 2)
+        y += 40
+    m = (x0 + x1) / 2
+    if roof == 1:
+        pen.poly([(x0, y0 + 3), (m, y0 - 70), (x1, y0 + 3)], _mix(c, "white", 0.3), 6)
+        pen.line([(m, y0 - 70), (m, y0 - 125)], INK, 6)
+    elif roof == 2:
+        pen.rrect(m - 22, y0 - 40, m + 22, y0 + 3, 4, "#9A6A3F", 5)
+    elif roof == 3:
+        pen.poly(ellipse_pts(m, y0 + 3, (x1 - x0) / 2, 46, 180, 360), _mix(c, "white", 0.4), 6)
+
+
+def _paint_city(pen):
+    """Skyline for zoom 1; the shop corner in the lower middle is what a zoomed-in view (street corner) shows."""
+    W = 1080
+    for i in range(70):
+        pen.d.rectangle(pen.box(0, i * 19, W, i * 19 + 20), fill=rgba(_mix("#6EC3F0", "#FFF0CF", (i / 69) ** 1.3)))
+    for cx, cy, s in ((170, 330, 1.0), (900, 420, 0.9), (560, 235, 0.6)):
+        for dx, dy, r in ((-70, 8, 40), (-25, -16, 54), (35, -8, 48), (78, 12, 34)):
+            pen.ellipse(cx + dx * s, cy + dy * s, r * s, r * 0.8 * s, "white")
+        pen.rrect(cx - 105 * s, cy + 6 * s, cx + 108 * s, cy + 42 * s, 18 * s, "white")
+    pen.poly(ellipse_pts(540, 1300, 760, 330, 180, 360), "#A9D8C0", 6)                 # hills behind the city
+    back_row = [(150, 830, 235, "#9FB7D9", 0), (225, 700, 320, "#C6A7DB", 3), (318, 560, 412, "#88BBD8", 1),
+                (418, 640, 498, "#F2B8A0", 2), (500, 455, 600, "#7FA6D6", 1), (606, 600, 690, "#EBCB7A", 3),
+                (694, 690, 780, "#9CCBB0", 0), (780, 600, 860, "#D99AA9", 1), (862, 810, 945, "#A8B7E0", 2)]
+    for i, (a, y, b, c, rf) in enumerate(back_row):
+        _tower(pen, a, y, b, 1290, c, 40 + i, roof=rf)
+    mid = [(40, 1000, 140, "#E8A07C", 2), (142, 930, 240, "#7FC3B8", 0), (246, 880, 330, "#F0D084", 2),
+           (690, 900, 790, "#7AB0DC", 0), (794, 950, 900, "#E79A8B", 2), (902, 1010, 1010, "#90C78E", 0)]
+    for i, (a, y, b, c, rf) in enumerate(mid):
+        _tower(pen, a, y, b, 1290, c, 60 + i, roof=rf)
+    for a, b, wall, awn, y in ((334, 508, "#E06C5B", "#FFFFFF", 985), (512, 690, "#F6D9A2", "#2A9BA8", 1010)):    # corner shops
+        pen.rrect(a, y, b, 1300, 4, wall, 5)
+        for wx in (a + 18, (a + b) / 2 - 18, b - 54):
+            pen.rrect(wx, y + 26, wx + 36, y + 78, 3, "#BFE6FF", 4)
+            pen.line([(wx + 18, y + 28), (wx + 18, y + 76)], INK, 2)
+        n = 8
+        for i in range(n):
+            q0, q1 = a + (b - a) * i / n, a + (b - a) * (i + 1) / n
+            pen.poly([(q0, 1130), (q1, 1130), (q1 + (0.5 if i == n - 1 else 0), 1164), (q0, 1164)],
+                     awn if i % 2 else "#D9412B", 2)
+        pen.rrect(a + 14, 1172, a + 104, 1262, 3, "#CFEFFF", 4)
+        pen.rrect(b - 58, 1172, b - 16, 1300, 3, "#8A5A2B", 4)
+    pen.oline([(702, 1296), (702, 1060)], "#4E5D6C", 7, 2.5)                              # street lamp
+    pen.oline([(702, 1064), (738, 1064)], "#4E5D6C", 6, 2.5)
+    pen.ellipse(738, 1076, 14, 12, "#FFE79A", 3)
+    for x, s in ((20, 0.8), (1050, 0.9), (285, 0.55), (850, 0.6)):
+        pen.rrect(x - 7 * s, 1240, x + 7 * s, 1296, 3, "#9A6A3F", 4)
+        pen.ellipse(x, 1215, 46 * s, 50 * s, "#4CB06A", 5)
+    pen.d.rectangle(pen.box(0, 1290, W, 1920), fill=rgba("#C9CED4"))
+
+
+def _paint_pavement(pen):
+    """Street corner in front: pavement slabs, kerb, road with a crossing."""
+    pen.d.rectangle(pen.box(0, 1290, 1080, 1920), fill=rgba("#D8D4CB"))
+    pen.line([(-5, 1290), (1085, 1290)], INK, 7)
+    for i in range(-3, 13):
+        pen.line([(540 + (i * 120 - 540) * 1.0, 1293), (540 + (i * 120 - 540) * 1.55, 1610)], "#AFAAA0", 4)
+    pen.line([(-5, 1420), (1085, 1420)], "#AFAAA0", 4)
+    pen.d.rectangle(pen.box(0, 1600, 1080, 1636), fill=rgba("#B9B4A9"))
+    pen.line([(-5, 1600), (1085, 1600)], INK, 6)
+    pen.d.rectangle(pen.box(0, 1636, 1080, 1920), fill=rgba("#66727E"))
+    pen.line([(-5, 1636), (1085, 1636)], INK, 6)
+    for i in range(6):
+        x = 60 + i * 190
+        pen.poly([(x, 1670), (x + 100, 1670), (x + 80, 1925), (x - 50, 1925)], "#F4F6F8")
+
+
+def _paint_mound(pen):
+    """Grassy hill in the foreground that the kid stands on (transparent above it)."""
+    top = lambda x: 1268 + 361 * (1 - math.sqrt(max(0.0, 1 - ((x - 540) / 960) ** 2)))
+    edge = [(x, top(x)) for x in range(-20, 1101, 20)]
+    pen.poly(edge + [(1100, 1930), (-20, 1930)], "#5DB455")
+    pen.poly([(x, y + 4) for x, y in edge] + [(x, y + 34) for x, y in reversed(edge)], "#7CCB6C")
+    pen.line(edge, INK, 7)
+    r = _rnd(11, 200)
+    for i in range(46):
+        x, f = r[i] * 1080, r[i + 50]
+        y = top(x) + 60 + f * (1900 - top(x) - 60)
+        s = 0.8 + 0.9 * f
+        pen.line([(x - 9 * s, y - 15 * s), (x, y), (x + 1 * s, y - 20 * s)], "#3F9441", 4 * s)
+        pen.line([(x, y), (x + 11 * s, y - 13 * s)], "#3F9441", 4 * s)
+        if i % 3 == 0:
+            for a in range(5):
+                pen.ellipse(x + 34 * s + 8 * s * math.cos(a * 1.257), y - 12 * s + 8 * s * math.sin(a * 1.257), 6 * s, 6 * s,
+                            ("#FFFFFF", "#FFE27A", "#F9A8C6")[i % 9 // 3])
+            pen.ellipse(x + 34 * s, y - 12 * s, 5 * s, 5 * s, "#F2B632")
+
+
+def _paint_plain(pen):
+    """Plain bright backdrop: pale yellow with soft rays."""
+    pen.d.rectangle(pen.box(0, 0, 1080, 1920), fill=rgba("#FFF1C9"))
+    for i in range(0, 24, 2):
+        a0, a1 = math.radians(i * 15), math.radians(i * 15 + 15)
+        pen.poly([(540, 822), (540 + 2400 * math.cos(a0), 822 + 2400 * math.sin(a0)),
+                  (540 + 2400 * math.cos(a1), 822 + 2400 * math.sin(a1))], "#FFE9AE")
+
+
+def _tiny_galaxies(pen, n, seed, x0, y0, x1, y1, strength=1.0, big=22):
+    r = _rnd(seed, n * 6 + 6)
+    tones = ("#FFE3A3", "#BFD8FF", "#F7B8D8", "#C9B6FF", "#A8F0E4", "#FFFFFF")
+    base = "#1C2550"
+    for i in range(n):
+        a, b, c, d, e, f = r[i * 6:i * 6 + 6]
+        x, y, s = x0 + a * (x1 - x0), y0 + b * (y1 - y0), 5 + big * c ** 2.5
+        tone = _mix(base, tones[int(d * 5.99)], strength)
+        if c < 0.45:
+            pen.ellipse(x, y, 1.5 + 3 * e, 1.5 + 3 * e, tone)
+            continue
+        img, lp = sub_layer(s * 4, s * 4, pen.ss)
+        sq = 0.35 + 0.6 * e
+        lp.ellipse(0, 0, s * 1.4, s * 1.4 * sq, _mix(base, tones[int(d * 5.99)], 0.38 * strength))
+        for arm in (0, math.pi):
+            lp.line([(s * 1.3 * q / 9 * math.cos(arm + q * 0.42), s * 1.3 * sq * q / 9 * math.sin(arm + q * 0.42))
+                     for q in range(1, 10)], tone, max(1.5, s * 0.2))
+        lp.ellipse(0, 0, s * 0.36, s * 0.36 * max(sq, 0.6), _mix(tone, "white", 0.6 * strength))
+        paste_rotated(pen, img, x, y, f * 180)
+
+
+def _paint_dim(pen):
+    """Space beyond what we can see: the same kind of galaxies, just dim."""
+    pen.d.rectangle(pen.box(0, 0, 1080, 1920), fill=rgba("#1A2138"))
+    _tiny_galaxies(pen, 230, 77, 0, 0, 1080, 1920, 0.42)
+
+
+@lru_cache(maxsize=1)
+def _bubble_masks(n):
+    """(alpha, glow) of the glowing bubble, n x n: full inside, fading softly to nothing at the rim (no hard edge)."""
+    import numpy as np
+    v = (np.arange(n) + 0.5) / n * 2 - 1
+    d = np.sqrt(v[None, :] ** 2 + v[:, None] ** 2)
+    u = np.clip((d - 0.80) / 0.20, 0, 1)
+    a = 1 - u * u * (3 - 2 * u)
+    g = np.exp(-((d - 0.87) / 0.075) ** 2) * 0.45
+    return Image.fromarray((a * 255).astype("uint8")), Image.fromarray((g * 255).astype("uint8"))
+
+
+@lru_cache(maxsize=24)
+def _tex(kind, path=None):
+    """A still, ready for _blit (premultiplied when see-through). Drawn once per run."""
+    return _pm(_tex_raw(kind, path))
+
+
+@lru_cache(maxsize=4)
+def _tex_raw(kind, path=None):
+    if kind in PAINT:
+        im, pen = _sheet(1080, 1920, 2.0)
+        PAINT[kind](pen)
+        return im if kind in SEE_THROUGH else im.convert("RGB")
+    if kind == "endless":
+        sl = _slots(PILE_X0, PILE_Y0 + 60, PILE_X1, PILE_Y1 - 10, 540, 822)
+        return _pile_sheet(sl, (PILE_X0, PILE_Y0, PILE_X1, PILE_Y1))
+    if kind == "photo_disc":                       # cut-out disc of a photo: path|cx|cy|r (fractions of the width)
+        f, cx, cy, r = path.split("|")
+        im = Image.open(REPO / f).convert("RGB")
+        cx, cy, r = (float(v) * im.width for v in (cx, cy, r))
+        im = im.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r))).resize((2200, 2200), Image.LANCZOS)
+        im = ImageEnhance.Brightness(im).enhance(1.04)
+        m = Image.new("L", (4400, 4400), 0)
+        ImageDraw.Draw(m).ellipse([4, 4, 4395, 4395], fill=255)
+        im.putalpha(m.reduce(2))
+        return im
+    if kind in ("cosmos", "cosmos_photo"):
+        n = 1500 if kind == "cosmos" else 3000
+        if kind == "cosmos":
+            im, pen = _sheet(1000, 1000, 1.5, "#1C2550", -500, -500)
+            _tiny_galaxies(pen, 330, 12, -490, -490, 490, 490, 1.0, 26)
+            im = im.convert("RGB")
+        else:
+            im = Image.open(REPO / path).convert("RGB").resize((n, n), Image.LANCZOS)
+            im = im.point([int(min(255, 16 + 255 * (v / 255) ** 0.72 * 1.12)) for v in range(256)] * 2 +
+                          [int(min(255, 28 + 255 * (v / 255) ** 0.72 * 1.12)) for v in range(256)])
+        a, g = _bubble_masks(n)
+        im = Image.composite(Image.new("RGB", im.size, "#9FE4FF"), im, g)
+        im.putalpha(a)
+        return im
+    im, pen = _sheet(1000, 1000, 1.6, None, -500, -500)        # things that shrink into the marble: radius 490
+    if kind == "earth":                                         # cartoon Earth, same view as the Apollo 17 photo
+        pen.ellipse(0, 0, 490, 490, "#3F8FDB", 14)
+        ov = pen.overlay()
+        for pts in ([(-210, -350), (-90, -430), (0, -440), (30, -330), (70, -300), (130, -300), (100, -220), (30, -110), (20, -20),
+                     (-20, 50), (-40, 110), (-110, 110), (-150, 20), (-190, -30), (-210, -110), (-320, -120), (-400, -200),
+                     (-350, -290)],
+                    [(10, -450), (150, -410), (170, -350), (70, -320), (30, -390)], [(75, -30), (100, -90), (110, -40), (85, 20)]):
+            ov.poly(pts, "#5BBF6A", 0)
+            ov.line(pts + pts[:1], INK, 9)
+        ov.poly(ellipse_pts(0, 0, 480, 480, 48, 132, 30) + [(-200, 330), (-60, 350), (60, 320), (190, 345)], "white", 8)
+        for x, y, s in ((-230, 170, 1.1), (230, 120, 1.2), (190, -190, 0.9), (-290, -20, 0.7), (50, 240, 0.9)):
+            for dx, r in ((-60, 26), (0, 38), (60, 28)):
+                ov.ellipse(x + dx * s, y, r * 1.5 * s, r * s, "white", alpha=0.95)
+        keep = Image.new("L", im.size, 0)
+        ImageDraw.Draw(keep).ellipse(pen.box(-478, -478, 478, 478), fill=255)
+        ov.img.putalpha(ImageChops.multiply(ov.img.getchannel("A"), keep))
+        pen.merge(ov)
+    elif kind == "solar":
+        pen.ellipse(0, 0, 490, 490, "#25305C", 14)
+        r = _rnd(3, 120)
+        for i in range(55):
+            a, q = r[i] * 6.283, 470 * math.sqrt(r[i + 60])
+            pen.ellipse(q * math.cos(a), q * math.sin(a), 3.5, 3.5, "white", alpha=0.8)
+        for q in (120, 185, 250, 320, 390, 450):
+            pen.ellipse(0, 0, q, q, None, 6, "#8FA3D9")
+        pen.ellipse(0, 0, 66, 66, "#FFD23F", 9)
+        for q, deg, s, c in ((120, 210, 17, "#C9B59A"), (185, 320, 25, "#3B7DD8"), (250, 100, 23, "#D9412B"), (320, 235, 48, "#E3A56B"),
+                             (390, 20, 40, "#F0D084"), (450, 140, 30, "#5EC8F2")):
+            x, y = q * math.cos(math.radians(deg)), q * math.sin(math.radians(deg))
+            if q == 390:
+                pen.poly(ellipse_pts(x, y, 68, 18, 0, 360), "#C9A45A", 5)
+            pen.ellipse(x, y, s, s, c, 7)
+            pen.ellipse(x - s * 0.3, y - s * 0.35, s * 0.25, s * 0.18, "white", alpha=0.85)
+    elif kind == "galaxy":                                      # drawn spiral seen at a slant, long axis vertical
+        big, bp = _sheet(1000, 1000, 1.6, None, -500, -500)
+        bp.ellipse(0, 0, 490, 490, "#39347A", 14)
+        bp.ellipse(0, 0, 400, 400, "#4A4596")
+        for w, c in ((104, "#8E83E0"), (56, "#C6CCFF")):
+            for arm in range(4):
+                bp.line([((50 + 375 * q / 40) * math.cos(arm * math.pi / 2 + q * 0.085),
+                          (50 + 375 * q / 40) * math.sin(arm * math.pi / 2 + q * 0.085)) for q in range(41)], c,
+                        w * (0.75 if arm % 2 else 1.0))
+        bp.ellipse(0, 0, 135, 135, "#FFE08A", 0)
+        bp.ellipse(0, 0, 82, 82, "#FFF6D2")
+        r = _rnd(21, 300)
+        for i in range(120):
+            a, q = r[i] * 6.283, 130 + 330 * r[i + 130]
+            bp.ellipse(q * math.cos(a), q * math.sin(a), 4 + 4 * r[(i * 7) % 300], 4 + 4 * r[(i * 7) % 300], "white")
+        big = big.resize((int(1600 * 0.5), 1600), Image.LANCZOS)
+        im.alpha_composite(big, (400, 0))
+        im = im.rotate(-19.1, resample=Image.BICUBIC)           # leans like the line New York - Miami on the map
+    return im
+
+
+SEE_THROUGH = ("pavement", "mound")                         # stills that cover only the lower part of the frame
+PAINT = {"mound": _paint_mound, "park": _paint_park, "map": _paint_map, "city": _paint_city, "pavement": _paint_pavement, "plain": _paint_plain,
+         "dim": _paint_dim}
+
+
+class _CV:
+    """What _blit needs, taken from a FramePen."""
+    def __init__(self, pen):
+        self.img, self.ss = pen.img, pen.ss
+
+
+def draw_still(pen, el, p, t, ts, tg):
+    """Full-frame drawn backdrop, painted once and then only slid / zoomed. kind: park | map | city | pavement, mound (lower
+    part only: list them after the big things, before the kid) | plain | dim (space beyond the bubble). x, y (k) = slide offset in px, zoom (k) about `about` [540, 1290],
+    alpha (k). A slide in x shows a dark edge line. Pins on the map: use cartoon.map_pt(lon, lat)."""
+    x, y, z = smooth(el.get("x", 0), ts), smooth(el.get("y", 0), ts), max(1.0, smooth(el.get("zoom", 1.0), ts, 1.0))
+    ax, ay = el.get("about", [540, 1290])
+    _blit(_CV(pen), _tex(el["kind"]), x + ax - ax * z, y + ay - ay * z, z, 2.0, smooth(el.get("alpha", 1.0), ts, 1.0))
+    if abs(x) > 1 and el["kind"] not in SEE_THROUGH:
+        ex = x if x > 0 else x + sm.W
+        pen.line([(ex, -10), (ex, sm.H + 10)], INK, 10)
+
+
+SWAP_DUR = 1.0
+
+
+def _swap_state(el, ts):
+    x, y, r = smooth(el["x"], ts), smooth(el["y"], ts), smooth(el["r"], ts)
+    if el.get("shrink") is not None:
+        u = max(0.0, min(1.0, (ts - el["shrink"]) / SWAP_DUR))
+        u = u * u * (3 - 2 * u)
+        tx, ty = el.get("to", [540, 822])
+        r1 = MARBLE_R * 0.9
+        rr = r * (r1 / r) ** u                                  # steady zoom towards one fixed point
+        w = (r - rr) / max(r - r1, 1e-6)
+        x, y, r = x + (tx - x) * w, y + (ty - y) * w, rr
+        if u >= 1:
+            return None
+    return x, y, r
+
+
+def draw_swap(pen, el, p, t, ts, tg):
+    """The signature move: a huge thing shrinks into the orange marble. kind: earth | solar | galaxy | cosmos (glowing
+    bubble with a soft rim). x, y, r (k) = centre and radius; shrink = second it starts (always takes SWAP_DUR = 1 s);
+    to = marble centre; add the same landing time as `burst` on the marble. `photo` + `mix` (k, 0-1) cross-fade to a real
+    photo: for earth "path|cx|cy|r" (disc in fractions of the photo width), for cosmos a path. List it before the kid."""
+    st = _swap_state(el, ts)
+    if not st:
+        return
+    x, y, r = st
+    if p < 1 and el.get("anim", "none") == "pop":
+        r *= back(p)
+    if r < 2:
+        return
+    kind = el["kind"]
+    cos = kind == "cosmos"
+    mix = smooth(el.get("mix", 0), ts) if el.get("photo") else 0.0
+    layers = []
+    if mix < 1:
+        layers.append((_tex(kind), 500 if cos else 490, 1.0))
+    if mix > 0:
+        layers.append((_tex("cosmos_photo" if cos else "photo_disc", el["photo"]), None, mix))
+    for tex, unit, a in layers:
+        half = tex.width / 2
+        z = r / (half if unit is None or cos else 490 * tex.width / 1000)        # frame px per texture px
+        _blit(_CV(pen), tex, x - half * z, y - half * z, z, 1.0, a)
+
+
+def draw_marble(pen, el, p, t, ts, tg):
+    """One marble, always radius 42 on screen (MARBLE_R). x, y (k), color accent, glow (k, 0-1: warm halo that pulses),
+    burst = second(s) of the little "pop" strokes when something has shrunk into it. In the kid's hand (pose "marble"):
+    x = kid x + 0.274 h, y = kid y - 0.952 h."""
+    x, y = smooth(el["x"], ts), smooth(el["y"], ts)
+    g = smooth(el.get("glow", 0), ts)
+    if g > 0.01:
+        n = 1 + 0.08 * math.sin(tg * 5)
+        for r, c, a in ((150, "#FFB347", 0.38), (108, "#FFD98A", 0.55), (72, "#FFF3C4", 0.85)):
+            _blit(_CV(pen), _halo(c), x - r * n, y - r * n, r * n / 128, 1.0, a * g)
+    _blit(_CV(pen), _marble_tex(el.get("color", "accent")), x - 44, y - 44, 1.0, 4.0)
+    bs = el.get("burst", [])
+    for b in bs if isinstance(bs, list) else [bs]:
+        u = (ts - b) / 0.45
+        if 0 <= u < 1:
+            r0, r1 = 56 + 50 * ease(u), 66 + 74 * ease(min(1, u * 1.6))
+            for i in range(10):
+                a = i * math.pi / 5 + 0.3
+                q = [(x + r0 * math.cos(a), y + r0 * math.sin(a)), (x + r1 * math.cos(a), y + r1 * math.sin(a))]
+                pen.oline(q, "accent" if i % 2 else "white", 9 * (1 - u) + 1, 3.5)
+
+
+@lru_cache(maxsize=4)
+def _marble_tex(c):
+    im, pen = _sheet(88, 88, 4.0, None, -44, -44)
+    _marble_art(pen, 0, 0, col(c))
+    return _pm(im)
+
+
+@lru_cache(maxsize=8)
+def _halo(c):
+    g = Image.radial_gradient("L")
+    im = Image.new("RGBA", g.size, rgba(c))
+    im.putalpha(g.point(lambda v: int(255 * max(0.0, 1 - v / 180) ** 1.2)))
+    return _pm(im)
+
+
+def _marble_box(el):
+    m = MARBLE_R + 2
+    return _moving_box(el, lambda x, y, _: (x - m, y - m, x + m, y + m), "_")
+
+
+def draw_pile(pen, el, p, t, ts, tg):
+    """Plain grey-blue marbles, same size as the orange one, drawn once to stills. mode "heap": exactly `count` (250)
+    marbles fall in as ragged chunks between `drop` = [first, last landing second]; `fill` = second at which the rest of
+    the frame fills up from above. mode "endless": the whole frame, slid by x, y (k), darkened by dim (k). (cx, cy) =
+    slot of the orange marble (list a `marble` after the pile)."""
+    cv = _CV(pen)
+    if el.get("mode", "heap") == "endless":
+        x, y, dim = smooth(el.get("x", 0), ts), smooth(el.get("y", 0), ts), smooth(el.get("dim", 0), ts)
+        _blit(cv, _tex("endless") if dim <= 0 else _dimmed(round(dim * 25)), PILE_X0 + x, PILE_Y0 + y)
+        return
+    parts, landed, rest = _heap(el.get("count", 250), el.get("cx", 540), el.get("cy", 822), 10)
+    d, down, moving = el.get("drop"), -1, []
+    for i in range(len(parts)):
+        dy = _fall(ts, d[0] + (d[1] - d[0]) * i / (len(parts) - 1)) if d else 0.0
+        if dy == 0.0 and down == i - 1:
+            down = i
+        elif dy is not None:
+            moving.append((parts[i], dy))
+    if el.get("fill") is not None:
+        dy = _fall(ts, el["fill"])
+        if dy is not None:
+            moving.append((rest, dy))
+    for (im, x, y), dy in ([(landed[down], 0.0)] if down >= 0 else []) + moving:
+        _blit(cv, im, x, y + dy)
+
+
+@lru_cache(maxsize=12)
+def _dimmed(n):
+    im = _tex_raw("endless")
+    a = im.getchannel("A")
+    im = Image.blend(im.convert("RGB"), Image.new("RGB", im.size, "#22304A"), n / 25)
+    im.putalpha(a)
+    return _pm(im)
+
+
+def _fall(ts, land):
+    """Height offset of something that falls from above and lands at `land` with one small bounce (None = not yet)."""
+    u = ts - land
+    if u < -0.45:
+        return None
+    if u < 0:
+        return -2000 * (1 - ((u + 0.45) / 0.45) ** 2)
+    return -14 * math.sin(math.pi * u / 0.16) if u < 0.16 else 0.0
+
+
+def draw_sundisc(pen, el, p, t, ts, tg):
+    """Real Sun photo cut out to a disc of diameter d with a warm glow, standing on y (its bottom); drops in from above and
+    bounces over `dur` (0.7), `out` shrinks it. photo = "path|cx|cy|r" (disc in fractions of the photo width)."""
+    x, y, d = el["x"], el["y"], el["d"]
+    z = 1.0
+    if p < 1:
+        if el.get("out") and ts > el.get("settled", 1e9):
+            z = max(0.03, back(p))
+        else:                                                    # fall, then two shrinking bounces
+            q = p
+            y -= (1 - (q / 0.45) ** 2) * (y + 60) if q < 0.45 else (
+                90 * math.sin(math.pi * (q - 0.45) / 0.33) if q < 0.78 else 26 * math.sin(math.pi * (q - 0.78) / 0.22))
+    r = d / 2 * z
+    cy = y - r
+    n = 1 + 0.025 * math.sin(tg * 4)
+    _blit(_CV(pen), _halo("#FFC23D"), x - 1.45 * r * n, cy - 1.45 * r * n, 1.45 * r * n / 128, 1.0, 0.95)
+    _blit(_CV(pen), _sun_small(el["photo"]), x - r, cy - r, r / 450, 1.0)
+
+
+@lru_cache(maxsize=2)
+def _sun_small(photo):
+    return _tex("photo_disc", photo).resize((900, 900), Image.LANCZOS)
+
+
+def draw_grownup(pen, el, p, t):
+    """A grown-up, exactly h px tall from sole (y) to hair top. x, y, h 440, level = px to draw a dashed "same height" line
+    to the left from the top of the head, flip."""
+    h, x, y = el.get("h", 440), el["x"], el["y"]
+    u = h / 100
+    ow = 1.15 * u
+    X, Y = (lambda v: x + (-v if el.get("flip") else v) * u), (lambda v: y + v * u)
+    if el.get("level"):
+        n = int(el["level"] // 34)
+        for i in range(n):
+            a = x + 14 * u - i * 34
+            pen.oline([(a, Y(-100)), (a - 17, Y(-100))], "white", 8, 3.5)
+    pen.ellipse(X(0), Y(-0.5), 15 * u, 1.6 * u, "#000000", alpha=0.3)
+    for s in (-1, 1):
+        pen.oline([(X(s * 4), Y(-46)), (X(s * 5), Y(-5))], "navy", 7 * u, ow)
+        pen.rrect(X(s * 5.5) - 5 * u, Y(-5), X(s * 5.5) + 5 * u, Y(0), 2 * u, "#5A3A22", ow * 0.8)
+    pen.oline([(X(-9), Y(-74)), (X(-17), Y(-62)), (X(-10), Y(-51))], "teal", 5 * u, ow)         # hand on hip
+    pen.oline([(X(9), Y(-74)), (X(14), Y(-61)), (X(14.5), Y(-49))], "teal", 5 * u, ow)
+    pen.ellipse(X(14.5), Y(-47), 2.7 * u, 2.7 * u, "skin", ow * 0.8)
+    pen.rrect(x - 10.5 * u, Y(-79), x + 10.5 * u, Y(-43), 4.5 * u, "teal", ow)
+    pen.rrect(x - 10.5 * u, Y(-46.5), x + 10.5 * u, Y(-42.5), 1 * u, "#5A3A22", ow * 0.7)
+    pen.poly([(X(-4), Y(-79)), (X(4), Y(-79)), (X(0), Y(-73))], "skin", ow * 0.7)
+    pen.ellipse(X(0), Y(-88.5), 9.4 * u, 9.8 * u, "skin", ow)
+    pen.poly(ellipse_pts(X(0), Y(-90), 9.9 * u, 10 * u, 180, 360, 30) +
+             [(x + 6 * u, Y(-92)), (x, Y(-94)), (x - 6 * u, Y(-91.5))], "#5A3A22", ow)
+    for s in (-3.2, 3.2):
+        pen.ellipse(X(s), Y(-87.5), 1.05 * u, 1.3 * u, INK)
+    pen.arc(X(0), Y(-84.6), 3.2 * u, 2.2 * u, 20, 160, INK, 0.9 * u)
+
+
+def draw_pin(pen, el, p, t):
+    """Map pin without text; the tip is exactly at (x, y). size 90 = height, color red."""
+    x, y, s = el["x"], el["y"], el.get("size", 90)
+    r = s * 0.31
+    cy = y - s + r
+    pen.ellipse(x, y, s * 0.16, s * 0.06, "#000000", alpha=0.3)
+    for g, c in ((6, INK), (0, el.get("color", "red"))):
+        rr = r + g
+        pen.poly([(x - rr * 0.93, cy + rr * 0.4), (x + rr * 0.93, cy + rr * 0.4), (x, y + g * 0.6)], c)
+        pen.ellipse(x, cy, rr, rr, c)
+    pen.ellipse(x, cy, r * 0.42, r * 0.42, "white", 4)
+
+
+def draw_jar(pen, el, p, t):
+    """Imagined marble jar: x, y (bottom centre), w 400, h 480. Dashed outline, faint fill, pale marbles, big question mark."""
+    x, y, w, h = el["x"], el["y"], el.get("w", 400), el.get("h", 480)
+    x0, x1, y0 = x - w / 2, x + w / 2, y - h
+    gl = pen.overlay()
+    gl.rrect(x0, y0 + 60, x1, y, 60, "#DCE7EE")
+    for a, b, i, j in _slots(x0 + 48, y0 + 0.5 * h, x1 - 48, y - 50, x, y - 52):
+        gl.ellipse(a, b, MARBLE_R - 3, MARBLE_R - 3, "#C3D1DC", 3, "#9AACBA")
+    pen.merge(gl, 0.7)
+
+    def dash(pts, on=26, off=18):
+        run, seg_, draw_on = 0.0, [pts[0]], True
+        for a, b in zip(pts, pts[1:]):
+            run += math.hypot(b[0] - a[0], b[1] - a[1])
+            seg_.append(b)
+            if run >= (on if draw_on else off):
+                if draw_on:
+                    pen.line(seg_, "#5B6573", 8)
+                run, seg_, draw_on = 0.0, [b], not draw_on
+
+    def fine(pts):
+        out = []
+        for a, b in zip(pts, pts[1:]):
+            n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) // 3))
+            out += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n)]
+        return out + [pts[-1]]
+    R = 60
+    body = (ellipse_pts(x0 + R, y0 + 60 + R, R, R, 270, 180, 12) + ellipse_pts(x0 + R, y - R, R, R, 180, 90, 12) +
+            ellipse_pts(x1 - R, y - R, R, R, 90, 0, 12) + ellipse_pts(x1 - R, y0 + 60 + R, R, R, 0, -90, 12))
+    dash(fine(body))
+    lid = [(x0 + 50, y0 + 56), (x0 + 50, y0 + 6), (x1 - 50, y0 + 6), (x1 - 50, y0 + 56), (x0 + 50, y0 + 56)]
+    dash(fine(lid))
+    pen.text("?", x, y - h * 0.42, h * 0.52, "white", 13, "#5B6573")
+
+
+def draw_streaks(pen, el, p, t, ts, tg):
+    """Light streaks that fly in to (x, y) from all around: at/until, n 16, r 1100 = start distance, period 0.75."""
+    n, R, per = el.get("n", 16), el.get("r", 1100), el.get("period", 0.75)
+    q = _rnd(33, n * 2)
+    for i in range(n):
+        u = (ts - el.get("start", 0)) / per - q[i] * 0.9
+        if u < 0:
+            continue
+        u %= 1.0
+        a = 2 * math.pi * (i + 0.6 * q[i + n]) / n
+        d0 = 95 + R * (1 - u) ** 1.4
+        d1 = d0 + 40 + 190 * (1 - u)
+        al = min(1.0, u * 5) * min(1.0, p * 3)
+        for w, c, k in ((13, "#FFD98A", 0.4), (5, "#FFFFFF", 0.95)):
+            pen.line([(el["x"] + d0 * math.cos(a), el["y"] + d0 * math.sin(a)),
+                      (el["x"] + d1 * math.cos(a), el["y"] + d1 * math.sin(a))], c, w, alpha=al * k)
+
+
+for _n, (_f, _b) in {"still": (draw_still, None), "swap": (draw_swap, None), "pile": (draw_pile, None),
+                     "streaks": (draw_streaks, None), "marble": (draw_marble, _marble_box),
+                     "sundisc": (draw_sundisc, lambda el: (el["x"] - el["d"] / 2, el["y"] - el["d"], el["x"] + el["d"] / 2,
+                                                          el["y"]))}.items():
+    SPECS[_n] = dict(bbox=_b or _frame_box, draw=_f, anim="none", uses_p=True, live=lambda el: True)
+    sm.DRAW[_n] = _direct(_f)
+    if _b is None:
+        BACKDROP.add(_n)
+SPECS["grownup"] = dict(bbox=lambda el: (el["x"] - max(0.21 * el.get("h", 440), el.get("level", 0)), el["y"] - 1.03 * el.get("h", 440),
+                                        el["x"] + 0.21 * el.get("h", 440), el["y"] + 0.03 * el.get("h", 440)),
+                        draw=draw_grownup, anim="slide_left", anchor=_feet)
+SPECS["pin"] = dict(bbox=lambda el: (el["x"] - 0.42 * el.get("size", 90), el["y"] - 1.1 * el.get("size", 90),
+                                     el["x"] + 0.42 * el.get("size", 90), el["y"] + 10), draw=draw_pin, anim="slide_down", anchor=_feet)
+SPECS["jar"] = dict(bbox=lambda el: (el["x"] - el.get("w", 400) / 2 - 8, el["y"] - el.get("h", 480) - 4,
+                                     el["x"] + el.get("w", 400) / 2 + 8, el["y"] + 8), draw=draw_jar, anim="slide_up", anchor=_feet)
+sm.DRAW.update({t: draw_element for t in ("grownup", "pin", "jar")})
