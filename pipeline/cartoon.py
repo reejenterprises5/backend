@@ -448,6 +448,9 @@ def draw_kid(pen, el, p, t):
     hr = 4.4 + 2.6 * puff + (1.2 if suit else 0)
     for side in ("left", "right"):
         sh, el_, hand = kid_hand(el, side, t)
+        if el.get("toss") and side == "right":     # ep19: the throwing hand gives a little (same `toss` as the marble)
+            dy = _toss(el["toss"], ts)[1]
+            el_, hand = (el_[0], el_[1] + dy * 0.5), (hand[0], hand[1] + dy)
         pen.oline([sh, el_, hand], jacket, (8.5 if suit else 7.5) * u + 2 * puff * u, ow)
         pen.ellipse(hand[0], hand[1], hr * u, hr * u, "#C9D3DC" if suit else skin, ow * 0.8)
     hd = 16 + 1.8 * puff
@@ -1327,7 +1330,7 @@ SPECS = {
                      draw=draw_ground, anim="fade"),
     "kid":      dict(bbox=kid_bbox, draw=draw_kid, anim="pop",
                      live=lambda el: el.get("pose") in ("wave", "marble_wave") or bool(el.get("float")) or bool(el.get("shiver"))
-                     or is_keyed(el.get("puff"))
+                     or is_keyed(el.get("puff")) or bool(el.get("toss"))
                      or is_keyed(el.get("eyes")),
                      anchor=_feet),
     "dish":     dict(bbox=dish_bbox, draw=draw_dish, anim="pop", live=lambda el: bool(el.get("glow")),
@@ -2373,7 +2376,7 @@ def _pile_sheet(slots, box, k=2.0, others=()):
 def _heap(count, cx, cy, chunks):
     """(falling chunks, landed stills, rest): each a list of (still, frame x, frame y). landed[i] = chunks 0..i in one still, so
     a frame never has to stack them; rest = the marbles that fill the rest of the frame. Exactly `count` marbles."""
-    frame = (-MARBLE_R, -90, sm.W + MARBLE_R, sm.H + MARBLE_R - 20)
+    frame = (-MARBLE_R, -90, sm.W + MARBLE_R, sm.H + 60)       # whole marbles: the bottom row is seen falling
     sl = _slots(-20, -60, sm.W + 20, sm.H + 5, cx, cy)
     r = _rnd(19, len(sl))
     order = sorted(range(len(sl)), key=lambda n: -sl[n][1] + 165 * (abs(sl[n][0] - cx) / 540) ** 2 + 8 * r[n])
@@ -2619,15 +2622,15 @@ def _paint_dim(pen):
     _tiny_galaxies(pen, 230, 77, 0, 0, 1080, 1920, 0.42)
 
 
-@lru_cache(maxsize=1)
-def _bubble_masks(n):
-    """(alpha, glow) of the glowing bubble, n x n: full inside, fading softly to nothing at the rim (no hard edge)."""
+@lru_cache(maxsize=2)
+def _bubble_masks(n, fade0=0.80, glow=0.45):
+    """(alpha, glow) of the glowing bubble, n x n: full inside, fading softly to nothing from fade0 to the rim (no hard edge)."""
     import numpy as np
     v = (np.arange(n) + 0.5) / n * 2 - 1
     d = np.sqrt(v[None, :] ** 2 + v[:, None] ** 2)
-    u = np.clip((d - 0.80) / 0.20, 0, 1)
+    u = np.clip((d - fade0) / (1 - fade0), 0, 1)
     a = 1 - u * u * (3 - 2 * u)
-    g = np.exp(-((d - 0.87) / 0.075) ** 2) * 0.45
+    g = np.exp(-((d - 0.87) / 0.075) ** 2) * glow
     return Image.fromarray((a * 255).astype("uint8")), Image.fromarray((g * 255).astype("uint8"))
 
 
@@ -2666,7 +2669,7 @@ def _tex_raw(kind, path=None):
             im = Image.open(REPO / path).convert("RGB").resize((n, n), Image.LANCZOS)
             im = im.point([int(min(255, 16 + 255 * (v / 255) ** 0.72 * 1.12)) for v in range(256)] * 2 +
                           [int(min(255, 28 + 255 * (v / 255) ** 0.72 * 1.12)) for v in range(256)])
-        a, g = _bubble_masks(n)
+        a, g = _bubble_masks(n) if kind == "cosmos" else _bubble_masks(n, 0.70, 0.07)   # photo: hardly any rim
         im = Image.composite(Image.new("RGB", im.size, "#9FE4FF"), im, g)
         im.putalpha(a)
         return im
@@ -2793,11 +2796,26 @@ def draw_swap(pen, el, p, t, ts, tg):
         _blit(_CV(pen), tex, x - half * z, y - half * z, z, 1.0, a)
 
 
+def _toss(toss, ts):
+    """(marble dy, hand dy) of a throw-and-catch. toss = [[start s, height px, air time s], ...]."""
+    m = h = 0.0
+    for s, high, air in toss or []:
+        u = (ts - s) / air
+        if 0 <= u < 1:
+            m -= high * 4 * u * (1 - u)
+            h -= 16 * math.sin(math.pi * min(1.0, u * 3))              # follow-through of the hand
+        elif 0 <= ts - s - air < 0.24:
+            d = 20 * math.sin(math.pi * (ts - s - air) / 0.24)         # the catch: hand and marble give a little
+            m, h = m + d, h + d
+    return m, h
+
+
 def draw_marble(pen, el, p, t, ts, tg):
     """One marble, always radius 42 on screen (MARBLE_R). x, y (k), color accent, glow (k, 0-1: warm halo that pulses),
     burst = second(s) of the little "pop" strokes when something has shrunk into it. In the kid's hand (pose "marble"):
-    x = kid x + 0.274 h, y = kid y - 0.952 h."""
-    x, y = smooth(el["x"], ts), smooth(el["y"], ts)
+    x = kid x + 0.274 h, y = kid y - 0.952 h. toss = [[start s, height px, air time s], ...]: thrown up and caught again (give
+    the kid the same `toss`)."""
+    x, y = smooth(el["x"], ts), smooth(el["y"], ts) + _toss(el.get("toss"), ts)[0]
     g = smooth(el.get("glow", 0), ts)
     if g > 0.01:
         n = 1 + 0.08 * math.sin(tg * 5)
@@ -2831,8 +2849,8 @@ def _halo(c):
 
 
 def _marble_box(el):
-    m = MARBLE_R + 2
-    return _moving_box(el, lambda x, y, _: (x - m, y - m, x + m, y + m), "_")
+    m, up = MARBLE_R + 2, max([k[1] for k in el.get("toss") or []] or [0])
+    return _moving_box(el, lambda x, y, _: (x - m, y - m - up, x + m, y + m), "_")
 
 
 def draw_pile(pen, el, p, t, ts, tg):

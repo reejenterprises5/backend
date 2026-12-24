@@ -11,7 +11,7 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -144,7 +144,19 @@
     {
       "t": "2026-12-24T06:09:09+00:00",
       "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-24T06:34:18+00:00",
+      "msg": "render_scenes: 9 scenes rendered"
+    },
+    {
+      "t": "2026-12-24T06:36:06+00:00",
+      "msg": "render_scenes: 1 scenes rendered"
+    },
+    {
+      "t": "2026-12-24T06:45:30+00:00",
+      "msg": "step visuals -> done"
     }
   ],
-  "updated": "2026-12-24T06:09:09+00:00"
+  "updated": "2026-12-24T06:45:30+00:00"
 }
