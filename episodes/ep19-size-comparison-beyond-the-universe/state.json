@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-23T17:48:52+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -101,7 +101,19 @@
     {
       "t": "2026-12-24T06:02:21+00:00",
       "msg": "voice: p004 baafRUu7OmHdkHmkUnOM, p005 tiRXOs0CaAlOqqssgW9R generated, p006 started; same flow, never regenerate. Gaps are session restarts/pauses"
+    },
+    {
+      "t": "2026-12-24T06:05:51+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-24T06:05:51+00:00",
+      "msg": "voice: 9 ElevenLabs Adam lines done, 1 take each, 713 credits (320 left), flow qade5mHY7FrCm5HVNWXn; never regenerate"
+    },
+    {
+      "t": "2026-12-24T06:05:51+00:00",
+      "msg": "step voice_check -> running"
     }
   ],
-  "updated": "2026-12-24T06:02:21+00:00"
+  "updated": "2026-12-24T06:05:51+00:00"
 }
