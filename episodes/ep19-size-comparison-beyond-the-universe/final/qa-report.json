@@ -1,0 +1,98 @@
+{
+  "checked": "2026-12-24T06:48:33+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 54.37s audio 54.36s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "54.37s vs plan 54.40s"
+    },
+    {
+      "check": "episode.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 54.37s audio 54.36s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "54.37s vs plan 54.40s"
+    },
+    {
+      "check": "episode-no-subs.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "Shorts length <= 3:00",
+      "pass": true,
+      "detail": "54.4s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 52.9s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "n/a for Shorts (no chapter markers)"
+    },
+    {
+      "check": "loudness -14 LUFS +-1 LU (Shorts)",
+      "pass": true,
+      "detail": "-14.3 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "PASS. Reviewed the contact sheet (it has no tile for p008), stills at 4 fps over the whole video, 8 consecutive frames at each of the 8 joins, and frames around 18 word-timed cues. No black frames, cut-off text or broken joins found.",
+    "On-screen cues start on or within about 0.15 s of their timing.json word. New York pin 20.44, Florida pin 20.96, AT LEAST 250 at 35.79 with ESTIMATE about 0.25 s later, ONLY AN IDEA 42.02. FOREVER? is gone before the jars rise (about 40.5).",
+    "captions.srt text matches the script word for word. No typos seen in on-screen text.",
+    "Minor: subtitles over the marble piles (about 34.0-40.7 and 44.1-48.9) are readable but busier than elsewhere: dark text with a thin light outline on a dark-outlined pattern.",
+    "End-card buttons (white LIKE and COMMENT, orange SUBSCRIBE) follow the channel style guide; the script note said three orange pills. Not a flaw.",
+    "Minor: photo credit pills show briefly without their photo: over the drawn city from about 27.23, on the yellow background until about 31.1, and over the pile from about 48.47.",
+    "Minor: near-still holds of 1.1-1.9 s at 15.2-16.4, 31.8-33.7, 36.3-37.9 and 42.3-43.5.",
+    "Claude cannot hear audio. The owner must watch and listen once before posting (final_watch)."
+  ]
+}
