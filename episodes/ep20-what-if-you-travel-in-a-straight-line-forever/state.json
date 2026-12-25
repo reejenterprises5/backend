@@ -4,12 +4,12 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-24T07:45:45+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "done",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -85,7 +85,19 @@
     {
       "t": "2026-12-24T16:53:48+00:00",
       "msg": "WAIT: ElevenLabs credit reset 16:48 UTC"
+    },
+    {
+      "t": "2026-12-25T07:36:42+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-25T08:25:14+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-25T08:25:14+00:00",
+      "msg": "voice: 9 lines, 1 take each, ElevenLabs Adam eleven_v4, 715 credits (flow p7YbDo3pm6QBeUhvBoNe); credits had reset by 25 Dec 07:36 UTC, 24 Dec 16:48 reset still not shown at 20:44"
     }
   ],
-  "updated": "2026-12-24T16:53:48+00:00"
+  "updated": "2026-12-25T08:25:14+00:00"
 }
