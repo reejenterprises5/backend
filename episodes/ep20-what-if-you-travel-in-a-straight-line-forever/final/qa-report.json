@@ -1,0 +1,102 @@
+{
+  "checked": "2026-12-25T12:33:50+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 56.70s audio 56.68s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "56.70s vs plan 56.72s"
+    },
+    {
+      "check": "episode.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 56.70s audio 56.68s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "56.70s vs plan 56.72s"
+    },
+    {
+      "check": "episode-no-subs.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "Shorts length <= 3:00",
+      "pass": true,
+      "detail": "56.7s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 55.2s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "n/a for Shorts (no chapter markers)"
+    },
+    {
+      "check": "loudness -14 LUFS +-1 LU (Shorts)",
+      "pass": true,
+      "detail": "-14.3 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "PASS. Reviewed the 9-tile contact sheet plus about 90 more sampled frames against timing.json word times.",
+    "No black, blank or frozen stretches found (scan of all 1701 frames, blackdetect, freezedetect). No typos seen in on-screen text.",
+    "Captions match the script word for word (True).",
+    "Loudness -14.3 LUFS, peak -1.4 dBFS.",
+    "Credits seen: p002 'Image: NASA' (gone with the Moon), p006 'Image: NASA, ESA', p009 'Image: NASA'.",
+    "p007 has no black crosses: the wall puffs away and the loop stops short, as scripted. The crosses are in p001.",
+    "Minor: about 48.7-48.9 s the falling LAST STOP? sign passes behind the end of the subtitle.",
+    "Minor: LIKE and COMMENT buttons are white, script asked for orange; only SUBSCRIBE is orange.",
+    "Minor: OUR GALAXY pops at 'our' (29.3 s), script asked for 'stuck' (28.7 s).",
+    "Minor: subtitles cross the orange line in several scenes and bright galaxy arms at about 25 s; still readable.",
+    "metadata.md claims fit 02-factcheck.md and 02-script.md.",
+    "Claude cannot hear audio. The owner must watch once before posting (final_watch)."
+  ]
+}

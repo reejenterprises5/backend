@@ -4,7 +4,7 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-24T07:45:45+00:00",
-  "step": "visuals",
+  "step": "final_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -13,7 +13,7 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "pending",
+    "final_check": "running",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -152,7 +152,15 @@
     {
       "t": "2026-12-25T12:33:12+00:00",
       "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-25T12:33:43+00:00",
+      "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-25T12:35:10+00:00",
+      "msg": "WAIT: owner: final watch gate"
     }
   ],
-  "updated": "2026-12-25T12:33:12+00:00"
+  "updated": "2026-12-25T12:35:10+00:00"
 }
