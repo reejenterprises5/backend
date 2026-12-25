@@ -13,8 +13,8 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
-    "delivered": "pending",
+    "final_check": "done",
+    "delivered": "done",
     "cleaned": "pending"
   },
   "approvals": {
@@ -30,7 +30,10 @@
       "at": "2026-12-25T08:29:31+00:00",
       "note": "Owner: 'Yes, approve the voice'"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-25T16:59:42+00:00",
+      "note": "Owner: 'Approved guv me metadata' (dark subtitles kept)"
+    }
   },
   "log": [
     {
@@ -160,7 +163,19 @@
     {
       "t": "2026-12-25T12:35:10+00:00",
       "msg": "WAIT: owner: final watch gate"
+    },
+    {
+      "t": "2026-12-25T16:59:42+00:00",
+      "msg": "owner approved final_watch"
+    },
+    {
+      "t": "2026-12-25T16:59:42+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-25T16:59:42+00:00",
+      "msg": "step delivered -> done"
     }
   ],
-  "updated": "2026-12-25T12:35:10+00:00"
+  "updated": "2026-12-25T16:59:42+00:00"
 }
