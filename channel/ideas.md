@@ -27,6 +27,7 @@ Scores 1-5: C = curiosity, D = demand, G = gap, F = fit, E = evergreen.
 | 17 | Why Are There No Stars in Space Photos? (backlog 5, one-off 3D look) | S |
 | 18 | Why Doesn't the Ocean Drain Into the Earth? (owner's own topic) | S |
 | 19 | What's Bigger Than the Universe? (Size Comparison) (owner's own topic) | S |
+| 20 | What If You Travel in a Straight Line Forever? (owner's own topic) | S |
 
 (Episodes 3-12 have no folders in `episodes/`. The repo history shows that Ep13
 was numbered by hand, so 3-12 were probably never made here. If the owner

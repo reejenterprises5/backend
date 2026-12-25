@@ -3,6 +3,36 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## Episode 20 - What If You Travel in a Straight Line Forever? (Short, 2026-12-25)
+- Time: created 24 Dec 07:45, final approved 25 Dec 16:59 UTC, 33 h 14 min in all. Per step (actual vs guide): idea/outline 2 min (10), script + fact-check 4 min (20 + 15), voice 49 min (~60), voice check 1 min (15), visuals 3 h 45 min (60-120), assembly 19 min (20), final check about 2 min (5). Gate waits: outline 5 min, script 8 h 56 min, voice 3 min, final 4 h 24 min. Slowest part: 14 h 43 min between script approval and the voice step, waiting for ElevenLabs credits.
+- Credits: 9,940 of 10,000 used. The reset shown for 24 Dec 16:48 UTC had not arrived at 20:44; it was there by 25 Dec 07:36. The owner chose to wait for Adam rather than use the fallback voice. **Do not plan around the displayed reset time; read the balance again.**
+- Voice: 0/9 lines retaken, one Adam take each, 0% word error, about 715 credits. One pause warning (p007, comma after "wall", at 0.9 s). Claude cannot hear audio; the owner approved it.
+- Length: 128 words, estimate 54.7 s, final 56.7 s (script target 55 s). Ep19 had the same word count and estimate and came out at 54.4 s, so the estimate is good to about 2 s, not exact.
+- Fact-check: 16 claims, 13 OK, 3 CHECK. Two rewordings were applied before the script gate ("Many expect", "You're stuck in our galaxy"). The third, "almost certainly never crash", was shown to the owner and kept. arXiv papers could be opened.
+- Visuals: layout issues and warnings both ended at 0. The first stills are dated 08:54, 25 min after the voice approval; the full render ran at 12:11. Nothing was logged in the 3 h 17 min between; the manager puts it down mostly to waiting and worker restarts. State was read after each restart and nothing was repeated.
+- One visual fix: in "Still flying" the ship flew out of the frame (its y ended at -160). Its path was changed and p008 rendered again.
+- Render: 118 s for 56.7 s of video, 2.1 s per video second, the fastest so far (Ep19 3.8, Ep18 17.5). Slowest scene: p006 at 3.6.
+- New elements, all in the stickman-visuals table: `space`, `flyer` (ship + trail line), `disc`, `galaxies`, `shade`, `wall`, `dashloop`, `yearcount`, `stopsign` and a few small ones. Example: `channel/examples/ep20-straight-line-scenes.json`.
+- Photos: Wikimedia returned 429; all three photos came from www.nasa.gov instead. The Hubble page shows no credit line, so that credit was taken from Ep15.
+- Final QA: 16/16 checks pass, -14.3 LUFS. Small flaws shipped: the centred orange line runs behind the centred subtitles; the falling sign passes behind a subtitle at about 48.7-48.9 s (sampled; the manager puts it at about half a second); LIKE and COMMENT are white though the script said orange; "OUR GALAXY" pops on "our" (29.3 s), not "stuck" (28.7 s).
+- Owner feedback: own topic. All four gates approved first time, no change requests. White subtitles were offered with a side-by-side picture; white is clearer on the dark navy scenes, but **the owner kept dark subtitles. Do not switch them.**
+- Keep doing: offer look choices as a side-by-side picture before the render; fetch photos before the voice is ready; show an uncertain line at the script gate; read state first after a restart.
+
+### Status of the Episode 19 proposals
+- Done: 4 (Ep18 and Ep19 scene examples are saved in `channel/examples/`). The Ep18 elements are still missing from the stickman-visuals table (rest of Ep18 proposal 1).
+- Came up again: 2 (credit check: this time it cost a night), 6 (subtitles over busy drawings: compared before the render, but the line still crossed them), 7 (Wikimedia 429; early sourcing worked).
+- More support, no new problem: 1 (sequential takes, state read after restarts), 3 (art painted once: 2.1 s/s), 9 (this QA sheet had all 9 tiles, but the `final_check.py` default is still 8).
+- No new evidence: 5, 8. No pipeline or skill change for 1-3 or 5-9 has been committed.
+
+### Proposals for pipeline-optimizer
+1. Keep a long vertical object out of the subtitle area: add a layout warning when a `flyer` trail crosses the subtitle box, and plan the ship off-centre at the outline. Evidence: the line crossed subtitles in several scenes. Gain: cleaner subtitles without changing their colour. **Safe** for the warning; a gap in the line or an off-centre ship as the standard look **needs owner OK**.
+2. Check moving elements along their whole path, against both the subtitle box and the frame edges, even when they have `"check": false` (warning only). Evidence: the sign and the ship in p008 both had the check off; one flaw shipped, the other needed a re-render. **Safe.**
+3. Compare script cues with `scenes.json` before the render: list each scripted label whose `word:` cue differs or is missing. Evidence: "OUR GALAXY" on `word:our`, script said `word:stuck`. **Safe** (report only).
+4. Tell the scriptwriter the standard button colours (LIKE and COMMENT white, SUBSCRIBE orange), so scripts do not ask for something else. Evidence: this script asked for three orange buttons. **Safe** (text only); changing the buttons **needs owner OK**.
+5. Log "stills ready", "stills approved" and "render started" in `state.json`. Evidence: 3 h 17 min of the visuals step cannot be split into work and waiting. Gain: real delays become visible and a restarted worker knows where to resume. **Safe.**
+6. For space photos, try www.nasa.gov first and Wikimedia second, and note the credit source in `SOURCES.txt`. Evidence: all three photos came from there after the 429. **Safe** (text only).
+7. Aim for a script estimate of about 53 s when the target is 55 s. Evidence: the same 54.7 s estimate gave 54.4 s and 56.7 s. **Safe** (text only).
+
 ## Episode 19 - What's Bigger Than the Universe? (Size Comparison) (Short, 2026-12-24)
 - Time: created 23 Dec 17:48, final approved 24 Dec 06:54 UTC, 13 h 05 min in all. Per step (actual vs guide): idea/outline 3 min (10), script + fact-check 4 min (20 + 15), voice 11 h 58 min (~60), voice check 1 min (15), visuals 36 min (60-120), assembly 2 min (20), final check 3 min (5). Gate waits: outline 2 min, script 11 min, voice 2 min, final 2 min (about 18 min in all). Slowest step: voice, by wall time. 10 h 43 min of it lies between the log entries for p003 (19:19) and p004-p005 (06:02); the manager reports several worker restarts and an overnight pause.
 - Voice: 0/9 lines retaken, one ElevenLabs Adam take each, 0% word error, no pause warnings. 128 words, estimate 54.7 s, final 54.4 s. Claude cannot hear audio; the owner approved it.
