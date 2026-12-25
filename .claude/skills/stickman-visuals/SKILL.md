@@ -107,6 +107,15 @@ identical element that ends at the same moment, e.g. a kid that moves sideways).
 | pin | ep19. Map pin without text, tip at x, y; size 90. Place names to pixels: `cartoon.map_pt(lon, lat)` |
 | jar | ep19. Imagined jar: x, y (bottom centre), w 400, h 480; dashed outline, pale marbles, question mark |
 | streaks | ep19. Light streaks flying in to x, y: n 16, r 1100, start (s), period 0.75 |
+| space | ep20. Drawn star field (backdrop, paints the whole frame): dark (k) 0 bright blue - 1 dark, sx / sy (k) = px the stars have slid, streak (k) = star streaks at light speed, zoom (k) 2.4 -> 1 = pull back, n 70, seed. Stars are faint behind the subtitles. Keep sx/sy/seed/n equal at a cut so the stars do not jump |
+| flyer | ep20. Rocket with the kid in the window + the ORANGE TRAIL LINE (always the same thickness). x, y, size, angle (k; 0 = up, 90 = right); face smile/wow/up/right/left/worried/brace/peek or steps [[s, face], ...]; grip, shake (k), bob; lean = second the kid leans out and waves. Trail: out of the frame, to `trail_to` [x, y] (k), or along `path` [[x, y], ...] at u (k, 0-1); `path2` + morph (k) unbends it. The check uses the box over all keyframes: `"check": false` for big moves, then look at the frames |
+| disc | ep20. Round world, x, y, r, alpha (k): kind globe (cartoon Earth) / spiral (our galaxy, `spin` deg/s) / photo ("path\|cx\|cy\|r" cut out; add a `credit` only while it is in frame - `--check` does not ask for one) |
+| galaxies | ep20. Space stretching around x, y: grid + n galaxies move apart by grow (k), each keeps its size; grey (k) fades all but the 3 nearest |
+| shade | ep20. Fades the lower part of a busy photo to a calm colour: color, y0, y1, strength. List it right after the photo |
+| wall | ep20. Brick wall x, y (centre), w, h, drops in; `dashed: true` = outline with "?" ; puff = second it turns into clouds |
+| dashloop | ep20. Dashed white line along `path`, drawn over `dur` or to u (k); head false = no arrow head |
+| yearcount | ep20. Big counter: value (k) with commas, unit "YEARS" below, size 170 |
+| sparkle / stopsign / bigbutton / passer | ep20. Twinkling star (x, y, size) / "LAST STOP?" bus sign (x, y, angle (k)) / red button (x, y top, h, press = second; kid poses `slam_up`, `slam` hit (x + 0.365h, y - 0.43h)) / satellite or comet moved with `drift` |
 
 Kid extras (ep16): `hat: "none"` (+ `hair` colour), `scarf: false`, `shades: true`, `shiver` (true or px). Cross: `outline_color` (e.g. white rim on a black cross).
 Kid extras (ep14): `suit: true` (white spacesuit, glass helmet, backpack), `float: true` (bobs, no shadow; smooth across scenes),

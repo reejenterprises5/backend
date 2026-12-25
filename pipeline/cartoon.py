@@ -375,6 +375,7 @@ KID_POSES = {  # (upper, lower) angle per arm; 0 = down, + = towards viewer's ri
     "shrug": ((-60, -140), (60, 140)), "cheer": ((-150, -165), (150, 165)),
     "marble": ((-12, -6), (150, 160)),          # ep19: one hand raised, `marble` centre at (x + 0.274h, y - 0.952h)
     "marble_wave": ((-150, -160), (140, 160)),  # ep19: marble in one hand, the other waves
+    "slam_up": ((-12, -6), (150, 165)), "slam": ((-12, -6), (60, 40)),   # ep20: hits a button at (x + 0.365h, y - 0.43h)
 }
 
 
@@ -3034,3 +3035,704 @@ SPECS["pin"] = dict(bbox=lambda el: (el["x"] - 0.42 * el.get("size", 90), el["y"
 SPECS["jar"] = dict(bbox=lambda el: (el["x"] - el.get("w", 400) / 2 - 8, el["y"] - el.get("h", 480) - 4,
                                      el["x"] + el.get("w", 400) / 2 + 8, el["y"] + 8), draw=draw_jar, anim="slide_up", anchor=_feet)
 sm.DRAW.update({t: draw_element for t in ("grownup", "pin", "jar")})
+
+
+# ---- Ep20 straight-line-forever props: a rocket with the kid in its window + the ORANGE TRAIL LINE, and space to fly
+# through. Same speed rule as Ep19: big art is painted once (`_tex20`) and only moved / scaled / turned; the star field is a
+# cached gradient plus a few dozen dots. (k) = number or keyframes [[s, v], ...], played with glide() (no stop at each key).
+TRAIL_W = 17                        # the trail line: the same on-screen thickness in every scene, whatever the ship size
+SHIP_U = 108.0                      # ship length in its own units (nose -58, nozzle +50)
+WINDOW = (0, -3, 24)                # porthole centre x, y and glass radius, ship units
+
+
+def glide(v, ts, default=0.0):
+    """Keyframes [[s, v], ...] as one smooth motion: monotone cubic, never overshoots, eases only at the two ends."""
+    if not isinstance(v, list):
+        return default if v is None else v
+    if len(v) < 3:
+        return smooth(v, ts, default)
+    if ts <= v[0][0]:
+        return v[0][1]
+    if ts >= v[-1][0]:
+        return v[-1][1]
+    h = [b[0] - a[0] for a, b in zip(v, v[1:])]
+    d = [(b[1] - a[1]) / max(q, 1e-6) for a, b, q in zip(v, v[1:], h)]
+    m = [0.0] * len(v)
+    for i in range(1, len(v) - 1):
+        if d[i - 1] * d[i] > 0:
+            w1, w2 = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
+            m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i])
+    i = next(i for i in range(len(h)) if ts < v[i + 1][0])
+    u = (ts - v[i][0]) / h[i]
+    return ((1 + 2 * u) * (1 - u) ** 2 * v[i][1] + u * (1 - u) ** 2 * h[i] * m[i]
+            + u * u * (3 - 2 * u) * v[i + 1][1] + u * u * (u - 1) * h[i] * m[i + 1])
+
+
+def spline(ctrl, n=160):
+    """Catmull-Rom curve through the control points, resampled to n + 1 points at equal distances."""
+    c = [tuple(q) for q in ctrl]
+    if len(c) == 2:
+        return [(_lerp(c[0][0], c[1][0], i / n), _lerp(c[0][1], c[1][1], i / n)) for i in range(n + 1)]
+    q = [c[0]] + c + [c[-1]]
+    raw = []
+    for a, b, d, e in zip(q, q[1:], q[2:], q[3:]):
+        for i in range(16):
+            u = i / 16
+            raw.append(tuple(0.5 * (2 * b[k] + (d[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * d[k] - e[k]) * u * u
+                                    + (3 * b[k] - a[k] - 3 * d[k] + e[k]) * u ** 3) for k in (0, 1)))
+    raw.append(c[-1])
+    run = [0.0]
+    for a, b in zip(raw, raw[1:]):
+        run.append(run[-1] + math.dist(a, b))
+    out, j = [], 0
+    for i in range(n + 1):
+        s = run[-1] * i / n
+        while j < len(raw) - 2 and run[j + 1] < s:
+            j += 1
+        w = (s - run[j]) / max(run[j + 1] - run[j], 1e-9)
+        out.append((_lerp(raw[j][0], raw[j + 1][0], w), _lerp(raw[j][1], raw[j + 1][1], w)))
+    return out
+
+
+@lru_cache(maxsize=16)
+def _spline_c(key):
+    return spline(json.loads(key))
+
+
+# -- space backdrop
+SKY = {"blue": ("#16286E", "#5B86DA"), "dark": ("#0D1433", "#3B4F92")}      # top, bottom (lighter under the subtitles)
+
+
+@lru_cache(maxsize=12)
+def _sky(mix16, w, h):
+    top, bot = (_mix(SKY["blue"][i], SKY["dark"][i], mix16 / 16) for i in (0, 1))
+    col1 = Image.new("RGB", (1, 256))
+    for i in range(256):
+        col1.putpixel((0, i), rgba(_mix(top, bot, min(1.0, i / 255 / 0.8) ** 1.25))[:3])
+    return col1.resize((w, h), Image.BILINEAR)
+
+
+def draw_space(pen, el, p, t, ts, tg):
+    """Drawn star field (backdrop). dark (k) 0 = bright deep blue, 1 = dark. sx, sy (k, linear) = how far the near stars have
+    slid in px (they wrap, so any distance works); n 70 stars; streak (k) = star streak length in px (light speed);
+    zoom (k) > 1 = stars pushed away from the centre (pull-back: 2 -> 1). Stars are faint behind the subtitles."""
+    w, h = pen.img.size
+    pen.img.paste(_sky(int(round(16 * glide(el.get("dark", 0), ts))), w, h), (0, 0))
+    n, z, st = el.get("n", 70), glide(el.get("zoom", 1.0), ts), glide(el.get("streak", 0), ts)
+    sx, sy = keyed(el.get("sx", 0), ts), keyed(el.get("sy", 0), ts)
+    r = _rnd(el.get("seed", 5), n * 4)
+    W, H = sm.W + 120, sm.H + 120
+    for i in range(n):
+        a, b, c, d = r[i * 4:i * 4 + 4]
+        dep = 0.3 + 0.7 * c ** 2
+        x = (a * W + sx * dep) % W - 60
+        y = (b * H + sy * dep) % H - 60
+        x, y = 540 + (x - 540) * z, 860 + (y - 860) * z
+        if not (-60 < x < sm.W + 60 and -400 < y < sm.H + 400):
+            continue
+        q = 2.2 + 4.6 * c ** 2
+        al = 0.95 * (0.22 if 1370 < y < 1590 else 1.0)
+        tone = ("#FFFFFF", "#FFF1B8", "#CFE4FF")[int(d * 2.99)]
+        if st > 6:
+            pen.line([(x, y - st * dep / 2), (x, y + st * dep / 2)], tone, q * 1.5, alpha=al * 0.8)
+        elif q > 5.4 and al > 0.5:                                    # a few four-pointed ones
+            k = q * 2.3
+            pen.poly([(x, y - k), (x + q * 0.55, y - q * 0.55), (x + k, y), (x + q * 0.55, y + q * 0.55), (x, y + k),
+                      (x - q * 0.55, y + q * 0.55), (x - k, y), (x - q * 0.55, y - q * 0.55)], tone, alpha=al)
+        else:
+            pen.ellipse(x, y, q, q, tone, alpha=al)
+
+
+# -- the ship
+def _pilot(pen, X, Y, u, face="smile", lean=False, wave=0.0):
+    """The beanie kid's head and shoulders; X, Y map ship units to pen points, u = pen px per unit. All fills are opaque."""
+    ow = 1.7 * u
+    skin, red, jac = col("skin"), col("red"), col("blue")
+    pen.rrect(X(-17), Y(17), X(17), Y(44 if not lean else 34), 7 * u, jac, ow)
+    if lean:                                                          # one arm on the rim, the other waves
+        pen.oline([(X(-15), Y(22)), (X(-25), Y(27)), (X(-21), Y(36))], jac, 7 * u, ow)
+        pen.ellipse(X(-20), Y(36), 4.6 * u, 4.6 * u, skin, ow * 0.8)
+        a = math.radians(158 + 24 * wave)
+        ex, ey = 32, 13
+        hx, hy = ex + 17 * math.sin(a), ey + 17 * math.cos(a)
+        pen.oline([(X(15), Y(23)), (X(ex), Y(ey)), (X(hx), Y(hy))], jac, 7 * u, ow)
+        pen.ellipse(X(hx), Y(hy), 4.8 * u, 4.8 * u, skin, ow * 0.8)
+    pen.ellipse(X(0), Y(5), 14 * u, 14 * u, skin, ow)
+    pen.rrect(X(-13), Y(15.5), X(13), Y(22), 3 * u, red, ow)
+    pen.poly(ellipse_pts(X(0), Y(-2), 14.8 * u, 12 * u, 180, 360, 30), red, ow)
+    pen.rrect(X(-15.6), Y(-5.5), X(15.6), Y(1.2), 3.2 * u, "darkred", ow)
+    pen.ellipse(X(0), Y(-14.5), 4.4 * u, 4.4 * u, red, ow * 0.9)
+    dx, dy = {"up": (0, -1.6), "right": (2.2, 0), "left": (-2.2, 0)}.get(face, (0, 0))
+    ey = 7.6 + dy
+    for side in (-1, 1):
+        ex = side * 4.9 + dx
+        pen.ellipse(X(side * 8.4), Y(12), 2.4 * u, 1.6 * u, _mix("skin", "pink", 0.6))
+        if face == "brace" or (face == "peek" and side < 0):         # squeezed shut: > <
+            pen.line([(X(ex - 2.4 * side), Y(ey)), (X(ex + 2.4 * side), Y(ey - 2.4))], INK, 1.3 * u)
+            pen.line([(X(ex - 2.4 * side), Y(ey)), (X(ex + 2.4 * side), Y(ey + 2.2))], INK, 1.3 * u)
+        else:
+            big = 1.35 if face == "peek" else 1.0
+            pen.ellipse(X(ex), Y(ey), 1.8 * u * big, 2.2 * u * big, INK)
+            pen.ellipse(X(ex - 0.5), Y(ey - 0.8), 0.6 * u, 0.6 * u, "white")
+    if face in ("smile", "right", "left"):
+        pen.arc(X(dx * 0.6), Y(11.3), 4.6 * u, 3.6 * u, 20, 160, INK, 1.4 * u)
+    elif face in ("wow", "up"):
+        pen.ellipse(X(0), Y(13.2 + dy * 0.5), 2.1 * u, 2.4 * u, INK)
+    elif face == "brace":
+        pen.rrect(X(-4.4), Y(11.6), X(4.4), Y(15), 1.2 * u, "white", 1.1 * u)
+        pen.line([(X(0), Y(11.8)), (X(0), Y(14.8))], INK, 0.8 * u)
+    else:                                                             # worried, peek
+        pen.line([(X(-4), Y(13.8)), (X(-1.4), Y(12.4)), (X(1.4), Y(13.8)), (X(4), Y(12.4))], INK, 1.3 * u)
+
+
+SHIP_K = 11                                                           # texture px per ship unit
+SHIP_BOX = 136
+
+
+@lru_cache(maxsize=2)
+def _ship_body(_=0):
+    im, pen = _sheet(SHIP_BOX, SHIP_BOX, SHIP_K, None, -SHIP_BOX / 2, -SHIP_BOX / 2)
+    ow = 2.3
+    for s in (-1, 1):
+        pen.poly([(s * 26, 6), (s * 42, 20), (s * 48, 48), (s * 38, 45), (s * 17, 38)], "teal", ow)
+        pen.line([(s * 34, 21), (s * 40, 40)], _mix("teal", "white", 0.45), 3)
+    pen.rrect(-12, 36, 12, 49, 3, "#6D7886", ow)
+    half = spline([(0, -58), (13, -47), (25, -29), (32, -4), (30, 20), (19, 41)], 60)
+    body = half + [(-x, y) for x, y in reversed(half)]
+    pen.poly(body, "#F6F8FA")
+    pen.poly([q for q in half if q[1] > -44] + [(x * 0.74, y) for x, y in reversed(half) if y > -44], "#D3DDE7")   # shade
+    cap = [q for q in half if q[1] < -33]
+    pen.poly(cap + [(-x, y) for x, y in reversed(cap)], "teal")
+    pen.line([(-cap[-1][0], cap[-1][1]), (cap[-1][0], cap[-1][1])], INK, ow)
+    pen.line([(-7, -45), (-3.5, -49)], _mix("teal", "white", 0.6), 3)
+    pen.line(body + body[:1], INK, ow)
+    pen.rrect(-3.6, 27, 3.6, 50, 3, "teal", ow)
+    x, y, r = WINDOW
+    pen.ellipse(x, y, r + 4.4, r + 4.4, "#93A1B0", ow)
+    pen.ellipse(x, y, r, r, "#BFE6FF", ow * 0.8)
+    return im
+
+
+@lru_cache(maxsize=16)
+def _ship_window(face, grip):
+    """Glass disc with the kid behind it - pasted upright whatever way the ship points."""
+    r = WINDOW[2]
+    im, pen = _sheet(2 * r, 2 * r, SHIP_K, "#BFE6FF", -r, -r)
+    _pilot(pen, lambda v: v, lambda v: v, 1.0, face)
+    if grip:                                                          # both mittens on the control bar
+        pen.rrect(-20, 16.2, 20, 20.2, 2, "#5B6573", 1.4)
+        for s in (-1, 1):
+            pen.ellipse(s * 12.5, 16.6, 4.7, 4.5, "skin", 1.5)
+    pen.line(ellipse_pts(0, 0, 19.5, 19.5, 205, 238), "white", 2.4)
+    m = Image.new("L", im.size, 0)
+    ImageDraw.Draw(m).ellipse([10, 10, im.width - 11, im.height - 11], fill=255)
+    im.putalpha(m)
+    return im
+
+
+@lru_cache(maxsize=24)
+def _ship_sprite(face, grip, size_px, deg2, lean):
+    """Whole ship, `size_px` long, turned deg2 / 2 degrees clockwise (0 = nose up)."""
+    k = size_px / SHIP_U
+    n = max(4, int(round(SHIP_BOX * k)))
+    im = _ship_body().resize((n, n), Image.BOX if n < SHIP_BOX * SHIP_K / 2 else Image.BILINEAR)
+    deg = deg2 / 2
+    if deg:
+        im = im.rotate(-deg, resample=Image.BICUBIC)
+    if not lean:
+        wx, wy = rot(WINDOW[0], WINDOW[1], 0, 0, deg)
+        d = max(2, int(round(2 * WINDOW[2] * k)))
+        win = _ship_window(face, grip).resize((d, d), Image.BOX if d < WINDOW[2] * SHIP_K else Image.BILINEAR)
+        im.alpha_composite(win, (int(round(n / 2 + wx * k - d / 2)), int(round(n / 2 + wy * k - d / 2))))
+    return im
+
+
+def _step(v, ts, default):
+    if not isinstance(v, list):
+        return v or default
+    cur = v[0][1]
+    for s, x in v:
+        if ts >= s:
+            cur = x
+    return cur
+
+
+def flyer_state(el, ts):
+    """(x, y, size, angle, trail points) of a flyer `ts` seconds after the line's speech start."""
+    size = glide(el.get("size", 300), ts)
+    if el.get("path"):
+        pts = _spline_c(json.dumps(el["path"]))
+        if el.get("path2"):
+            m = glide(el.get("morph", 0), ts)
+            if m > 0:
+                pts = [(_lerp(a[0], b[0], m), _lerp(a[1], b[1], m)) for a, b in zip(pts, _spline_c(json.dumps(el["path2"])))]
+        f = max(0.001, min(1.0, glide(el.get("u", 1.0), ts))) * (len(pts) - 1)
+        i = min(int(f), len(pts) - 2)
+        tip = (_lerp(pts[i][0], pts[i + 1][0], f - i), _lerp(pts[i][1], pts[i + 1][1], f - i))
+        b = pts[max(0, i - 2)]
+        ang = math.degrees(math.atan2(tip[0] - b[0], -(tip[1] - b[1])))
+        return tip[0], tip[1], size, ang, pts[:i + 1] + [tip]
+    x, y, ang = glide(el["x"], ts), glide(el["y"], ts), glide(el.get("angle", 0), ts)
+    if el.get("trail_to"):
+        end = (glide(el["trail_to"][0], ts), glide(el["trail_to"][1], ts))
+    else:
+        a = math.radians(ang)
+        end = (x - 2600 * math.sin(a), y + 2600 * math.cos(a))
+    return x, y, size, ang, [end, (x, y)]
+
+
+def draw_flyer(pen, el, p, t, ts, tg):
+    """The rocket and its ORANGE TRAIL LINE (always TRAIL_W thick). x, y (k) = middle of the ship, size (k) = nose to nozzle in
+    px, angle (k) 0 = up, 90 = right. face = smile | wow | up | right | left | worried | brace (eyes shut) | peek, or steps
+    [[s, face], ...]; grip = mittens on the controls; shake (k, px); bob (px, along the flight). lean = second from which the
+    kid leans out of the window and waves. Trail: straight back out of the frame, or to `trail_to` [x (k), y (k)]; or fly along
+    `path` [[x, y], ...] (smooth curve) at u (k, 0-1), and unbend it into `path2` with morph (k, 0-1). List it before the labels."""
+    x, y, size, ang, tr = flyer_state(el, ts)
+    pen.line(tr, INK, TRAIL_W + 9)
+    pen.line(tr, "accent", TRAIL_W)
+    a = math.radians(ang)
+    if el.get("bob"):
+        b = el["bob"] * math.sin(tg * 2.6)
+        x, y = x + b * math.sin(a), y - b * math.cos(a)
+    if el.get("shake"):
+        q = glide(el["shake"], ts)
+        x, y = x + q * math.sin(tg * 53), y + q * math.sin(tg * 41 + 1)
+    u = size / SHIP_U
+    L = lambda px, py: (x + (px * math.cos(a) - py * math.sin(a)) * u, y + (px * math.sin(a) + py * math.cos(a)) * u)
+    f = 7 + 3 * math.sin(tg * 31) + 2 * math.sin(tg * 47)             # short blue-white flame around the line
+    pen.poly([L(-10, 48), L(-8, 55 + f * 0.6), L(0, 60 + f), L(8, 55 + f * 0.6), L(10, 48)], "#8FE3FF")
+    pen.poly([L(-5.5, 48), L(0, 54 + f * 0.7), L(5.5, 48)], "white")
+    lean = el.get("lean") is not None and ts >= el["lean"]
+    deg = int(round(ang * 2)) % 720
+    spr = _ship_sprite("smile" if lean else _step(el.get("face"), ts, "smile"), bool(el.get("grip")), int(round(size * pen.ss)), deg, lean)
+    pen.img.paste(spr, (int(round(x * pen.ss - spr.width / 2)), int(round(y * pen.ss - spr.height / 2))), spr)
+    if lean:
+        g = 0.8 + 0.42 * back(min(1.0, (ts - el["lean"]) / 0.4))
+        cx, cy = L(WINDOW[0], WINDOW[1])
+        _pilot(pen, lambda v: cx + v * u * g, lambda v: cy + (v - 6) * u * g, u * g, "smile", True, math.sin(tg * 7.5))
+
+
+def _key_times(*vs):
+    return sorted({k[0] for v in vs if isinstance(v, list) for k in v} or {0.0})
+
+
+def flyer_bbox(el):
+    if el.get("check") is False:
+        return None
+    if el.get("path"):
+        st = [flyer_state(el, q) for q in _key_times(el.get("u"), el.get("size"), el.get("morph"))]
+    else:
+        st = [flyer_state(el, q) for q in _key_times(el["x"], el["y"], el.get("size"), el.get("angle"))]
+    return (min(q[0] - 0.46 * q[2] for q in st), min(q[1] - 0.54 * q[2] for q in st),
+            max(q[0] + 0.46 * q[2] for q in st), max(q[1] + 0.54 * q[2] for q in st))
+
+
+# -- things painted once
+def _paint_globe(pen):
+    """Calm cartoon Earth, radius 490: thin borders, most detail near the top (the part seen when it is huge)."""
+    pen.ellipse(0, 0, 490, 490, INK)
+    pen.ellipse(0, 0, 480, 480, "#4AA3E8")
+    ov = pen.overlay()
+    for pts in ([(-330, -330), (-230, -400), (-120, -440), (-20, -430), (20, -370), (-40, -320), (-10, -270), (-70, -200), (-120, -120),
+                 (-90, -40), (-130, -10), (-190, -80), (-260, -120), (-330, -210)],
+                [(120, -455), (230, -420), (330, -340), (300, -290), (210, -300), (150, -350), (90, -400)],
+                [(-60, 20), (20, 10), (80, 70), (70, 150), (10, 240), (-20, 310), (-50, 240), (-80, 130), (-100, 70)],
+                [(300, -120), (400, -150), (470, -40), (440, 90), (370, 130), (330, 40), (270, -30)]):
+        q = _smooth_loop(pts)
+        ov.poly(q, "#6CC76F")
+        ov.line(q + q[:1], "#3E9A55", 6)
+    for x, y, s in ((-250, 60, 1.0), (230, -210, 1.1), (-10, -390, 0.8), (190, 240, 0.9), (-230, 290, 0.9), (-340, -140, 0.7)):
+        for dx, r in ((-62, 26), (-10, 38), (50, 28)):
+            ov.ellipse(x + dx * s, y, r * 1.5 * s, r * s, "#F4FAFF")
+    keep = Image.new("L", pen.img.size, 0)
+    ImageDraw.Draw(keep).ellipse(pen.box(-479, -479, 479, 479), fill=255)
+    ov.img.putalpha(ImageChops.multiply(ov.img.getchannel("A"), keep))
+    pen.merge(ov)
+    pen.line(ellipse_pts(0, 0, 462, 462, 200, 255), "#A9DCFF", 12)
+
+
+def _smooth_loop(pts, n=8):
+    m = len(pts)
+    out = []
+    for i in range(m):
+        a, b, c, d = (pts[(i + j) % m] for j in (-1, 0, 1, 2))
+        for q in range(n):
+            u = q / n
+            out.append(tuple(0.5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u * u
+                                    + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * u ** 3) for k in (0, 1)))
+    return out
+
+
+def _paint_spiral(pen):
+    """Our galaxy, drawn face-on, soft blue and white (never orange), radius 490."""
+    pen.ellipse(0, 0, 490, 490, INK)
+    pen.ellipse(0, 0, 481, 481, "#2A3C86")
+    pen.ellipse(0, 0, 410, 410, "#3750A5")
+    pen.ellipse(0, 0, 300, 300, "#4A68C2")
+    for w, c in ((96, "#6F93E6"), (52, "#A9C6FA"), (18, "#E3EEFF")):
+        for arm in range(4):
+            pts = []
+            for q in range(61):
+                a = arm * math.pi / 2 + q * 0.062                      # arms trail behind an anticlockwise turn
+                rr = 70 + 365 * q / 60
+                pts.append((rr * math.cos(a), rr * math.sin(a)))
+            for i in range(0, 60, 3):
+                pen.line(pts[i:i + 4], c, w * (0.8 if arm % 2 else 1.0) * (1 - 0.55 * i / 60))
+    for r, c in ((140, "#A9C6FA"), (108, "#DCE9FF"), (72, "#FFFFFF")):
+        pen.ellipse(0, 0, r, r, c)
+    q = _rnd(21, 400)
+    for i in range(150):
+        a, rr = q[i] * 6.283, 150 + 315 * q[i + 150]
+        s = 2.5 + 3.5 * q[(i * 7) % 400]
+        pen.ellipse(rr * math.cos(a), rr * math.sin(a), s, s, "white")
+
+
+GAL_TONES = ("#8FB8FF", "#F2A9D0", "#C3B1FF", "#9BE8DF", "#FFFFFF", "#FFF0A8")
+
+
+def _paint_minigal(pen, tone, sq, grey):
+    """One small galaxy of radius 48 with a thick outline."""
+    c = _mix(tone, "#5A6484", 0.86) if grey else tone
+    dark = _mix(c, "#1A2138", 0.62)
+    pen.ellipse(0, 0, 49, 49 * sq, INK)
+    pen.ellipse(0, 0, 44, 44 * sq, dark)
+    for arm in (0, math.pi):
+        pen.line([(39 * q / 12 * math.cos(arm + q * 0.34), 39 * sq * q / 12 * math.sin(arm + q * 0.34)) for q in range(2, 13)], c, 8)
+    pen.ellipse(0, 0, 13, 13 * max(sq, 0.6), _mix(c, "white", 0.25 if grey else 0.75))
+
+
+def _paint_wall(pen, w, h, dashed):
+    if dashed:                                                        # only an outline with a question mark
+        per = [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2), (-w / 2, -h / 2)]
+        for a, b in zip(per, per[1:]):
+            n = max(3, int(math.dist(a, b) // 52))
+            for i in range(n):
+                q = [(_lerp(a[0], b[0], (i + v) / n), _lerp(a[1], b[1], (i + v) / n)) for v in (0.18, 0.82)]
+                pen.oline(q, "white", 9, 3)
+        pen.text("?", 0, 0, h * 0.8, "white", 10)
+        return
+    pen.rrect(-w / 2, -h / 2, w / 2, h / 2, 8, "#E9D9CF", 9)
+    rows = max(2, round(h / 52))
+    rh = (h - 18) / rows
+    tones = ("#B9525A", "#A8444F", "#C6636A", "#AF4B55")
+    r = _rnd(4, 200)
+    for i in range(rows):
+        x, k = -w / 2 + 9 - (58 if i % 2 else 0), 0
+        while x < w / 2 - 12:
+            x0, x1 = max(x, -w / 2 + 9), min(x + 116, w / 2 - 9)
+            if x1 - x0 > 12:
+                pen.rrect(x0 + 3, -h / 2 + 9 + i * rh + 3, x1 - 3, -h / 2 + 9 + (i + 1) * rh - 3, 5, tones[int(r[(i * 17 + k) % 200] * 3.99)], 3)
+            x, k = x + 116, k + 1
+
+
+def _paint_sign(pen):
+    """Bus stop sign, 400 x 560, centre of the frame box at 0, 0."""
+    pen.rrect(-9, -190, 9, 270, 6, "#AAB6C2", 5)
+    pen.rrect(-70, 254, 70, 278, 8, "#6D7886", 5)
+    pen.ellipse(0, -190, 82, 82, "white", 7)
+    pen.ellipse(0, -190, 68, 68, "blue")
+    pen.rrect(-40, -222, 40, -164, 10, "white")                       # bus
+    for i in range(3):
+        pen.rrect(-33 + i * 23, -213, -13 + i * 23, -193, 3, "blue")
+    for s in (-1, 1):
+        pen.ellipse(s * 22, -162, 10, 10, "white", 3, col("blue"))
+    pen.rrect(-196, -88, 196, 12, 18, "white", 7)
+    pen.text("LAST STOP?", 0, -38, 58, "ink")
+
+
+@lru_cache(maxsize=48)
+def _tex20(kind, *a):
+    size = {"globe": (1000, 1000, 2.6), "spiral": (1000, 1000, 2.0), "minigal": (104, 104, 3.0), "sign": (420, 580, 2.0)}.get(kind)
+    if kind == "wall":
+        size = (a[0] + 24, a[1] + 24, 2.0)
+    im, pen = _sheet(size[0], size[1], size[2], None, -size[0] / 2, -size[1] / 2)
+    {"globe": _paint_globe, "spiral": _paint_spiral, "minigal": _paint_minigal, "sign": _paint_sign, "wall": _paint_wall}[kind](pen, *a)
+    return im
+
+
+def _disc_tex(el):
+    if el["kind"] == "photo":
+        im = _tex("photo_disc", el["photo"])
+        return im, im.width / 2
+    im = _pm_c(el["kind"])
+    return im, im.width / 2 * 0.98
+
+
+@lru_cache(maxsize=16)
+def _pm_c(kind, *a):
+    return _pm(_tex20(kind, *a))
+
+
+def draw_disc(pen, el, p, t, ts, tg):
+    """A round world, painted once. kind: globe (calm cartoon Earth) | spiral (our galaxy, turns `spin` deg/s anticlockwise) |
+    photo ("path|cx|cy|r" in fractions of the photo width, cut out with an ink rim; needs a credit while it is in frame).
+    x, y, r (k). alpha (k)."""
+    x, y, r = (glide(el[k], ts) for k in ("x", "y", "r"))
+    if r < 2 or x + r < 0 or x - r > sm.W or y + r < 0 or y - r > sm.H:
+        return
+    al = glide(el.get("alpha", 1.0), ts) * (ease(p) if el.get("anim") == "fade" else 1.0)
+    if el["kind"] == "photo":
+        pen.ellipse(x, y, r + 7, r + 7, INK)
+    if el.get("spin"):
+        n = max(8, int(round(min(2 * r / 0.98, 1000))))                 # 1 texture px per frame px is enough: _blit doubles it
+        im = _pm(_spin_base(n if n > 990 or not isinstance(el["r"], list) else (n + 7) // 8 * 8).rotate(el["spin"] * tg, resample=Image.BILINEAR))
+        _blit(_CV(pen), im, x - r / 0.98, y - r / 0.98, 1.0, im.width / (2 * r / 0.98), al)
+        return
+    im, half = _disc_tex(el)
+    _blit(_CV(pen), im, x - im.width / 2 * r / half, y - im.height / 2 * r / half, 1.0, half / r, al)
+
+
+@lru_cache(maxsize=40)
+def _spin_base(n):
+    return _tex20("spiral").resize((n, n), Image.BOX if n < 900 else Image.BILINEAR)
+
+
+def disc_bbox(el):
+    if el.get("check") is False:
+        return None
+    return _moving_box(el, lambda x, y, r: (x - r, y - r, x + r, y + r), "r")
+
+
+def draw_wall(pen, el, p, t, ts, tg):
+    """Cartoon brick wall w x h, centre x, y: drops in from above and bounces over `dur` (`out` lifts it away again).
+    dashed = only a dashed outline with "?" (not real); puff = second at which it bursts into little clouds."""
+    x, y, w, h = el["x"], el["y"], el.get("w", 960), el.get("h", 260)
+    im = _pm_c("wall", w, h, bool(el.get("dashed")))
+    al = 1.0
+    if el.get("puff") is not None and ts > el["puff"]:
+        u = (ts - el["puff"]) / 0.55
+        al = max(0.0, 1 - u * 2.2)
+        if u < 1:
+            r = _rnd(15, 40)
+            for i in range(20):
+                cx, cy = x + (i / 19 - 0.5) * w * (1 + 0.16 * u), y + (r[i] - 0.5) * h * (0.7 + 0.6 * u)
+                q = (38 + 40 * r[i + 20]) * math.sin(math.pi * min(1, 0.25 + 0.75 * u))
+                if q > 2:
+                    pen.ellipse(cx, cy, q, q * 0.82, "#EEF3FB", 5)
+    dy = 0.0
+    if p < 1 and el.get("anim", "drop") == "drop":
+        b = p / 0.6 if p < 0.6 else 0
+        dy = -(1 - b * b) * (y + h) if p < 0.6 else -46 * math.sin(math.pi * (p - 0.6) / 0.4)
+    _blit(_CV(pen), im, x - w / 2 - 12, y - h / 2 - 12 + dy, 1.0, 2.0, al)
+
+
+def draw_dashloop(pen, el, p, t, ts, tg):
+    """Dashed white line along `path` (smooth curve), drawn up to u (k, 0-1; default: over `dur`). head = arrow head.
+    alpha (k)."""
+    pts = _spline_c(json.dumps(el["path"]))
+    u = glide(el["u"], ts) if "u" in el else ease(p)
+    n = int(round((len(pts) - 1) * max(0.0, min(1.0, u))))
+    if n < 2:
+        return
+    w = el.get("width", 11)
+    px = sum(math.dist(a, b) for a, b in zip(pts, pts[1:])) / (len(pts) - 1)        # dash about 34 px, gap about 32 px
+    on, off = max(1, round(34 / px)), max(1, round(32 / px))
+    for i in range(0, n, on + off):
+        q = pts[i:min(i + on, n) + 1]
+        if len(q) > 1:
+            pen.oline(q, "white", w, 4)
+    if el.get("head", True):
+        (x0, y0), (x1, y1) = pts[max(0, n - 3)], pts[n]
+        a = math.atan2(y1 - y0, x1 - x0)
+        F = lambda f, s: (x1 + f * math.cos(a) - s * math.sin(a), y1 + f * math.sin(a) + s * math.cos(a))
+        pen.poly([F(38, 0), F(-8, 30), F(-8, -30)], "white", 6)
+
+
+def dashloop_bbox(el):
+    if el.get("check") is False:
+        return None
+    pts = _spline_c(json.dumps(el["path"]))
+    return min(q[0] for q in pts) - 20, min(q[1] for q in pts) - 20, max(q[0] for q in pts) + 20, max(q[1] for q in pts) + 20
+
+
+def _count_dims(el):
+    size = el.get("size", 170)
+    cell = max(text_size(c, size)[0] for c in "0123456789") + size * 0.03
+    return size, cell, el.get("unit_size", size * 0.62)
+
+
+def yearcount_bbox(el):
+    size, cell, us = _count_dims(el)
+    w = max(len(f"{int(max(_kvals(el['value']))):,}") * cell, text_size(el.get("unit", ""), us)[0]) / 2 + 20
+    return el["x"] - w, el["y"] - size * 0.55, el["x"] + w, el["y"] + size * 0.68 + us * 1.0
+
+
+def draw_yearcount(pen, el, p, t, ts, tg):
+    """Big headline counter: value (k) with thousands commas, unit under it ("YEARS"). x, y = centre of the number, size 170.
+    Digits sit in equal cells so the number does not wobble; it bumps for a moment when it stops."""
+    size, cell, us = _count_dims(el)
+    v = int(round(keyed(el["value"], ts)))
+    end = el["value"][-1][0] if isinstance(el["value"], list) else -9
+    k = 1 + 0.10 * math.sin(math.pi * min(1.0, (ts - end) / 0.3)) if ts > end else 1.0
+    k *= max(0.05, back(min(1.0, p)))
+    s = f"{v:,}"
+    ws = [cell * (0.5 if c == "," else 1.0) for c in s]
+    x = -sum(ws) / 2
+    for dx, dy, fill, al in ((size * 0.04, size * 0.06, "#000000", 0.35), (0, 0, "white", 1.0)):
+        q = x
+        for c, w in zip(s, ws):
+            pen.text(c, el["x"] + (q + w / 2) * k + dx, el["y"] + size * 0.36 * k + dy, size * k, fill, size * 0.08, INK if al == 1 else "#000000",
+                     al, anchor="ms")
+            q += w
+        pen.text(el.get("unit", ""), el["x"] + dx, el["y"] + (size * 0.68 + us * 0.42) * k + dy, us * k, fill, size * 0.07,
+                 INK if al == 1 else "#000000", al)
+
+
+def draw_sparkle(pen, el, p, t, ts, tg):
+    """One twinkling four-pointed star at x, y; size 34 stays the same however long you fly."""
+    s = el.get("size", 34) * (1 + 0.16 * math.sin(tg * 6)) * back(p)
+    x, y = el["x"], el["y"]
+    for k, c, o in ((1.0, el.get("color", "#FFF3B0"), 5), (0.5, "white", 0)):
+        q = s * k
+        pen.poly([(x, y - q), (x + q * 0.24, y - q * 0.24), (x + q, y), (x + q * 0.24, y + q * 0.24), (x, y + q),
+                  (x - q * 0.24, y + q * 0.24), (x - q, y), (x - q * 0.24, y - q * 0.24)], c, o)
+
+
+@lru_cache(maxsize=4)
+def _gal_field(n, seed, cx, cy):
+    """Fixed home places (x, y, tone, squash, turn, size) of n galaxies spread around (cx, cy), none on top of another."""
+    import random
+    r = random.Random(seed)
+    out = [(cx - 205, cy - 60, 0, 0.62, 25, 0.95), (cx + 215, cy - 130, 1, 0.8, -20, 1.0), (cx + 190, cy + 190, 3, 0.55, 40, 0.9)]
+    for _ in range(6000):
+        if len(out) >= n:
+            break
+        x, y, f = r.uniform(-20, 1100), r.uniform(60, 1330), r.random()
+        s = 0.45 + 0.5 * f
+        if math.hypot(x - cx, y - cy) < 330 or any(math.hypot(x - o[0], y - o[1]) < 54 * (s + o[5]) for o in out):
+            continue
+        out.append((x, y, len(out) % len(GAL_TONES), 0.45 + 0.5 * r.random(), r.uniform(0, 180), s))
+    return out
+
+
+def galaxies_at(el, ts):
+    """[(x, y, size, near)] of every galaxy in frame - near = still within reach."""
+    k = glide(el.get("grow", 1.0), ts)
+    cx, cy = el["x"], el["y"]
+    out = []
+    for i, (x, y, tone, sq, turn, s) in enumerate(_gal_field(el.get("n", 46), el.get("seed", 3), cx, cy)):
+        near = i < 3
+        px, py = cx + (x - cx) * k, cy + (y - cy) * k
+        out.append((px, py, s, near, tone, sq, turn))
+    return out
+
+
+@lru_cache(maxsize=120)
+def _gal_sprite(tone, sq, turn, s10, grey):
+    im = _tex20("minigal", GAL_TONES[tone], sq, grey).rotate(turn, resample=Image.BICUBIC)
+    n = max(4, int(round(104 * s10 / 100)))
+    return _pm(im.resize((n, n), Image.BOX))
+
+
+def draw_galaxies(pen, el, p, t, ts, tg):
+    """Space that STRETCHES around the ship at x, y: a faint grid and n drawn galaxies move apart by grow (k, 1 = start) while
+    every galaxy keeps its own size (bound things do not stretch). grey (k, 0-1) = all but the 3 nearest fade: out of reach."""
+    k, g = glide(el.get("grow", 1.0), ts), glide(el.get("grey", 0), ts)
+    cx, cy, a = el["x"], el["y"], ease(p)
+    step = 190 * k
+    if el.get("grid", 0.3):
+        for i in range(-8, 9):
+            gx, gy = cx + (i + 0.5) * step, cy + (i + 0.5) * step
+            if 0 < gx < sm.W:
+                pen.line([(gx, -10), (gx, 1330)], "#8FB4FF", 3, alpha=el.get("grid", 0.3) * a)
+            if 0 < gy < 1330:
+                pen.line([(-10, gy), (sm.W + 10, gy)], "#8FB4FF", 3, alpha=el.get("grid", 0.3) * a)
+    cv = _CV(pen)
+    for px, py, s, near, tone, sq, turn in galaxies_at(el, ts):
+        if not (-60 < px < sm.W + 60 and -60 < py < 1345):
+            continue
+        for grey, al in ((False, a if near else a * (1 - g)), (True, 0 if near else a * g * 0.8)):
+            if al > 0.02:
+                im = _gal_sprite(tone, round(sq, 2), round(turn), int(round(s * 100)), grey)
+                _blit(cv, im, px - im.width / 2, py - im.height / 2, 1.0, 1.0, al * max(0.0, min(1.0, (1345 - py) / 60)))
+
+
+@lru_cache(maxsize=4)
+def _shade_mask(w, h, y0, y1, a):
+    m = Image.new("L", (1, 480))
+    for i in range(480):
+        u = max(0.0, min(1.0, (i / 479 * 1920 - y0) / (y1 - y0)))
+        m.putpixel((0, i), int(255 * a * u * u * (3 - 2 * u)))
+    return m.resize((w, h), Image.BILINEAR)
+
+
+def draw_shade(pen, el, p, t, ts, tg):
+    """Calms the lower part of a busy photo: `color` #35488A fades in from y0 1000 to y1 1380, strength 0.9."""
+    w, h = pen.img.size
+    top = int(el.get("y0", 1000) * pen.ss)
+    m = _shade_mask(w, h, el.get("y0", 1000), el.get("y1", 1380), el.get("strength", 0.9)).crop((0, top, w, h))
+    pen.img.paste(rgba(el.get("color", "#35488A"))[:3], (0, top, w, h), m)
+
+
+def draw_bigbutton(pen, el, p, t, ts, tg):
+    """Big red button on a console; x, y = top centre of the raised button, h 200 down to the floor, press = second it is hit."""
+    x, y, h = el["x"], el["y"], el.get("h", 200)
+    hit = ts - el.get("press", 1e9)
+    d = 30 if hit >= 0 else 0
+    top = y + 62
+    pen.poly([(x - 128, top), (x + 128, top), (x + 150, y + h), (x - 150, y + h)], "#7F8FA3", 7)
+    pen.rrect(x - 138, top - 14, x + 138, top + 16, 10, "#A9B6C5", 7)
+    pen.rrect(x - 86, y + d, x + 86, top - 4, 24, "#C62F2F", 7)
+    pen.ellipse(x, y + d + 8, 86, 24, "#F05050", 7)
+    if 0 <= hit < 0.45:
+        u = hit / 0.45
+        for a in (-160, -130, -50, -20):
+            c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+            pen.line([(x + c * (110 + 50 * u), y + 14 + s * (70 + 60 * u)), (x + c * (150 + 90 * u), y + 14 + s * (110 + 100 * u))],
+                     INK, 10 * (1 - u) + 2)
+
+
+def draw_stopsign(pen, el, p, t, ts, tg):
+    """Bus stop sign "LAST STOP?" (400 x 560); x, y (k) = its middle, angle (k)."""
+    x, y, a = glide(el["x"], ts), glide(el["y"], ts), glide(el.get("angle", 0), ts)
+    if y < -330 or y > sm.H + 330:
+        return
+    if abs(a) < 0.2:
+        im = _pm_c("sign")
+    else:
+        im = _pm(_sign_half().rotate(-a, resample=Image.BICUBIC, expand=True))
+    k = 2.0 if abs(a) < 0.2 else 1.0
+    _blit(_CV(pen), im, x - im.width / k / 2, y - im.height / k / 2, 1.0, k)
+
+
+@lru_cache(maxsize=1)
+def _sign_half():
+    return _tex20("sign").reduce(2)
+
+
+def draw_passer(pen, el, p, t):
+    """Something that slides past (move it with `drift`). kind: satellite | comet (short white shooting star). x, y, size 150."""
+    x, y, s = el["x"], el["y"], el.get("size", 150) / 150
+    if el.get("kind") == "comet":
+        pen.poly([(x + 14 * s, y + 10 * s), (x - 70 * s, y - 88 * s), (x - 10 * s, y + 18 * s)], "#BFE0FF", alpha=0.9)
+        pen.ellipse(x + 6 * s, y + 18 * s, 17 * s, 17 * s, "white", 4)
+        return
+    img, lp = sub_layer(190 * s, 190 * s, pen.ss)
+    for d in (-1, 1):
+        lp.line([(0, 0), (d * 40 * s, 0)], INK, 8 * s)
+        lp.rrect(min(d * 30, d * 84) * s, -22 * s, max(d * 30, d * 84) * s, 22 * s, 4, "blue", 5 * s)
+        lp.line([(d * 57 * s, -20 * s), (d * 57 * s, 20 * s)], INK, 3 * s)
+    lp.rrect(-22 * s, -30 * s, 22 * s, 30 * s, 6, "#E8EEF3", 5 * s)
+    lp.line([(0, -30 * s), (0, -52 * s)], INK, 5 * s)
+    lp.ellipse(0, -56 * s, 7 * s, 7 * s, "yellow", 4 * s)
+    paste_rotated(pen, img, x, y, el.get("tilt", 24))
+
+
+_SIGN_BOX = lambda el: None if el.get("check") is False else _moving_box(dict(el, _s=1), lambda x, y, s: (x - 205, y - 285, x + 205, y + 285), "_s")
+for _n, (_f, _b) in {"space": (draw_space, None), "shade": (draw_shade, None), "galaxies": (draw_galaxies, None),
+                     "flyer": (draw_flyer, flyer_bbox), "disc": (draw_disc, disc_bbox),
+                     "wall": (draw_wall, lambda el: (el["x"] - el.get("w", 960) / 2, el["y"] - el.get("h", 260) / 2,
+                                                     el["x"] + el.get("w", 960) / 2, el["y"] + el.get("h", 260) / 2)),
+                     "dashloop": (draw_dashloop, dashloop_bbox), "yearcount": (draw_yearcount, yearcount_bbox),
+                     "sparkle": (draw_sparkle, lambda el: (el["x"] - el.get("size", 34), el["y"] - el.get("size", 34),
+                                                           el["x"] + el.get("size", 34), el["y"] + el.get("size", 34))),
+                     "bigbutton": (draw_bigbutton, lambda el: (el["x"] - 155, el["y"] - 10, el["x"] + 155, el["y"] + el.get("h", 200))),
+                     "stopsign": (draw_stopsign, _SIGN_BOX)}.items():
+    SPECS[_n] = dict(bbox=_b or _frame_box, draw=_f, anim="none", uses_p=True, live=lambda el: True)
+    sm.DRAW[_n] = _direct(_f)
+    if _b is None:
+        BACKDROP.add(_n)
+SPECS["passer"] = dict(bbox=lambda el: tuple(el[k] + s * 0.66 * el.get("size", 150) for k, s in (("x", -1), ("y", -1), ("x", 1), ("y", 1))),
+                       draw=draw_passer, anim="none", anchor=lambda el: (el["x"], el["y"]))
+sm.DRAW["passer"] = draw_element
+TEXTY.add("yearcount")
