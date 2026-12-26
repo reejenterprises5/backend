@@ -4,12 +4,12 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-26T13:11:49+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -22,7 +22,10 @@
       "at": "2026-12-26T14:02:22+00:00",
       "note": "Owner: 'Approved' (Short, usual look, ElevenLabs Adam, title 1)"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-26T14:07:19+00:00",
+      "note": "Owner: 'Yes' (script as shown, about 715 credits)"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -62,7 +65,15 @@
     {
       "t": "2026-12-26T14:06:09+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-26T14:07:19+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-26T14:07:20+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-12-26T14:06:09+00:00"
+  "updated": "2026-12-26T14:07:20+00:00"
 }
