@@ -77,7 +77,11 @@
     {
       "t": "2026-12-26T14:52:09+00:00",
       "msg": "WAIT: voice: ElevenLabs free generations busy, p001 not started, not charged; flow 65vkQ4Pl5s2GBLfXobL2"
+    },
+    {
+      "t": "2026-12-26T14:58:40+00:00",
+      "msg": "WAIT: voice: ElevenLabs still busy at 14:59 (2nd try, not charged), next try in 20 min"
     }
   ],
-  "updated": "2026-12-26T14:52:09+00:00"
+  "updated": "2026-12-26T14:58:40+00:00"
 }
