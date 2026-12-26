@@ -1,0 +1,81 @@
+{
+  "title": "Why Isn't Empty Space Truly Empty?",
+  "paragraphs": [
+    {
+      "id": "p001",
+      "chapter": "Why isn't empty space truly empty?",
+      "text": "You've looked up at space your whole life, but have you ever wondered if it's really empty? Many think it's just nothing, but the reality is completely different.",
+      "tts_text": "You've looked up at space your whole life, but have you ever wondered if it's really empty? Many think it's just nothing, but the reality is completely different.",
+      "visual": "NASA deep-sky galaxy photo, slowly zooming, dimmed towards the bottom, credit pill (anim none). Beat 1 (frame one, no fade-in): the orange line already ripples gently across the whole frame at y 850; the kid stands at the lower left, below the line, looking up past it. Beat 2: headline \"EMPTY?\" pops at word:empty and leaves at word:Many. Beat 3: at word:nothing, a white cartoon sign reading \"NOTHING\" drops in from above the frame and stops fully in view at y 260-440, well above the line. Beat 4: at word:completely, a thick black `cross` with a white rim lands on the sign. Nobody points at the line.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p002",
+      "chapter": "Why isn't empty space truly empty?",
+      "text": "A one-meter box between galaxies holds one atom, if you're lucky.",
+      "tts_text": "A one-meter box between galaxies holds one atom, if you're lucky.",
+      "visual": "Same NASA photo and credit pill. Beat 1: a see-through box with thin white edges scales up in place (x 240-840, y 570-1060) at word:box, closing around a piece of sky; the orange line passes straight through it and out of both sides. Beat 2: `tag` \"BETWEEN GALAXIES\" pops above the box at word:between. Beat 3: at word:atom, one small blue atom fades in inside the box, up and to the right, and drifts a short way without leaving the box or touching the line; headline \"1 ATOM\" pops. Beat 4: at word:lucky, the kid, below the box at the lower left, cheers, his hands staying below the line.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p003",
+      "chapter": "Why isn't empty space truly empty?",
+      "text": "Plus four hundred million particles of light, left over from the Big Bang.",
+      "tts_text": "Plus four hundred million particles of light, left over from the Big Bang.",
+      "visual": "Background: NASA's WMAP map of the oldest light, tinted blue and dimmed, credit pill (anim none). Same box, atom, kid and line, in the same places. Beat 1: at word:four, a sheet of small pale-yellow dots fades in inside the box in three quick steps until it is packed; no dot leaves the box. The orange line now ripples hard, but stays inside y 680-1020. Beat 2: a counter headline spins up from word:four and stops on \"400 MILLION\" at word:million. Beat 3: at word:Big, `tag` \"BIG BANG LIGHT\" pops above the box.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p004",
+      "chapter": "Why isn't empty space truly empty?",
+      "text": "Now imagine taking out every last particle.",
+      "tts_text": "Now imagine taking out every last particle.",
+      "visual": "Plain drawn dark sky, no photo, no credit. Same box, still full. A small grey vacuum cleaner stands on the kid's right (x 370-540, y 1230-1365); its hose goes up through the bottom of the box and the nozzle stops at y 1030, below the line. Beat 1: headline \"IMAGINE\" pops at word:imagine and stays to the end of the scene. Beat 2: at word:taking, the blue atom slides down into the nozzle, shrinking away as it arrives. Beat 3: at word:every, the dots follow, the sheet shrinking towards the nozzle. Beat 4: at word:particle, the box is empty and dark, and the orange line has calmed to a low, slow ripple. Nothing moves below y 1365.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p005",
+      "chapter": "Why isn't empty space truly empty?",
+      "text": "But a field is still there, like a pond filling all space. Light is its ripples.",
+      "tts_text": "But a field is still there, like a pond filling all space. Light is its ripples.",
+      "visual": "Same drawn sky and empty box; the vacuum is gone. Beat 1: at word:field, the kid at the lower left suddenly spots the orange line and points up at it; headline \"FIELD\" pops. Beat 2: at word:pond, one pale-blue drop falls inside the box from y 610 and lands on the line at y 850, where it vanishes; it never falls past the line. Beat 3: the landing sends one ripple outwards both ways along the line, through the box walls and on to the frame edges, staying inside y 700-1000. Beat 4: at word:Light, a second, brighter ripple with a soft white glow runs along the line; `tag` \"LIGHT = RIPPLES\" pops at word:ripples. Both ripples have left the frame before the scene ends.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p006",
+      "chapter": "Why isn't empty space truly empty?",
+      "text": "Quantum physics says that pond can never be perfectly still.",
+      "tts_text": "Quantum physics says that pond can never be perfectly still.",
+      "visual": "Same drawn sky, box faded out for this scene. Beat 1: the kid stands on top of the orange line left of the middle (x 360, feet at about y 845, head at about y 530), pressing it flat with both feet; the line goes almost flat. Beat 2: at word:never, he freezes and looks down, and a round magnifier with a dark rim slides in from the right along the line and stops fully in view (centre x 780, y 850, radius 150). Beat 3: inside it, the line is seen enlarged and still trembling; headline \"NEVER STILL\" pops at word:perfectly. The enlarged ripple also stays inside y 750-950.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p007",
+      "chapter": "Why isn't empty space truly empty?",
+      "text": "Fields have real effects. Two metal plates, almost touching in a vacuum, pull together.",
+      "tts_text": "Fields have real effects. Two metal plates, almost touching in a vacuum, pull together.",
+      "visual": "Same drawn sky and empty box; the kid is back at the lower left, watching. Beat 1: headline \"REAL EFFECT\" pops at word:real. Beat 2: at word:metal, two upright grey metal plates (y 640-1000) fade in inside the box with a small gap between them; `tag` \"GAP ZOOMED IN\" pops at word:touching. Beat 3: at word:pull, a small white arrow appears on the outer side of each plate, pointing inward, and the plates slide sideways towards each other until the gap is a thin sliver. Everything stays inside the box. The orange line trembles on quietly behind the plates and does not swell, push or touch them.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p008",
+      "chapter": "Why isn't empty space truly empty?",
+      "text": "So why isn't empty space truly empty? Remove every particle, and the fields remain.",
+      "tts_text": "So why isn't empty space truly empty? Remove every particle, and the fields remain.",
+      "visual": "Same drawn sky and box, plates gone. Beat 1: the empty box with the calm line through it; headline \"EMPTY?\" pops at word:truly and leaves at word:Remove. Beat 2: at word:Remove, the four box walls tip outwards and fade away, each gone within 100 px of where it stood, so nothing falls towards the subtitles. Beat 3: at word:fields, the view opens out: the sky shrinks a little and small drawn blue-white galaxies fade in, all above y 1300, while the orange line runs on across the full width at the same thickness. Beat 4: headline \"FIELDS REMAIN\" pops at word:remain. The kid at the lower left looks up, amazed.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p009",
+      "chapter": "Why isn't empty space truly empty?",
+      "text": "If that surprised you, like, comment, and subscribe for more.",
+      "tts_text": "If that surprised you, like, comment, and subscribe for more.",
+      "visual": "End card on the NASA photo of Earth's horizon from the ISS, slowly zooming, dimmed behind the subtitles, credit pill (anim none). The orange line ripples gently across the frame, inside y 810-890. The kid stands just above it at the left (x 190, feet at y 800) and waves, hands well inside the frame. To his right, above the line, three stacked pill `button`s (centre x 620; y 330, 490 and 650) pop in one by one on the spoken words: LIKE (white) at word:like, COMMENT (white) at word:comment, SUBSCRIBE (orange) at word:subscribe.",
+      "pause_after": 1.5
+    }
+  ],
+  "word_count": 123,
+  "estimated_minutes": 0.9,
+  "estimated_seconds": 52.7,
+  "estimate_wpm": 154
+}
