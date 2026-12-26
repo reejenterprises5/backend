@@ -76,7 +76,23 @@
     {
       "t": "2026-12-26T16:16:43+00:00",
       "msg": "check_voice: 1 lines need regenerating"
+    },
+    {
+      "t": "2026-12-26T16:19:51+00:00",
+      "msg": "generate_voice: 1 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.83, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-26T16:19:57+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-26T16:21:32+00:00",
+      "msg": "generate_voice: 1 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.87, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-26T16:21:37+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
     }
   ],
-  "updated": "2026-12-26T16:16:43+00:00"
+  "updated": "2026-12-26T16:21:37+00:00"
 }

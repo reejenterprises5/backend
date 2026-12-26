@@ -31,7 +31,7 @@ said.
 **Elements**
 | type | keys |
 |---|---|
-| stickman | x, y (feet), h (height, 250-450), pose: stand wave point_right point_left think cheer shrug sit walk; mood: smile/surprised/none + worried/sad/scared/tired/pained/sleep; flip; head, scarf, coat, hood, sledge (see "Faces and clothing") |
+| stickman | x, y (feet), h (height, 250-450), pose: stand wave point_right point_left think cheer shrug sit walk shiver lie kneel crouch crawl lean; mood: smile/surprised/none + worried/sad/scared/tired/pained/sleep; flip; head, scarf, coat, hood, sledge (see "Faces and clothing") |
 | spark | x, y, r, rays, pulse(bool), spin - the orange "thing we follow" |
 | text | text, x, y (centre), size (64), color (ink/accent/muted/#hex), underline |
 | label | like text, size 44, `to: [x,y]` draws a leader line |
@@ -79,6 +79,14 @@ Extra keys (all optional):
   colour) or a colour. Polar suit = `#5A6C96`.
 - `sledge`: true, or the load's colour. Pulled behind: direction comes from `move`, else `flip`.
   It reaches 1.2 x h behind the figure; the checker counts it. Flat ground only; ignored when lying.
+- `hood_face`: `"clear"` lets the room show through the hood - **use it indoors and in front of
+  snow** - or give a colour. Default = the scene's background colour (right under a night sky).
+- `mask`: true or a colour, covers the mouth (the eyes still carry the mood). `snowshoes`: true or
+  a colour, shown in upright poses only. Noor's walk = scarf + coat + hood + mask + snowshoes + sledge.
+- Bent poses `kneel`, `crouch`, `crawl`, `lean` face right; `flip` or a `move` to the left turns them.
+  x = the hips, y = the floor. `crawl` moves arms and legs only during a `move`. `lean` rests its
+  hands on a surface 0.43 x h high, 0.3-0.5 x h in front (put the table top there); `tilt` (35)
+  changes how far the back bends, and moves the hands with it.
 - Tiny figure in a wide shot: h 70 still reads with scarf, hood and sledge; faces need about h 150+.
 
 ## Dark, full-colour scenes (opt-in, per scene)

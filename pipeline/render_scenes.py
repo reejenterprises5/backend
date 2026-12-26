@@ -136,6 +136,9 @@ def element_bbox(el):
     if t == "stickman":
         h = el.get("h", 320)
         if el.get("pose") == "lie":
+            if el.get("head", 1) > 1 or el.get("hood"):
+                r = h * 0.1 * el.get("head", 1) * (1.35 if el.get("hood") else 1)
+                return (el["x"] - h * 0.5 - r, el["y"] - max(2.1 * r, h * 0.25), el["x"] + h * 0.5 + r, el["y"])
             return (el["x"] - h * 0.5, el["y"] - h * 0.25, el["x"] + h * 0.5, el["y"])
         return figure_box(el)
     if t == "spark":
