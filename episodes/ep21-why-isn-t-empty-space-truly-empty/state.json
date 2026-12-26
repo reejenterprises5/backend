@@ -97,7 +97,11 @@
     {
       "t": "2026-12-26T19:28:44+00:00",
       "msg": "WAIT: voice: ElevenLabs busy again at p007 (19:28), next try in 20 min"
+    },
+    {
+      "t": "2026-12-26T19:49:38+00:00",
+      "msg": "WAIT: voice: ElevenLabs busy again at p007 (19:49), next try in 1 h"
     }
   ],
-  "updated": "2026-12-26T19:28:44+00:00"
+  "updated": "2026-12-26T19:49:38+00:00"
 }
