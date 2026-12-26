@@ -3,11 +3,11 @@
   "topic": "the sun goes out and you survive beside a hot spring",
   "target_minutes": 18.0,
   "created": "2026-12-26T14:17:18+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "done",
-    "idea": "running",
-    "script": "pending",
+    "idea": "done",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-26T14:51:55+00:00",
+      "note": "Owner: approve the story, go with the dark full-color look (orange = heat only). Title 1 assumed, not explicitly confirmed"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -30,7 +33,19 @@
     {
       "t": "2026-12-26T14:17:26+00:00",
       "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-26T14:51:55+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-26T14:51:55+00:00",
+      "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-26T14:51:55+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-26T14:17:26+00:00"
+  "updated": "2026-12-26T14:51:55+00:00"
 }
