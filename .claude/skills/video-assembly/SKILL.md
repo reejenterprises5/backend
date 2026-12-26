@@ -25,5 +25,11 @@ Warnings to act on:
   (merge chapters in the script, or drop that chapter heading).
 - Missing scene renders -> back to visual-artist.
 
-Subtitle style lives in `assemble.py` (`style=`); dark text with an off-white
-outline to match the channel look.
+Subtitle style: set per episode in `EP/episode.json`; the styles are in
+`assemble.py` (`SUBTITLES`).
+```json
+{"subtitles": "light"}
+```
+- `dark` (default, also when the file is missing): dark text, off-white outline, for off-white scenes.
+- `light`: #EDEAE0 text, near-black outline, for dark full-colour episodes (Episode 3 uses it).
+One style for the whole episode. A misspelt name stops the job before anything is encoded.

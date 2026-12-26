@@ -31,7 +31,7 @@ said.
 **Elements**
 | type | keys |
 |---|---|
-| stickman | x, y (feet), h (height, 250-450), pose: stand wave point_right point_left think cheer shrug sit walk; mood: smile/surprised/none; flip |
+| stickman | x, y (feet), h (height, 250-450), pose: stand wave point_right point_left think cheer shrug sit walk; mood: smile/surprised/none + worried/sad/scared/tired/pained/sleep; flip; head, scarf, coat, hood, sledge (see "Faces and clothing") |
 | spark | x, y, r, rays, pulse(bool), spin - the orange "thing we follow" |
 | text | text, x, y (centre), size (64), color (ink/accent/muted/#hex), underline |
 | label | like text, size 44, `to: [x,y]` draws a leader line |
@@ -58,10 +58,28 @@ Extra keys (all optional):
   a list = several legs). `start` defaults to `at`, `end` to the scene end. With pose `walk` the
   legs swing only while moving, so nobody skates.
 - stickman poses `shiver` (arms hugged, trembling) and `lie` (x = middle of body, y = surface,
-  head left, `flip` = head right, no face). `sit` puts the hip 0.45 x h above y: for a seat at
+  head left, `flip` = head right, face defaults to `sleep`). `sit` puts the hip 0.45 x h above y: for a seat at
   height Y use y = Y + 0.45 h.
 - `hud: true` = stays put while the camera moves (day counter).
 - `allow_overlap`, `allow_edge` silence the checker (e.g. someone walking into frame).
+
+## Faces and clothing (all optional, on a stickman)
+```json
+{"type": "stickman", "x": 700, "y": 850, "h": 300, "head": 1.3, "pose": "walk",
+ "mood": [["smile", 0], ["worried", "40%"]],
+ "scarf": "#1FA6A0", "coat": "#5A6C96", "hood": true, "sledge": true,
+ "move": {"by": [400, 0]}}
+```
+- `mood`: one name, or a list of [name, time] to change face mid-scene without a redraw.
+- `head`: size multiplier with a finer outline. **Use 1.3 on everyone in a scene that relies on
+  faces** - moods then read at h 205 (cutaway size) and up. At the normal head size use h 300+.
+- `scarf`: colour. Hangs when still, streams behind while a `move` is running, follows every pose.
+  **Noor = teal `#1FA6A0`, in every scene.** "You" never wears one.
+- `coat`: colour of a knee-length polar coat with sleeves and mittens. `hood`: true (= coat
+  colour) or a colour. Polar suit = `#5A6C96`.
+- `sledge`: true, or the load's colour. Pulled behind: direction comes from `move`, else `flip`.
+  It reaches 1.2 x h behind the figure; the checker counts it. Flat ground only; ignored when lying.
+- Tiny figure in a wide shot: h 70 still reads with scarf, hood and sledge; faces need about h 150+.
 
 ## Dark, full-colour scenes (opt-in, per scene)
 Put these next to `"elements"`. Without them a scene is off-white, as always.

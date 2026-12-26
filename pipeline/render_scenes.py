@@ -34,7 +34,7 @@ import sys
 from PIL import Image
 
 from common import VIDEO, episode_dir, load_json, load_script, log_event, save_json
-from stickman import H, W, Canvas, animating, draw_element, moved, rgb, span, text_bbox
+from stickman import H, W, Canvas, animating, draw_element, figure_box, moved, rgb, span, text_bbox
 
 FPS = VIDEO["fps"]
 # Burned subtitles (2 lines, centred) measured on ep02: x 536-1382, y 902-996.
@@ -77,6 +77,12 @@ def prepare(scene, seg, words):
                                    "end": at(m.get("end"), seg["duration"])})
         if src["type"] == "water":
             el["start"], el["end"] = at(src.get("start"), el["_on"]), at(src.get("end"), seg["duration"])
+        if isinstance(src.get("mood"), list):  # [["smile", 0], ["worried", "40%"]]: one copy per face
+            faces = [(m, max(at(when, 0.0), el["_on"])) for m, when in src["mood"]]
+            ends = [when for _, when in faces[1:]] + [el["_off"]]
+            els += [{**el, "mood": m, "_on": el["_on"] if i == 0 else when, "_off": min(end, el["_off"]), "_born": el["_on"]}
+                    for i, ((m, when), end) in enumerate(zip(faces, ends))]
+            continue
         els.append(el)
     out = {**scene, "elements": els, "duration": seg["duration"]}
     if scene.get("camera"):
@@ -131,7 +137,7 @@ def element_bbox(el):
         h = el.get("h", 320)
         if el.get("pose") == "lie":
             return (el["x"] - h * 0.5, el["y"] - h * 0.25, el["x"] + h * 0.5, el["y"])
-        return (el["x"] - h * 0.3, el["y"] - h, el["x"] + h * 0.3, el["y"])
+        return figure_box(el)
     if t == "spark":
         r = el.get("r", 40)
         return (el["x"] - r, el["y"] - r, el["x"] + r, el["y"] + r)
@@ -254,7 +260,7 @@ def frame_state(sc, t):
     for el in sc["elements"]:
         if t < el["_on"] or t >= el["_off"]:
             continue
-        p = min(1.0, (t - el["_on"]) / (el.get("dur", 0.5) or 1e-6))
+        p = min(1.0, (t - el.get("_born", el["_on"])) / (el.get("dur", 0.5) or 1e-6))
         anim |= animating(el, p, t)
         state.append((el, p))
     return state, anim

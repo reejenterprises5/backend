@@ -205,42 +205,165 @@ def draw_stickman(cv: Canvas, el: dict, p: float, t: float):
     scale = 0.85 + 0.15 * k
     h *= scale
     col = el.get("color", "ink")
-    w = max(6, h * 0.035)
+    dressed = any(el.get(k) for k in ("scarf", "coat", "hood", "sledge"))
+    w = max(3 if dressed else 6, h * 0.035)  # finer lines keep a tiny dressed figure readable
     hip = (x, y - h * 0.45)
     neck = (x, y - h * 0.80)
-    head_r = h * 0.1
+    head_r = h * 0.1 * el.get("head", 1)
+    coat = el.get("coat")
+    hood = coat if el.get("hood") is True else el.get("hood")
     if lying:
         # x = middle of the body, y = the surface it lies on; head left, or right with flip
         side = 1 if el.get("flip") else -1
+        lift = max(head_r * (1.35 if hood else 1) + w / 2, h * 0.14 if coat else 0)
 
         def place(pt):
-            return x + side * (y - pt[1] - h * 0.5), y - head_r - w / 2 + side * (pt[0] - x)
+            return x + side * (y - pt[1] - h * 0.5), y - lift + side * (pt[0] - x)
     else:
         def place(pt):
             return pt
-    cv.line([place(hip), place(neck)], col, w)
-    cv.circle(*place((x, neck[1] - head_r)), head_r, col, w)
-    shoulder = (x, neck[1] + h * 0.05)
-    for up, low in (("lu", "ll"), ("ru", "rl")):
-        elbow = _pt(shoulder, pose[up], h * 0.2)
-        hand = _pt(elbow, pose[low], h * 0.2)
-        cv.line([place(shoulder), place(elbow), place(hand)], col, w)
+    if el.get("sledge") and not lying:
+        _sledge(cv, el, x, y, h, hip, col, w)
     for leg in ("lleg", "rleg"):
         knee = _pt(hip, pose[leg], h * 0.23)
         foot = _pt(knee, pose[leg] * 0.6, h * 0.23)
         cv.line([place(hip), place(knee), place(foot)], col, w)
-    if el.get("face", True) and h > 150 and not lying:
+    cv.line([place(hip), place(neck)], col, w)
+    if coat:
+        hem = hip[1] + h * (0.03 if el.get("pose") == "sit" else 0.1)
+        body = [place(q) for q in ((x - h * 0.06, neck[1] + h * 0.01), (x + h * 0.06, neck[1] + h * 0.01),
+                                   (x + h * 0.12, hem), (x - h * 0.12, hem))]
+        cv.polygon(body, coat)
+        cv.line([*body, body[0]], col, w * 0.5)
+    shoulder = (x, neck[1] + h * 0.05)
+    for up, low in (("lu", "ll"), ("ru", "rl")):
+        start = (x + (-1 if up == "lu" else 1) * h * 0.045, shoulder[1]) if coat else shoulder
+        elbow = _pt(start, pose[up], h * 0.2)
+        hand = _pt(elbow, pose[low], h * 0.2)
+        arm = [place(start), place(elbow), place(hand)]
+        if coat:  # sleeve with a thin outline, and a mitten
+            cv.line(arm, col, w * 2.3)
+            cv.line(arm, coat, w * 1.4)
+            cv.circle(*arm[-1], w * 1.05, width=0, fill=col)
+        else:
+            cv.line(arm, col, w)
+    head = place((x, neck[1] - head_r))
+    ring = w * 0.7 if "head" in el else w  # a resized head gets a finer ring: more room for the face
+    if hood:
+        cv.circle(*head, head_r * 1.35, col, w * 0.5, fill=hood)
+        cv.circle(*head, head_r, col, ring, fill="bg")
+    else:
+        cv.circle(*head, head_r, col, ring)
+    if el.get("scarf"):
+        _scarf(cv, el, x, neck, h, t, place)
+    if not el.get("face", True):
+        return
+    mood = el.get("mood", "sleep" if lying else "smile")
+    if mood in FACES or lying:
+        r = (head_r - ring) / 0.84  # keeps brows and mouth clear of the ring
+        if r > 7:
+            _face(cv, mood, lambda u, v: place((x + u * r, neck[1] - head_r + v * r)), r, col)
+    elif h > 150:
         ex = head_r * 0.35
         cy = neck[1] - head_r * 1.1
         for dx in (-ex, ex):
             cv.circle(x + dx, cy, h * 0.006 + 1, col, w * 0.6, fill=col)
-        mood = el.get("mood", "smile")
         my = neck[1] - head_r * 0.6
         if mood == "smile":
             cv.d.arc([cv.s(x - ex), cv.s(my - ex * 0.8), cv.s(x + ex), cv.s(my + ex * 0.5)], 20, 160,
                      fill=cv.color(col), width=int(cv.s(w * 0.6)))
         elif mood == "surprised":
             cv.circle(x, my, ex * 0.4, col, w * 0.6)
+
+
+# Faces in head units: (0, 0) = middle of the head, 1 = about its radius, y down.
+# "lines" are mirrored strokes for the right side (brows, eyes), "mouth" is drawn once.
+FACES = {
+    "worried": dict(eye=0.10, lines=[[(0.60, -0.30), (0.20, -0.52)]],
+                    mouth=[(-0.28, 0.46), (-0.10, 0.36), (0.10, 0.44), (0.28, 0.36)]),
+    "sad":     dict(eye=0.10, lines=[[(0.58, -0.30), (0.22, -0.46)]], tear=True,
+                    mouth=[(-0.34, 0.58), (-0.18, 0.41), (0, 0.35), (0.18, 0.41), (0.34, 0.58)]),
+    "scared":  dict(ring=0.20, lines=[[(0.56, -0.52), (0.24, -0.62)]], open=(0.20, 0.24)),
+    "tired":   dict(lines=[[(0.18, -0.10), (0.56, -0.02)], [(0.24, 0.12), (0.46, 0.16)]],
+                    mouth=[(-0.20, 0.50), (0.20, 0.50)]),
+    "pained":  dict(lines=[[(0.58, -0.32), (0.20, -0.12), (0.58, 0.06)]],
+                    mouth=[(-0.36, 0.52), (-0.18, 0.36), (0, 0.52), (0.18, 0.36), (0.36, 0.52)]),
+    "sleep":   dict(lines=[[(0.18, -0.08), (0.28, 0.01), (0.44, 0.01), (0.54, -0.08)]],
+                    mouth=[(-0.14, 0.42), (0, 0.47), (0.14, 0.42)]),
+}
+# the older moods, used here only for a lying head
+LYING_FACES = {
+    "smile": dict(eye=0.10, mouth=[(-0.32, 0.34), (-0.16, 0.48), (0, 0.52), (0.16, 0.48), (0.32, 0.34)]),
+    "surprised": dict(eye=0.10, open=(0.14, 0.16)),
+}
+
+
+def _face(cv: Canvas, mood: str, at, r: float, col):
+    f = FACES.get(mood) or LYING_FACES.get(mood) or dict(eye=0.10)
+    w = max(2.6, r * 0.12)
+    for side in (-1, 1):
+        if "eye" in f:
+            cv.circle(*at(side * 0.38, -0.10), max(2.2, r * f["eye"]), width=0, fill=col)
+        if "ring" in f:
+            cv.circle(*at(side * 0.38, -0.14), r * f["ring"] + w / 2, col, w * 0.8)
+            cv.circle(*at(side * 0.38, -0.14), max(1.4, r * 0.07), width=0, fill=col)
+        for ln in f.get("lines", [])[:None if r > 20 else 1]:  # no fine extras on small heads
+            cv.line([at(side * u, v) for u, v in ln], col, w)
+    if f.get("mouth"):
+        cv.line([at(u, v) for u, v in f["mouth"]], col, w)
+    if f.get("open"):
+        rx, ry = f["open"]
+        cv.polygon([at(rx * math.cos(i * math.pi / 12), 0.48 + ry * math.sin(i * math.pi / 12)) for i in range(24)], col)
+    if f.get("tear"):
+        cv.line([at(0.44, 0.14), at(0.44, 0.28)], "#7FC4F5", w * 1.4)
+
+
+def _scarf(cv: Canvas, el, x, neck, h, t, place):
+    """A wrap at the neck and one loose end: it hangs, or streams behind while the figure moves."""
+    col, y = el["scarf"], neck[1] + h * 0.012
+    end = blend(cv.color(col), "#000000", 0.8)
+    if el.get("_moving"):
+        back = -facing(el)
+        tail = [(x + back * h * u, y + h * (0.02 + 0.10 * u + 0.022 * math.sin(t * 9 - u * 16)))
+                for u in (0.04, 0.10, 0.16, 0.22, 0.28)]
+    else:
+        s = -1 if el.get("flip") else 1
+        tail = [(x + s * h * 0.045, y), (x + s * h * 0.065, y + h * 0.10), (x + s * h * 0.055, y + h * 0.19)]
+    cv.line([place(q) for q in tail], end, max(5, h * 0.045))
+    cv.line([place((x - h * 0.05, y)), place((x + h * 0.05, y))], col, max(6, h * 0.06))
+
+
+def _sledge(cv: Canvas, el, x, y, h, hip, col, w):
+    """Small loaded sledge on a rope behind the figure."""
+    d = -facing(el)
+
+    def at(u, v):
+        return x + d * h * u, y - h * v
+    cv.line([(hip[0], hip[1]), at(0.62, 0.10)], col, max(2, w * 0.35))
+    wood = "#A87B4F"
+    for q in (0.72, 1.02):
+        cv.line([at(q, 0.02), at(q, 0.10)], wood, w * 0.6)
+    load = el["sledge"] if isinstance(el["sledge"], str) else "#7C8FA8"
+    cv.polygon([at(0.68, 0.12), at(1.08, 0.12), at(1.06, 0.27), at(0.71, 0.27)], load)
+    cv.line([at(0.82, 0.13), at(0.82, 0.26)], col, w * 0.35)
+    cv.line([at(0.96, 0.13), at(0.96, 0.26)], col, w * 0.35)
+    cv.line([at(0.62, 0.11), at(1.12, 0.11)], wood, w * 0.7)
+    cv.line([at(0.56, 0.09), at(0.62, 0.02), at(1.14, 0.02)], wood, w * 0.7)
+
+
+def facing(el) -> int:
+    """1 = travelling right, -1 = left. Without a move, `flip` turns it to the left."""
+    return el.get("_dir") or (-1 if el.get("flip") else 1)
+
+
+def figure_box(el):
+    """Area a standing or sitting stickman covers, with its bigger head, hood or sledge."""
+    x, y, h, head = el["x"], el["y"], el.get("h", 320), el.get("head", 1)
+    top = y - h * (0.8 + 0.2 * head + (0.035 * head if el.get("hood") else 0)) if head != 1 or el.get("hood") else y - h
+    left = right = h * 0.3
+    if el.get("sledge"):
+        left, right = (h * 1.18, right) if facing(el) > 0 else (left, h * 1.18)
+    return x - left, top, x + right, y
 
 
 def draw_spark(cv: Canvas, el: dict, p: float, t: float):
@@ -531,7 +654,7 @@ def moved(el: dict, t: float) -> dict:
     if not el.get("move"):
         return el
     dx = dy = walked = 0.0
-    moving = False
+    moving, heading = False, 0
     for m in el["move"]:
         k = span(t, m["start"], m["end"])
         if m.get("ease"):
@@ -539,7 +662,9 @@ def moved(el: dict, t: float) -> dict:
         dx, dy = dx + m["by"][0] * k, dy + m["by"][1] * k
         walked += math.hypot(*m["by"]) * k
         moving |= m["start"] <= t < m["end"]
-    out = {**el, "_walked": walked, "_moving": moving}
+        if m["by"][0] and (t >= m["start"] or not heading):  # latest leg started, or the first one to come
+            heading = 1 if m["by"][0] > 0 else -1
+    out = {**el, "_walked": walked, "_moving": moving, "_dir": heading}
     if "x" in el:
         out["x"], out["y"] = el["x"] + dx, el["y"] + dy
     if "xy" in el:
@@ -564,7 +689,8 @@ def paint_box(el: dict):
         b = [el["x"] - el["r"], el["y"] - el["r"], el["x"] + el["r"], el["y"] + el["r"]]
     elif t == "stickman":
         h = el.get("h", 320)
-        b = [el["x"] - h * 0.6, el["y"] - h * 1.1, el["x"] + h * 0.6, el["y"] + h * 0.1]
+        f = figure_box(el)
+        b = [min(el["x"] - h * 0.6, f[0]), min(el["y"] - h * 1.1, f[1]), max(el["x"] + h * 0.6, f[2]), el["y"] + h * 0.1]
     elif t in ("stars", "snow") and "xy" in el:
         b = el["xy"]
     else:

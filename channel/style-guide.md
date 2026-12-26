@@ -28,6 +28,8 @@ Off-white stays the default. Use this only when the owner approves it for an epi
 - Inside: warm lit brown (#5A3E28 to #8A6440), pale yellow lamps and windows (#FFDC8C).
 - Light ink (#EDEAE0) for stickmen and text.
 - Orange #FF7A1A = heat, and nothing else. Water that has cooled fades to #C9805A.
+- Noor always wears a teal scarf (#1FA6A0); "you" never does. Polar suit #5A6C96.
+- Subtitles: light text with a near-black outline (`"subtitles": "light"` in the episode's `episode.json`).
 - Same rules as always: max ~3 labels, a new beat every 5-8 s, calm dark ground behind subtitles.
 
 ## Deliverables

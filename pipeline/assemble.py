@@ -23,6 +23,12 @@ import numpy as np
 from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, srt_ts, voice_path
 
 SR = 48000
+# Burned subtitles. Pick one per episode in EP/episode.json: {"subtitles": "light"}
+_SUB = "FontName=Inter,FontSize=13,Bold=1,{},BorderStyle=1,Outline=2,Shadow=0,MarginV=22,Alignment=2"
+SUBTITLES = {
+    "dark": _SUB.format("PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7"),   # default: off-white scenes
+    "light": _SUB.format("PrimaryColour=&H00E0EAED,OutlineColour=&H000F0603"),  # #EDEAE0 for dark scenes
+}
 
 
 def read_pcm(path: Path) -> np.ndarray:
@@ -79,6 +85,10 @@ def main():
     renders, final = ep / "work" / "renders", ep / "final"
     final.mkdir(exist_ok=True)
 
+    subtitles = load_json(ep / "episode.json", {}).get("subtitles", "dark")
+    if subtitles not in SUBTITLES:
+        sys.exit(f"episode.json: subtitles must be one of {', '.join(SUBTITLES)}, not {subtitles!r}")
+
     scene_files = [renders / "scenes" / f"{s['id']}.mp4" for s in timing["segments"]]
     missing = [f.name for f in scene_files if not f.exists()]
     if missing:
@@ -113,10 +123,8 @@ def main():
 
     # 5. burned-in subtitles
     if not a.skip_burn:
-        style = ("FontName=Inter,FontSize=13,Bold=1,PrimaryColour=&H00222222,OutlineColour=&H00ECF4F7,"
-                 "BorderStyle=1,Outline=2,Shadow=0,MarginV=22,Alignment=2")
         srt_esc = str(srt).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
-        run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-vf", f"subtitles='{srt_esc}':force_style='{style}'",
+        run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-vf", f"subtitles='{srt_esc}':force_style='{SUBTITLES[subtitles]}'",
              "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-threads", "4", "-c:a", "copy",
              "-movflags", "+faststart", final / "episode.mp4"])
 
