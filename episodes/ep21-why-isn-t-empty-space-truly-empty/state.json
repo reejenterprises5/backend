@@ -1,0 +1,37 @@
+{
+  "episode": 21,
+  "topic": "why isn't empty space truly empty",
+  "target_minutes": 1.0,
+  "format": "short_vertical",
+  "created": "2026-12-26T13:11:49+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "done",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-26T13:11:49+00:00",
+      "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-26T13:14:16+00:00",
+      "msg": "step idea -> done"
+    }
+  ],
+  "updated": "2026-12-26T13:14:16+00:00"
+}
