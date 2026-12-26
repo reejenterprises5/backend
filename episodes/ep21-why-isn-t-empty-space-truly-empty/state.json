@@ -85,7 +85,11 @@
     {
       "t": "2026-12-26T15:19:34+00:00",
       "msg": "WAIT: voice: ElevenLabs still busy at 15:19 (4th try, not charged), next try in 1 h; owner offered Kokoro fallback"
+    },
+    {
+      "t": "2026-12-26T17:01:51+00:00",
+      "msg": "WAIT: voice: p001-p003 recorded; ElevenLabs busy again at p004 (17:01), retrying"
     }
   ],
-  "updated": "2026-12-26T15:19:34+00:00"
+  "updated": "2026-12-26T17:01:51+00:00"
 }
