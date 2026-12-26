@@ -22,5 +22,13 @@ show something better.
 - Sparse frames, max ~3 labels, nothing in the bottom 140 px (subtitles).
 - A new visual beat every 5-8 seconds; things appear when they're said.
 
+### Dark full-colour look (option, approved for Episode 3)
+Off-white stays the default. Use this only when the owner approves it for an episode.
+- Outside: dark blue to black sky (#03050D to #1D3160), blue-grey snow (#6F8CBD down to #1E2C50).
+- Inside: warm lit brown (#5A3E28 to #8A6440), pale yellow lamps and windows (#FFDC8C).
+- Light ink (#EDEAE0) for stickmen and text.
+- Orange #FF7A1A = heat, and nothing else. Water that has cooled fades to #C9805A.
+- Same rules as always: max ~3 labels, a new beat every 5-8 s, calm dark ground behind subtitles.
+
 ## Deliverables
 - episode.mp4 (burned subtitles), episode-no-subs.mp4, captions.srt, chapters.txt.
