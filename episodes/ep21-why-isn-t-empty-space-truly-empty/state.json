@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-26T13:11:49+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -101,7 +101,19 @@
     {
       "t": "2026-12-26T19:49:38+00:00",
       "msg": "WAIT: voice: ElevenLabs busy again at p007 (19:49), next try in 1 h"
+    },
+    {
+      "t": "2026-12-26T21:42:01+00:00",
+      "msg": "voice: 9/9 lines, 1 take each, 715 credits"
+    },
+    {
+      "t": "2026-12-26T21:42:01+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-26T21:42:01+00:00",
+      "msg": "step voice_check -> running"
     }
   ],
-  "updated": "2026-12-26T19:49:38+00:00"
+  "updated": "2026-12-26T21:42:01+00:00"
 }
