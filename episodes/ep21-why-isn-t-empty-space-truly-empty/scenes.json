@@ -602,14 +602,6 @@
     ]
    },
    {
-    "type": "cube",
-    "at": -0.5,
-    "part": "back",
-    "until": 0.35,
-    "out": 0.35,
-    "anim": "fade"
-   },
-   {
     "type": "fieldline",
     "at": -0.5,
     "amp": [
@@ -634,14 +626,6 @@
       2.5
      ]
     ]
-   },
-   {
-    "type": "cube",
-    "at": -0.5,
-    "part": "front",
-    "until": 0.35,
-    "out": 0.35,
-    "anim": "fade"
    },
    {
     "type": "magnifier",

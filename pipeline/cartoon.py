@@ -3926,17 +3926,17 @@ def draw_cube(pen, el, p, t, ts, tg):
 
 def draw_lightdots(pen, el, p, t, ts, tg):
     """Sheet of pale-yellow dots packed inside the cube. steps = 3 seconds at which a third of them fades in (none = full);
-    suck = [start, end, x, y]: the whole sheet shrinks into that point."""
-    st, z, about = el.get("steps"), 1.0, (540, 815)
-    if el.get("suck"):
-        s0, s1, ax, ay = el["suck"]
-        u = max(0.0, min(1.0, (ts - s0) / (s1 - s0)))
-        z, about = 1 - u ** 1.7, (ax, ay)
-    if z < 0.02:
-        return
+    suck = [start, end, x, y]: the three thirds shrink into that point one after another."""
+    st = el.get("steps")
     for i in range(3):
+        z, about = 1.0, (540, 815)
+        if el.get("suck"):
+            s0, s1, ax, ay = el["suck"]
+            lag = 0.18 * (s1 - s0) * i
+            u = max(0.0, min(1.0, (ts - s0 - lag) / (0.64 * (s1 - s0))))
+            z, about = 1 - u ** 1.7, (ax, ay)
         a = 1.0 if not st else max(0.0, min(1.0, (ts - st[i]) / 0.16))
-        if a > 0:
+        if a > 0 and z >= 0.02:
             _stamp(pen, _tex21("dots", i), z=z, alpha=a, about=about)
 
 
