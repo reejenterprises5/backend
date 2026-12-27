@@ -471,7 +471,7 @@ def draw_kid(pen, el, p, t):
         pen.ellipse(X(0), Y(-103), 5.5 * u, 5.5 * u, hat, ow * 0.9)
     # face
     look_up = el.get("pose") == "look_up" or el.get("look") == "up"
-    ey = -79.5 if look_up else -77
+    ey = -79.5 if look_up else (-74 if el.get("look") == "down" else -77)      # look: "down" (ep21)
     for sx in (-5.5, 5.5):
         if eyes >= 0.95:
             pen.ellipse(X(sx), Y(ey), 1.9 * u, 2.2 * u, INK)
@@ -3736,3 +3736,321 @@ SPECS["passer"] = dict(bbox=lambda el: tuple(el[k] + s * 0.66 * el.get("size", 1
                        draw=draw_passer, anim="none", anchor=lambda el: (el["x"], el["y"]))
 sm.DRAW["passer"] = draw_element
 TEXTY.add("yearcount")
+
+
+# ---- Ep21 empty-space props: the ORANGE FIELD LINE (one wave through the whole episode), a see-through cube, and what goes
+# in and out of it. Same speed rule: art is painted once (`_tex21`) and only moved, scaled or faded; only the line is redrawn.
+# (k) = number or keyframes [[s, v], ...]. Defaults share one cube: front face (240, 630)-(670, 1060), depth (+170, -60).
+FIELD_Y, FIELD_W = 850, TRAIL_W
+CUBE = (240, 630, 430, 170, -60)                    # front left, front top, side, depth dx, depth dy
+CUBE_HULL = [(240, 630), (410, 570), (840, 570), (840, 1000), (670, 1060), (240, 1060)]
+
+
+def field_y(el, x, ts, tg):
+    """Height of the field line at x. Phases run on episode time (tg), so the wave does not jump at a cut."""
+    y = glide(el.get("amp", 20), ts) * math.sin(2 * math.pi * (x / 540 - 0.45 * tg))
+    rough = glide(el.get("rough", 0), ts)
+    if rough:
+        y += rough * (0.62 * math.sin(2 * math.pi * (x / 235 - 1.15 * tg)) + 0.38 * math.sin(2 * math.pi * (x / 330 + 0.9 * tg)))
+    for q in el.get("pulses", ()):
+        env, d = _pulse_env(q, x, ts)
+        if env > 0.002:
+            y += q.get("height", 100) * env * math.cos(2 * math.pi * d / q.get("wave", 190))
+    return el.get("y", FIELD_Y) + y
+
+
+def _pulse_env(q, x, ts):
+    """(0-1 strength, distance from the crest) of one travelling ripple. Two-way ripples start at x; one-way ones run right."""
+    tau = ts - q["at"]
+    if tau < 0:
+        return 0.0, 0.0
+    d = (abs(x - q["x"]) if q.get("both") else x - q["x"]) - q.get("speed", 460) * tau
+    grow = min(1.0, tau / 0.18) if q.get("both") else 1.0
+    return grow * math.exp(-(d / q.get("sigma", 95)) ** 2), d
+
+
+def draw_fieldline(pen, el, p, t, ts, tg):
+    """The one orange line, full frame width, always FIELD_W thick. amp (k) = slow gentle wave, rough (k) = hard fast ripples (px).
+    pulses = [{at (s), x, both, speed, height, wave, sigma, glow}, ...] = single ripples running along it."""
+    for q in el.get("pulses", ()):
+        if q.get("glow") and ts >= q["at"]:
+            gx = q["x"] + q.get("speed", 460) * (ts - q["at"])
+            if -260 < gx < sm.W + 260:
+                draw_glow(_CV(pen), gx, el.get("y", FIELD_Y), 250, 0.75, "white")
+    pts = [(x, field_y(el, x, ts, tg)) for x in range(-30, sm.W + 31, 6)]
+    pen.line(pts, INK, FIELD_W + 9)
+    pen.line(pts, "accent", FIELD_W)
+    for q in el.get("pulses", ()):
+        if q.get("glow") and ts >= q["at"]:                         # bright core on the light ripple
+            core = [(x, y, _pulse_env(q, x, ts)[0]) for x, y in pts]
+            for (x0, y0, e0), (x1, y1, e1) in zip(core, core[1:]):
+                if e0 > 0.25 and e1 > 0.25:
+                    pen.line([(x0, y0), (x1, y1)], "#FFF3D6", 7 * min(1.0, (e0 - 0.2) * 1.6))
+
+
+def _cube_faces():
+    x, y, s, dx, dy = CUBE
+    f = [(x, y), (x + s, y), (x + s, y + s), (x, y + s)]
+    return f, [(a + dx, b + dy) for a, b in f]
+
+
+def _paint_cube(pen, part):
+    f, b = _cube_faces()
+    if part == "back":
+        pen.poly(CUBE_HULL, "#BFD8FF", alpha=0.10)
+        for i in range(4):
+            pen.oline([b[i], b[(i + 1) % 4]], "#D5E2F5", 4, 2)
+        pen.oline([f[3], b[3]], "#D5E2F5", 4, 2)
+    else:
+        for i in range(3):
+            pen.oline([f[i], b[i]], "white", 5, 2.5)
+        for i in range(4):
+            pen.oline([f[i], f[(i + 1) % 4]], "white", 6, 2.5)
+
+
+def _paint_dots(pen, step):
+    """A third of the light-particle sheet: pale-yellow dots packed inside the cube outline."""
+    r = _rnd(21, 4000)
+    mask = Image.new("L", (640, 530), 0)
+    cx, cy = 540, 815
+    ImageDraw.Draw(mask).polygon([(cx + (a - cx) * 0.955 - 220, cy + (c - cy) * 0.945 - 550) for a, c in CUBE_HULL], fill=255)
+    n = 0
+    for row in range(26):
+        for q in range(32):
+            i = row * 32 + q
+            x = 232 + q * 20 + (row % 2) * 10 + (r[i * 2] - 0.5) * 8
+            y = 562 + row * 20 + (r[i * 2 + 1] - 0.5) * 8
+            if 0 <= x - 220 < 640 and 0 <= y - 550 < 530 and mask.getpixel((int(x - 220), int(y - 550))):
+                n += 1
+                if (i * 7 + row) % 3 == step:
+                    pen.ellipse(x, y, 5.6, 5.6, "#FFF4B8", 1.2, "#8C8558")
+
+
+def _paint_atom(pen):
+    pen.ellipse(0, 0, 34, 34, INK)
+    pen.ellipse(0, 0, 31, 31, "#8EC2FF")
+    pen.ellipse(0, 0, 26, 26, "#1E4488")
+    pen.ellipse(0, 0, 15, 15, "#3B8BF0", 4)
+    pen.ellipse(-4, -5, 4, 4, "#CFE6FF")
+    pen.ellipse(23, -23, 9, 9, "#CFE6FF", 4)
+
+
+def _paint_plate(pen, side):
+    """One upright metal plate, inner edge on x = 0, reaching outwards (side -1 left, 1 right), y 640-1000."""
+    s = side
+    pen.poly([(0, 654), (s * 52, 654), (s * 74, 640), (s * 22, 640)], "#E2E8EE", 5)
+    pen.poly([(s * 52, 654), (s * 74, 640), (s * 74, 984), (s * 52, 998)], "#6F7C8A", 5)
+    pen.rrect(min(0, s * 52), 654, max(0, s * 52), 998, 3, "#A7B2BE", 5)
+    pen.line([(s * 14, 680), (s * 14, 890)], "#D5DCE3", 7)
+    for y in (690, 962):
+        pen.ellipse(s * 36, y, 6, 6, "#7B8794", 3)
+
+
+def _paint_signboard(pen, text, w, h):
+    pen.rrect(-w / 2 + 6, -h / 2 + 10, w / 2 + 6, h / 2 + 10, 24, "#000000", alpha=0.35)
+    pen.rrect(-w / 2, -h / 2, w / 2, h / 2, 24, "white", 10)
+    pen.rrect(-w / 2 + 20, -h / 2 + 20, w / 2 - 20, h / 2 - 20, 12, None, 4, "#B9C3CE")
+    size = 200
+    while text_size(text, size)[0] > w - 90:
+        size -= 4
+    pen.text(text, 0, 0, size, "ink")
+
+
+def _paint_bluegals(pen, seed, n):
+    """Small blue-white galaxies in the upper 1300 px, clear of the field line, the headline and the kid at the lower left."""
+    import random
+    r, out = random.Random(seed), []
+    for _ in range(9000):
+        if len(out) >= n:
+            break
+        x, y, s = r.uniform(40, 1040), r.uniform(150, 1255), r.uniform(0.42, 0.95)
+        q = 50 * s
+        if (x > 900 - q and y > 930 - q) or not 95 < x < 985:
+            continue
+        if (x < 350 + q and y > 1025 - q) or abs(y - FIELD_Y) < 95 + q or 170 - q < y < 500 + q or y + q > 1290:
+            continue
+        if any(math.hypot(x - a, y - b) < 62 * (s + c) + 14 for a, b, c in out):
+            continue
+        out.append((x, y, s))
+        im, lp = sub_layer(110, 110, 3.0)
+        _paint_minigal(lp, r.choice(("#8FB8FF", "#BFD8FF", "#FFFFFF", "#A9D8FF")), r.uniform(0.45, 0.95), False)
+        k = pen.ss * s / 3.0
+        im = im.rotate(r.uniform(0, 180), resample=Image.BICUBIC).resize((int(330 * k), int(330 * k)), Image.LANCZOS)
+        pen.paste(im, x - 55 * s, y - 55 * s)
+
+
+@lru_cache(maxsize=32)
+def _tex21(kind, *a):
+    """(premultiplied texture, left, top) painted once at 2 texture px per frame px."""
+    box = {"cube": (220, 550, 860, 1080), "dots": (220, 550, 860, 1080), "atom": (-42, -42, 42, 42), "plate": (-84, 630, 84, 1010),
+           "bluegals": (0, 0, 1080, 1320)}.get(kind)
+    if kind == "sign":
+        box = (-a[1] / 2 - 12, -a[2] / 2 - 12, a[1] / 2 + 18, a[2] / 2 + 22)
+    im, pen = _sheet(box[2] - box[0], box[3] - box[1], 2.0, None, box[0], box[1])
+    {"cube": _paint_cube, "dots": _paint_dots, "atom": _paint_atom, "plate": _paint_plate, "sign": _paint_signboard,
+     "bluegals": _paint_bluegals}[kind](pen, *a)
+    return _pm(im), box[0], box[1]
+
+
+def _stamp(pen, tex, x=0.0, y=0.0, z=1.0, alpha=1.0, about=(0.0, 0.0)):
+    """Blit a _tex21 still, scaled by z about `about` (its own coordinates), moved by (x, y)."""
+    im, l, tp = tex
+    _blit(_CV(pen), im, about[0] + (l - about[0]) * z + x, about[1] + (tp - about[1]) * z + y, z, 2.0, alpha)
+
+
+def draw_cube(pen, el, p, t, ts, tg):
+    """See-through box drawn as a cube. List it twice: part "back" before the field line, "front" after what is inside it.
+    anim scale (grows in place) | fade | none. fall = second the walls tip outwards and fade (each within 100 px)."""
+    part, k, c = el.get("part", "front"), ease(p), (540, 815)
+    u = (ts - el["fall"]) / 0.75 if el.get("fall") is not None else 0.0
+    if u >= 1:
+        return
+    if u <= 0:
+        anim = el.get("anim", "none")
+        z, al = (max(0.05, back(p)), min(1.0, 4 * p)) if anim == "scale" else (1.0, k if anim == "fade" else 1.0)
+        if p > 0:
+            _stamp(pen, _tex21("cube", part), z=z, alpha=al, about=c)
+        return
+    f, b = _cube_faces()
+    d, al = 88 * u * u * (3 - 2 * u), (1 - u) ** 1.3
+    tip = lambda q, dx, dy: (q[0] + dx * d, q[1] + dy * d)
+    walls = ([(f[0], f[1], f[2], f[3], (-0.15, 0.95)),              # front: its top edge tips towards us
+              (b[1], f[1], f[2], b[2], (0.95, 0.3))] if part == "front" else
+             [(b[0], b[1], b[2], b[3], (0.2, -0.9)), (f[0], b[0], b[3], f[3], (-0.95, 0.3))])
+    for a0, a1, b0, b1, (dx, dy) in walls:
+        q = [tip(a0, dx, dy), tip(a1, dx, dy), b0, b1]
+        pen.poly(q, "#DCE8F8", alpha=0.20 * al)
+        pen.line(q + [q[0]], INK, 10, alpha=al * 0.6)
+        pen.line(q + [q[0]], "white", 5, alpha=al)
+
+
+def draw_lightdots(pen, el, p, t, ts, tg):
+    """Sheet of pale-yellow dots packed inside the cube. steps = 3 seconds at which a third of them fades in (none = full);
+    suck = [start, end, x, y]: the whole sheet shrinks into that point."""
+    st, z, about = el.get("steps"), 1.0, (540, 815)
+    if el.get("suck"):
+        s0, s1, ax, ay = el["suck"]
+        u = max(0.0, min(1.0, (ts - s0) / (s1 - s0)))
+        z, about = 1 - u ** 1.7, (ax, ay)
+    if z < 0.02:
+        return
+    for i in range(3):
+        a = 1.0 if not st else max(0.0, min(1.0, (ts - st[i]) / 0.16))
+        if a > 0:
+            _stamp(pen, _tex21("dots", i), z=z, alpha=a, about=about)
+
+
+def draw_atom(pen, el, p, t, ts, tg):
+    """One small blue atom (radius 36). x, y, size (k, 1 = normal); fades in over `dur`."""
+    z = glide(el.get("size", 1.0), ts)
+    if z > 0.03:
+        _stamp(pen, _tex21("atom"), glide(el["x"], ts), glide(el["y"], ts), z, ease(p) if el.get("anim", "fade") == "fade" else 1.0)
+
+
+def draw_metalplates(pen, el, p, t, ts, tg):
+    """Two upright grey metal plates (y 640-1000) around x, gap (k) px apart; arrows = second a white arrow pops on each outer side.
+    List it twice (part "plates" before the cube front, "arrows" after it) so no box edge crosses the arrows."""
+    x, g = el.get("x", 540), glide(el.get("gap", 90), ts) / 2
+    part = el.get("part")
+    for s in (-1, 1):
+        if part != "arrows":
+            _stamp(pen, _tex21("plate", s), x + s * g, 0, 1.0, ease(p))
+        if part != "plates" and el.get("arrows") is not None and ts > el["arrows"]:
+            k = back(min(1.0, (ts - el["arrows"]) / 0.3))
+            tipx, ay = x + s * (g + 74 + 14), el.get("arrow_y", 740)
+            q = [(0, 0), (34, -30), (34, -12), (84, -12), (84, 12), (34, 12), (34, 30)]
+            pts = [(tipx + s * 42 + s * (a - 42) * k, ay + b * k) for a, b in q]
+            pen.line(pts + [pts[0], pts[1]], INK, 12)
+            pen.poly(pts, "white")
+
+
+def draw_signboard(pen, el, p, t, ts, tg):
+    """White sign that drops in from above the frame and bounces to rest at x, y (centre). text, w 640, h 180, land 0.32 s."""
+    a = p * el.get("dur", 0.5)
+    fall, h = el.get("land", 0.32), el.get("h", 180)
+    y = _lerp(-h, el["y"], (a / fall) ** 2) if a < fall else el["y"] - 26 * math.sin(math.pi * min(1.0, (a - fall) / max(el.get("dur", 0.5) - fall, 0.01)))
+    _stamp(pen, _tex21("sign", el.get("text", "NOTHING"), el.get("w", 640), h), el["x"], y)
+
+
+def draw_bluegals(pen, el, p, t, ts, tg):
+    """Small drawn blue-white galaxies fade in over `dur`, all above y 1300; zoom (k) about the field line."""
+    _stamp(pen, _tex21("bluegals", el.get("seed", 8), el.get("n", 22)), z=glide(el.get("zoom", 1.0), ts), alpha=ease(p), about=(540, FIELD_Y))
+
+
+def draw_waterdrop(pen, el, p, t, ts, tg):
+    """Pale-blue drop: grows at x, y0 and falls onto y1 at second `land`, then it is gone."""
+    s0 = el["land"] - 0.36
+    if ts >= el["land"]:
+        return
+    u, k = max(0.0, (ts - s0) / 0.36), max(0.15, back(min(1.0, p)))
+    x, y, s = el["x"], _lerp(el["y0"], el["y1"], u * u), el.get("size", 24) * k
+    pts = [(x, y - 1.75 * s)] + ellipse_pts(x, y, s, s, -28, 208, 26)
+    pen.poly(pts, "#BFE6FF", 5)
+    pen.ellipse(x - 0.35 * s, y + 0.1 * s, 0.2 * s, 0.32 * s, "white")
+
+
+def draw_magnifier(pen, el, p, t, ts, tg):
+    """Round magnifier (dark rim, handle down-left), x (k), y, r 150: inside it the field line is seen with taller, trembling waves
+    (never more than 0.62 r from the middle) at its normal thickness."""
+    x, y, r, ss = glide(el["x"], ts), el.get("y", FIELD_Y), el.get("r", 150), pen.ss
+    if x - r > sm.W + 40:
+        return
+    c, s = math.cos(math.radians(128)), math.sin(math.radians(128))
+    pen.line([(x + c * r, y + s * r), (x + c * (r + 120), y + s * (r + 120))], INK, 46)
+    pen.line([(x + c * (r + 34), y + s * (r + 34)), (x + c * (r + 118), y + s * (r + 118))], "#8A5A3C", 28)
+    img, lp = sub_layer(2 * r, 2 * r, ss)
+    lp.d.rectangle((0, 0, *img.size), fill=rgba("#2C4688"))
+    amp = 0.44 * r
+    pts = []
+    for i in range(-r - 12, r + 13, 6):
+        v = 0.6 * math.sin(2 * math.pi * (i / 205 - 0.8 * tg)) + 0.25 * math.sin(2 * math.pi * (i / 92 + 1.7 * tg)) + 0.15 * math.sin(2 * math.pi * (i / 61 - 2.9 * tg))
+        pts.append((i, amp * v))
+    lp.line(pts, INK, FIELD_W + 9)
+    lp.line(pts, "accent", FIELD_W)
+    lp.arc(0, 0, r - 24, r - 24, 200, 250, "white", 9)
+    mask = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, img.width - 1, img.height - 1), fill=255)
+    pen.img.paste(img, (int((x - r) * ss), int((y - r) * ss)), mask)
+    pen.ellipse(x, y, r + 14, r + 14, None, 20)
+    pen.ellipse(x, y, r + 9, r + 9, None, 6, "#5F6F86")
+
+
+def draw_vacuum(pen, el, p, t):
+    """Small grey vacuum cleaner, x 370-540, y 1230-1365; its hose ends in a nozzle (mouth y 1030) inside the bottom of the cube."""
+    pen.ellipse(455, 1041, 48, 12, INK, alpha=0.55)                            # hole in the bottom of the box
+    hose = spline([(505, 1262), (532, 1205), (490, 1160), (455, 1120), (455, 1070)], 40)
+    pen.line(hose, INK, 36)
+    pen.line(hose, "#8C98A6", 24)
+    for a, b in hose[2:-2:3]:
+        pen.ellipse(a, b, 13, 4, "#6B7785")
+    pen.poly([(419, 1032), (491, 1032), (474, 1082), (436, 1082)], "#C3CBD4", 6)
+    pen.ellipse(455, 1035, 35, 5, "#2B3340")
+    pen.rrect(374, 1256, 536, 1346, 38, "#AEB8C3", 7)
+    pen.rrect(392, 1236, 470, 1264, 10, "#7F8B99", 6)
+    pen.line([(396, 1304), (514, 1304)], "#7F8B99", 6)
+    pen.ellipse(430, 1286, 9, 9, "#5EC8F2", 4)
+    for wx in (408, 504):
+        pen.ellipse(wx, 1344, 20, 20, "#4A5563", 6)
+        pen.ellipse(wx, 1344, 6, 6, "#C3CBD4")
+
+
+_CUBE_BOX = lambda el: (236, 566, 844, 1064)
+for _n, (_f, _b) in {
+        "fieldline": (draw_fieldline, lambda el: None),            # runs off both frame edges on purpose; no layout box
+        "cube": (draw_cube, _CUBE_BOX), "lightdots": (draw_lightdots, _CUBE_BOX),
+        "atom": (draw_atom, lambda el: _moving_box(dict(el, _s=max(_kvals(el.get("size", 1.0)))), lambda x, y, s: (x - 36 * s, y - 36 * s, x + 36 * s, y + 36 * s), "_s")),
+        "metalplates": (draw_metalplates, lambda el: (el.get("x", 540) - max(_kvals(el.get("gap", 90))) / 2 - 175, 638,
+                                                      el.get("x", 540) + max(_kvals(el.get("gap", 90))) / 2 + 175, 1002)),
+        "signboard": (draw_signboard, lambda el: (el["x"] - el.get("w", 640) / 2, el["y"] - el.get("h", 180) / 2,
+                                                  el["x"] + el.get("w", 640) / 2, el["y"] + el.get("h", 180) / 2 + 10)),
+        "bluegals": (draw_bluegals, None),
+        "waterdrop": (draw_waterdrop, lambda el: (el["x"] - 26, el["y0"] - 45, el["x"] + 26, el["y1"] + 26)),
+        "magnifier": (draw_magnifier, lambda el: (lambda x, y, r: (x - r - 16, y - r - 16, x + r + 10, y + r + 95))(
+            _kvals(el["x"])[-1], el.get("y", FIELD_Y), el.get("r", 150)))}.items():
+    SPECS[_n] = dict(bbox=_b or _frame_box, draw=_f, anim="none", uses_p=True, live=lambda el: True)
+    sm.DRAW[_n] = _direct(_f)
+    if _b is None:
+        BACKDROP.add(_n)
+SPECS["vacuum"] = dict(bbox=lambda el: (366, 1024, 556, 1370), draw=draw_vacuum, anim="none")
+sm.DRAW["vacuum"] = draw_element
+TEXTY.add("signboard")

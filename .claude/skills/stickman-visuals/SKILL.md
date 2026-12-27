@@ -116,12 +116,18 @@ identical element that ends at the same moment, e.g. a kid that moves sideways).
 | dashloop | ep20. Dashed white line along `path`, drawn over `dur` or to u (k); head false = no arrow head |
 | yearcount | ep20. Big counter: value (k) with commas, unit "YEARS" below, size 170 |
 | sparkle / stopsign / bigbutton / passer | ep20. Twinkling star (x, y, size) / "LAST STOP?" bus sign (x, y, angle (k)) / red button (x, y top, h, press = second; kid poses `slam_up`, `slam` hit (x + 0.365h, y - 0.43h)) / satellite or comet moved with `drift` |
+| fieldline | ep21. One orange wave across the full frame at y 850 (always 17 px thick, phase runs on episode time so cuts do not jump): amp (k) slow wave, rough (k) hard fast ripples, pulses [{at, x, both, speed, height, wave, sigma, glow}, ...] = single travelling ripples. No layout box: check its range with `cartoon.field_y` |
+| cube | ep21. See-through box, x 240-840, y 570-1060. List twice: part "back" before the fieldline, "front" after the contents; anim scale / fade / none; fall = second the walls tip out and fade |
+| lightdots / atom | ep21. Pale-yellow dot sheet packed in the cube (steps = 3 fade-in seconds, suck = [start, end, x, y]) / small blue atom (x, y, size (k); radius 36) |
+| vacuum / metalplates | ep21. Grey vacuum cleaner, fixed place, nozzle at (455, 1030) / two upright plates in the cube (x, gap (k), arrows = second; part "plates" / "arrows") |
+| signboard / magnifier / waterdrop / bluegals | ep21. White text sign that drops in (x, y, text, w, h) / magnifier on the fieldline (x (k), y, r) / drop falling y0 -> y1, gone at second `land` / small blue-white galaxies above y 1300 (zoom (k), n, seed) |
 
 Kid extras (ep16): `hat: "none"` (+ `hair` colour), `scarf: false`, `shades: true`, `shiver` (true or px). Cross: `outline_color` (e.g. white rim on a black cross).
 Kid extras (ep14): `suit: true` (white spacesuit, glass helmet, backpack), `float: true` (bobs, no shadow; smooth across scenes),
 `puff` 0-1 and `eyes` 1 (open) - 0 (closed), both a number or keyframes [[s, v], ...]; moods also `calm`, `puff`.
 Keyframe times `s` = seconds after the line's speech start (same as a numeric `at`).
 
+Kid extras (ep21): `look: "down"`.
 Kid extras (ep19): pose `marble` (one hand raised), `marble_wave` (marble in one hand, the other waves). Any cached element: `drift`
 [[s, dx, dy], ...] moves it along with something (tag + arrow on a sliding pile).
 
