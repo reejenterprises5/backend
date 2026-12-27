@@ -10,3 +10,4 @@ __pycache__/
 .DS_Store
 yt-agent-system.zip
 samples/*/work/
+samples/*/images/kaggle/
