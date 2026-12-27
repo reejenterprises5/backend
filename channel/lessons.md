@@ -3,6 +3,40 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## Episode 21 - Why Isn't Empty Space Truly Empty? (Short, 2026-12-27)
+- Time: created 26 Dec 13:11, final approved 27 Dec 05:47 UTC, 16 h 36 min in all. Per step (actual vs guide): idea/outline 2 min (10), script + fact-check 4 min (20 + 15), voice 7 h 35 min (~60), voice check 1 min (15), visuals 11 min (60-120), assembly 10 min including two fixes (20), final check 2 min (5). Gate waits: outline 48 min, script 1 min, voice 4 h 28 min, final 3 h 15 min. Slowest step: voice, because ElevenLabs was busy and several worker restarts added gaps of 40-70 min between lines.
+- Voice: 0/9 lines retaken, one Adam take each, 0% word error. The 9 lines were made between 16:20 and 21:41. Two pause warnings (p003 comma after "light", p008 comma after "particle"). Claude cannot hear audio; the owner got the full 54 s voice instead of a 30 s preview and approved it.
+- ElevenLabs answered "Free generations are busy" 8 times, never charged: 4 at p001, 1 at p004, 3 at p007. No other line of ours was running, so **parallel generation is not needed to cause it** (corrects the Ep19 guess). The real cause is unknown. Guess only: it struck after every third line, which could be a limit on free generations, but Ep20 made 9 lines without it.
+- Recovery that worked: a failed call leaves an unrun node; run that same node again with `creative_run_flow_nodes`. Retries were spaced 5, 10, 20 and 60 min. No line was paid for twice.
+- `work/fetch.py` pulled the download links out of the session log and converted the files. It is deleted at cleanup.
+- Credits: 715 used, 1 per character. The balance read right after the last line lacked that line's 61 credits, the same gap as in Ep19. **Read the balance again a few minutes later.**
+- Length: 123 words, estimate 52.7 s, final 56.0 s (3.3 s longer). All of the gap is in the speech: 51.2 s against 47.9 s estimated. Aim for an estimate of 51-52 s if 55 s is wanted.
+- Fact-check: 17 claims, 16 OK, 1 CHECK ("deep space" -> "between galaxies"), applied before the script gate.
+- Visuals: layout issues and warnings both ended at 0, but two mistakes were only seen after the first assembly: the box was left behind the kid at the start of p006, and the dots in p004 shrank as one block. Both were fixed and rendered again. The layout check did not flag them, but **both can be seen on the stills made before the render** (`work/contact-sheet-1.png` at 23.14 s, `contact-sheet-2.png` at 31.97 s). The log has "stills ready" and "stills OK" only 7 s apart, so the review was probably too quick (guess).
+- `render_scenes.py --only` keeps scenes that already exist, so the first re-render did nothing ("0 scenes rendered") and one assembly was wasted. **After an edit, add `--force`.**
+- Render: 151 s for 56.0 s of video, 2.7 s per video second (Ep20 2.1, Ep19 3.8). Slowest scene: p003 at 4.9.
+- Photos: all three from www.nasa.gov, no 429. They were fetched after the voice approval. The WMAP page shows no credit line, so the credit came from a second NASA page with the same map.
+- New elements, all in the stickman-visuals table: `fieldline`, `cube`, `lightdots`, `atom`, `vacuum`, `metalplates`, `signboard`, `magnifier`, `waterdrop`, `bluegals`. Example: `channel/examples/ep21-empty-space-scenes.json`.
+- Final QA: 16/16 checks pass, -14.5 LUFS. Small flaws shipped: the box walls turn lighter in a single frame at about 46.8 s; for the first 4.8 s only the orange line and the photo zoom move.
+- Owner feedback: all four gates approved first time, no change requests. A livelier opening was offered and the owner kept this one. Its effect on viewers is unknown until there are analytics.
+- Keep doing: fix fact-check wording before the script gate; keep the moving line above the subtitles (it stayed between y 710 and 986); log each wait with its reason; make several stills per scene before the full render.
+
+### Status of the Episode 20 proposals
+None has been implemented in the pipeline or skills.
+- Done by hand this time: 5 (stills ready, stills OK and render start were logged, so the 11 min are clear), 6 (www.nasa.gov first, credits in `SOURCES.txt`).
+- More evidence: 7 (even 52.7 s gave 56.0 s, so its 53 s target is too high; replaced by proposal 4 below).
+- Still open, no new evidence: 1 (the line was planned clear of the subtitles), 2, 3, 4.
+
+### Proposals for pipeline-optimizer
+1. Make `render_scenes.py` notice edits: render a scene again when its `scenes.json` entry, its timing or `cartoon.py` has changed, and until then print "kept existing p006, use --force". Evidence: one wasted assembly. Gain: no old scenes in a new video. **Safe.**
+2. Move `work/fetch.py` into `pipeline/` as a tool: take the flow id and voice from arguments or config (the flow id is fixed in the code now), and add `--force` for retakes, because it also skips files that exist. Evidence: used for all 9 lines; Ep19 also read links by script. Gain: no rewriting per episode. **Safe.**
+3. Put the busy rule in the voiceover skill: re-run the leftover node, wait 5, 10, 20, then 60 min, log each try with time and line. Remove "parallel generation" as the probable cause. Evidence: 8 busy answers, 0 charges. Gain: fast recovery, and data to find the cause. **Safe** (text only). A paid plan or the Kokoro fallback **needs owner OK**.
+4. Aim for a script estimate of 51-52 s for a 55 s Short, and compare the Adam rate in `prep_script.py` (154 words per minute) with the real speech of Ep19-21. Evidence: finals were -0.3, +2.0 and +3.3 s against the estimate. **Safe.**
+5. Read the credit balance again a few minutes after the last line. Evidence: the last line was missing in Ep19 and Ep21. **Safe** (text only).
+6. Give the stills review a checklist: compare each still with its "Visual:" beats in the script (what should be there, what should be gone), and write one line per scene before logging "stills OK". Evidence: the script said the box is faded out in p006; the still showed it. Gain: such mistakes are caught before the render. Also make the sheet with several stills per scene a standard output of `render_scenes.py --check`, which only saves the last frame of each scene. **Safe.**
+7. Fetch photos while the voice is being made. Evidence: 7 h 35 min of voice time was available, yet they were fetched afterwards. Gain: a few minutes. **Safe** (text only).
+8. Offer the full voice at the voice gate for Shorts instead of a 30 s preview. Evidence: approved first time. Making it the standard **needs owner OK**.
+
 ## Episode 20 - What If You Travel in a Straight Line Forever? (Short, 2026-12-25)
 - Time: created 24 Dec 07:45, final approved 25 Dec 16:59 UTC, 33 h 14 min in all. Per step (actual vs guide): idea/outline 2 min (10), script + fact-check 4 min (20 + 15), voice 49 min (~60), voice check 1 min (15), visuals 3 h 45 min (60-120), assembly 19 min (20), final check about 2 min (5). Gate waits: outline 5 min, script 8 h 56 min, voice 3 min, final 4 h 24 min. Slowest part: 14 h 43 min between script approval and the voice step, waiting for ElevenLabs credits.
 - Credits: 9,940 of 10,000 used. The reset shown for 24 Dec 16:48 UTC had not arrived at 20:44; it was there by 25 Dec 07:36. The owner chose to wait for Adam rather than use the fallback voice. **Do not plan around the displayed reset time; read the balance again.**
