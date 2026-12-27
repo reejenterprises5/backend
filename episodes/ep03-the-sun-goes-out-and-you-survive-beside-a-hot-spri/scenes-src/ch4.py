@@ -119,9 +119,8 @@ for i in range(6):
     a, b = c1 - 0.3 + i * 0.3, c1 - 0.3 + (i + 1) * 0.3
     s.add(poly([(1306 + dx, 318), (1306 + dx, 300), (1400 + dx, 312), (1400 + dx, 322)], "#C7CEDB"), at=a, until=b, dur=0.01)
 s.add(you(960, 850, 420, "stand", [["sad", c3]]), at=c3, dur=0.01)
-s.add([mv([hwave(1060 + i * 10, 1290 + i * 10, 300 + i * 34, 12, HEAT, 9, 2)], (480, 0), c3 + i * 0.3, s.end + 0.6, False) for i in range(2)], at=c3)
-s.add([mv([hwave(1130 + i * 10, 1330 + i * 10, 290 + i * 40, 12, HEAT, 9, 2)], (420, -10), c3 + 1.6 + i * 0.3, s.end + 1.2, False) for i in range(2)], at=c3 + 1.6)
-s.add({**flow([(1900, 726), (1300, 726), (1050, 740)], ICE, 12, "#E9A877", 160), "round": 40}, at=c2 + 0.5, dur=1.2)
+s.add(airlines(1900, 1120, (710, 744), ICE, 9, 5, 260, 110, "#E9A877", c2 + 1.8), at=c2 + 0.6, dur=1.4)
+s.add(airlines(1090, 1790, (285, 317, 349), tip=c3 + 1.6), at=c3 + 0.2, dur=1.6)
 
 # ---- p026
 s = S("p026", fade_out=0.6)

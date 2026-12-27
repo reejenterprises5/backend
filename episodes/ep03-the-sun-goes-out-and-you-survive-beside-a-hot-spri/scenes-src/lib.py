@@ -429,6 +429,19 @@ def hwave(x0, x1, y, amp=12, color=GAS, width=8, n=2.0):
     return line([(x0 + (x1 - x0) * i / 30, y + amp * math.sin(i / 30 * n * 2 * math.pi)) for i in range(31)], color, width)
 
 
+def airlines(x0, x1, ys, color=HEAT, width=9, amp=9, wave=150, speed=110, end=None, tip=None):
+    """Moving air: level, evenly spaced waves, all in step so they never cross. Dashes and tips run x0 -> x1.
+    tip = when the arrow tips show, if later than the lines."""
+    d, n = 1 if x1 > x0 else -1, max(2, int(abs(x1 - x0) / 12))
+    xs = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
+    out = []
+    for y in ys:
+        out.append({**flow([(x, y + amp * math.sin((x - x0) / wave * 2 * math.pi)) for x in xs], color, width, end, speed, dash=30, gap=60), "round": 0})
+        ye = y + amp * math.sin((x1 - x0) / wave * 2 * math.pi)
+        out.append(poly([(x1 - d * 4, ye - 15), (x1 + d * 26, ye), (x1 - d * 4, ye + 15)], end or color, **({"at": tip, "dur": 0.2} if tip else {})))
+    return out
+
+
 def bubble(x, y, w, h, tail=None):
     """Thought bubble outline with two trailing dots."""
     out = [ell(x, y, w / 2, h / 2, "#1A2036", color=INK, width=6)]

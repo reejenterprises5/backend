@@ -118,19 +118,48 @@ s.add(c_noor(1020, "sit", "sad", y=748, coat=SUIT), c_you(1285, "sit", "worried"
 
 # ---- p053
 s = S("p053")
-t1, t2 = s.w("and you cover"), s.w("The water runs")
-BK = [(-200, 700), (600, 696), (1180, 702), (1300, 730), (1400, 850), (1470, 1010), (1560, 1200), (-200, 1200)]
-s.add(full(NIGHT), stars(0, 0, 1920, 900, 130, 5), poly([(1180, 900), (1500, 700), (1960, 640), (1960, 1090), (1180, 1090)], "#101B38", round=90), poly(BK, ["#3A3148", "#1B1B2C", "#0D0E18"], round=40), rect(-10, 330, 190, 700, "#372619"), rect(180, 320, 204, 706, DARKWOOD))
-s.add(rect(190, 655, 1240, 700, "#56657F", color="#2A3348", width=4), [rect(x, 648, x + 26, 706, "#7C8BA6") for x in (430, 760, 1090)], at=0.3, dur=0.5)
-s.add(you(560, 652, 330, "crouch", "none", coat=MYCOAT, hood=True), noor(1010, 652, 330, "crouch", "none", flip=True, coat=SUIT, hood=True), until=t1)
+t1, t2, tf = s.w("and you cover"), s.w("The water runs"), s.w("It still freezes")
 tb, tm, ts = s.w("boards"), s.w("mattresses"), s.w("and snow")
-s.add(rect(200, 628, 1230, 654, "#A87B4F", color=DARKWOOD, width=4), [line([(x, 630), (x, 652)], DARKWOOD, 4) for x in range(330, 1220, 130)], at=tb - 0.2, dur=0.3)
+BK = [(-200, 700), (600, 696), (1180, 702), (1300, 730), (1400, 850), (1470, 1010), (1560, 1200), (-200, 1200)]
+s.add(full(NIGHT), stars(0, 0, 1920, 600, 130, 5), hills("#101A36", 600), poly([(1180, 900), (1500, 720), (1960, 660), (1960, 1090), (1180, 1090)], ["#26375F", "#121B33"], round=90))
+s.add(glow(300, 480, 560, "#FFD080", 0.32))
+# snow bank behind the trench, then the ground
+s.add(poly([(-200, 590), (300, 600), (700, 584), (1080, 604), (1300, 660), (1400, 800), (1300, 860), (-200, 860)], ["#6F8CBD", "#3A5284"], round=70),
+      poly(BK, ["#3A3148", "#1B1B2C", "#0D0E18"], round=40), line([(1200, 706), (1300, 732), (1400, 852), (1470, 1010), (1530, 1140)], "#7F9CCB", 16, round=40))
+# the bathhouse end wall
+s.add(rect(-10, 300, 190, 700, ["#4A3426", "#372619"]), [line([(-10, y), (184, y)], "#2F2017", 4) for y in range(360, 700, 60)], rect(180, 300, 204, 706, DARKWOOD),
+      poly([(-20, 250), (120, 262), (236, 292), (236, 316), (-20, 316)], "#C7D6EE", round=20), rect(40, 420, 136, 520, LAMP, color=DARKWOOD, width=8), line([(88, 420), (88, 520)], DARKWOOD, 5))
+# lantern on a post, spare pipe, shovel in the snow
+s.add(line([(300, 612), (300, 400), (346, 400)], "#6B5340", 12), rect(326, 424, 366, 480, "#FFF0C0", color=DARKWOOD, width=6), line([(346, 400), (346, 424)], DARKWOOD, 6))
+s.add([rect(690 + i * 14, 590 - i * 24, 900 - i * 14, 612 - i * 24, "#56657F", color="#2A3348", width=4) for i in range(3)], until=ts)
+s.add(line([(1190, 640), (1222, 470)], "#C9A06A", 12), poly([(1168, 624), (1214, 632), (1204, 690), (1172, 684)], "#A6AEBD"), until=ts)
+# the pipe goes down piece by piece
+for i, (a, b) in enumerate(((190, 540), (540, 890), (890, 1240))):
+    s.add(rect(a, 655, b, 700, "#56657F", color="#2A3348", width=4), rect(b - 26, 648, b, 706, "#7C8BA6"), at=(0.3, 1.2, 2.3)[i], dur=0.3)
+s.add(you(560, 652, 330, "crouch", "none", coat=MYCOAT, hood=True), noor(1010, 652, 330, "crouch", "none", flip=True, coat=SUIT, hood=True), until=t1)
+# they step back and lay the cover on, standing behind the trench
+s.add(you(440, 652, 330, "lean", "none", tilt=26, coat=MYCOAT, hood=True), noor(1080, 652, 330, "lean", "none", tilt=26, flip=True, coat=SUIT, hood=True), at=t1, until=ts, dur=0.01)
+s.add(you(440, 652, 330, "stand", "none", coat=MYCOAT, hood=True), noor(1080, 652, 330, "stand", "none", coat=SUIT, hood=True), at=ts, dur=0.01)
+s.add([rect(200 + i * 206, 628, 200 + (i + 1) * 206, 654, "#A87B4F", color=DARKWOOD, width=4) for i in range(5)], at=tb - 0.2, dur=0.3)
 s.add([rect(204 + i * 171, 580, 204 + i * 171 + 165, 627, MATT, color="#3F4B69", width=5) for i in range(6)], at=tm - 0.1, dur=0.3)
-s.add(poly([(200, 700), (200, 540), (500, 520), (900, 530), (1200, 545), (1290, 620), (1320, 740)], ["#C7D6EE", "#6F8CBD"], round=50), at=ts, dur=0.6)
-s.add(you(1440, 700, 1, "stand") and [], noor(330, 520, 1) and [])
-tf = s.w("It still freezes")
+s.add(poly([(200, 700), (200, 556), (500, 548), (900, 552), (1200, 560), (1290, 624), (1320, 740)], ["#C7D6EE", "#6F8CBD"], round=50), at=ts, dur=0.6)
+s.add(snow(210, 0, 1920, 850, 60, floor=[(210, 560), (1200, 560), (1330, 740), (1470, 850), (1920, 850)]))
+# the whole system, running
 s.shot(t2, wide(people=xf([c_noor(1010, "stand", "none", coat=SUIT), c_you(1120, "stand", "none", coat=MYCOAT)], WK, WDX, WDY)))
-s.add(label("ice", 1740, 760, (1720, 925), 60), at=tf)
+# down the bank: the water freezes at the bottom, with a whole hillside still empty
+SL = [(-300, 300), (300, 300), (540, 306), (680, 400), (860, 610), (1040, 730), (1300, 790), (1600, 820), (2220, 836)]
+s.shot(tf, full(NIGHT), stars(0, 0, 1920, 700, 170, 5), hills("#101A36", 640), glow(250, 230, 360, "#FFD080", 0.22), poly(SL + [(2220, 1300), (-300, 1300)], ["#5F7BAE", "#33487A", "#1A2646", "#0E152A"], round=70), line(SL, "#B9CCEB", 6, round=70),
+       house(230, 302, 0.5, True), poly([(350, 304), (380, 274), (500, 276), (552, 312)], "#C7D6EE", round=24),
+       you(420, 280, 96, "stand", "none", coat=MYCOAT, hood=True), noor(476, 280, 96, "stand", "none", coat=SUIT, hood=True))
+tw, th = s.w("far below"), s.w("whole hillside")
+I1 = [(850, 640), (900, 604), (960, 640), (1030, 668), (1090, 736), (1100, 768), (1000, 770), (900, 720)]
+I2 = [(1010, 730), (1070, 680), (1160, 700), (1260, 716), (1340, 770), (1350, 806), (1200, 806), (1060, 780)]
+I3 = [(1270, 780), (1350, 722), (1460, 738), (1580, 752), (1680, 796), (1690, 834), (1500, 836), (1320, 820)]
+for p_, a, d in ((I3, th + 0.1, 1.0), (I2, tw + 0.5, 1.0), (I1, tf + 0.4, 0.9)):
+    s.add(poly(p_, [ICE, "#5B8FC4"], round=34), line(p_[:-2], "#E3F1FC", 6, round=34), at=a, dur=d)
+s.add(glowline([(530, 300), (680, 392), (850, 600)], HEAT, 26, 24, 0.4), {**flow([(520, 300), (560, 306), (690, 392), (870, 606), (960, 668)], HEAT, 22, ICE, 230), "round": 50})
+s.add(steam(700, 380, 240, 230, 44, 10, 0.26, 50), snow(0, 0, 1920, 800, 60))
+s.add(label("ice", 1010, 470, (985, 636), 60), at=s.w("freezes"))
 
 # ---- p054
 s = S("p054")

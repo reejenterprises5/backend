@@ -94,6 +94,11 @@ s.add(you(1090, 840, 380, "cheer", [["scared", t2], ["sad", s.w("You can't go")]
 s.add([line([(1170 + 46 * i, 440 + q * 34), (1210 + 46 * i, 440 + q * 52)], INK, 7) for i in range(0) for q in (-1, 0, 1)])
 s.add(you(1090, 840, 380, "stand", "sad", coat=MYCOAT, hood=True), at=s.w("You can't go"), dur=0.01)
 pulse(s, s.w("and shout"), s.w("You can't go"), waves(1320, 520, 1, 1.4), 0.5, 0.3)
+tn, tl = s.w("You can't go"), s.w("nobody comes")
+s.add(steam(1118, 552, 70, 130, 22, 5, 0.38, 38), at=tn + 0.2)
+s.add(snow(0, 0, 1920, 712, 45, speed=38, size=3.5, drift=14), at=t2)
+s.add(glow(318, 676, 190, "#FFC96B", 0.55), at=tl, dur=1.8)
+s.scene["camera"] = {"from": [960, 540, 1], "to": [905, 560, 1.09], "start": tn, "end": s.end, "ease": True}
 s.day("DAY 103")
 
 # ---- p039
@@ -105,11 +110,22 @@ s.shot(t1, indoors(LIT), lamp(1300, 170, 0, 1, True, 520, 0.4), rect(320, 250, 7
        poly([(700, 250), (820, 290), (820, 880), (700, 850)], "#4A3324", color=DARKWOOD, width=8))
 s.add(noor(850, 850, 420, "lean", "tired", tilt=30, coat="#8FA6CC", hood="#DDEBFA", hood_face="clear", mask=FROST), you(1130, 850, 430, "lean", [["surprised", t1], ["worried", t1 + 1.6]], flip=True, tilt=10))
 s.add([dot(640 + (i * 97) % 430, 420 + (i * 61) % 380, 5, "#E8F2FF") for i in range(16)], snow(320, 250, 700, 760, 30))
-s.shot(t2, indoors(LIT), lamp(960, 160, 0, 1, True, 620, 0.45), rect(560, 690, 860, 724, DARKWOOD), rect(590, 724, 614, 850, DARKWOOD), rect(806, 724, 830, 850, DARKWOOD))
-s.add(noor(710, 880, 440, "sit", [["tired", t2], ["smile", t3]]), blanket(710, 880, 440))
-s.add(poly([(590, 652), (830, 652), (796, 726), (624, 726)], ["#9CCBEE", "#5E93C6"], color="#D5E1F5", width=7), text("warm, never hot", 710, 330, 56, at=s.w("in warm water"), until=t3 - 0.3))
-s.add(you(1240, 850, 420, "stand", [["worried", t2], ["none", s.w("because your own")]]), until=t3)
-s.add(you(1240, 850, 420, "point_left", "smile"), leaf(1062, 545, 0.95, -30), at=t3, dur=0.01)
+s.shot(t2, indoors(LIT), lamp(960, 160, 0, 1, True, 620, 0.45), glow(700, 560, 420, "#FFD080", 0.18))
+WOOL, HEM = "#8A4A5A", "#D9B8A8"
+s.add(noor(700, 850, 371, "stand", [["tired", t2], ["smile", t3]], head=1.54))
+# blanket: over her shoulders and down both sides, open at the front
+s.add([poly([(700 + d * q, y) for q, y in ((14, 578), (70, 582), (128, 640), (168, 770), (58, 770), (40, 660))], WOOL, color=HEM, width=6, round=26) for d in (-1, 1)],
+      [line([(700 + d * 112, 652), (700 + d * 134, 766)], HEM, 5) for d in (-1, 1)])
+# low table, then the basin standing on it: back, water, her arms, front
+BX, BY = 700, 678
+s.add(rect(480, 768, 920, 792, "#6B4A34", color=DARKWOOD, width=5), rect(502, 792, 898, 860, ["#4A3324", "#38261B"]))
+s.add(poly([(BX - 152, BY), (BX + 152, BY), (BX + 112, 766), (BX - 112, 766)], "#C3CCDA", color="#EEF2F8", width=6), ell(BX, BY, 152, 27, "#7FC0EC", color="#EEF2F8", width=7))
+s.add([mv([line([(BX + d * 22, 592), (BX + d * 88, 646), (BX + d * 58, 682)], INK, 15), [line([(BX + d * 58, 680), (BX + d * (58 - f), 694)], INK, 7) for f in (-10, 3, 16)]], (0, 5), a, b) for d in (-1, 1) for a, b in ((t2 + 0.6, t2 + 2.6),)])
+s.add([arc(BX + d * 58, 690, 32, 200, 340, "#D8EEFB", 4, ry=8) for d in (-1, 1)], [arc(BX, BY, 152, 0, 180, "#EEF2F8", 7, ry=27)])
+s.add(steam(700, 665, 170, 120, 24, 7, 0.22, 26))
+s.add(text("warm, never hot", 700, 350, 56), at=s.w("in warm water"), until=t3 - 0.3)
+s.add(you(1110, 850, 420, "kneel", [["worried", t2], ["none", s.w("because your own")]], flip=True), until=t3)
+s.add(you(1110, 850, 420, "kneel", "smile", flip=True), leaf(944, 690, 1.0, 14), at=t3, dur=0.01)
 
 # ---- p040
 s = S("p040", fade_out=0.6)
