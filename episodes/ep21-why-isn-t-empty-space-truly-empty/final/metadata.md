@@ -69,4 +69,4 @@ Before you watched this, what did you think was inside empty space: nothing at a
 - Sources: the fact-check read the Jaffe paper in full and only some pages of the other five. Pages it saw only in search results are left out.
 - Photos: the wmap page linked above prints no credit line. The credit comes from NASA's page for the same nine-year map: https://www.nasa.gov/image-detail/wmap_infant_universe/ The Webb photo has partner agencies, so keep its full credit. NASA's usage guidelines page was not opened for this episode (see SOURCES.txt).
 - If anyone edits this text: keep "between galaxies" with one atom, and never say the plates prove vacuum energy.
-- final_watch is still pending in state.json. The owner must watch the final before posting. Claude cannot hear the audio.
+- The owner approved the final video on 2026-12-27.

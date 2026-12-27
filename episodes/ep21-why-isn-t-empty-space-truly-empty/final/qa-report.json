@@ -1,99 +1,99 @@
 {
-  "checked": "2026-12-27T02:31:12+00:00",
-  "pass": true,
-  "checks": [
-    {
-      "check": "exists: episode.mp4",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "check": "exists: episode-no-subs.mp4",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "check": "exists: captions.srt",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "check": "exists: chapters.txt",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "check": "exists: script.md",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "check": "episode.mp4: video/audio length match",
-      "pass": true,
-      "detail": "video 55.97s audio 56.00s"
-    },
-    {
-      "check": "episode.mp4: length matches plan",
-      "pass": true,
-      "detail": "55.97s vs plan 56.00s"
-    },
-    {
-      "check": "episode.mp4: frame size 1080x1920",
-      "pass": true,
-      "detail": "(1080, 1920)"
-    },
-    {
-      "check": "episode-no-subs.mp4: video/audio length match",
-      "pass": true,
-      "detail": "video 55.97s audio 56.00s"
-    },
-    {
-      "check": "episode-no-subs.mp4: length matches plan",
-      "pass": true,
-      "detail": "55.97s vs plan 56.00s"
-    },
-    {
-      "check": "episode-no-subs.mp4: frame size 1080x1920",
-      "pass": true,
-      "detail": "(1080, 1920)"
-    },
-    {
-      "check": "Shorts length <= 3:00",
-      "pass": true,
-      "detail": "56.0s"
-    },
-    {
-      "check": "captions end inside video",
-      "pass": true,
-      "detail": "last cue 54.5s"
-    },
-    {
-      "check": "chapters start at 0:00",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "check": "at least 3 chapters",
-      "pass": true,
-      "detail": "n/a for Shorts (no chapter markers)"
-    },
-    {
-      "check": "loudness -14 LUFS +-1 LU (Shorts)",
-      "pass": true,
-      "detail": "-14.5 LUFS"
-    }
-  ],
-  "frames_reviewed_by_claude": true,
-  "owner_watched": false,
-  "claude_notes": [
-    "PASS on the picture check: all 9 scenes viewed at 2 frames per second plus close-ups; each picture matches its line.",
-    "Labels appear on their words (checked to within the 0.5 s frame spacing).",
-    "Captions text is identical to the script; no spelling errors seen on screen.",
-    "Orange line stays between y 710 and 986 (measured on every frame), well above the subtitles; no black or frozen frames found.",
-    "Photo credits on screen match SOURCES.txt in p001, p002, p003 and p009.",
-    "metadata.md: 56.0 s is right; cover frames 0:10.50 and 0:24.50 re-checked in the current episode.mp4, both free of subtitles.",
-    "Minor, not blocking: at about 46.83 s the box walls turn lighter in a single frame as they start to tip (p008).",
-    "Minor, not blocking: until EMPTY? appears at about 4.84 s only the line and the slow photo zoom move (p001).",
-    "Claude cannot hear audio: the owner must watch once (final_watch) before posting."
-  ]
+ "checked": "2026-12-27T02:31:12+00:00",
+ "pass": true,
+ "checks": [
+  {
+   "check": "exists: episode.mp4",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "exists: episode-no-subs.mp4",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "exists: captions.srt",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "exists: chapters.txt",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "exists: script.md",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "episode.mp4: video/audio length match",
+   "pass": true,
+   "detail": "video 55.97s audio 56.00s"
+  },
+  {
+   "check": "episode.mp4: length matches plan",
+   "pass": true,
+   "detail": "55.97s vs plan 56.00s"
+  },
+  {
+   "check": "episode.mp4: frame size 1080x1920",
+   "pass": true,
+   "detail": "(1080, 1920)"
+  },
+  {
+   "check": "episode-no-subs.mp4: video/audio length match",
+   "pass": true,
+   "detail": "video 55.97s audio 56.00s"
+  },
+  {
+   "check": "episode-no-subs.mp4: length matches plan",
+   "pass": true,
+   "detail": "55.97s vs plan 56.00s"
+  },
+  {
+   "check": "episode-no-subs.mp4: frame size 1080x1920",
+   "pass": true,
+   "detail": "(1080, 1920)"
+  },
+  {
+   "check": "Shorts length <= 3:00",
+   "pass": true,
+   "detail": "56.0s"
+  },
+  {
+   "check": "captions end inside video",
+   "pass": true,
+   "detail": "last cue 54.5s"
+  },
+  {
+   "check": "chapters start at 0:00",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "at least 3 chapters",
+   "pass": true,
+   "detail": "n/a for Shorts (no chapter markers)"
+  },
+  {
+   "check": "loudness -14 LUFS +-1 LU (Shorts)",
+   "pass": true,
+   "detail": "-14.5 LUFS"
+  }
+ ],
+ "frames_reviewed_by_claude": true,
+ "owner_watched": true,
+ "claude_notes": [
+  "PASS on the picture check: all 9 scenes viewed at 2 frames per second plus close-ups; each picture matches its line.",
+  "Labels appear on their words (checked to within the 0.5 s frame spacing).",
+  "Captions text is identical to the script; no spelling errors seen on screen.",
+  "Orange line stays between y 710 and 986 (measured on every frame), well above the subtitles; no black or frozen frames found.",
+  "Photo credits on screen match SOURCES.txt in p001, p002, p003 and p009.",
+  "metadata.md: 56.0 s is right; cover frames 0:10.50 and 0:24.50 re-checked in the current episode.mp4, both free of subtitles.",
+  "Minor, not blocking: at about 46.83 s the box walls turn lighter in a single frame as they start to tip (p008).",
+  "Minor, not blocking: until EMPTY? appears at about 4.84 s only the line and the slow photo zoom move (p001).",
+  "Claude cannot hear audio: the owner must watch once (final_watch) before posting."
+ ]
 }
