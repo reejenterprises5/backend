@@ -52,25 +52,55 @@ def build_narration(ep, timing, out: Path):
     raw.unlink()
 
 
-def cues_for(text: str, start: float, dur: float, max_chars=84):
-    words = text.split()
-    chunks, cur = [], []
-    for w in words:
-        if cur and (len(" ".join(cur + [w])) > max_chars or re.search(r"[.?!]$", cur[-1]) and len(" ".join(cur)) > 30):
-            chunks.append(cur); cur = []
-        cur.append(w)
-    if cur:
-        chunks.append(cur)
-    total = sum(len(c) for c in chunks) or 1
+MAX_LINE = 42   # characters per subtitle line, two lines per cue
+MIN_CUE = 24    # shorter cues flash by; only used when the whole paragraph is that short
+
+
+def two_lines(text: str):
+    """Text as one line, or two balanced lines of at most MAX_LINE. None if it cannot fit."""
+    if len(text) <= MAX_LINE:
+        return text
+    cuts = [i for i, ch in enumerate(text) if ch == " " and i <= MAX_LINE and len(text) - i - 1 <= MAX_LINE]
+    if not cuts:
+        return None
+    cut = min(cuts, key=lambda i: abs(i - len(text) // 2))
+    return text[:cut] + "\n" + text[cut + 1:]
+
+
+def split_cues(words):
+    """Best split of a paragraph into cues: fits two lines, no tiny leftovers, breaks at punctuation."""
+    n = len(words)
+    best = [(0.0, 0)] + [(float("inf"), 0)] * n
+    for end in range(1, n + 1):
+        for start in range(end - 1, -1, -1):
+            text = " ".join(words[start:end])
+            if len(text) > 2 * MAX_LINE + 1:
+                break
+            if two_lines(text) is None and end - start > 1:
+                continue
+            cost = best[start][0] + ((len(text) - 60) / 10) ** 2
+            if len(text) < MIN_CUE:
+                cost += 200
+            if not re.search(r"[.?!][\"')]*$", words[end - 1]):
+                cost += 6 if re.search(r"[,;:][\"')]*$", words[end - 1]) else 25
+            if cost < best[end][0]:
+                best[end] = (cost, start)
+    chunks, end = [], n
+    while end:
+        start = best[end][1]
+        chunks.insert(0, words[start:end])
+        end = start
+    return chunks
+
+
+def cues_for(text: str, start: float, dur: float):
+    chunks = split_cues(text.split())
+    total = sum(len(" ".join(c)) for c in chunks) or 1
     t = start
     for c in chunks:
-        d = dur * len(c) / total
         line = " ".join(c)
-        if len(line) > 42:  # break into two balanced lines
-            mid = len(line) // 2
-            cut = min((i for i, ch in enumerate(line) if ch == " "), key=lambda i: abs(i - mid))
-            line = line[:cut] + "\n" + line[cut + 1:]
-        yield t, t + d, line
+        d = dur * len(line) / total
+        yield t, t + d, two_lines(line) or line
         t += d
 
 
