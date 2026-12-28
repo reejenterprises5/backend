@@ -9,7 +9,7 @@
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -25,7 +25,10 @@
       "at": "2026-12-28T17:16:31+00:00",
       "note": ""
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-28T17:35:49+00:00",
+      "note": ""
+    },
     "final_watch": null
   },
   "log": [
@@ -100,7 +103,19 @@
     {
       "t": "2026-12-28T17:24:54+00:00",
       "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-28T17:35:49+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-28T17:35:49+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-28T17:48:30+00:00",
+      "msg": "timing built: 1279.2s"
     }
   ],
-  "updated": "2026-12-28T17:24:54+00:00"
+  "updated": "2026-12-28T17:48:30+00:00"
 }
