@@ -268,8 +268,8 @@
     {
       "id": "p034",
       "chapter": "Alone",
-      "text": "The pipe coughs. Then it breathes. You lie there at minus fifty, laughing, because the air tastes like metal and ash, and it's the best thing you've ever eaten.",
-      "tts_text": "The pipe coughs. Then it breathes. You lie there at minus fifty, laughing, because the air tastes like metal and ash, and it's the best thing you've ever eaten.",
+      "text": "The pipe coughs. Then it breathes. You lie there at minus fifty, laughing, because the air tastes like metal, and ash, and it's the best thing you've ever eaten.",
+      "tts_text": "The pipe coughs. Then it breathes. You lie there at minus fifty, laughing, because the air tastes like metal, and ash, and it's the best thing you've ever eaten.",
       "visual": "hero lying half out of the roof door on his back in the snow, laughing, breath cloud rising into the black sky",
       "pause_after": 0.35
     },
@@ -356,8 +356,8 @@
     {
       "id": "p045",
       "chapter": "Night Forty-One",
-      "text": "The wheat above you, twenty-two feet. Twenty-one. Twenty. Days to go, three hundred and twenty-four. What would you do?",
-      "tts_text": "The wheat above you, twenty-two feet. Twenty-one. Twenty. Days to go, three hundred and twenty-four. What would you do?",
+      "text": "The wheat, above you, twenty-two feet. Twenty-one. Twenty. Days to go, three hundred and twenty-four. What would you do?",
+      "tts_text": "The wheat, above you, twenty-two feet. Twenty-one. Twenty. Days to go, three hundred and twenty-four. What would you do?",
       "visual": "the sinking grain surface seen from the hatch, funnel deeper / notebook page close-up, a shaking hand crossing out one number after another / hero's face in the dark, torn, lit by a thin blue line of light",
       "pause_after": 2.5
     },

@@ -3,13 +3,13 @@
   "topic": "the silo",
   "target_minutes": 22.0,
   "created": "2026-12-27T12:59:07+00:00",
-  "step": "idea",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
-    "voiceover": "pending",
-    "voice_check": "pending",
+    "script": "done",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -21,7 +21,10 @@
       "at": "2026-12-28T03:02:09+00:00",
       "note": ""
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-28T11:54:19+00:00",
+      "note": ""
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -57,7 +60,75 @@
     {
       "t": "2026-12-28T03:12:15+00:00",
       "msg": "prep_script: 92 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-28T11:54:19+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-28T11:54:19+00:00",
+      "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-28T11:54:27+00:00",
+      "msg": "prep_script: 92 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-28T11:54:27+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-28T11:59:56+00:00",
+      "msg": "generate_voice: 92 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-28T12:05:31+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-28T12:05:31+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-28T12:10:39+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-28T12:11:04+00:00",
+      "msg": "generate_voice: 4 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.82, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-28T12:11:18+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-28T12:11:30+00:00",
+      "msg": "generate_voice: 4 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.88, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-28T12:11:44+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-28T12:12:01+00:00",
+      "msg": "generate_voice: 3 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-28T12:12:06+00:00",
+      "msg": "generate_voice: 1 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.82, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-28T12:15:00+00:00",
+      "msg": "prep_script: 92 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-28T12:15:06+00:00",
+      "msg": "generate_voice: 2 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2026-12-28T12:15:19+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
     }
   ],
-  "updated": "2026-12-28T03:12:15+00:00"
+  "updated": "2026-12-28T12:15:19+00:00"
 }

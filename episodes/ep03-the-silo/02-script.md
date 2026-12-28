@@ -113,7 +113,7 @@ Visual: cutaway of the pipe top at the snowy roof, thick ice closed across the o
 So you climb, with legs made of string, counting the rungs out loud so you don't fall asleep on them. Then you throw the door open, and hit the ice with a wrench until it breaks.
 Visual: view up the shaft, hero clinging to the frosted ladder, exhausted, lamp swinging / hero leaning out of the roof door swinging a wrench at a frozen pipe, ice shattering, blue blizzard
 
-The pipe coughs. Then it breathes. You lie there at minus fifty, laughing, because the air tastes like metal and ash, and it's the best thing you've ever eaten.
+The pipe coughs. Then it breathes. You lie there at minus fifty, laughing, because the air tastes like metal, and ash, and it's the best thing you've ever eaten.
 Visual: hero lying half out of the roof door on his back in the snow, laughing, breath cloud rising into the black sky
 
 After that, you brush the pipe every single day. Day forty. You report this to Gary. Gary still hasn't answered, which is probably a good sign. The wheat above you, thirty feet. Days to go, three hundred and twenty-five.
@@ -150,7 +150,7 @@ Visual: cutaway showing the grain level much lower, cold blue creeping down towa
 So you hang there, on a ladder, in the dark, with your mouth open. And you say nothing. You will think about this later, more than you think about anything else.
 Visual: hero alone on the ladder, head bowed against a rung, very small in the tall dark shaft
 
-The wheat above you, twenty-two feet. Twenty-one. Twenty. Days to go, three hundred and twenty-four. What would you do?
+The wheat, above you, twenty-two feet. Twenty-one. Twenty. Days to go, three hundred and twenty-four. What would you do?
 Visual: the sinking grain surface seen from the hatch, funnel deeper / notebook page close-up, a shaking hand crossing out one number after another / hero's face in the dark, torn, lit by a thin blue line of light
 Pause: 2.5
 
