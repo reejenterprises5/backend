@@ -44,8 +44,8 @@
     {
       "id": "p006",
       "chapter": "The Wrong Direction",
-      "text": "So you turn the other way, and load your truck with a mattress, a camping stove, a crate of gas, two hundred candles, a sack of dried beans, and a very large jar of vitamin pills.",
-      "tts_text": "So you turn the other way, and load your truck with a mattress, a camping stove, a crate of gas, two hundred candles, a sack of dried beans, and a very large jar of vitamin pills.",
+      "text": "So you turn the other way, and load your truck with a mattress, a camping stove, six crates of gas, two hundred candles, a sack of dried beans, and a very large jar of vitamin pills.",
+      "tts_text": "So you turn the other way, and load your truck with a mattress, a camping stove, six crates of gas, two hundred candles, a sack of dried beans, and a very large jar of vitamin pills.",
       "visual": "hero standing between a jammed road of red tail lights and an empty dark field with a small concrete hut / hero tying a mattress onto a loaded pickup, crates and a bean sack around him, warm porch light",
       "pause_after": 0.35
     },
@@ -60,8 +60,8 @@
     {
       "id": "p008",
       "chapter": "A House Made of Cheese",
-      "text": "The mine goes on for miles, but the cheese has one small corner of it, the ageing room. It's as big as two tennis courts, with a low ceiling, and it's packed. Everything beyond it was sealed off decades ago. The map says so.",
-      "tts_text": "The mine goes on for miles, but the cheese has one small corner of it, the ageing room. It's as big as two tennis courts, with a low ceiling, and it's packed. Everything beyond it was sealed off decades ago. The map says so.",
+      "text": "The mine goes on for miles, but the cheese has one small corner of it, the ageing room. It's as big as a tennis court, with a low ceiling, and it's packed. Everything beyond it was sealed off decades ago. The map says so.",
+      "tts_text": "The mine goes on for miles, but the cheese has one small corner of it, the ageing room. It's as big as a tennis court, with a low ceiling, and it's packed. Everything beyond it was sealed off decades ago. The map says so.",
       "visual": "low wide stone chamber packed with tall stacks of golden cheese blocks, thick rock pillars, cold blue dark / hero with a lamp studying a faded mine map pinned to a rock wall",
       "pause_after": 0.35
     },
@@ -84,8 +84,8 @@
     {
       "id": "p011",
       "chapter": "A House Made of Cheese",
-      "text": "That's good news for you, and less good for the cheese. It sweats, it sharpens, and it grows a fur coat. But cheddar is a hard cheese. You cut away an inch all round, and what's underneath is fine. It's just angrier.",
-      "tts_text": "That's good news for you, and less good for the cheese. It sweats, it sharpens, and it grows a fur coat. But cheddar is a hard cheese. You cut away an inch all round, and what's underneath is fine. It's just angrier.",
+      "text": "That's good news for you, and less good for the cheese. It sweats, it sharpens, and it grows a fur coat. But cheddar is a hard cheese. You cut an inch away wherever it's furry, and what's underneath is usually fine. It's just angrier.",
+      "tts_text": "That's good news for you, and less good for the cheese. It sweats, it sharpens, and it grows a fur coat. But cheddar is a hard cheese. You cut an inch away wherever it's furry, and what's underneath is usually fine. It's just angrier.",
       "visual": "hero nose to nose with a cheese block covered in soft grey-green mould fur / hero slicing the mould off, a clean golden block inside, amber lamp light",
       "pause_after": 0.35
     },
@@ -148,8 +148,8 @@
     {
       "id": "p019",
       "chapter": "The Food That Breathes",
-      "text": "You aren't the only thing breathing down here. The bacteria in the cheese, and the mould on it, take in oxygen and give out carbon dioxide, just as you do. One block hardly breathes at all. But you've got twenty-five thousand of them, and they're warming up.",
-      "tts_text": "You aren't the only thing breathing down here. The bacteria in the cheese, and the mould on it, take in oxygen and give out carbon dioxide, just as you do. One block hardly breathes at all. But you've got twenty-five thousand of them, and they're warming up.",
+      "text": "You aren't the only thing breathing down here. The bacteria in the cheese, and the mould on it, take in oxygen and give out carbon dioxide, just as you do. One block hardly breathes at all. But you've got twenty-five thousand of them, aged bare, with no plastic, and they're warming up.",
+      "tts_text": "You aren't the only thing breathing down here. The bacteria in the cheese, and the mould on it, take in oxygen and give out carbon dioxide, just as you do. One block hardly breathes at all. But you've got twenty-five thousand of them, aged bare, with no plastic, and they're warming up.",
       "visual": "hero with his ear pressed to a cheese block, suspicious / long dark aisles of cheese stacks with faint mist rising from them, tiny hero with a lamp at the far end",
       "pause_after": 0.35
     },
@@ -180,8 +180,8 @@
     {
       "id": "p023",
       "chapter": "The Food That Breathes",
-      "text": "What keeps them lit is the air shaft. Stale air goes out, so fresh air must come in, and you've never thought much harder than that. But the damp freezes at the top. So every morning, you climb up and chip the ice off the grille with an axe.",
-      "tts_text": "What keeps them lit is the air shaft. Stale air goes out, so fresh air must come in, and you've never thought much harder than that. But the damp freezes at the top. So every morning, you climb up and chip the ice off the grille with an axe.",
+      "text": "What keeps them lit is the air shaft. Stale air goes out, so fresh air must come in, and you've never thought much harder than that. But the damp freezes at the top. So every morning, you climb up with an axe, and chip the ice off the grille. It's no bigger than a dinner plate.",
+      "tts_text": "What keeps them lit is the air shaft. Stale air goes out, so fresh air must come in, and you've never thought much harder than that. But the damp freezes at the top. So every morning, you climb up with an axe, and chip the ice off the grille. It's no bigger than a dinner plate.",
       "visual": "hero trudging up the zigzag iron stairs with an ice axe on his shoulder / hero chipping thick white ice from a steel grille at the top of the shaft, blue snowlight, ice flying",
       "pause_after": 0.35
     },
@@ -380,8 +380,8 @@
     {
       "id": "p048",
       "chapter": "The Wall",
-      "text": "Then you build a second wall in front of the first. The blocks don't fit tightly, so you warm up some old cheddar on the stove, and press it into every crack with your thumbs, like mortar. It's the best wall you've ever made.",
-      "tts_text": "Then you build a second wall in front of the first. The blocks don't fit tightly, so you warm up some old cheddar on the stove, and press it into every crack with your thumbs, like mortar. It's the best wall you've ever made.",
+      "text": "Then you build a second wall in front of the first. The blocks don't fit tightly, so you warm up some old cheddar on the stove, under the shaft, and press it into every crack with your thumbs, like mortar. It's the best wall you've ever made.",
+      "tts_text": "Then you build a second wall in front of the first. The blocks don't fit tightly, so you warm up some old cheddar on the stove, under the shaft, and press it into every crack with your thumbs, like mortar. It's the best wall you've ever made.",
       "visual": "hero stirring a pan of melted cheese on the camping stove under the shaft / hero smearing melted cheese between blocks with a trowel / the finished smooth thick golden wall, no gaps, hero beside it with his hands on his hips but not smiling",
       "pause_after": 0.35
     },
@@ -396,8 +396,8 @@
     {
       "id": "p050",
       "chapter": "The Candles",
-      "text": "Day forty-eight. After dinner, you light the stairs, and you count. Nine. You count again, because you like ten better. The bottom candle won't light. You lower a match to it, and the match goes out too.",
-      "tts_text": "Day forty-eight. After dinner, you light the stairs, and you count. Nine. You count again, because you like ten better. The bottom candle won't light. You lower a match to it, and the match goes out too.",
+      "text": "Day forty-eight. After a cold dinner, you light the stairs, and you count. Nine. You count again, because you like ten better. The bottom candle won't light. You lower a match to it, and the match goes out too.",
+      "tts_text": "Day forty-eight. After a cold dinner, you light the stairs, and you count. Nine. You count again, because you like ten better. The bottom candle won't light. You lower a match to it, and the match goes out too.",
       "visual": "the cheese staircase with nine lit candles, the lowest one dark with a curl of smoke / close-up of a match dying above the bottom candle, blue haze along the floor",
       "pause_after": 0.35
     },
@@ -460,8 +460,8 @@
     {
       "id": "p058",
       "chapter": "The Candles",
-      "text": "So you tie a candle to the axe, and crawl along the top of the stacks. You stay high, and lower the flame down the wall, to where it ought to die. The mortar has dried, and split. And there, by a crack no wider than a coin, the flame stands up.",
-      "tts_text": "So you tie a candle to the axe, and crawl along the top of the stacks. You stay high, and lower the flame down the wall, to where it ought to die. The mortar has dried, and split. And there, by a crack no wider than a coin, the flame stands up.",
+      "text": "So you tie a candle to the axe, and crawl along the top of the stacks. You stay high, and lower the flame down the wall, to where it ought to die. The mortar has dried, and split. And there, by a crack no thicker than a coin, the flame stands up.",
+      "tts_text": "So you tie a candle to the axe, and crawl along the top of the stacks. You stay high, and lower the flame down the wall, to where it ought to die. The mortar has dried, and split. And there, by a crack no thicker than a coin, the flame stands up.",
       "visual": "hero lying on top of a stack, reaching down with a candle tied to an axe handle, Colby on his back / close-up of a thin black crack in the golden wall, a candle flame beside it suddenly tall and bright",
       "pause_after": 0.35
     },
@@ -516,8 +516,8 @@
     {
       "id": "p065",
       "chapter": "The Other End",
-      "text": "The flame is happy. You go down, a hundred steps, two hundred, with cold air pouring over you. Then there's a hollow in the side, as big as a garage, with blankets hung across it for warmth. You slide the candle past the edge. And the flame shrinks to a bead.",
-      "tts_text": "The flame is happy. You go down, a hundred steps, two hundred, with cold air pouring over you. Then there's a hollow in the side, as big as a garage, with blankets hung across it for warmth. You slide the candle past the edge. And the flame shrinks to a bead.",
+      "text": "The flame is happy. You go down, twenty steps, forty, with cold air pouring over you. Then there's a hollow in the side, the size of a small garage, with blankets hung across it for warmth. You slide the candle past the edge. And the flame shrinks to a bead.",
+      "tts_text": "The flame is happy. You go down, twenty steps, forty, with cold air pouring over you. Then there's a hollow in the side, the size of a small garage, with blankets hung across it for warmth. You slide the candle past the edge. And the flame shrinks to a bead.",
       "visual": "hero small in a long rough tunnel sloping down, steady candle ahead, rope trailing back / patched blankets hanging across an opening in the rock / the candle at the blanket's edge, its flame shrunk to a tiny orange bead",
       "pause_after": 0.35
     },
@@ -540,24 +540,24 @@
     {
       "id": "p068",
       "chapter": "The Other End",
-      "text": "It takes ten minutes for the flame to stand up straight. Then you go in. You and the girl drag them out into the moving air, one by one. The boy first.",
-      "tts_text": "It takes ten minutes for the flame to stand up straight. Then you go in. You and the girl drag them out into the moving air, one by one. The boy first.",
+      "text": "It takes ten minutes for the flame to stand up straight. You make yourself wait ten more. Then you go in. You and the girl drag them out into the moving air, one by one. The boy first.",
+      "tts_text": "It takes ten minutes for the flame to stand up straight. You make yourself wait ten more. Then you go in. You and the girl drag them out into the moving air, one by one. The boy first.",
       "visual": "hero gripping the axe handle, staring at the slowly growing flame, tears in his eyes / hero carrying Pip in his arms out into the tunnel, Tess leaning on the rock behind him",
       "pause_after": 0.35
     },
     {
       "id": "p069",
       "chapter": "The Other End",
-      "text": "You sit him up, with the cold on his face. Nothing happens. And then he coughs. It's a small one, and polite. You'd know it anywhere. He opens his eyes, and looks at the mouse on your shoulder, and says, that's Brian.",
-      "tts_text": "You sit him up, with the cold on his face. Nothing happens. And then he coughs. It's a small one, and polite. You'd know it anywhere. He opens his eyes, and looks at the mouse on your shoulder, and says, that's Brian.",
-      "visual": "hero holding Pip upright against his knee, blue air flowing over them, begging face / Pip opening his eyes and pointing weakly at Colby on the hero's shoulder",
+      "text": "You lay him on his side, with the cold on his face. Nothing happens. And then he coughs. It's a small one, and polite. You'd know it anywhere. He opens his eyes, and looks at the mouse on your shoulder, and says, that's Brian.",
+      "tts_text": "You lay him on his side, with the cold on his face. Nothing happens. And then he coughs. It's a small one, and polite. You'd know it anywhere. He opens his eyes, and looks at the mouse on your shoulder, and says, that's Brian.",
+      "visual": "hero kneeling beside Pip, who lies on his side on a blanket, blue air flowing over them, begging face / Pip opening his eyes and pointing weakly at Colby on the hero's shoulder",
       "pause_after": 1.4
     },
     {
       "id": "p070",
       "chapter": "The Other End",
-      "text": "So the mouse has been having two dinners. The woman wakes next, and then the old man, swearing. Candles burning, six. Days to go, three hundred and sixteen. And you have never been so happy to be outnumbered.",
-      "tts_text": "So the mouse has been having two dinners. The woman wakes next, and then the old man, swearing. Candles burning, six. Days to go, three hundred and sixteen. And you have never been so happy to be outnumbered.",
+      "text": "So the mouse has been having two dinners. The woman wakes next, and then the old man, swearing. Their heads will ache for a week. Candles burning, six. Days to go, three hundred and sixteen. And you have never been so happy to be outnumbered.",
+      "tts_text": "So the mouse has been having two dinners. The woman wakes next, and then the old man, swearing. Their heads will ache for a week. Candles burning, six. Days to go, three hundred and sixteen. And you have never been so happy to be outnumbered.",
       "visual": "Colby sitting between Pip and the hero, looking guilty / Ada hugging Pip and Tess in the tunnel, Walt sitting against the rock rubbing his head, hero kneeling with the lamp, warm light",
       "pause_after": 1.8
     },
@@ -660,8 +660,8 @@
     {
       "id": "p083",
       "chapter": "Four Plus One",
-      "text": "Then, on day two hundred and thirty-nine, water breaks through above the lower gate, and freezes. By breakfast it's a wall of ice, six feet thick, with one hole left in it, the size of a fist. That night, you count seven candles.",
-      "tts_text": "Then, on day two hundred and thirty-nine, water breaks through above the lower gate, and freezes. By breakfast it's a wall of ice, six feet thick, with one hole left in it, the size of a fist. That night, you count seven candles.",
+      "text": "Then, on day two hundred and thirty-nine, water breaks through above the lower gate, and freezes. By breakfast it's a wall of ice, six feet thick, with one hole left in it, the size of a walnut. Two nights later, you count seven candles.",
+      "tts_text": "Then, on day two hundred and thirty-nine, water breaks through above the lower gate, and freezes. By breakfast it's a wall of ice, six feet thick, with one hole left in it, the size of a walnut. Two nights later, you count seven candles.",
       "visual": "the lower gate buried in a massive blue ice wall with one tiny round hole, five small figures staring at it / the cheese staircase with the three lowest candles dark, five worried faces behind it",
       "pause_after": 0.35
     },
@@ -738,6 +738,6 @@
       "pause_after": 3.0
     }
   ],
-  "word_count": 3399,
-  "estimated_minutes": 22.7
+  "word_count": 3433,
+  "estimated_minutes": 22.9
 }

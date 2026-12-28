@@ -2,7 +2,7 @@
 
 <!-- CAST. hero: stick figure, round white head, orange beanie with pom-pom, dark teal parka with fur collar. Colby: tiny grey mouse, one folded ear, white belly, thin orange wool scarf (scarf from day sixteen on). Walt: old stick man, white moustache, brown flat cap, mustard yellow coat. Ada: adult stick woman, dark hair bun, moss green coat. Tess: teenage stick girl, ponytail, pale blue coat. Pip: small stick boy, six, messy hair, bright red wool coat. -->
 <!-- WORLD. Shots are separated by " / ". "(reuse)" = an earlier picture returns. Cheese is always rectangular golden-orange cheddar blocks, stacked like bricks, never wedges with holes. Warm amber near the lamp, huge cold blue-black cave around it. Logbook numbers are overlaid later, never painted. -->
-<!-- PLACE. Ageing room: low chamber, about two tennis courts, ceiling about eleven feet, packed with stacks. Air shaft with a zigzag iron staircase goes up one end to a steel door and a grille in the field. The back stack, at the other end, hides the mouth of a side tunnel that slopes DOWN half a mile to the lower gate in an old quarry. The family's hollow is a side pocket of that tunnel. Air goes in at the gate, up the tunnel, through the ageing room, up the shaft. -->
+<!-- PLACE. Ageing room: low chamber, about one tennis court, ceiling about eleven feet, packed with stacks. Air shaft with a zigzag iron staircase goes up one end to a steel door and a grille in the field. The back stack, at the other end, hides the mouth of a side tunnel that slopes DOWN half a mile to the lower gate in an old quarry. The family's hollow is a side pocket of that tunnel. Air goes in at the gate, up the tunnel, through the ageing room, up the shaft. -->
 
 ## The Wrong Direction
 
@@ -22,7 +22,7 @@ Visual: hero in a dim kitchen leaning over a small glowing radio, worried / neig
 You're thirty-six. For nine years, you've been the night-shift refrigeration mechanic in a cheese cave. It's an old limestone mine, a hundred feet down, and you keep it cold. At parties, nobody has ever asked you a second question.
 Visual: hero with a wrench beside a big humming cooling fan, rows of golden cheese blocks behind him, cool blue light / hero at a party holding a paper cup, two guests edging politely away
 
-So you turn the other way, and load your truck with a mattress, a camping stove, a crate of gas, two hundred candles, a sack of dried beans, and a very large jar of vitamin pills.
+So you turn the other way, and load your truck with a mattress, a camping stove, six crates of gas, two hundred candles, a sack of dried beans, and a very large jar of vitamin pills.
 Visual: hero standing between a jammed road of red tail lights and an empty dark field with a small concrete hut / hero tying a mattress onto a loaded pickup, crates and a bean sack around him, warm porch light
 
 It takes a week to move it all down. On the last trip, the lights flicker, and you realise you're trusting your life to an elevator inspector called Dennis. Then the doors open, and the smell introduces itself.
@@ -30,7 +30,7 @@ Visual: hero in the elevator squeezed between crates, looking nervously up at a 
 
 ## A House Made of Cheese
 
-The mine goes on for miles, but the cheese has one small corner of it, the ageing room. It's as big as two tennis courts, with a low ceiling, and it's packed. Everything beyond it was sealed off decades ago. The map says so.
+The mine goes on for miles, but the cheese has one small corner of it, the ageing room. It's as big as a tennis court, with a low ceiling, and it's packed. Everything beyond it was sealed off decades ago. The map says so.
 Visual: low wide stone chamber packed with tall stacks of golden cheese blocks, thick rock pillars, cold blue dark / hero with a lamp studying a faded mine map pinned to a rock wall
 
 That week, the power dies, and the big fans stop. For forty years, they've held this place at thirty-six degrees, by fighting the rock. Rock this deep stays at about sixty, summer and winter, for free.
@@ -39,7 +39,7 @@ Visual: hero looking up as a giant ceiling fan stops turning, last electric ligh
 So without power, the cave doesn't freeze. It warms up. About a degree a day at first, then slower. Up in the field, it's minus thirty. Down here, you'll need a sweater.
 Visual: cutaway, savage blue blizzard over the field above, calm softly lit cave deep below with the hero inside / hero comparing a thermometer with his own sleeve, pleasantly surprised
 
-That's good news for you, and less good for the cheese. It sweats, it sharpens, and it grows a fur coat. But cheddar is a hard cheese. You cut away an inch all round, and what's underneath is fine. It's just angrier.
+That's good news for you, and less good for the cheese. It sweats, it sharpens, and it grows a fur coat. But cheddar is a hard cheese. You cut an inch away wherever it's furry, and what's underneath is usually fine. It's just angrier.
 Visual: hero nose to nose with a cheese block covered in soft grey-green mould fur / hero slicing the mould off, a clean golden block inside, amber lamp light
 
 You do the sum on the side of a cheese box. A pound of cheddar is about eighteen hundred calories. So one forty-pound block feeds one person for about a month. Remember that number.
@@ -66,7 +66,7 @@ Pause: 1.6
 
 ## The Food That Breathes
 
-You aren't the only thing breathing down here. The bacteria in the cheese, and the mould on it, take in oxygen and give out carbon dioxide, just as you do. One block hardly breathes at all. But you've got twenty-five thousand of them, and they're warming up.
+You aren't the only thing breathing down here. The bacteria in the cheese, and the mould on it, take in oxygen and give out carbon dioxide, just as you do. One block hardly breathes at all. But you've got twenty-five thousand of them, aged bare, with no plastic, and they're warming up.
 Visual: hero with his ear pressed to a cheese block, suspicious / long dark aisles of cheese stacks with faint mist rising from them, tiny hero with a lamp at the far end
 
 In here, the bad air collects in the low, still places, like water in a bath. You can't see it, and you can't smell anything any more, except cheddar.
@@ -78,7 +78,7 @@ Visual: hero stacking the cheese staircase, candles tucked under his arm / hero 
 A candle goes out when the oxygen falls to about fifteen percent. And it tells you nothing reliable about carbon dioxide. So by the time a candle dies, you should already have left. It's a warning, but a late one.
 Visual: close-up of one candle flame shrinking to a tiny bead, blue darkness around it / hero counting the flames with a pointed finger, serious
 
-What keeps them lit is the air shaft. Stale air goes out, so fresh air must come in, and you've never thought much harder than that. But the damp freezes at the top. So every morning, you climb up and chip the ice off the grille with an axe.
+What keeps them lit is the air shaft. Stale air goes out, so fresh air must come in, and you've never thought much harder than that. But the damp freezes at the top. So every morning, you climb up with an axe, and chip the ice off the grille. It's no bigger than a dinner plate.
 Visual: hero trudging up the zigzag iron stairs with an ice axe on his shoulder / hero chipping thick white ice from a steel grille at the top of the shaft, blue snowlight, ice flying
 
 It's minus forty at the top. The air rushing past you is warm, and it smells of lunch. It only ever blows up, and out. You find this reassuring.
@@ -163,7 +163,7 @@ Visual: hero standing with his back to the wall, eyes shut, ashamed / hero walki
 It takes all of day forty-seven. You fill the four holes first. When you push a block into the oldest one, something crackles behind it, like paper. Old wrapping, you think. You push harder.
 Visual: hero carrying a heavy cheese block toward the wall, grim face / hero with his shoulder against a block, forcing it into the square hole, a tiny white corner of paper showing at the edge
 
-Then you build a second wall in front of the first. The blocks don't fit tightly, so you warm up some old cheddar on the stove, and press it into every crack with your thumbs, like mortar. It's the best wall you've ever made.
+Then you build a second wall in front of the first. The blocks don't fit tightly, so you warm up some old cheddar on the stove, under the shaft, and press it into every crack with your thumbs, like mortar. It's the best wall you've ever made.
 Visual: hero stirring a pan of melted cheese on the camping stove under the shaft / hero smearing melted cheese between blocks with a trowel / the finished smooth thick golden wall, no gaps, hero beside it with his hands on his hips but not smiling
 
 And that night, for the first time since you came down here, your ankles are warm. There's no draught at all. You take it as a good sign. Candles burning, ten. Days to go, three hundred and eighteen.
@@ -172,7 +172,7 @@ Pause: 2.0
 
 ## The Candles
 
-Day forty-eight. After dinner, you light the stairs, and you count. Nine. You count again, because you like ten better. The bottom candle won't light. You lower a match to it, and the match goes out too.
+Day forty-eight. After a cold dinner, you light the stairs, and you count. Nine. You count again, because you like ten better. The bottom candle won't light. You lower a match to it, and the match goes out too.
 Visual: the cheese staircase with nine lit candles, the lowest one dark with a curl of smoke / close-up of a match dying above the bottom candle, blue haze along the floor
 
 You know the rule. By the time a candle dies, you should already have left. But it's minus fifty in that field. So you run up the stairs with the axe, to clear the shaft. And the shaft is already clear.
@@ -197,7 +197,7 @@ Pause: 1.6
 Then Colby climbs your sleeve. He goes up to your shoulder, as high as he can get, and sits there trembling. And he isn't looking at the shaft. He's looking at your wall.
 Visual: Colby trembling on the hero's shoulder, scarf crooked / view from behind the two of them on the stacks, looking across the dark room at the pale sealed cheese wall
 
-So you tie a candle to the axe, and crawl along the top of the stacks. You stay high, and lower the flame down the wall, to where it ought to die. The mortar has dried, and split. And there, by a crack no wider than a coin, the flame stands up.
+So you tie a candle to the axe, and crawl along the top of the stacks. You stay high, and lower the flame down the wall, to where it ought to die. The mortar has dried, and split. And there, by a crack no thicker than a coin, the flame stands up.
 Visual: hero lying on top of a stack, reaching down with a candle tied to an axe handle, Colby on his back / close-up of a thin black crack in the golden wall, a candle flame beside it suddenly tall and bright
 
 It gets brighter. And then it leans. It leans away from the wall, towards you, as if somebody on the other side were blowing on it.
@@ -223,7 +223,7 @@ Pause: 1.2
 There was a poster at work. When somebody collapses in bad air, the person who runs in to save them is often the next to fall. So you don't run. You rope yourself to a rock bolt, and hold the candle out ahead of you, low, on the end of the axe.
 Visual: faded safety poster of two fallen stick figures on a locker room wall / hero stepping through the broken cheese wall roped at the waist, candle on the axe held low ahead, Colby on his shoulder
 
-The flame is happy. You go down, a hundred steps, two hundred, with cold air pouring over you. Then there's a hollow in the side, as big as a garage, with blankets hung across it for warmth. You slide the candle past the edge. And the flame shrinks to a bead.
+The flame is happy. You go down, twenty steps, forty, with cold air pouring over you. Then there's a hollow in the side, the size of a small garage, with blankets hung across it for warmth. You slide the candle past the edge. And the flame shrinks to a bead.
 Visual: hero small in a long rough tunnel sloping down, steady candle ahead, rope trailing back / patched blankets hanging across an opening in the rock / the candle at the blanket's edge, its flame shrunk to a tiny orange bead
 
 You crank the lamp. There's an old man in yellow. A woman in green. A teenage girl in pale blue, on the highest bunk. And a small boy, in a red wool coat, the same red as that thread. None of them are moving.
@@ -232,14 +232,14 @@ Visual: lamplight falling into a rock hollow with four still figures in bunks, W
 Everything in you says, go in. The flame says, not yet. So you drag the blankets down, to let the draught in, and you flap one at the dark like a madman, and you shout. And on the highest bunk, where the air is best, the girl opens her eyes.
 Visual: hero ripping the hanging blankets away, cold blue air rushing in / hero in the tunnel swinging a blanket like a huge fan, shouting / Tess lifting her head on the top bunk, dazed
 
-It takes ten minutes for the flame to stand up straight. Then you go in. You and the girl drag them out into the moving air, one by one. The boy first.
+It takes ten minutes for the flame to stand up straight. You make yourself wait ten more. Then you go in. You and the girl drag them out into the moving air, one by one. The boy first.
 Visual: hero gripping the axe handle, staring at the slowly growing flame, tears in his eyes / hero carrying Pip in his arms out into the tunnel, Tess leaning on the rock behind him
 
-You sit him up, with the cold on his face. Nothing happens. And then he coughs. It's a small one, and polite. You'd know it anywhere. He opens his eyes, and looks at the mouse on your shoulder, and says, that's Brian.
-Visual: hero holding Pip upright against his knee, blue air flowing over them, begging face / Pip opening his eyes and pointing weakly at Colby on the hero's shoulder
+You lay him on his side, with the cold on his face. Nothing happens. And then he coughs. It's a small one, and polite. You'd know it anywhere. He opens his eyes, and looks at the mouse on your shoulder, and says, that's Brian.
+Visual: hero kneeling beside Pip, who lies on his side on a blanket, blue air flowing over them, begging face / Pip opening his eyes and pointing weakly at Colby on the hero's shoulder
 Pause: 1.4
 
-So the mouse has been having two dinners. The woman wakes next, and then the old man, swearing. Candles burning, six. Days to go, three hundred and sixteen. And you have never been so happy to be outnumbered.
+So the mouse has been having two dinners. The woman wakes next, and then the old man, swearing. Their heads will ache for a week. Candles burning, six. Days to go, three hundred and sixteen. And you have never been so happy to be outnumbered.
 Visual: Colby sitting between Pip and the hero, looking guilty / Ada hugging Pip and Tess in the tunnel, Walt sitting against the rock rubbing his head, hero kneeling with the lamp, warm light
 Pause: 1.8
 
@@ -285,7 +285,7 @@ Visual: hero writing on the back of the crumpled note by lamplight / hero holdin
 They move in. The house grows, and the milk can finally gets a door. Tess stretches cheese wires across a crate, and plays it. At first, it sounds like a cat in a filing cabinet. By day two hundred, it's a tune, and Ada is dancing, with Pip standing on her boots.
 Visual: the cheese house now bigger with four glowing rooms in the huge dark cave / Tess playing a homemade string instrument made from a crate, hero wincing / Ada dancing with Pip on her boots, Walt drumming on a crate, hero clapping, golden light
 
-Then, on day two hundred and thirty-nine, water breaks through above the lower gate, and freezes. By breakfast it's a wall of ice, six feet thick, with one hole left in it, the size of a fist. That night, you count seven candles.
+Then, on day two hundred and thirty-nine, water breaks through above the lower gate, and freezes. By breakfast it's a wall of ice, six feet thick, with one hole left in it, the size of a walnut. Two nights later, you count seven candles.
 Visual: the lower gate buried in a massive blue ice wall with one tiny round hole, five small figures staring at it / the cheese staircase with the three lowest candles dark, five worried faces behind it
 
 This time, nobody sleeps low, and nobody digs alone. Two at the ice, one at the shaft, one on the candles, and Pip in charge of morale. When Walt's hands give out, Ada takes his axe. When hers do, you take it.
@@ -335,7 +335,7 @@ Pause: 3.0
 <!-- C11. Candle use: 10 candles x 5 min x 365 = 304 candle-hours / about 6 h per candle = about 51 candles; he has 200. -->
 <!-- C12. Candle flames go out at roughly 15 to 16 percent oxygen and are not a reliable test for carbon dioxide. -->
 <!-- C13. Ripening cheese and its surface mould use oxygen and give off carbon dioxide, faster when warmer. -->
-<!-- C14. Speed of going bad: room about 520 sq m x 3.3 m = 1,700 cubic m, minus about 450 of cheese = about 1,250 free. From 21 to 15 percent = about 75 cubic m of oxygen. 450,000 kg of cheese would need to use about 0.1 g of oxygen per kg per day to do that in 2 days. Writer's estimate, not sourced. One person uses only about 0.5 cubic m a day, so the cheese does nearly all of it. TO CHECK. -->
+<!-- C14. Speed of going bad: room about 260 sq m x 3.3 m = 860 cubic m, minus about 450 of cheese = about 410 free. From 21 to 15 percent = about 25 cubic m of oxygen. 450,000 kg of cheese would need to use about 0.04 g of oxygen per kg per day to do that in 2 days. Writer's estimate, not sourced. One person uses only about 0.5 cubic m a day, so the cheese does nearly all of it. TO CHECK. -->
 <!-- C15. Stale air here is cool and rich in carbon dioxide, so it collects low. Pure mixing would even this out in time; the layering relies on the room being still. -->
 <!-- C16. Stack effect: cold heavy air enters the low gate, is warmed by rock, and leaves by the higher shaft. With one end blocked the flow nearly stops. The gate is lower than the field because it is in an old quarry. -->
 <!-- C17. Moist warm air freezes on the grille at the top; at the gate the ice comes from snow and dripping water. -->
@@ -343,10 +343,10 @@ Pause: 3.0
 <!-- C19. Vitamin C: cheese has practically none; bleeding gums can appear after one to three months without it. Pills cover it, sprouted beans add a little. -->
 <!-- C20. Colby: 40 lb = 18,144 g / 20 g for a house mouse = about 907 mice. -->
 <!-- C21. Thefts: nights 23, 30, 38, 45 = about one a week = about four a month = four people at one block a month each. -->
-<!-- C22. Family's hollow (script says garage; assumed double, about 100 cubic m, behind blankets): 4 resting people x about 20 L of carbon dioxide an hour x 48 h = about 3.8 cubic m = nearly 4 percent if nothing leaves. Enough for headache and drowsiness; unconscious and hard to wake needs the lower oxygen and stale tunnel air as well. TO CHECK. -->
+<!-- C22. Family's hollow (small garage, about 50 cubic m, behind blankets): 4 resting people x 13 to 20 L of carbon dioxide an hour x 48 h = 2.5 to 3.8 cubic m = about 5 to 7.5 percent if nothing leaves. See 02-factcheck.md. -->
 <!-- C23. Rescue: flow restored first, door wedged open, hero waits high; rope to a rock bolt, flame held low ahead, does not enter until the flame recovers; blankets removed to ventilate. Would-be rescuers are a large share of confined-space deaths. -->
-<!-- C24. Broken wall: about 1 cubic m of air a second would change 1,250 cubic m in about 20 min. -->
-<!-- C25. Bad week: day 239 to day 245 = six days. A fist-sized hole and the open shaft keep some flow, everyone stays high; seven candles, not zero. -->
+<!-- C24. Broken wall: about 1 cubic m of air a second would change 410 cubic m in about 7 min. -->
+<!-- C25. Bad week: day 239 to day 245 = six days. A walnut-sized hole and the open shaft keep some flow, everyone stays high; seven candles, not zero. -->
 <!-- C26. "For forty-nine nights you counted candles, on your own": days 1 to 49 inclusive. "Forty-seven days breathing through each other": days 1 to 47, until the wall. -->
 <!-- C27. Walt: worked there sixty years ago, so he is in his late seventies or older. -->
 <!-- C28. Premise, not a claim: a year-long dark winter this severe after one eruption is fiction. -->
