@@ -4,12 +4,12 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-28T03:00:36+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -22,7 +22,10 @@
       "at": "2026-12-28T11:54:01+00:00",
       "note": "Owner: Yes (title 1, default look, Adam voice)"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-28T12:06:57+00:00",
+      "note": "Owner: Yes, approve the script"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -62,7 +65,15 @@
     {
       "t": "2026-12-28T11:58:23+00:00",
       "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-28T12:06:57+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-28T12:06:57+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-12-28T11:58:23+00:00"
+  "updated": "2026-12-28T12:06:57+00:00"
 }
