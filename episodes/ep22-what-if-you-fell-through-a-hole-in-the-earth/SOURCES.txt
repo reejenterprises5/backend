@@ -1,0 +1,18 @@
+Episode 22 photos (all from www.nasa.gov, fetched 2026-12-28; originals in work/assets/src/)
+
+1. arctic.jpg (p001) - Arctic sea ice, ICESCAPE mission
+   Page:   https://www.nasa.gov/image-article/icescape-arctic-sea-ice-mission/
+   File:   https://www.nasa.gov/wp-content/uploads/2023/03/536650main_icescape_full.jpg
+   Credit on the page: "Image Credit: NASA/Kathryn Hansen".  On screen: "Image: NASA/Kathryn Hansen"
+
+2. bluemarble.jpg (p002) - The Blue Marble, Apollo 17
+   Page:   https://www.nasa.gov/image-article/blue-marble-view-from-apollo-17/
+   File:   https://www.nasa.gov/wp-content/uploads/2023/03/as17-148-22727_lrg_0.jpg
+   Credit on the page: "Image Credit: NASA".  On screen: "Image: NASA"
+
+3. antarctica.jpg (p007, p008 start, p009) - Mt. Balfour, Antarctica (Operation IceBridge)
+   Page:   https://www.nasa.gov/image-article/mt-balfour-antarctica/
+   File:   https://www.nasa.gov/wp-content/uploads/2023/03/cxq8xp_xcaauqs4.jpg
+   Credit on the page: "Image Credit: NASA/Joe MacGregor".  On screen: "Image: NASA/Joe MacGregor"
+
+Rights: no separate copyright notice was looked for beyond the credit lines above. NASA material is generally not copyrighted in the US.

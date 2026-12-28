@@ -93,7 +93,15 @@
     {
       "t": "2026-12-28T12:27:30+00:00",
       "msg": "WAIT: voice: ElevenLabs busy, p003 not started, not charged"
+    },
+    {
+      "t": "2026-12-28T12:32:41+00:00",
+      "msg": "WAIT: voice: ElevenLabs busy again, p003 (try 2), waiting 10 min"
+    },
+    {
+      "t": "2026-12-28T12:33:46+00:00",
+      "msg": "photos fetched early (3, www.nasa.gov)"
     }
   ],
-  "updated": "2026-12-28T12:27:30+00:00"
+  "updated": "2026-12-28T12:33:46+00:00"
 }
