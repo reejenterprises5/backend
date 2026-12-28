@@ -128,7 +128,11 @@
     {
       "t": "2026-12-28T12:15:19+00:00",
       "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2026-12-28T15:39:15+00:00",
+      "msg": "PARKED 2026-12-28: setting already taken on YouTube; owner chose the cheese cave (ep04)"
     }
   ],
-  "updated": "2026-12-28T12:15:19+00:00"
+  "updated": "2026-12-28T15:39:15+00:00"
 }

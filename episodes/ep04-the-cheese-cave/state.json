@@ -1,0 +1,32 @@
+{
+  "episode": 4,
+  "topic": "the cheese cave",
+  "target_minutes": 22.0,
+  "created": "2026-12-28T15:39:15+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "done",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-28T15:39:15+00:00",
+      "msg": "step idea -> done"
+    }
+  ],
+  "updated": "2026-12-28T15:39:15+00:00"
+}
