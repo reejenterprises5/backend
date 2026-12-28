@@ -1,0 +1,81 @@
+{
+  "title": "What If You Fell Through a Hole in the Earth?",
+  "paragraphs": [
+    {
+      "id": "p001",
+      "chapter": "What if you fell through a hole in the Earth?",
+      "text": "You've jumped your whole life, but have you ever wondered what happens if you fall through the Earth? Many think you'd stop at the center, but the reality is completely different.",
+      "tts_text": "You've jumped your whole life, but have you ever wondered what happens if you fall through the Earth? Many think you'd stop at the center, but the reality is completely different.",
+      "visual": "Surface view on the NASA Arctic sea ice photo, slowly zooming, credit pill (anim none). Beat 1 (frame one, no fade-in): the kid is already in mid-jump on solid ice, no hole yet, and keeps jumping. Beat 2: at word:fall, a round dark hole snaps open under him, the orange arrow pops in at x 230 pointing down, and he drops in feet first until he is out of sight by word:Earth. Beat 3: at word:Many, hard cut to the wide view on a drawn dark sky: Earth sliced open, brown, red and pale yellow layers, a dark tunnel from top to bottom; photo, credit and arrow are gone. A tiny kid slides down the tunnel and halts at the center at word:center, where a white sign \"STOP HERE?\" pops up beside him. Beat 4: at word:completely, a thick black `cross` with a white rim lands on the sign and the tiny kid shrugs.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p002",
+      "chapter": "What if you fell through a hole in the Earth?",
+      "text": "Imagine a hole from pole to pole, with no air or heat.",
+      "tts_text": "Imagine a hole from pole to pole, with no air or heat.",
+      "visual": "Wide view. The \"STOP HERE?\" sign, the cross and the tiny kid are gone from the first frame. Beat 1: the Earth is now NASA's Blue Marble photo, whole and slowly growing to full size, credit pill (anim none); headline \"IMAGINE\" pops at word:Imagine. Beat 2: at word:hole, the photo fades into the sliced-open drawing (credit pill leaves with it) and the empty tunnel draws itself from the top pole to the bottom pole, done by the second \"pole\". Beat 3: at word:air, small white puffs shoot out of both ends of the tunnel and vanish; `tag` \"NO AIR\" pops at the lower left of the headline. Beat 4: at word:heat, a red glow inside the tunnel fades to cool dark blue; `tag` \"NO HEAT\" pops beside \"NO AIR\". No arrow.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p003",
+      "chapter": "What if you fell through a hole in the Earth?",
+      "text": "Anywhere else, Earth's spin pushes you into the wall.",
+      "tts_text": "Anywhere else, Earth's spin pushes you into the wall.",
+      "visual": "Wide view, no photo. \"IMAGINE\", \"NO AIR\", \"NO HEAT\" and the pole-to-pole tunnel are gone. Beat 1: at word:Anywhere, a new tunnel runs side to side through the Earth's middle, at right angles to the spin axis; a short white axis line sticks out at the top and bottom pole. The tiny kid drops into the tunnel from one end. Beat 2: at word:spin, a white curved arrow sweeps around the axis at the top, the drawn surface marks slide left to right, and headline \"EARTH SPINS\" pops. Beat 3: at word:wall, an inset circle (centre x 540, y 850, radius 300) opens over the Earth with a close-up of the kid bumping into the tunnel wall with his shoulder, small white impact stars, dizzy face. No orange arrow in this scene.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p004",
+      "chapter": "What if you fell through a hole in the Earth?",
+      "text": "One minute in, you're past two thousand kilometers an hour.",
+      "tts_text": "One minute in, you're past two thousand kilometers an hour.",
+      "visual": "Close side view inside the pole-to-pole tunnel. The wide Earth, axis, inset circle and \"EARTH SPINS\" are gone. Beat 1: brown rock walls on both sides rush UP past the kid from the first frame; he stays mid-frame (y 700-980), feet down, arms up, beanie staying on his head, mouth open. The orange arrow is back at x 230, full length, pointing down. Beat 2: `tag` \"1 MINUTE\" pops at word:minute. Beat 3: a speed counter spins up from word:past and lands on \"2,000 KM/H\" at word:thousand. The walls speed up through the whole scene. The arrow does not change length.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p005",
+      "chapter": "What if you fell through a hole in the Earth?",
+      "text": "At the center, gravity's pull is zero, but you're at top speed, about thirty-six thousand.",
+      "tts_text": "At the center, gravity's pull is zero, but you're at top speed, about thirty-six thousand.",
+      "visual": "Same tunnel, walls rushing up faster than before; \"1 MINUTE\" is gone, the counter stays and keeps climbing. Beat 1: in the first second the walls change from brown to red to pale yellow, and `tag` \"CENTER\" pops at word:center as a thin white dashed line slides up from below and holds level with the kid. Beat 2: the orange arrow, still full length at the first frame, starts shrinking when the walls turn red and is only a round dot at x 230, y 825 at word:zero; it stays a dot to the end of the scene. Beat 3: at word:speed, white speed streaks fill the walls. Beat 4: the counter, already near 35,000 at word:zero, creeps up to \"36,000 KM/H\" at word:thousand with a small bounce; the kid is wide-eyed.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p006",
+      "chapter": "What if you fell through a hole in the Earth?",
+      "text": "So you shoot past. Now down is behind you, slowing you.",
+      "tts_text": "So you shoot past. Now down is behind you, slowing you.",
+      "visual": "Same tunnel, same way up. Beat 1: at word:past, the dashed line and the \"CENTER\" tag whip up and out of the frame, gone for good; the kid keeps falling feet first, walls still rushing up. Beat 2: at word:down, the orange dot grows back into an arrow, now pointing UP the screen, to full length by word:behind; the kid looks up over his shoulder at it; headline-size `tag` \"DOWN\" with a small white pointer toward the arrow pops at word:behind. Beat 3: from word:slowing, the counter runs down from 36,000 (still falling when the scene ends, never at 0), the walls slow clearly and turn from pale yellow through red to brown.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p007",
+      "chapter": "What if you fell through a hole in the Earth?",
+      "text": "After thirty-eight minutes, you reach the other side and stop.",
+      "tts_text": "After thirty-eight minutes, you reach the other side and stop.",
+      "visual": "\"DOWN\", the speed counter and the speed streaks are gone. Beat 1: at word:After, the whole view turns over once (half a turn, under one second) and settles as the surface view on the NASA Antarctic ice photo, credit pill (anim none). The orange arrow stays at x 230 and, turned with the view, points DOWN at the ground. A penguin stands on the ice right of the hole (x 800, feet at y 1060), looking around. Beat 2: headline \"38 MINUTES\" pops at word:thirty-eight. Beat 3: at word:reach, the kid rises out of the hole feet first, upside down, slower and slower. Beat 4: at word:stop, he hangs still for a moment just above the hole; the penguin jumps back, flippers up, and keeps blinking.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p008",
+      "chapter": "What if you fell through a hole in the Earth?",
+      "text": "Then you fall back. With no air, you'd swing pole to pole forever.",
+      "tts_text": "Then you fall back. With no air, you'd swing pole to pole forever.",
+      "visual": "\"38 MINUTES\" is gone from the first frame. Beat 1: same surface view; at word:fall, the kid drops back down the hole head first and is out of sight at word:back; the penguin leans over to look in; the arrow still points down. Beat 2: at word:With, cut to the wide view, drawn Earth sliced open with the pole-to-pole tunnel on a dark sky; photo, credit, penguin and arrow are gone; `tag` \"NO AIR\" pops at word:air. Beat 3: from word:swing, the tiny kid travels end to end through the tunnel, again and again, slow at the ends and fastest in the middle, turning around exactly at the surface and never flying out; his feet stay toward the bottom pole on every pass. Beat 4: headline \"FOREVER\" pops at word:forever while he keeps swinging.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p009",
+      "chapter": "What if you fell through a hole in the Earth?",
+      "text": "If that surprised you, like, comment, and subscribe for more.",
+      "tts_text": "If that surprised you, like, comment, and subscribe for more.",
+      "visual": "Surface view on the NASA Antarctic ice photo, slowly zooming, credit pill (anim none). \"FOREVER\", \"NO AIR\", the wide Earth and the orange arrow are gone. Beat 1: the kid pops up out of the hole the right way up, holds on to the rim at x 540 and waves, the penguin (x 800, feet at y 1060) waving back with a flipper; both keep moving to the end. Beat 2: three stacked pill `button`s above them (centre x 540; y 330, 480 and 630) pop in one by one on the spoken words: LIKE (white) at word:like, COMMENT (white) at word:comment, SUBSCRIBE (orange) at word:subscribe.",
+      "pause_after": 1.5
+    }
+  ],
+  "word_count": 121,
+  "estimated_minutes": 0.9,
+  "estimated_seconds": 51.9,
+  "estimate_wpm": 154
+}
