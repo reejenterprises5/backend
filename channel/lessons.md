@@ -3,6 +3,14 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## New survival-story channel (2026-12-28)
+- **Check the title gap BEFORE the outline.** The Silo script and voice were finished before anyone searched YouTube for
+  the setting; the owner spotted that it was taken. ~25 grain-silo survival videos existed, most under 2 months old
+  (e.g. "I Hid Inside a Grain Silo for 200 Days of Endless Snow", RBjhGplqrXM Yellowstone version, F1YLvZRMLsc 25K views).
+  Search at least three phrasings of place + "winter", + "zombie", + "secret bunker" first.
+- **Narrator: a man's voice.** Owner chose Kokoro `bm_george` (British) for this channel only. The explainer channel keeps `af_heart`.
+- Look approved by the owner: painted shots (samples/silo v2).
+
 ## Hook rule (owner, 2026-11-28)
 - Every video opens: "You've used X your whole life, but have you ever wondered...? Most people think..., but the reality is completely different." See `channel/hook-examples.md`. Applies from Episode 2 on; Episode 1 unchanged.
 

@@ -58,3 +58,8 @@ CTR, retention and revenue of these channels are private and were not available.
 3. Ski-lift cabin / summit station above toxic fog - ledger: clean-air height, metre by metre.
 4. Salt mine during a 2-month heatwave - ledger: water vs days; twist: the mine starts to flood.
 5. Seed vault keeper, 1 year of winter - choice: eat the seeds or save them.
+
+## Setting check (2026-12-28, YouTube search pages, title match only, not exhaustive)
+- Taken in this genre: grain silo (~25), bakery (~10), library, dam, cable car, clock tower, crane, train, bank vault, ship, submarine, plane.
+- A few, tiny views: observatory, museum, ice rink, seed vault, salt mine (one winter bunker, 2.1K), car wash (one at 15K).
+- No survival story found: **cheese cave**, **flour mill**, steel furnace. "Government cheese caves" explainers reach 0.5-2.3M views.
