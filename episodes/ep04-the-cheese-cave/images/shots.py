@@ -20,3 +20,22 @@ SHOTS={
 "cast_stairs":f"Wide shot in a dark low stone cave, {STAIRS}. {HERO} stands beside it counting the flames with one mitten raised.",
 "cast_hole":f"A tall wall of stacked rectangular golden-orange cheddar cheese blocks like brickwork, with exactly one block missing, leaving one perfectly square black hole at knee height, cold blue light. {HERO} seen from behind holds up a small warm lamp toward it.",
 }
+# ---- the film: every Visual line of the script, split at " / "; id = paragraph + letter ----
+import json,os,re
+WHO=[('hero',r'\bhero\b','The hero is '+HERO),('Walt',r'\bWalt\b','Walt is '+WALT),('Ada',r'\bAda\b','Ada is '+ADA),('Tess',r'\bTess\b','Tess is '+TESS),('Pip',r'\bPip\b','Pip is '+PIP),('Colby',r'\bColby\b','Colby is '+COLBY)]
+WHAT=[(r'cheese staircase|staircase of ten|candle stairs','The cheese staircase is '+STAIRS.replace(', one lit white candle standing on every step',', with white candles standing on the steps')),
+(r'(cheese|little|small|glowing) house|cheese room','The house is a small cosy room built like brickwork from big rectangular golden-orange cheddar cheese blocks'),
+(r'cheese|golden|stack','All cheese is plain rectangular golden-orange cheddar blocks stacked like bricks, never wedges, no holes in the cheese'),
+(r'logbook|note\b','The pages show only faint pencil scribbles, no readable words'),
+(r'iron stair|shaft|grille','The shaft is a tall narrow square shaft cut in limestone with a rusty zigzag iron staircase')]
+FIX={}      # id -> replacement description, for shots the model misreads
+def build():
+    d=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../script.json')
+    for p in json.load(open(d))['paragraphs']:
+        for i,v in enumerate(p['visual'].split(' / ')):
+            k=p['id']+'abc'[i]
+            if '(reuse)' in v:continue
+            v=FIX.get(k,v);t=re.sub(r"(?<!the )(?<!The )\bhero\b",'the hero',v);t=t[0].upper()+t[1:]
+            extra=[x for n,r,x in WHO if re.search(r,v)]+[x for r,x in WHAT if re.search(r,v)]
+            SHOTS[k]=t+'. '+''.join(x+'. ' for x in extra)
+build()
