@@ -34,7 +34,7 @@ stacked cheese, floor to ceiling. Then a third number: **people**.
 ## Twist (~75%)
 You thought YOUR shaft gave you air. But air needs a way in and a way out. Every morning, at the lower gate, they had been
 chipping the ice off their end, and every morning you chipped yours. You were breathing through each other the whole time.
-They took a block a week, and thought of it as fair pay from whoever was "keeping the top open". They even left a
+They took a block a week as pay for keeping the bottom open, and thought you knew. They even left a
 note in the gap left by the first block. You never saw it, because you bricked it up.
 
 ## Payoff
