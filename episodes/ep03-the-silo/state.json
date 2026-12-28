@@ -17,7 +17,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-28T03:02:09+00:00",
+      "note": ""
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -26,7 +29,31 @@
     {
       "t": "2026-12-27T12:59:07+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-28T03:02:09+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-28T03:06:52+00:00",
+      "msg": "prep_script: 92 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-28T03:07:28+00:00",
+      "msg": "prep_script: 92 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-28T03:07:49+00:00",
+      "msg": "prep_script: 92 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-28T03:08:05+00:00",
+      "msg": "prep_script: 92 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-28T03:08:08+00:00",
+      "msg": "prep_script: 92 paragraphs, 0 warnings"
     }
   ],
-  "updated": "2026-12-27T12:59:07+00:00"
+  "updated": "2026-12-28T03:08:08+00:00"
 }
