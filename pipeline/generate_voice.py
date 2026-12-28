@@ -81,6 +81,10 @@ def main():
     ep = episode_dir(a.episode)
     script = load_script(ep)
     cfg = voice_config()
+    own = ep / "voice.json"  # per-episode voice (e.g. the survival channel's bm_george)
+    if own.exists():
+        for k, v in json.loads(own.read_text()).items():
+            cfg[k] = {**cfg[k], **v} if isinstance(v, dict) else v
     engine_name = a.engine or cfg["engine"]
 
     todo = [p for p in script["paragraphs"]

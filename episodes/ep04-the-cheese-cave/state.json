@@ -3,13 +3,13 @@
   "topic": "the cheese cave",
   "target_minutes": 22.0,
   "created": "2026-12-28T15:39:15+00:00",
-  "step": "script",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "running",
-    "voiceover": "pending",
-    "voice_check": "pending",
+    "script": "done",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -21,7 +21,10 @@
       "at": "2026-12-28T15:40:28+00:00",
       "note": ""
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-28T17:16:31+00:00",
+      "note": ""
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -69,7 +72,35 @@
     {
       "t": "2026-12-28T15:53:00+00:00",
       "msg": "prep_script: 92 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-28T17:16:31+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-28T17:16:31+00:00",
+      "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-28T17:16:40+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-28T17:20:34+00:00",
+      "msg": "generate_voice: 92 lines, {'engine': 'kokoro', 'voice': 'bm_george', 'speed': 0.88, 'lang': 'en-gb'}"
+    },
+    {
+      "t": "2026-12-28T17:20:34+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-28T17:20:35+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-28T17:24:54+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
     }
   ],
-  "updated": "2026-12-28T15:53:00+00:00"
+  "updated": "2026-12-28T17:24:54+00:00"
 }
