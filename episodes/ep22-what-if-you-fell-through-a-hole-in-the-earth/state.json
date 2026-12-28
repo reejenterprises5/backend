@@ -4,7 +4,7 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-28T03:00:36+00:00",
-  "step": "visuals",
+  "step": "final_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -12,8 +12,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "pending",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "running",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -188,7 +188,35 @@
     {
       "t": "2026-12-28T15:50:31+00:00",
       "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-28T15:50:34+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-28T15:51:01+00:00",
+      "msg": "burned subtitles: Inter 58 px bold text #222222, outline #F7F4EC 5 px, shadow 2, text bottom at y 1540 (from subs-vertical.ass)"
+    },
+    {
+      "t": "2026-12-28T15:51:01+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-28T15:51:06+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-28T15:51:06+00:00",
+      "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-28T15:51:34+00:00",
+      "msg": "final check: 15+ checks PASS, -14.3 LUFS, 51.2 s; frames viewed every 0.5 s"
+    },
+    {
+      "t": "2026-12-28T15:51:34+00:00",
+      "msg": "WAIT: owner: final watch gate"
     }
   ],
-  "updated": "2026-12-28T15:50:31+00:00"
+  "updated": "2026-12-28T15:51:34+00:00"
 }
