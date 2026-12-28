@@ -16,3 +16,8 @@ Episode 22 photos (all from www.nasa.gov, fetched 2026-12-28; originals in work/
    Credit on the page: "Image Credit: NASA/Joe MacGregor".  On screen: "Image: NASA/Joe MacGregor"
 
 Rights: no separate copyright notice was looked for beyond the credit lines above. NASA material is generally not copyrighted in the US.
+
+Edits made for the video (work/assets/):
+- arctic-bg.jpg (p001): left part of arctic.jpg, x 0-278, y 40-323 px, no people in it; enlarged 3.9x, softened, contrast +25 %, colour +35 %, slightly brighter. In the video its lower part is covered by a drawn ice floor; darkened 10 %.
+- antarctica-bg.jpg (p007, p008, p009): antarctica.jpg, x 63-897, y 4-383 px, enlarged 2.9x and softened; the sky is mirrored upwards by 370 px (only seen for a moment while the view turns over). Lower part covered by a drawn ice floor; darkened 6 %.
+- bluemarble.jpg (p002): Earth cut out as a disc, 4 % brighter, thin dark outline; placed on a drawn sky.

@@ -393,7 +393,7 @@ def kid_hand(el, side="right", t=0.0):
     fx = -1 if el.get("flip") else 1
     pose = KID_POSES.get(el.get("pose", "stand"), KID_POSES["stand"])
     (lu, ll), (ru, rl) = pose
-    if el.get("pose") in ("wave", "marble_wave"):
+    if el.get("pose") in ("wave", "marble_wave", "rim_wave"):
         rl = 160 + 28 * math.sin(t * 7)
     up, low, sx = ((ru, rl, 16) if side == "right" else (lu, ll, -16))
     ex, ey = sx + math.sin(math.radians(up)) * 14, -60 + math.cos(math.radians(up)) * 14
@@ -4054,3 +4054,673 @@ for _n, (_f, _b) in {
 SPECS["vacuum"] = dict(bbox=lambda el: (366, 1024, 556, 1370), draw=draw_vacuum, anim="none")
 sm.DRAW["vacuum"] = draw_element
 TEXTY.add("signboard")
+
+
+# ---- Ep22 hole-through-the-Earth props. Speed rule as in Ep19-21: Earth, tunnel walls, ice, kid and penguin are painted once;
+# a frame only slides, scales, rotates or masks them. (k) = number or keyframes [[s, v], ...]. All are drawn straight on the frame.
+EARTH22 = (540, 850, 340)                                    # centre x, y and radius of the whole Earth in every wide view
+ROCK22 = {"brown": ("#6F4D3E", "#573A2F", "#8A6757", "#C2AA9D", "#AF9587"),      # wall, dark, light, back wall, its marks
+          "red": ("#B3283A", "#8C1C2C", "#CC5162", "#E9B7BC", "#DB9EA6"),
+          "yellow": ("#F1E294", "#D8C772", "#FCF5C8", "#FCF8E2", "#F0E9C4")}     # pale yellow: must never look orange
+SHAFT_X0, SHAFT_W, SHAFT_H = -670, 2420, 1920               # tiles are wider than the frame, so the view can be turned
+KID_POSES["rim_wave"] = ((-38, -28), (140, 160))             # ep22: one hand on the rim of a hole, the other waves
+
+
+def _rows(im, off, h):
+    """h rows of a tile that repeats downwards, starting at row `off`."""
+    out, y, off = Image.new(im.mode, (im.width, h)), 0, int(off) % im.height
+    while y < h:
+        n = min(im.height - off, h - y)
+        out.paste(im.crop((0, off, im.width, off + n)), (0, y))
+        y, off = y + n, 0
+    return out
+
+
+def _put1(pen, im, x=0, y=0, mask=None):
+    """Paste a 1x still at whole frame px (pixels doubled for the supersampled frame)."""
+    ss = pen.ss
+    up = lambda q: q if ss == 1 else q.resize((q.width * ss, q.height * ss), Image.NEAREST)
+    pen.img.paste(up(im) if isinstance(im, Image.Image) else im, (x * ss, y * ss), up(mask) if mask else None)
+
+
+@lru_cache(maxsize=24)
+def _rock_tile(c, wide, blur):
+    """One repeating tile (1920 px high) of the tunnel: rock walls left and right, light back wall. blur = vertical motion blur, px."""
+    if blur or not wide:
+        im = _rock_tile(c, True, 0) if not blur else _rock_tile(c, wide, 0)
+        if not wide and not blur:
+            return im.crop((-SHAFT_X0, 0, -SHAFT_X0 + 1080, SHAFT_H))
+        import numpy as np
+        a = np.asarray(im).astype(np.float32)
+        q = np.concatenate([a, a[:blur]]).cumsum(0)
+        soft = (q[blur:blur + SHAFT_H] - q[:SHAFT_H]) / blur
+        return Image.fromarray((0.62 * soft + 0.38 * a).clip(0, 255).astype("uint8"))
+    wall, dark, light, bk, bk2 = ROCK22[c]
+    im, pen = _sheet(SHAFT_W, 3 * SHAFT_H, 1.0, bk, SHAFT_X0, -SHAFT_H)
+    r = _rnd(sum(map(ord, c)), 900)
+    for i in range(46):                                      # faint marks on the back wall
+        a, b, d = r[3 * i:3 * i + 3]
+        for k in (-1, 0, 1):
+            pen.line([(170 + a * 740, b * SHAFT_H + k * SHAFT_H), (170 + a * 740 + 30 + 60 * d, b * SHAFT_H + k * SHAFT_H + 8 * d)], bk2, 9)
+    for side in (0, 1):
+        n = 26
+        edge = [(118 + 40 * r[200 + 40 * side + j % n], j * SHAFT_H / n) for j in range(-n, 2 * n + 1)]
+        far = SHAFT_X0 - 20
+        X = (lambda v: v) if side == 0 else (lambda v: 1080 - v)
+        pen.poly([(X(far), -SHAFT_H)] + [(X(a), b) for a, b in edge] + [(X(far), 2 * SHAFT_H)], wall)
+        for i in range(120):                                 # stones, all clear of the edge line
+            a, b, d, e = r[300 + 4 * i:304 + 4 * i]
+            x = 70 - (a ** 1.4) * 740
+            s = 16 + 34 * d
+            pts = [(X(x + s * 1.25 * math.cos(q) * (0.8 + 0.3 * math.sin(3 * q + 9 * e))), b * SHAFT_H + s * math.sin(q)) for q in [j * math.pi / 4 for j in range(8)]]
+            for k in (-1, 0, 1):
+                pen.poly([(u, v + k * SHAFT_H) for u, v in pts], light if e > 0.55 else dark)
+        pen.line([(X(a), b) for a, b in edge], INK, 9)
+    return im.crop((0, SHAFT_H, SHAFT_W, 2 * SHAFT_H)).convert("RGB")
+
+
+@lru_cache(maxsize=2)
+def _streak_tile(_=0):
+    im, pen = _sheet(1080, 3 * SHAFT_H, 1.0, None, 0, -SHAFT_H)
+    r = _rnd(77, 400)
+    for i in range(44):
+        a, b, d, e = r[4 * i:4 * i + 4]
+        x = 10 + 112 * a if i % 2 else 958 + 112 * a
+        for k in (-1, 0, 1):
+            y = b * SHAFT_H + k * SHAFT_H
+            pen.line([(x, y), (x, y + 260 + 380 * d)], "white", 5 + 6 * e, alpha=0.92)
+    return im.crop((0, SHAFT_H, 1080, 2 * SHAFT_H))
+
+
+@lru_cache(maxsize=2)
+def _front_mask(wide):
+    """Jagged edge between two rock layers: L mask 60 px high (white = the new layer) and its edge line."""
+    w = SHAFT_W if wide else 1080
+    r = _rnd(5, 80)
+    pts = [(i * 45, 8 + 44 * r[i % 80]) for i in range(w // 45 + 2)]
+    m = Image.new("L", (w, 60), 0)
+    ImageDraw.Draw(m).polygon(pts + [(w + 50, 60), (0, 60)], fill=255)
+    e = Image.new("L", (w, 60), 0)
+    ImageDraw.Draw(e).line(pts, fill=255, width=9, joint="curve")
+    return m, e
+
+
+def shaft_scroll(el, ts):
+    """Pixels the walls have moved up at ts: s0 + the sum of `speed` (k, px/s, straight lines between keys) since its first key."""
+    v = el.get("speed", 0)
+    if not isinstance(v, list):
+        return el.get("s0", 0) + v * ts
+    s, q = el.get("s0", 0), v[0][0]
+    if ts <= q:
+        return s + v[0][1] * (ts - q)
+    for (t0, v0), (t1, v1) in zip(v, v[1:]):
+        e = min(ts, t1)
+        if e <= t0:
+            return s
+        ve = v0 + (v1 - v0) * (e - t0) / max(t1 - t0, 1e-6)
+        s += (v0 + ve) / 2 * (e - t0)
+    return s + v[-1][1] * max(0.0, ts - v[-1][0])
+
+
+@lru_cache(maxsize=4)
+def _band_mask(y0, y1, soft, a):
+    m = Image.new("L", (1, 1920), 0)
+    for y in range(1920):
+        u = min(1.0, max(0.0, min((y - y0) / soft, (y1 - y) / soft)))
+        m.putpixel((0, y), int(255 * a * u * u * (3 - 2 * u)))
+    return m.resize((1080, 1920))
+
+
+def draw_shaft(pen, el, p, t, ts, tg):
+    """Close view inside the tunnel (backdrop): the rock walls rush UP. speed (k, px/s), s0 = start offset (carry it over a cut with
+    shaft_scroll). layers [[colour, second it comes in from below], ...]: brown | red | yellow, hard edges, so red and yellow never
+    mix to orange. streaks (k) 0-1 white speed lines on the walls. turn (k, deg) turns the picture around (540, 840); alpha (k).
+    A calm light band lies behind the subtitles."""
+    al = glide(el.get("alpha", 1.0), ts, 1.0)
+    if al <= 0.004:
+        return
+    turn = glide(el.get("turn", 0), ts)
+    wide = abs(turn) > 0.05
+    off = shaft_scroll(el, ts)
+    v = (shaft_scroll(el, ts + 0.02) - shaft_scroll(el, ts - 0.02)) / 0.04
+    blur = 0 if v < 500 else 24 if v < 1100 else 48 if v < 1900 else 80 if v < 3000 else 120
+    h, top = (2420, 840 - 1210) if wide else (1920, 0)
+    im = None
+    for c, s in el.get("layers", [["brown", -99]]):
+        y = 1950 - (off - shaft_scroll(el, s)) if s > -50 else -999
+        if im is None or y < top + h:
+            tile = _rock_tile(c, wide, blur)
+            if im is None or y + 60 <= top:
+                im = _rows(tile, off + top, h)
+            else:
+                a = max(top, int(y))
+                m, e = _front_mask(wide)
+                if y + 60 < top + h:
+                    im.paste(_rows(tile, off + int(y) + 60, top + h - int(y) - 60), (0, int(y) + 60 - top))
+                im.paste(_rows(tile, off + int(y), 60), (0, int(y) - top), m)
+                im.paste(rgba("ink")[:3], (0, int(y) - top, im.width, int(y) - top + 60), e)
+    st = glide(el.get("streaks", 0), ts)
+    if st > 0.01 and not wide:
+        s = _rows(_streak_tile(), off * 1.35, 1920)
+        im.paste((255, 255, 255), (0, 0), s.getchannel("A").point(lambda q: int(q * st)))
+    if wide:
+        a = math.radians(turn)
+        c, s = math.cos(a), math.sin(a)
+        cx, cy = 540 - SHAFT_X0, 840 - top
+        im = im.transform((1080, 1920), Image.AFFINE, (c, s, cx - c * 540 - s * 840, -s, c, cy + s * 540 - c * 840), Image.BILINEAR)
+    im.paste((30, 22, 34), (0, 0), _band_mask(-400, 700, 500, 0.24))
+    im.paste((255, 250, 240), (0, 0), _band_mask(1130, 1830, 270, 0.62))
+    _put1(pen, im, mask=None if al >= 1 else Image.new("L", im.size, int(255 * al)))
+
+
+# -- surface view: photo behind, drawn ice in front, round hole
+HOLE22 = (540, 1060, 140, 40)
+
+
+@lru_cache(maxsize=2)
+def _ice_still(_=0):
+    """Drawn ice floor x -670..1750, y 940..2060 (k 2), calm behind the subtitles; its far edge is at y ~990."""
+    im, pen = _sheet(2420, 1120, 2.0, None, -670, 940)
+    r = _rnd(31, 200)
+    edge = spline([(-700 + 105 * i, 984 + 22 * r[i]) for i in range(25)], 400)
+    pen.poly(edge + [(1800, 2100), (-720, 2100)], "#E3EFF6")
+    grad = Image.new("L", (1, 280))
+    for i in range(280):
+        grad.putpixel((0, i), int(150 * max(0.0, 1 - abs(i - 135) / 75)))
+    white = Image.new("RGBA", im.size, (255, 255, 255, 0))
+    white.putalpha(ImageChops.multiply(grad.resize(im.size, Image.BILINEAR), im.getchannel("A")))
+    im.alpha_composite(white)
+    for i in range(40):                                      # soft snow ripples, none behind the subtitles
+        x, y = -660 + 2400 * r[40 + i], 1025 + 900 * r[90 + i]
+        if 1345 < y < 1610 or (abs(x + 60 - 540) < 260 and y < 1125):
+            continue
+        L = 50 + 90 * r[140 + i]
+        pen.line([(x, y), (x + L / 2, y - 7), (x + L, y)], "#BCD5E4", 8)
+    pen.line(edge, INK, 9)
+    pen.line([(x, y + 11) for x, y in edge], "white", 10)
+    return _pm(im)
+
+
+def _draw_hole(pen, z=1.0):
+    x, y, rx, ry = HOLE22
+    if z > 0.03:
+        pen.ellipse(x, y, (rx + 5) * z, (ry + 5) * z, "#8DB9D3", 9 * min(1, z))       # thickness of the ice
+        pen.ellipse(x, y + 7 * z, (rx - 13) * z, (ry - 11) * z, "#1B2540")
+
+
+@lru_cache(maxsize=3)
+def _bg22(path, dim):
+    im = Image.open(REPO / path).convert("RGB")
+    return ImageEnhance.Brightness(im).enhance(1 - dim) if dim else im
+
+
+@lru_cache(maxsize=2)
+def _surface_still(path, ox, oy, dim):
+    """The whole surface view 2420 x 2420 around (540, 840), for turning."""
+    im = Image.new("RGB", (2420, 2420), (226, 238, 245))
+    ph = _bg22(path, dim)
+    im.paste(ph, (ox - SHAFT_X0, oy + 370))
+    ice = _ice_still().convert("RGBA").reduce(2)
+    im.paste(ice, (0, 940 + 370), ice)
+    big = im.crop((370, 1000, 2050, 1600)).resize((3360, 1200))
+    pen = Pen(big, 370 + SHAFT_X0, 1000 - 370, 2)
+    _draw_hole(pen)
+    im.paste(big.reduce(2), (370, 1000))
+    return im
+
+
+def draw_surface(pen, el, p, t, ts, tg):
+    """Surface view (backdrop): photo, drawn ice floor in front (far edge y ~990, feet at y 1060) and the round hole x 400-680.
+    path = prepared 1x still, origin [x, y] = its top-left in the frame, zoom (k) of the photo about (540, 990), dim 0-0.4,
+    hole = second it snaps open (none = no hole; -9 = open), turn (k, deg around (540, 840)), alpha (k). Add a `credit`."""
+    al = glide(el.get("alpha", 1.0), ts, 1.0)
+    if al <= 0.004:
+        return
+    (ox, oy), turn, dim = el.get("origin", [0, 0]), glide(el.get("turn", 0), ts), el.get("dim", 0.12)
+    if abs(turn) > 0.05 or al < 1:                          # only for a moment, with the hole open
+        a = math.radians(turn)
+        c, s = math.cos(a), math.sin(a)
+        im = _surface_still(el["path"], ox, oy, dim).transform(
+            (1080, 1920), Image.AFFINE, (c, s, 1210 - c * 540 - s * 840, -s, c, 1210 + s * 540 - c * 840), Image.BILINEAR)
+        k = min(1.0, abs(turn) / 25)                          # while it turns: the same calm band behind the subtitles
+        im.paste((238, 245, 250), (0, 0), _band_mask(1130, 1830, 270, 0.62).point(lambda v: int(v * k)))
+        _put1(pen, im, mask=None if al >= 1 else Image.new("L", im.size, int(255 * al)))
+        return
+    z = max(1.0, glide(el.get("zoom", 1.0), ts, 1.0))
+    ph = _bg22(el["path"], dim)
+    _blit(_CV(pen), ph, 540 + (ox - 540) * z, 990 + (oy - 990) * z, z, 1.0)
+    _blit(_CV(pen), _ice_still(), -670, 940, 1.0, 2.0)
+    if el.get("hole") is not None and ts > el["hole"]:
+        _draw_hole(pen, back(min(1.0, (ts - el["hole"]) / 0.2)))
+
+
+# -- the kid as a free-moving sticker
+def _kid22_face(lp, u, ay, kind):
+    Y = lambda v: ay + v * u
+    for sx in (-5.5, 5.5):
+        lp.ellipse(sx * u, Y(-78), 3.9 * u, 4.2 * u, "skin")
+        if kind == "dizzy":                                  # little spirals
+            pts = [(sx * u + 0.36 * u * a * math.cos(a), Y(-77.3) + 0.36 * u * a * math.sin(a)) for a in [i * 0.35 for i in range(28)]]
+            lp.line(pts, INK, 1.0 * u)
+        elif kind == "wide":                                 # wide open
+            lp.ellipse(sx * u, Y(-78.5), 4.7 * u, 5.2 * u, "white", 1.0 * u)
+            lp.ellipse(sx * u, Y(-78.2), 1.9 * u, 2.1 * u, INK)
+        else:                                                # "back": looks up over his shoulder (to the left)
+            lp.ellipse((sx - 1.5) * u, Y(-78), 3.6 * u, 3.9 * u, "white", 0.9 * u)
+            lp.ellipse((sx - 2.9) * u, Y(-79.6), 1.8 * u, 2.0 * u, INK)
+
+
+@lru_cache(maxsize=64)
+def _kid22(spec, ss, wt):
+    """Kid still; the layer centre is his body middle (52 % of his height above the feet)."""
+    el = json.loads(spec)
+    h = el["h"]
+    u, ay = h / 100, 52 * h / 100
+    img, lp = sub_layer(1.7 * h, 1.7 * h, ss)
+    face = el.pop("face", None)
+    rim = el.pop("rim", 0)
+    draw_kid(lp, dict(el, x=0, y=ay, shadow=False), 1.0, wt)
+    if face:
+        _kid22_face(lp, u, ay, face)
+    if rim:                                                  # white sticker rim (drawn once per still, so the filter is cheap)
+        a = img.getchannel("A").filter(ImageFilter.MaxFilter(2 * int(round(rim * ss)) + 1))
+        out = Image.new("RGBA", img.size, (255, 255, 255, 0))
+        out.putalpha(a)
+        out.alpha_composite(img)
+        img = out
+    return img
+
+
+def _moves(moves, ts):
+    """moves [[s0, s1, v0, v1, kind], ...]: "in" = speeds up (falling), "out" = slows down (rising), else straight."""
+    m = moves[0]
+    for q in moves:
+        if ts >= q[0]:
+            m = q
+    s0, s1, v0, v1, kind = m
+    u = max(0.0, min(1.0, (ts - s0) / max(s1 - s0, 1e-6)))
+    return v0 + (v1 - v0) * (u * u if kind == "in" else 1 - (1 - u) ** 2 if kind == "out" else u)
+
+
+def diver_state(el, ts, tg=0.0):
+    """(x, y of the body middle, tilt, height above the ground or 0) of a `diver`."""
+    x, air = glide(el.get("x", 540), ts), 0.0
+    if el.get("swing"):                                      # endless swing: slow at the ends, fastest in the middle
+        s, half, y0, y1 = el["swing"]
+        y = (y0 + y1) / 2 + (y0 - y1) / 2 * math.cos(math.pi * max(0.0, ts - s) / half)
+    elif el.get("moves") and ts >= el["moves"][0][0]:
+        y = _moves(el["moves"], ts)
+    else:
+        y = glide(el.get("y", 840), ts)
+        if el.get("jump"):                                   # [period, height, second of a top]
+            per, high, top = el["jump"]
+            f = ((ts - top) / per + 0.5) % 1.0
+            air = high * 4 * f * (1 - f)
+            y -= air
+    b = el.get("bob", 0)
+    return x, y + b * math.sin(tg * 3.1), glide(el.get("tilt", 0), ts) + el.get("rock", 0) * math.sin(tg * 5.2), air
+
+
+def draw_diver(pen, el, p, t, ts, tg):
+    """The beanie kid falling, hanging or swinging. x, y (k) = body middle (feet = y + 0.52h, top of the beanie = y - 0.57h),
+    h 280, tilt (k, deg clockwise; 180 = upside down), bob, rock. looks [[s, {pose, mood, look, eyes, face}], ...] = steps;
+    face "back" (looks up over his shoulder) | "dizzy" | "wide". moves [[s0, s1, y0, y1, "in" | "out" | "lin"], ...]; jump [period, height, second
+    of a top] on the spot with a shadow (until the first move); swing [start s, seconds end to end, y0, y1].
+    clip: true = he goes in and out of the hole of `surface` (hidden behind its front rim); rim = white sticker edge, px (for the
+    tiny kid on dark ground); alpha (k)."""
+    x, y, tilt, air = diver_state(el, ts, tg)
+    h, al = el.get("h", 280), glide(el.get("alpha", 1.0), ts, 1.0)
+    if al < 0.01:
+        return
+    if el.get("jump") and not (el.get("moves") and ts >= el["moves"][0][0]):
+        k = 1 - 0.45 * min(1.0, air / 160)
+        pen.ellipse(x, el["y"] + 0.53 * h, 0.30 * h * k, 0.055 * h * k, "#33506A", alpha=0.42 * k)
+    look = dict(_step(el.get("looks") or [[-99, {}]], ts, {}))
+    spec = json.dumps({"pose": "cheer", "mood": "wow", "h": h, "rim": el.get("rim", 0)} | look, sort_keys=True)
+    wavy = "wave" in look.get("pose", "")
+    wt = round((tg * 7 / (2 * math.pi) % 1.0) * 24) / 24 * 2 * math.pi / 7 if wavy else 0.0
+    img = _kid22(spec, pen.ss, wt)
+    if abs(tilt) > 0.2:
+        img = img.rotate(-tilt, resample=Image.BICUBIC)
+    if p < 1 and el.get("anim") == "pop":
+        k = max(0.05, back(p))
+        img = img.resize((max(1, int(img.width * k)), max(1, int(img.height * k))), Image.BILINEAR)
+    cx, cy = pen.P(x, y)
+    px, py = int(round(cx - img.width / 2)), int(round(cy - img.height / 2))
+    m = img.getchannel("A")
+    if al < 1:
+        m = m.point(lambda v: int(v * al))
+    if el.get("clip"):
+        hx, hy, rx, ry = HOLE22
+        keep = Image.new("L", img.size, 0)
+        d = ImageDraw.Draw(keep)
+        q = lambda a, b: (a * pen.ss - px, b * pen.ss - py)
+        if q(0, hy)[1] > 0:
+            d.rectangle([(-1, -1), (img.width, q(0, hy)[1])], fill=255)
+        d.ellipse([q(hx - rx + 2, hy - ry), q(hx + rx - 2, hy + ry - 3)], fill=255)
+        m = ImageChops.multiply(m, keep)
+    pen.img.paste(img, (px, py), m)
+    if el.get("clip") and look.get("pose") == "rim_wave" and ts >= el["moves"][-1][1] - 0.12:       # mitten over the rim
+        hx, hy, rx, ry = HOLE22
+        gx, gy = hx - 88, hy + ry * math.sqrt(1 - (88 / rx) ** 2)
+        pen.rrect(gx - 17, gy - 15, gx + 17, gy + 13, 12, "skin", 5)
+        for d in (-5, 6):
+            pen.line([(gx + d, gy + 1), (gx + d, gy + 9)], INK, 3)
+
+
+def diver_bbox(el):
+    if el.get("check") is False:
+        return None
+    ks = sorted({k[0] for key in ("x", "y", "tilt") if isinstance(el.get(key), list) for k in el[key]}
+                | {q for m in el.get("moves", []) for q in m[:2]} | {0.0})
+    if el.get("jump"):
+        ks += [el["jump"][2], el["jump"][2] + el["jump"][0] / 2 - 0.001]
+    if el.get("swing"):
+        ks = [el["swing"][0], el["swing"][0] + el["swing"][1]]
+    h, bs = el.get("h", 280), []
+    for q in ks:
+        x, y, tilt, _ = diver_state(dict(el, bob=0, rock=0), q)
+        c = [rot(a, b, 0, 0, tilt) for a in (-0.36 * h, 0.36 * h) for b in (-0.57 * h, 0.54 * h)]
+        bs.append((x + min(a for a, _ in c), y + min(b for _, b in c), x + max(a for a, _ in c), y + max(b for _, b in c)))
+    y1 = max(b[3] for b in bs)
+    return min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), min(y1, 1102) if el.get("clip") else y1
+
+
+# -- the arrow that always points to the centre of the Earth
+def draw_pull(pen, el, p, t, ts, tg):
+    """Orange gravity arrow, centre fixed at x, y (230, 825). len (k) 380 = full length, 0 = only a round dot (radius 26);
+    angle (k, deg clockwise) 0 = down, 180 = up."""
+    x, y, L = el.get("x", 230), el.get("y", 825), max(0.0, glide(el.get("len", 380), ts))
+    a = glide(el.get("angle", 0), ts)
+    k = back(p) if p < 1 and el.get("anim") == "pop" else 1.0
+    L *= k
+    w = min(1.0, L / 210)
+    hw, hl, sw = 58 * w, 96 * w, 23 * w
+    q = [(-sw, -L / 2), (sw, -L / 2), (sw, L / 2 - hl), (hw, L / 2 - hl), (0, L / 2), (-hw, L / 2 - hl), (-sw, L / 2 - hl)]
+    q = [rot(x + u, y + v, x, y, a) for u, v in q]
+    dot = 26 * min(1.0, k) if L < 215 else 0
+    if L > 8:
+        pen.line(q + [q[0], q[1]], INK, 16)
+        pen.poly(q, INK)
+    if dot:
+        pen.ellipse(x, y, dot + 8, dot + 8, INK)
+    if L > 8:
+        pen.poly(q, "accent")
+    if dot:
+        pen.ellipse(x, y, dot, dot, "accent")
+
+
+# -- the whole Earth, cut open
+CUT_LAYERS = ((340, INK), (333, "#4AA3E8"), (306, INK), (301, ROCK22["brown"][0]), (190, INK), (185, ROCK22["red"][0]), (71, INK),
+              (66, "#F4E9A6"))
+
+
+def _cut_face(pen, rim=True):
+    r = _rnd(12, 400)
+    for rr, c in CUT_LAYERS if rim else CUT_LAYERS[3:]:
+        pen.ellipse(0, 0, rr, rr, c)
+    if rim:                                                  # green land and white poles on the outer ring
+        for a0, a1, c in ((-68, -34, "#6CC76F"), (-18, 14, "#6CC76F"), (30, 52, "#6CC76F"), (128, 160, "#6CC76F"), (184, 214, "#6CC76F"),
+                          (228, 246, "#6CC76F"), (-106, -74, "white"), (72, 108, "white")):
+            pen.poly(ellipse_pts(0, 0, 333, 333, a0, a1, 24) + ellipse_pts(0, 0, 306, 306, a1, a0, 24), c)
+        pen.ellipse(0, 0, 306, 306, None, 5)
+    n = 0
+    for lo, hi, dk, lt, num, s in ((198, 292, *ROCK22["brown"][1:3], 60, 12), (80, 176, *ROCK22["red"][1:3], 26, 10), (8, 56, "#DDD089", "#FFFBE0", 9, 7)):
+        for i in range(num):
+            a, b, c = 2 * math.pi * r[n], lo + (hi - lo) * r[n + 1], r[n + 2]
+            n += 3
+            pen.ellipse(b * math.cos(a), b * math.sin(a), s * (0.7 + 0.8 * c), s * (0.45 + 0.5 * c), dk if c < 0.6 else lt)
+
+
+@lru_cache(maxsize=4)
+def _cut_tex(kind):
+    im, pen = _sheet(700, 700, 2.0, None, -350, -350)
+    if kind == "face":
+        _cut_face(pen)
+    else:                                                    # "band": a level strip of the cut face, for the turning Earth
+        _cut_face(pen, rim=False)
+        m = Image.new("L", im.size, 0)
+        mp = ImageDraw.Draw(m)
+        mp.rectangle(pen.box(-301, -104, 301, 104), fill=255)
+        im.putalpha(ImageChops.multiply(im.getchannel("A"), m))
+    return _pm(im)
+
+
+LAND22 = [[(-17, 15), (-6, 35), (10, 37), (32, 31), (43, 12), (51, 11), (40, -5), (39, -18), (27, -34), (18, -34), (12, -17), (9, 4), (-8, 5)],
+          [(-10, 37), (0, 49), (8, 58), (22, 71), (60, 70), (105, 77), (170, 69), (178, 62), (142, 54), (128, 40), (120, 24), (106, 10), (98, 16),
+           (80, 7), (70, 22), (56, 26), (44, 14), (36, 32), (24, 38), (14, 45)],
+          [(-165, 62), (-155, 71), (-95, 73), (-62, 57), (-80, 44), (-81, 27), (-97, 27), (-84, 10), (-105, 20), (-124, 40), (-130, 55)],
+          [(-78, 8), (-60, 9), (-35, -7), (-48, -26), (-66, -52), (-74, -50), (-71, -18), (-81, -4)],
+          [(114, -23), (131, -12), (143, -13), (152, -27), (145, -39), (130, -32), (116, -34)], [(-52, 61), (-24, 71), (-30, 82), (-60, 81), (-68, 76)]]
+
+
+@lru_cache(maxsize=1)
+def _globe_map():
+    """(flat map as an array, latitude row, longitude column, mask) for a cheap turning globe, 666 px across."""
+    import numpy as np
+    w, h = 2160, 1080
+    im = Image.new("RGB", (w, h), "#4AA3E8")
+    d = ImageDraw.Draw(im)
+    for pts in LAND22:
+        q = _smooth_loop([((a + 180) / 360 * w, (90 - b) / 180 * h) for a, b in pts])
+        for dx in (-w, 0, w):
+            d.polygon([(a + dx, b) for a, b in q], fill="#6CC76F")
+            d.line([(a + dx, b) for a, b in q + q[:1]], fill="#3E9A55", width=11)
+    wob = lambda x, a: a * math.sin(x / w * 2 * math.pi * 7) + 0.6 * a * math.sin(x / w * 2 * math.pi * 11 + 1)
+    d.polygon([(0, 0)] + [(x, 74 + wob(x, 12)) for x in range(0, w + 1, 20)] + [(w, 0)], fill="#FFFFFF")
+    d.polygon([(0, h)] + [(x, h - 105 + wob(x, 14)) for x in range(0, w + 1, 20)] + [(w, h)], fill="#FFFFFF")
+    r = 333
+    yy, xx = np.mgrid[-r:r, -r:r] + 0.5
+    lat = np.arcsin(np.clip(-yy / r, -1, 1))
+    lon = np.arcsin(np.clip(xx / np.maximum(r * np.cos(lat), 1e-6), -1, 1))
+    row = np.clip(((0.5 - lat / math.pi) * h).astype(int), 0, h - 1)
+    return np.asarray(im), row, (lon / (2 * math.pi) * w).astype(int), w
+
+
+def draw_cutearth(pen, el, p, t, ts, tg):
+    """Whole Earth, centre (540, 850), radius 340 (backdrop, list it after `space`). kind "open" (default): cut open, brown / red /
+    pale yellow; tunnel (k) 0-1 = how far the pole-to-pole tunnel is drawn from the top; heat (k) 1 = red glow, 0 = cool dark blue.
+    kind "spin": turning globe (spin = second it starts turning, lon = longitude in front) with a level cut and a side-to-side
+    tunnel, short white axis; sweep = second a white curved arrow runs around the axis at the top. alpha (k)."""
+    X, Y, R = EARTH22
+    al = glide(el.get("alpha", 1.0), ts, 1.0)
+    if al <= 0.004:
+        return
+    cool, hot = "#3A4775", "#D3203C"
+    if el.get("kind") == "spin":
+        import numpy as np
+        for y0, y1 in ((Y - R - 62, Y - R + 20), (Y + R - 20, Y + R + 62)):       # the axis
+            pen.line([(X, y0), (X, y1)], INK, 23)
+            pen.line([(X, y0), (X, y1)], "white", 12)
+        s0 = el.get("spin", 0)
+        q = max(0.0, ts - s0)
+        turn = el.get("rate", 75) * (q * q / 0.6 if q < 0.3 else q - 0.15)          # degrees turned so far
+        a, row, colm, w = _globe_map()
+        im = Image.fromarray(a[row, (colm + int((el.get("lon", 20) + 180 - turn) / 360 * w)) % w])
+        pen.ellipse(X, Y, R, R, INK)
+        m = Image.new("L", (666 * pen.ss,) * 2, 0)
+        ImageDraw.Draw(m).ellipse([0, 0, m.width - 1, m.height - 1], fill=255)
+        pen.img.paste(im.resize(m.size, Image.NEAREST), ((X - 333) * pen.ss, (Y - 333) * pen.ss), m)
+        _blit(_CV(pen), _cut_tex("band"), X - 350, Y - 350, 1.0, 2.0)
+        ex = math.sqrt(301 ** 2 - 104 ** 2)
+        a0 = math.degrees(math.asin(104 / 301))
+        pen.line(ellipse_pts(X, Y, 301, 301, -a0, a0, 20) + ellipse_pts(X, Y, 301, 301, 180 - a0, 180 + a0, 20) + [(X + ex, Y - 104)], INK, 8)
+        pen.d.rectangle(pen.box(X - 338, Y - 42, X + 338, Y + 42), fill=rgba(cool))
+        for s in (-1, 1):
+            pen.line([(X - 334, Y + s * 42), (X + 334, Y + s * 42)], INK, 8)
+        if el.get("sweep") is not None and ts > el["sweep"]:                        # left -> front -> right, like the surface
+            u = ease(min(1.0, (ts - el["sweep"]) / 0.55))
+            pts = ellipse_pts(X, Y - R - 18, 128, 30, 205, 205 - 230 * u, 40)
+            (x1, y1), (x0, y0) = pts[-1], pts[-4]
+            d = math.degrees(math.atan2(y1 - y0, x1 - x0))
+            head = [rot(x1 + a, y1 + b, x1, y1, d) for a, b in ((30, 0), (-12, -27), (-12, 27))]
+            pen.line(pts, INK, 27)
+            pen.line(head + [head[0], head[1]], INK, 14)
+            pen.line(pts, "white", 14)
+            pen.poly(head, "white")
+        return
+    _blit(_CV(pen), _cut_tex("face"), X - 350, Y - 350, 1.0, 2.0, al)
+    k = max(0.0, min(1.0, glide(el.get("tunnel", 1.0), ts, 1.0)))
+    if k > 0.002 and al > 0.5:
+        w, y0 = 47, Y - R - 1
+        y1 = y0 + (2 * R + 2) * k
+        c = _mix(cool, hot, max(0.0, min(1.0, glide(el.get("heat", 0), ts))))
+        pen.d.rectangle(pen.box(X - w - 7, y0 + 3, X + w + 7, y1 - (3 if k >= 1 else 0)), fill=rgba(INK))
+        pen.d.rectangle(pen.box(X - w, y0, X + w, y1), fill=rgba(c))
+        pen.d.rectangle(pen.box(X - 0.55 * w, y0, X + 0.55 * w, y1), fill=rgba(_mix(c, "white", 0.14)))
+
+
+def draw_airburst(pen, el, p, t, ts, tg):
+    """Small white puffs that shoot out of both ends of the pole-to-pole tunnel at second `s` and vanish (0.9 s)."""
+    X, Y, R = EARTH22
+    for end in (-1, 1):
+        for i, (deg, far, size) in enumerate(((0, 100, 24), (-42, 92, 20), (42, 92, 20), (-16, 55, 17), (20, 58, 16))):
+            u = (ts - el["s"] - 0.05 * i) / 0.72
+            if not 0 < u < 1:
+                continue
+            d, a = far * (1 - (1 - u) ** 2.2), math.radians(deg)
+            cx, cy = X + 1.15 * d * math.sin(a), Y + end * (R - 4 + d * math.cos(a))
+            k, al = size * (0.5 + 0.7 * u), min(1.0, u * 7) * min(1.0, (1 - u) * 2.6)
+            ov = ((-0.65, 0.15, 0.72), (0.65, 0.15, 0.72), (0, -0.2, 0.95))
+            if al > 0.75:
+                for dx, dy, r in ov:
+                    pen.ellipse(cx + dx * k, cy + dy * k, r * k + 5, r * k + 5, INK)
+            for dx, dy, r in ov:
+                pen.ellipse(cx + dx * k, cy + dy * k, r * k, r * k, "white", alpha=al)
+
+
+def draw_signpop(pen, el, p, t, ts, tg):
+    """White text sign that pops up in place. x, y (centre), text, w 300, h 110."""
+    _stamp(pen, _tex21("sign", el["text"], el.get("w", 300), el.get("h", 110)), el["x"], el["y"], max(0.05, back(p)), min(1.0, 4 * p))
+
+
+def draw_centerline(pen, el, p, t, ts, tg):
+    """Thin white dashed line across the tunnel, y (k); skip = [x, half width] left free around the arrow dot."""
+    y, x = glide(el["y"], ts), 172
+    while x < 905:
+        if abs(x + 21 - 230) > 70:
+            pen.line([(x, y), (x + 40, y)], INK, 17)
+            pen.line([(x, y), (x + 40, y)], "white", 9)
+        x += 74
+
+
+def draw_wallbump(pen, el, p, t, ts, tg):
+    """Round close-up (540, 850, radius 300): the kid drifts right and bumps the tunnel wall with his shoulder at second `hit`:
+    white stars, dizzy face. Opens over `dur`."""
+    X, Y, _ = EARTH22
+    ss, r, hit = pen.ss, 300, el["hit"]
+    x0 = 505 - SHAFT_X0                                      # tunnel wall from x ~ +130 of the middle
+    base = _rows(_rock_tile("brown", True, 24), 900 + 420 * ts, 2 * r).crop((x0, 0, x0 + 600, 600))
+    img = base.resize((600 * ss, 600 * ss), Image.NEAREST).convert("RGBA")
+    lp = Pen(img, -300, -300, ss)
+    q = ts - hit
+    dx = -110 + 144 * max(0.0, 1 + q / 0.32) ** 1.4 if q < 0 else 34 - 26 * math.sin(math.pi * min(1.0, q / 0.45)) * (1 - 0.3 * min(1, q))
+    tilt = 0 if q < 0 else -9 * math.sin(math.pi * min(1.0, q / 0.5)) - 3 * math.sin(max(0.0, q) * 9)
+    look = {"pose": "cheer", "mood": "wow", "h": 380} if q < 0 else {"pose": "stand", "mood": "worried", "face": "dizzy", "h": 380}
+    kid = _kid22(json.dumps(look, sort_keys=True), ss, 0.0).rotate(-tilt, resample=Image.BICUBIC)
+    lp.paste(kid, dx - 0.85 * 380, 8 - 0.85 * 380)
+    if q >= 0:
+        for i, (sx, sy, s) in enumerate(((118, -150, 36), (192, -96, 28), (196, 6, 32), (150, 84, 22))):
+            k = back(min(1.0, max(0.0, q - 0.04 * i) / 0.18)) * (1 + 0.14 * math.sin(tg * 9 + i * 2))
+            if k > 0.05:
+                pts = [rot(sx + (s if j % 2 == 0 else 0.45 * s) * k * math.cos(j * math.pi / 5 - math.pi / 2),
+                           sy + (s if j % 2 == 0 else 0.45 * s) * k * math.sin(j * math.pi / 5 - math.pi / 2), sx, sy, 14 * i) for j in range(10)]
+                lp.line(pts + pts[:2], INK, 11)
+                lp.poly(pts, "white")
+    m = Image.new("L", img.size, 0)
+    ImageDraw.Draw(m).ellipse([0, 0, img.width - 1, img.height - 1], fill=255)
+    k = max(0.04, back(p))
+    if abs(k - 1) > 1e-3:
+        n = max(2, int(img.width * k))
+        img, m = img.resize((n, n), Image.BILINEAR), m.resize((n, n), Image.BILINEAR)
+    pen.img.paste(img.convert("RGB"), (int(X * ss - img.width / 2), int(Y * ss - img.height / 2)), m)
+    pen.ellipse(X, Y, r * k + 14, r * k + 14, None, 20)
+    pen.ellipse(X, Y, r * k + 9, r * k + 9, None, 10, "white")
+
+
+# -- penguin (pale yellow beak, pink feet: nothing orange)
+@lru_cache(maxsize=160)
+def _penguin(h, fl, fr, look, shut, ss):
+    """Still, feet at the layer centre bottom third. fl, fr = flipper angles (0 = down, 160 = up); look -1 left .. 1 right."""
+    u = h / 100
+    img, pen = sub_layer(1.7 * h, 2.4 * h, ss)
+    ow = 2.8 * u
+    for s in (-1, 1):
+        pen.ellipse(s * 11 * u, -2 * u, 10 * u, 4.2 * u, "#EFA9B4", ow * 0.8)
+    for s, a in ((-1, fl), (1, fr)):
+        q = [(0, -5), (6, 4), (7.5, 20), (2, 37), (-4, 22), (-6, 5)]
+        pen.poly([(u * (s * 19 + x), u * (-60 + y)) for x, y in [rot(a_, b_, 0, 0, -s * a) for a_, b_ in q]], "#2C3448", ow)
+    pen.ellipse(0, -43 * u, 25 * u, 40 * u, "#2C3448", ow)
+    pen.ellipse(0, -36 * u, 18 * u, 30 * u, "white")
+    pen.ellipse(0, -84 * u, 18 * u, 16.5 * u, "#2C3448", ow)
+    lx = look * 5
+    for s in (-1, 1):
+        ex = lx + s * 6.4
+        pen.ellipse(ex * u, -87 * u, 4.7 * u, 4.9 * u, "white")
+        if shut:
+            pen.line([((ex - 3.2) * u, -86.6 * u), ((ex + 3.2) * u, -86.6 * u)], INK, 1.7 * u)
+        else:
+            pen.ellipse((ex + 1.2 * look) * u, -86.8 * u, 2.3 * u, 2.6 * u, INK)
+    bx = lx + 3.2 * look
+    pen.poly([((bx - 6) * u, -81.5 * u), ((bx + 6) * u, -81.5 * u), ((bx + 3.4 * look) * u, -71.5 * u)], "#F6E79A", 1.8 * u)
+    return img
+
+
+def penguin_state(el, ts, tg):
+    x, y = glide(el.get("x", 800), ts), el.get("y", 1060)
+    for s, high, air in el.get("hops", []):
+        f = (ts - s) / air
+        if 0 < f < 1:
+            y -= high * 4 * f * (1 - f)
+    lean, turn = glide(el.get("lean", 0), ts), glide(el.get("turn", 0), ts)
+    if abs(turn) > 0.05:
+        x, y = rot(x, y, 540, 840, turn)
+    return x, y, lean + turn
+
+
+def draw_penguin(pen, el, p, t, ts, tg):
+    """Friendly penguin, feet at x (k), y 1060, h 210. look (k) -1 left .. 1 right; up (k) 0-1 flippers raised; wave: true = waves
+    with the flipper on the kid's side; turn (k) = turns with a turning `surface`; lean (k, deg, minus = to the left); hops [[s, height, seconds], ...]; blinks = [seconds]."""
+    h, (x, y, lean) = el.get("h", 210), penguin_state(el, ts, tg)
+    al = glide(el.get("alpha", 1.0), ts, 1.0)
+    if al < 0.01:
+        return
+    up = glide(el.get("up", 0), ts)
+    flap = 14 + 5 * math.sin(tg * 5)
+    fl = fr = round((flap + (145 - flap) * up) / 5) * 5
+    if el.get("wave"):
+        fl = round((125 + 28 * math.sin(tg * 8.5)) / 7) * 7
+    shut = any(0 <= ts - b < 0.13 for b in el.get("blinks", []))
+    img = _penguin(h, fl, fr, round(glide(el.get("look", 0), ts) * 4) / 4, shut, pen.ss)
+    if abs(glide(el.get("turn", 0), ts)) < 1:
+        pen.ellipse(x, el.get("y", 1060) + 2, 0.24 * h, 0.045 * h, "#33506A", alpha=0.35 * al)
+    if abs(lean) > 0.3:                                      # leans about its feet (= layer centre)
+        img = img.rotate(-lean, resample=Image.BICUBIC)
+    cx, cy = pen.P(x, y)
+    m = img.getchannel("A")
+    pen.img.paste(img, (int(round(cx - img.width / 2)), int(round(cy - img.height / 2))), m.point(lambda v: int(v * al)) if al < 1 else m)
+
+
+def penguin_bbox(el):
+    ks = _key_times(el.get("x"), el.get("lean"), el.get("up")) + [s + a / 2 for s, _, a in el.get("hops", [])]
+    h, bs = el.get("h", 210), []
+    side = 0.56 if el.get("wave") or max(_kvals(el.get("up", 0))) > 0 else 0.34
+    for q in ks:
+        x, y, lean = penguin_state(el, q, 0)
+        c = [rot(a, b, 0, 0, lean) for a in (-side * h, side * h) for b in (-1.03 * h, 0.03 * h)]
+        bs.append((x + min(a for a, _ in c), y + min(b for _, b in c), x + max(a for a, _ in c), y + max(b for _, b in c)))
+    return min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)
+
+
+for _n, (_f, _b) in {
+        "shaft": (draw_shaft, None), "surface": (draw_surface, None), "cutearth": (draw_cutearth, None), "airburst": (draw_airburst, None),
+        "diver": (draw_diver, diver_bbox), "penguin": (draw_penguin, penguin_bbox),
+        "pull": (draw_pull, lambda el: (lambda x, y, r: (x - 66, y - r, x + 66, y + r))(el.get("x", 230), el.get("y", 825), max(_kvals(el.get("len", 380))) / 2 + 9)),
+        "signpop": (draw_signpop, lambda el: (el["x"] - el.get("w", 300) / 2, el["y"] - el.get("h", 110) / 2, el["x"] + el.get("w", 300) / 2 + 8, el["y"] + el.get("h", 110) / 2 + 12)),
+        "centerline": (draw_centerline, lambda el: None),            # slides in and out through the frame edge on purpose
+        "wallbump": (draw_wallbump, lambda el: (EARTH22[0] - 324, EARTH22[1] - 324, EARTH22[0] + 324, EARTH22[1] + 324))}.items():
+    SPECS[_n] = dict(bbox=_b or _frame_box, draw=_f, anim="none", uses_p=True, live=lambda el: True)
+    sm.DRAW[_n] = _direct(_f)
+    if _b is None:
+        BACKDROP.add(_n)
+TEXTY.add("signpop")

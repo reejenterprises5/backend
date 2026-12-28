@@ -1,0 +1,1234 @@
+{
+ "p001": {
+  "elements": [
+   {
+    "type": "surface",
+    "at": -0.5,
+    "path": "episodes/ep22-what-if-you-fell-through-a-hole-in-the-earth/work/assets/arctic-bg.jpg",
+    "origin": [
+     0,
+     0
+    ],
+    "zoom": [
+     [
+      -0.5,
+      1.0
+     ],
+     [
+      5.76,
+      1.07
+     ]
+    ],
+    "dim": 0.1,
+    "hole": 4.04,
+    "until": "word:Many"
+   },
+   {
+    "type": "diver",
+    "at": -0.5,
+    "x": 540,
+    "y": 914,
+    "h": 280,
+    "clip": true,
+    "jump": [
+     0.73,
+     150,
+     4.1
+    ],
+    "moves": [
+     [
+      4.1,
+      4.76,
+      764,
+      1300,
+      "in"
+     ]
+    ],
+    "looks": [
+     [
+      -9,
+      {
+       "mood": "smile"
+      }
+     ],
+     [
+      4.04,
+      {
+       "mood": "wow"
+      }
+     ]
+    ],
+    "until": "word:Many"
+   },
+   {
+    "type": "pull",
+    "at": "word:fall",
+    "anim": "pop",
+    "dur": 0.3,
+    "len": 380,
+    "until": "word:Many"
+   },
+   {
+    "type": "credit",
+    "at": -0.5,
+    "text": "Image: NASA/Kathryn Hansen",
+    "anim": "none",
+    "x": 920,
+    "y": 60,
+    "until": "word:Many"
+   },
+   {
+    "type": "space",
+    "at": "word:Many",
+    "dark": 0.55,
+    "seed": 22,
+    "n": 70
+   },
+   {
+    "type": "shade",
+    "at": "word:Many",
+    "color": "#8FAEE6",
+    "y0": 930,
+    "y1": 1440,
+    "strength": 0.94
+   },
+   {
+    "type": "cutearth",
+    "at": "word:Many"
+   },
+   {
+    "type": "diver",
+    "at": "word:Many",
+    "h": 104,
+    "rim": 4,
+    "y": [
+     [
+      5.76,
+      560
+     ],
+     [
+      6.98,
+      850
+     ]
+    ],
+    "looks": [
+     [
+      -9,
+      {
+       "mood": "smile"
+      }
+     ],
+     [
+      6.98,
+      {
+       "pose": "stand",
+       "mood": "smile"
+      }
+     ],
+     [
+      8.62,
+      {
+       "pose": "shrug",
+       "mood": "worried"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "signpop",
+    "at": "word:center",
+    "text": "STOP HERE?",
+    "x": 752,
+    "y": 850,
+    "w": 300,
+    "h": 118,
+    "dur": 0.35
+   },
+   {
+    "type": "cross",
+    "at": "word:completely",
+    "x": 752,
+    "y": 850,
+    "size": 150,
+    "width": 30,
+    "color": "ink",
+    "outline_color": "white",
+    "dur": 0.35,
+    "allow_overlap": true
+   }
+  ]
+ },
+ "p002": {
+  "elements": [
+   {
+    "type": "space",
+    "at": -0.5,
+    "dark": 0.55,
+    "seed": 22,
+    "n": 70
+   },
+   {
+    "type": "shade",
+    "at": -0.5,
+    "color": "#8FAEE6",
+    "y0": 930,
+    "y1": 1440,
+    "strength": 0.94
+   },
+   {
+    "type": "disc",
+    "at": -0.5,
+    "kind": "photo",
+    "photo": "episodes/ep22-what-if-you-fell-through-a-hole-in-the-earth/work/assets/src/bluemarble.jpg|0.4966|0.4984|0.4668",
+    "x": 540,
+    "y": 850,
+    "allow_overlap": true,
+    "r": [
+     [
+      0,
+      300
+     ],
+     [
+      0.7,
+      338
+     ]
+    ],
+    "until": 0.96
+   },
+   {
+    "type": "cutearth",
+    "at": "word:hole",
+    "alpha": [
+     [
+      0.6,
+      0
+     ],
+     [
+      0.94,
+      1
+     ]
+    ],
+    "tunnel": [
+     [
+      0.9,
+      0
+     ],
+     [
+      2.15,
+      1
+     ]
+    ],
+    "heat": [
+     [
+      3.88,
+      1
+     ],
+     [
+      4.43,
+      0
+     ]
+    ]
+   },
+   {
+    "type": "airburst",
+    "at": "word:air",
+    "s": 3.2
+   },
+   {
+    "type": "credit",
+    "at": -0.5,
+    "text": "Image: NASA",
+    "anim": "none",
+    "x": 920,
+    "y": 60,
+    "until": 0.96
+   },
+   {
+    "type": "headline",
+    "at": "word:Imagine",
+    "text": "IMAGINE",
+    "y": 290,
+    "size": 150,
+    "dur": 0.35
+   },
+   {
+    "type": "tag",
+    "at": "word:air",
+    "text": "NO AIR",
+    "x": 232,
+    "y": 505,
+    "size": 54,
+    "dur": 0.3
+   },
+   {
+    "type": "tag",
+    "at": "word:heat",
+    "text": "NO HEAT",
+    "x": 836,
+    "y": 505,
+    "size": 54,
+    "dur": 0.3
+   }
+  ]
+ },
+ "p003": {
+  "elements": [
+   {
+    "type": "space",
+    "at": -0.5,
+    "dark": 0.55,
+    "seed": 22,
+    "n": 70
+   },
+   {
+    "type": "shade",
+    "at": -0.5,
+    "color": "#8FAEE6",
+    "y0": 930,
+    "y1": 1440,
+    "strength": 0.94
+   },
+   {
+    "type": "cutearth",
+    "at": -0.5,
+    "kind": "spin",
+    "spin": 1.56,
+    "sweep": 1.56,
+    "lon": 20
+   },
+   {
+    "type": "diver",
+    "at": -0.5,
+    "x": [
+     [
+      -0.05,
+      150
+     ],
+     [
+      1.0,
+      330
+     ],
+     [
+      3.06,
+      470
+     ]
+    ],
+    "y": 850,
+    "h": 100,
+    "rim": 4,
+    "tilt": -90,
+    "looks": [
+     [
+      -9,
+      {
+       "mood": "wow"
+      }
+     ]
+    ],
+    "until": 3.36
+   },
+   {
+    "type": "wallbump",
+    "at": "word:wall",
+    "hit": 3.28,
+    "dur": 0.25
+   },
+   {
+    "type": "headline",
+    "at": "word:spin",
+    "text": "EARTH SPINS",
+    "y": 270,
+    "size": 130,
+    "dur": 0.35
+   }
+  ]
+ },
+ "p004": {
+  "elements": [
+   {
+    "type": "shaft",
+    "at": -0.5,
+    "speed": [
+     [
+      0,
+      700
+     ],
+     [
+      4.19,
+      2200
+     ]
+    ],
+    "layers": [
+     [
+      "brown",
+      -99
+     ]
+    ]
+   },
+   {
+    "type": "pull",
+    "at": -0.5,
+    "len": 380
+   },
+   {
+    "type": "diver",
+    "at": -0.5,
+    "x": 540,
+    "y": 835,
+    "h": 280,
+    "bob": 7,
+    "rock": 2.5,
+    "looks": [
+     [
+      -9,
+      {}
+     ]
+    ]
+   },
+   {
+    "type": "yearcount",
+    "at": "word:past",
+    "x": 540,
+    "y": 245,
+    "size": 150,
+    "unit": "KM/H",
+    "unit_size": 84,
+    "value": [
+     [
+      1.24,
+      0
+     ],
+     [
+      1.95,
+      2000
+     ]
+    ],
+    "sync": false,
+    "dur": 0.3
+   },
+   {
+    "type": "tag",
+    "at": "word:minute",
+    "text": "1 MINUTE",
+    "x": 540,
+    "y": 512,
+    "size": 54,
+    "dur": 0.3
+   }
+  ]
+ },
+ "p005": {
+  "elements": [
+   {
+    "type": "shaft",
+    "at": -0.5,
+    "s0": 315.5,
+    "speed": [
+     [
+      0,
+      2300
+     ],
+     [
+      0.9,
+      4200
+     ],
+     [
+      7,
+      4200
+     ]
+    ],
+    "layers": [
+     [
+      "brown",
+      -99
+     ],
+     [
+      "red",
+      0.0
+     ],
+     [
+      "yellow",
+      0.52
+     ]
+    ],
+    "streaks": [
+     [
+      3.8,
+      0
+     ],
+     [
+      4.1,
+      1
+     ]
+    ]
+   },
+   {
+    "type": "centerline",
+    "at": "word:center",
+    "y": [
+     [
+      0.28,
+      1990
+     ],
+     [
+      0.7,
+      825
+     ]
+    ]
+   },
+   {
+    "type": "pull",
+    "at": -0.5,
+    "len": [
+     [
+      0.36,
+      380
+     ],
+     [
+      2.12,
+      0
+     ]
+    ]
+   },
+   {
+    "type": "diver",
+    "at": -0.5,
+    "x": 540,
+    "y": 835,
+    "h": 280,
+    "bob": 7,
+    "rock": 2.5,
+    "looks": [
+     [
+      -9,
+      {}
+     ],
+     [
+      3.8,
+      {
+       "face": "wide"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "yearcount",
+    "at": -0.5,
+    "x": 540,
+    "y": 245,
+    "size": 150,
+    "unit": "KM/H",
+    "unit_size": 84,
+    "value": [
+     [
+      0,
+      2000
+     ],
+     [
+      2.16,
+      35000
+     ],
+     [
+      5.56,
+      36000
+     ]
+    ],
+    "sync": false
+   },
+   {
+    "type": "tag",
+    "at": "word:center",
+    "text": "CENTER",
+    "x": 540,
+    "y": 512,
+    "size": 54,
+    "dur": 0.3
+   }
+  ]
+ },
+ "p006": {
+  "elements": [
+   {
+    "type": "shaft",
+    "at": -0.5,
+    "s0": 594.5,
+    "speed": [
+     [
+      0,
+      4200
+     ],
+     [
+      3.76,
+      4200
+     ],
+     [
+      4.99,
+      1100
+     ]
+    ],
+    "layers": [
+     [
+      "yellow",
+      -99
+     ],
+     [
+      "red",
+      3.72
+     ],
+     [
+      "brown",
+      4.06
+     ]
+    ],
+    "streaks": [
+     [
+      3.76,
+      1
+     ],
+     [
+      4.31,
+      0
+     ]
+    ]
+   },
+   {
+    "type": "centerline",
+    "at": -0.5,
+    "y": [
+     [
+      0.86,
+      825
+     ],
+     [
+      1.12,
+      -60
+     ]
+    ],
+    "until": 1.13
+   },
+   {
+    "type": "pull",
+    "at": -0.5,
+    "angle": 180,
+    "len": [
+     [
+      2.16,
+      0
+     ],
+     [
+      2.84,
+      380
+     ]
+    ]
+   },
+   {
+    "type": "diver",
+    "at": -0.5,
+    "x": 540,
+    "y": 835,
+    "h": 280,
+    "bob": 7,
+    "rock": 2.5,
+    "looks": [
+     [
+      -9,
+      {
+       "look": "up"
+      }
+     ],
+     [
+      2.16,
+      {
+       "face": "back",
+       "mood": "wow"
+      }
+     ],
+     [
+      3.76,
+      {
+       "face": "back",
+       "mood": "worried"
+      }
+     ]
+    ],
+    "tilt": [
+     [
+      2.16,
+      0
+     ],
+     [
+      2.78,
+      -9
+     ]
+    ]
+   },
+   {
+    "type": "tag",
+    "at": -0.5,
+    "text": "CENTER",
+    "x": 540,
+    "y": 512,
+    "size": 54,
+    "dur": 0.3,
+    "drift": [
+     [
+      0.86,
+      0,
+      0
+     ],
+     [
+      1.1,
+      0,
+      -720
+     ]
+    ],
+    "until": 0.88,
+    "sync": false
+   },
+   {
+    "type": "yearcount",
+    "at": -0.5,
+    "x": 540,
+    "y": 245,
+    "size": 150,
+    "unit": "KM/H",
+    "unit_size": 84,
+    "value": [
+     [
+      3.76,
+      36000
+     ],
+     [
+      5.36,
+      22000
+     ]
+    ],
+    "sync": false
+   },
+   {
+    "type": "tag",
+    "at": "word:behind",
+    "text": "DOWN",
+    "x": 560,
+    "y": 512,
+    "size": 78,
+    "dur": 0.3,
+    "to": [
+     302,
+     674
+    ],
+    "sync": false,
+    "allow_overlap": true
+   }
+  ]
+ },
+ "p007": {
+  "elements": [
+   {
+    "type": "shaft",
+    "at": -0.5,
+    "s0": 446.0,
+    "speed": [
+     [
+      0,
+      1100
+     ],
+     [
+      0.86,
+      350
+     ]
+    ],
+    "layers": [
+     [
+      "brown",
+      -99
+     ]
+    ],
+    "turn": [
+     [
+      0,
+      0
+     ],
+     [
+      0.86,
+      180
+     ]
+    ],
+    "until": 0.62
+   },
+   {
+    "type": "surface",
+    "at": -0.5,
+    "path": "episodes/ep22-what-if-you-fell-through-a-hole-in-the-earth/work/assets/antarctica-bg.jpg",
+    "origin": [
+     -670,
+     -370
+    ],
+    "dim": 0.06,
+    "turn": [
+     [
+      0,
+      -180
+     ],
+     [
+      0.86,
+      0
+     ]
+    ],
+    "alpha": [
+     [
+      0.3,
+      0
+     ],
+     [
+      0.56,
+      1
+     ]
+    ],
+    "hole": -9
+   },
+   {
+    "type": "diver",
+    "at": -0.5,
+    "x": 540,
+    "y": 840,
+    "h": 280,
+    "tilt": [
+     [
+      0,
+      -9
+     ],
+     [
+      0.86,
+      180
+     ]
+    ],
+    "looks": [
+     [
+      -9,
+      {
+       "face": "back",
+       "mood": "worried"
+      }
+     ]
+    ],
+    "alpha": [
+     [
+      0.3,
+      1
+     ],
+     [
+      0.56,
+      0
+     ]
+    ],
+    "until": 0.6
+   },
+   {
+    "type": "pull",
+    "at": -0.5,
+    "angle": [
+     [
+      0,
+      180
+     ],
+     [
+      0.86,
+      360
+     ]
+    ],
+    "len": 380
+   },
+   {
+    "type": "diver",
+    "at": "word:reach",
+    "x": 540,
+    "y": 864,
+    "h": 280,
+    "tilt": 180,
+    "clip": true,
+    "moves": [
+     [
+      1.74,
+      3.18,
+      1262,
+      864,
+      "out"
+     ]
+    ],
+    "looks": [
+     [
+      -9,
+      {}
+     ],
+     [
+      3.53,
+      {
+       "eyes": 0
+      }
+     ],
+     [
+      3.66,
+      {}
+     ]
+    ]
+   },
+   {
+    "type": "penguin",
+    "at": -0.5,
+    "alpha": [
+     [
+      0.3,
+      0
+     ],
+     [
+      0.56,
+      1
+     ]
+    ],
+    "x": [
+     [
+      3.21,
+      800
+     ],
+     [
+      3.56,
+      820
+     ]
+    ],
+    "hops": [
+     [
+      3.21,
+      46,
+      0.35
+     ]
+    ],
+    "up": [
+     [
+      3.18,
+      0
+     ],
+     [
+      3.38,
+      1
+     ]
+    ],
+    "turn": [
+     [
+      0,
+      -180
+     ],
+     [
+      0.86,
+      0
+     ]
+    ],
+    "check": false,
+    "look": [
+     [
+      0.6,
+      0
+     ],
+     [
+      0.85,
+      1
+     ],
+     [
+      1.15,
+      1
+     ],
+     [
+      1.4,
+      -1
+     ]
+    ],
+    "blinks": [
+     1.0,
+     3.6,
+     3.9,
+     4.1
+    ]
+   },
+   {
+    "type": "credit",
+    "at": 0.3,
+    "text": "Image: NASA/Joe MacGregor",
+    "anim": "none",
+    "x": 920,
+    "y": 60
+   },
+   {
+    "type": "headline",
+    "at": "word:thirty-eight",
+    "text": "38 MINUTES",
+    "y": 290,
+    "size": 136,
+    "dur": 0.35
+   }
+  ]
+ },
+ "p008": {
+  "elements": [
+   {
+    "type": "surface",
+    "at": -0.5,
+    "path": "episodes/ep22-what-if-you-fell-through-a-hole-in-the-earth/work/assets/antarctica-bg.jpg",
+    "origin": [
+     -670,
+     -370
+    ],
+    "dim": 0.06,
+    "hole": -9,
+    "until": "word:With"
+   },
+   {
+    "type": "diver",
+    "at": -0.5,
+    "x": 540,
+    "y": 864,
+    "h": 280,
+    "tilt": 180,
+    "clip": true,
+    "moves": [
+     [
+      0.38,
+      0.76,
+      864,
+      1340,
+      "in"
+     ]
+    ],
+    "until": 0.83
+   },
+   {
+    "type": "pull",
+    "at": -0.5,
+    "len": 380,
+    "until": "word:With"
+   },
+   {
+    "type": "penguin",
+    "at": -0.5,
+    "x": [
+     [
+      0.66,
+      820
+     ],
+     [
+      1.0,
+      778
+     ]
+    ],
+    "up": [
+     [
+      0.48,
+      1
+     ],
+     [
+      0.88,
+      0.15
+     ]
+    ],
+    "lean": [
+     [
+      0.73,
+      0
+     ],
+     [
+      1.08,
+      -17
+     ]
+    ],
+    "look": -1,
+    "blinks": [
+     1.18
+    ],
+    "until": "word:With"
+   },
+   {
+    "type": "credit",
+    "at": -0.5,
+    "text": "Image: NASA/Joe MacGregor",
+    "anim": "none",
+    "x": 920,
+    "y": 60,
+    "until": "word:With"
+   },
+   {
+    "type": "space",
+    "at": "word:With",
+    "dark": 0.55,
+    "seed": 22,
+    "n": 70
+   },
+   {
+    "type": "shade",
+    "at": "word:With",
+    "color": "#8FAEE6",
+    "y0": 930,
+    "y1": 1440,
+    "strength": 0.94
+   },
+   {
+    "type": "cutearth",
+    "at": "word:With"
+   },
+   {
+    "type": "diver",
+    "at": "word:With",
+    "h": 104,
+    "rim": 4,
+    "swing": [
+     1.42,
+     0.9,
+     1134,
+     570
+    ],
+    "looks": [
+     [
+      -9,
+      {
+       "mood": "smile"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "tag",
+    "at": "word:air",
+    "text": "NO AIR",
+    "x": 232,
+    "y": 505,
+    "size": 54,
+    "dur": 0.3
+   },
+   {
+    "type": "headline",
+    "at": "word:forever",
+    "text": "FOREVER",
+    "y": 290,
+    "size": 150,
+    "dur": 0.35
+   }
+  ]
+ },
+ "p009": {
+  "elements": [
+   {
+    "type": "surface",
+    "at": -0.5,
+    "path": "episodes/ep22-what-if-you-fell-through-a-hole-in-the-earth/work/assets/antarctica-bg.jpg",
+    "origin": [
+     -670,
+     -370
+    ],
+    "dim": 0.06,
+    "hole": -9,
+    "zoom": [
+     [
+      0,
+      1.0
+     ],
+     [
+      5.82,
+      1.06
+     ]
+    ]
+   },
+   {
+    "type": "diver",
+    "at": -0.5,
+    "x": 540,
+    "y": 1054,
+    "h": 280,
+    "clip": true,
+    "bob": 3,
+    "rock": 1.6,
+    "moves": [
+     [
+      -0.12,
+      0.42,
+      1290,
+      1054,
+      "out"
+     ]
+    ],
+    "looks": [
+     [
+      -9,
+      {
+       "pose": "rim_wave",
+       "mood": "smile"
+      }
+     ]
+    ]
+   },
+   {
+    "type": "penguin",
+    "at": -0.5,
+    "x": 800,
+    "wave": true,
+    "look": [
+     [
+      0.2,
+      -1
+     ],
+     [
+      1.2,
+      -1
+     ],
+     [
+      1.5,
+      0
+     ],
+     [
+      3.6,
+      0
+     ],
+     [
+      3.9,
+      -1
+     ]
+    ],
+    "blinks": [
+     0.9,
+     2.4,
+     3.5,
+     4.7
+    ]
+   },
+   {
+    "type": "credit",
+    "at": -0.5,
+    "text": "Image: NASA/Joe MacGregor",
+    "anim": "none",
+    "x": 920,
+    "y": 60
+   },
+   {
+    "type": "button",
+    "at": "word:like",
+    "kind": "like",
+    "x": 540,
+    "y": 330,
+    "dur": 0.35
+   },
+   {
+    "type": "button",
+    "at": "word:comment",
+    "kind": "comment",
+    "x": 540,
+    "y": 480,
+    "dur": 0.35
+   },
+   {
+    "type": "button",
+    "at": "word:subscribe",
+    "kind": "subscribe",
+    "x": 540,
+    "y": 630,
+    "dur": 0.35
+   }
+  ]
+ }
+}

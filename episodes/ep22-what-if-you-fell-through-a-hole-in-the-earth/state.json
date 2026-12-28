@@ -11,7 +11,7 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -172,7 +172,23 @@
     {
       "t": "2026-12-28T15:36:44+00:00",
       "msg": "timing built: 51.3s"
+    },
+    {
+      "t": "2026-12-28T15:47:09+00:00",
+      "msg": "stills ready"
+    },
+    {
+      "t": "2026-12-28T15:47:52+00:00",
+      "msg": "stills reviewed by manager: 2 fixes (penguin beak, CENTER tag); render started"
+    },
+    {
+      "t": "2026-12-28T15:50:27+00:00",
+      "msg": "render_scenes: 9 scenes rendered"
+    },
+    {
+      "t": "2026-12-28T15:50:31+00:00",
+      "msg": "step visuals -> done"
     }
   ],
-  "updated": "2026-12-28T15:36:44+00:00"
+  "updated": "2026-12-28T15:50:31+00:00"
 }
