@@ -15,7 +15,7 @@ Visual: hero at the wheel of the pickup, worried face lit by the dashboard, dark
 On the radio, a tired scientist says the haze could take a year to clear. Then the city comes on, and promises heat, soup, and a bed for everyone. Two million people hear that promise at the same time.
 Visual: close-up of a glowing car radio on a dark dashboard, hero's hand on the dial / huge crowd with suitcases pressing toward bright city gates in falling grey snow
 
-You do the arithmetic at a red light, with nobody else at it. A city has about three days of food on its shelves. The silo has slightly more than that.
+You do the arithmetic at a red light, with nobody else at it. A city has a few days of food on its shelves. The silo has slightly more than that.
 Visual: hero alone in the pickup at a red traffic light on an empty snowy crossroads, counting on his fingers
 
 It stands on a dead farm, twenty feet wide, filled with forty feet of wheat. The harvest never got sold. You know every bolt in the place, and one piece of it you truly hate. The gate on the chute.
@@ -44,7 +44,7 @@ Visual: hero stuck at the waist in a small round hole in the snowy silo roof, ar
 Now, air. Fresh air comes down one pipe, and that pipe runs inside a bigger pipe, where the stale air goes up. So your warm old breath heats the cold new air on its way in. It's the cleverest thing you've ever built, and nobody is here to see it.
 Visual: simple painted cutaway of a pipe inside a larger pipe, blue cold air flowing down the inner one, orange warm air rising around it / hero presenting the pipe with open arms to an empty room
 
-You tie a scrap of red ribbon where the air comes in. If the ribbon moves, you're breathing. The heater's fumes get their own pipe to the roof. There's an alarm, too, because carbon monoxide has no smell, and it doesn't wake you up first.
+You tie a scrap of red ribbon where the air comes in. If the ribbon moves, you're breathing. The heater gets two pipes of its own, one for air and one for fumes. There's an alarm, too, because carbon monoxide has no smell, and it doesn't wake you up first.
 Visual: close-up of a red ribbon fluttering at a round vent, warm light / hero tightening a clamp on the heater's own flue pipe, small white alarm on the wall beside it
 
 Under the floor go two drums of kerosene, enough for a year if you're careful. And there's a small miracle. The silo was built over the farm's old well, so you have a hand pump, and water waiting ninety feet down, far below the frost.
@@ -77,7 +77,7 @@ Visual: hero asleep in the bunk, soft grey haze pooling around him, red ribbon h
 You don't touch the snow, either. It's full of ash, and ash can carry fluoride and acid, and melting it doesn't take those out. So you pump. Forty strokes a day, and it tastes like an old nail.
 Visual: hero on the silo roof holding a handful of dirty grey snow, disgusted / hero working the iron hand pump (reuse)
 
-Dinner is boiled wheat. For variety, there's ground wheat, which is boiled wheat with ambition. And on a shelf, a jar of wheat is sprouting under a wet cloth, because fresh sprouts make a little vitamin C, and dry grain has none. Sailors died for want of that.
+Dinner is boiled wheat. For variety, there's ground wheat, which is boiled wheat with ambition. And on a shelf, a jar of wheat is sprouting under a wet cloth, because fresh sprouts make a little vitamin C, and dry grain has almost none. Sailors died for want of that.
 Visual: hero looking at a bowl of steaming porridge with no enthusiasm / a jar of small green sprouting grains on a shelf under a damp cloth, soft lamp light
 
 You also brought a tin of vitamin pills, some oil, some salt, and one jar of strawberry jam. The jam is for an emergency. Every evening, you check whether this is one.
@@ -207,7 +207,7 @@ Pause: 1.8
 
 ## Four in a Room for One
 
-Ruth is Nell's mother. Sam is Ruth's brother. They went to the city, like everybody else, and stood outside its gates for nine days. Then they walked back, trying every farm. They wanted one sack of wheat.
+Ruth is Nell's mother. Sam is Ruth's brother. They went to the city, like everybody else, and waited nine days in a frozen bus outside its gates. Then they walked back, trying every farm. They wanted one sack of wheat.
 Visual: Ruth, Sam and Nell squeezed on the bunk with steaming bowls, frost melting on their coats, hero standing awkwardly / memory in cold blue, Ruth, Sam and Nell pulling a sled past a row of dark farmhouses
 
 That first night, nobody really sleeps. You sit against the wall with a wrench in your lap. Sam sits against the other wall, watching the wrench. The two walls are six feet apart, so your boots are touching.
@@ -219,7 +219,7 @@ Visual: hero looking at the floor, confessing, Sam's face hardening, morning lam
 It's Ruth who ends it. You were late, she says. And then you weren't. She hands you a spoon, and that's the end of the meeting.
 Visual: Ruth handing the hero a spoon across the tiny table, tired kind eyes, Sam watching from the bunk
 
-So you make it fit. The panels that saved Nell become two more bunks, stacked above yours, three high along one wall. Ruth and Nell share the middle. Sam gets the top. If one person wants to turn over, there's a vote.
+So you make it fit. The panels that saved Nell, and some shelf boards, become two more bunks, stacked above yours, three high along one wall. Ruth and Nell share the middle. Sam gets the top. If one person wants to turn over, there's a vote.
 Visual: hero and Sam bolting steel panels into bunk frames, working together / the finished wall of three stacked bunks, Sam on top, Ruth and Nell in the middle, hero at the bottom, all squeezed and awake
 
 The bucket goes behind a curtain. When the curtain's closed, everybody hums. That's rule four. It now needs emptying every day, there's a list on the wall, and Sam believes, with real passion, that the list is wrong.
@@ -249,7 +249,7 @@ Pause: 1.6
 
 ## The Coldest Week
 
-Day one hundred and sixty-three. The last sack goes in, sack number three thousand. By the calendar, it's the middle of June. The thermometer at the roof says minus seventy, and then the thermometer breaks.
+Day one hundred and sixty-three. The last sack goes in, sack number three thousand. By the calendar, it's June. The thermometer at the roof says minus seventy, and then the thermometer breaks.
 Visual: all four on the roof in blue darkness pouring the last sack together, tired and proud / a cracked frosted thermometer beside the roof door
 
 And the next night, Gary dies. There's a bang, and then a smell. The burner has cracked right through. If it leaks fumes in here, nobody wakes up, so you shut the valve. The orange light goes out.
@@ -266,7 +266,7 @@ On the third day, it's fifty-one. On the fourth, fifty. On the fifth, you climb 
 Visual: hero climbing clumsily over sleeping Sam and Ruth / hero holding the lamp to the thermometer, eyebrows raised in disbelief
 Pause: 1.0
 
-You don't trust it. Wheat can hold old warmth for weeks. So you wait. You patch the burner, and light it for one hour a day, to cook, with the alarm hanging right above. Two months later, it's still close to minus seventy out there. And in here, it's still about fifty.
+You don't trust it. Wheat can hold old warmth for weeks. So you wait. You patch the burner, and light it for one hour a day, to cook, with the vent wide open and the alarm hanging right above. Two months later, it's still close to minus seventy out there. And in here, it's still about fifty.
 Visual: hero riveting a steel patch on the heater, Sam holding the lamp, alarm hanging above / the four eating porridge in coats, relaxed, heater dark behind them / cutaway of the silo in savage blue cold, the small room still glowing soft amber (reuse)
 
 So you open the notebook, and you do the sum. How much heat does this room lose? With seven feet of wheat around it, about two hundred watts, through the walls. That's two old light bulbs.
@@ -278,7 +278,7 @@ Visual: the pipe inside a pipe, blue air going down, orange air rising (reuse) /
 You look up. Ruth is asleep. Sam is asleep, loudly. Nell has one foot in his ear. And you remember a number from an old heating manual. One person, just sitting there, just being alive, gives off about a hundred watts.
 Visual: Ruth, Sam and Nell asleep in a tangle in the bunks, Nell's foot in Sam's ear, soft golden glow coming from their bodies / close-up of hero's face as he understands, mouth open
 
-Four people. About four hundred watts. It was never the thermostat. On those nights when everyone was home, Gary was turning himself down, because he wasn't needed.
+Four people, and one of them is small. About three hundred and sixty watts. It was never the thermostat. On those nights when everyone was home, Gary was turning himself down, because he wasn't needed.
 Visual: hero looking from the dark heater to the glowing sleepers / cutaway of the room with four figures glowing like embers inside golden grain, blue cold outside
 
 And alone, you're one hundred. Alone, on the night that heater cracked, this room slowly freezes, with you inside it. You spent forty nights afraid that somebody would find you. And the people were the heater.
@@ -314,7 +314,7 @@ Pause: 3.0
 <!-- CLAIMS FOR THE FACT-CHECKER (one comment per line because prep_script only skips lines that start with a comment mark) -->
 <!-- C1. Wheat volume: 20 ft wide x 40 ft deep = 12,566 cu ft / 1.244 = about 10,100 bushels x 60 lb = about 606,000 lb = about 303 US tons (room volume ignored). -->
 <!-- C2. Food: about 1.5 lb of wheat a day for about 2,200 kcal (about 1,540 kcal per lb); 606,000 lb / 1.5 = about 1,100 years. Storage life ignored. -->
-<!-- C3. "A city has about three days of food on its shelves": common rule of thumb, needs a source. -->
+<!-- C3. "A city has a few days of food on its shelves": softened from "about three days"; published figures run from three to five days. -->
 <!-- C4. Bulk wheat insulates about as well as solid softwood (about 0.13-0.16 vs 0.12 W per m K). -->
 <!-- C5. Ledger: days to go = 365 minus day number. Day 1=364, 13=352, 40=325, 41=324, 75=290, 164=201, 365=0. -->
 <!-- C6. Flowing grain: helpless in about 4-5 s, covered in about 20 s; past the waist nobody can pull you out; ring of panels, scoop from inside. "The person will break before the wheat lets go" = injury risk from pulling. -->
@@ -330,7 +330,7 @@ Pause: 3.0
 <!-- C16. Refill: 1 ft of wheat = about 15,150 lb = about 303 sacks of 50 lb. 900 sacks = 3 ft (14 to 17). 3,000 sacks = 10 ft (14 to 24) in about 121 days, average 25 a day. -->
 <!-- C17. Room heat loss about 200 W at minus 70 F outside and 50 F inside (67 C difference): sides about 1.7-1.9 W/K plus top, floor and shaft, about 3 W/K in total. -->
 <!-- C18. Fresh air: 4 people at about 1 L/s each = about 4 L/s, about 320 W at 67 C difference; about half recovered in the pipe inside a pipe = about 150 W left. Total about 350 W. -->
-<!-- C19. Resting person gives off about 100 W; a 7-year-old gives less (about 60 W), so the real total is nearer 360 W, still enough. -->
+<!-- C19. Resting person gives off about 100 W; a 7-year-old gives less (about 60 W), so the total is about 360 W, which is what the script now says. -->
 <!-- C20. One person alone: 100 W against about 3 W/K of walls alone balances about 33 C above outside, about minus 24 C, so the room freezes slowly. -->
 <!-- C21. Wheat holds old warmth for weeks (time constant of roughly 50 days for 7 ft), which is why the hero only believes it two months later. The one hour of cooking heat a day helps a little too. -->
 <!-- C22. Premise, not a claim: such a fast, year-long dark winter after an eruption is fiction. Real eruptions cool the world by a degree or so. -->

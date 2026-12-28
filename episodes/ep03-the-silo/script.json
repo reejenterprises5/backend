@@ -28,8 +28,8 @@
     {
       "id": "p004",
       "chapter": "The Wrong Direction",
-      "text": "You do the arithmetic at a red light, with nobody else at it. A city has about three days of food on its shelves. The silo has slightly more than that.",
-      "tts_text": "You do the arithmetic at a red light, with nobody else at it. A city has about three days of food on its shelves. The silo has slightly more than that.",
+      "text": "You do the arithmetic at a red light, with nobody else at it. A city has a few days of food on its shelves. The silo has slightly more than that.",
+      "tts_text": "You do the arithmetic at a red light, with nobody else at it. A city has a few days of food on its shelves. The silo has slightly more than that.",
       "visual": "hero alone in the pickup at a red traffic light on an empty snowy crossroads, counting on his fingers",
       "pause_after": 0.35
     },
@@ -100,8 +100,8 @@
     {
       "id": "p013",
       "chapter": "Burying a Room",
-      "text": "You tie a scrap of red ribbon where the air comes in. If the ribbon moves, you're breathing. The heater's fumes get their own pipe to the roof. There's an alarm, too, because carbon monoxide has no smell, and it doesn't wake you up first.",
-      "tts_text": "You tie a scrap of red ribbon where the air comes in. If the ribbon moves, you're breathing. The heater's fumes get their own pipe to the roof. There's an alarm, too, because carbon monoxide has no smell, and it doesn't wake you up first.",
+      "text": "You tie a scrap of red ribbon where the air comes in. If the ribbon moves, you're breathing. The heater gets two pipes of its own, one for air and one for fumes. There's an alarm, too, because carbon monoxide has no smell, and it doesn't wake you up first.",
+      "tts_text": "You tie a scrap of red ribbon where the air comes in. If the ribbon moves, you're breathing. The heater gets two pipes of its own, one for air and one for fumes. There's an alarm, too, because carbon monoxide has no smell, and it doesn't wake you up first.",
       "visual": "close-up of a red ribbon fluttering at a round vent, warm light / hero tightening a clamp on the heater's own flue pipe, small white alarm on the wall beside it",
       "pause_after": 0.35
     },
@@ -180,8 +180,8 @@
     {
       "id": "p023",
       "chapter": "The Three Rules",
-      "text": "Dinner is boiled wheat. For variety, there's ground wheat, which is boiled wheat with ambition. And on a shelf, a jar of wheat is sprouting under a wet cloth, because fresh sprouts make a little vitamin C, and dry grain has none. Sailors died for want of that.",
-      "tts_text": "Dinner is boiled wheat. For variety, there's ground wheat, which is boiled wheat with ambition. And on a shelf, a jar of wheat is sprouting under a wet cloth, because fresh sprouts make a little vitamin C, and dry grain has none. Sailors died for want of that.",
+      "text": "Dinner is boiled wheat. For variety, there's ground wheat, which is boiled wheat with ambition. And on a shelf, a jar of wheat is sprouting under a wet cloth, because fresh sprouts make a little vitamin C, and dry grain has almost none. Sailors died for want of that.",
+      "tts_text": "Dinner is boiled wheat. For variety, there's ground wheat, which is boiled wheat with ambition. And on a shelf, a jar of wheat is sprouting under a wet cloth, because fresh sprouts make a little vitamin C, and dry grain has almost none. Sailors died for want of that.",
       "visual": "hero looking at a bowl of steaming porridge with no enthusiasm / a jar of small green sprouting grains on a shelf under a damp cloth, soft lamp light",
       "pause_after": 0.35
     },
@@ -492,8 +492,8 @@
     {
       "id": "p062",
       "chapter": "Four in a Room for One",
-      "text": "Ruth is Nell's mother. Sam is Ruth's brother. They went to the city, like everybody else, and stood outside its gates for nine days. Then they walked back, trying every farm. They wanted one sack of wheat.",
-      "tts_text": "Ruth is Nell's mother. Sam is Ruth's brother. They went to the city, like everybody else, and stood outside its gates for nine days. Then they walked back, trying every farm. They wanted one sack of wheat.",
+      "text": "Ruth is Nell's mother. Sam is Ruth's brother. They went to the city, like everybody else, and waited nine days in a frozen bus outside its gates. Then they walked back, trying every farm. They wanted one sack of wheat.",
+      "tts_text": "Ruth is Nell's mother. Sam is Ruth's brother. They went to the city, like everybody else, and waited nine days in a frozen bus outside its gates. Then they walked back, trying every farm. They wanted one sack of wheat.",
       "visual": "Ruth, Sam and Nell squeezed on the bunk with steaming bowls, frost melting on their coats, hero standing awkwardly / memory in cold blue, Ruth, Sam and Nell pulling a sled past a row of dark farmhouses",
       "pause_after": 0.35
     },
@@ -524,8 +524,8 @@
     {
       "id": "p066",
       "chapter": "Four in a Room for One",
-      "text": "So you make it fit. The panels that saved Nell become two more bunks, stacked above yours, three high along one wall. Ruth and Nell share the middle. Sam gets the top. If one person wants to turn over, there's a vote.",
-      "tts_text": "So you make it fit. The panels that saved Nell become two more bunks, stacked above yours, three high along one wall. Ruth and Nell share the middle. Sam gets the top. If one person wants to turn over, there's a vote.",
+      "text": "So you make it fit. The panels that saved Nell, and some shelf boards, become two more bunks, stacked above yours, three high along one wall. Ruth and Nell share the middle. Sam gets the top. If one person wants to turn over, there's a vote.",
+      "tts_text": "So you make it fit. The panels that saved Nell, and some shelf boards, become two more bunks, stacked above yours, three high along one wall. Ruth and Nell share the middle. Sam gets the top. If one person wants to turn over, there's a vote.",
       "visual": "hero and Sam bolting steel panels into bunk frames, working together / the finished wall of three stacked bunks, Sam on top, Ruth and Nell in the middle, hero at the bottom, all squeezed and awake",
       "pause_after": 0.35
     },
@@ -596,8 +596,8 @@
     {
       "id": "p075",
       "chapter": "The Coldest Week",
-      "text": "Day one hundred and sixty-three. The last sack goes in, sack number three thousand. By the calendar, it's the middle of June. The thermometer at the roof says minus seventy, and then the thermometer breaks.",
-      "tts_text": "Day one hundred and sixty-three. The last sack goes in, sack number three thousand. By the calendar, it's the middle of June. The thermometer at the roof says minus seventy, and then the thermometer breaks.",
+      "text": "Day one hundred and sixty-three. The last sack goes in, sack number three thousand. By the calendar, it's June. The thermometer at the roof says minus seventy, and then the thermometer breaks.",
+      "tts_text": "Day one hundred and sixty-three. The last sack goes in, sack number three thousand. By the calendar, it's June. The thermometer at the roof says minus seventy, and then the thermometer breaks.",
       "visual": "all four on the roof in blue darkness pouring the last sack together, tired and proud / a cracked frosted thermometer beside the roof door",
       "pause_after": 0.35
     },
@@ -636,8 +636,8 @@
     {
       "id": "p080",
       "chapter": "The Coldest Week",
-      "text": "You don't trust it. Wheat can hold old warmth for weeks. So you wait. You patch the burner, and light it for one hour a day, to cook, with the alarm hanging right above. Two months later, it's still close to minus seventy out there. And in here, it's still about fifty.",
-      "tts_text": "You don't trust it. Wheat can hold old warmth for weeks. So you wait. You patch the burner, and light it for one hour a day, to cook, with the alarm hanging right above. Two months later, it's still close to minus seventy out there. And in here, it's still about fifty.",
+      "text": "You don't trust it. Wheat can hold old warmth for weeks. So you wait. You patch the burner, and light it for one hour a day, to cook, with the vent wide open and the alarm hanging right above. Two months later, it's still close to minus seventy out there. And in here, it's still about fifty.",
+      "tts_text": "You don't trust it. Wheat can hold old warmth for weeks. So you wait. You patch the burner, and light it for one hour a day, to cook, with the vent wide open and the alarm hanging right above. Two months later, it's still close to minus seventy out there. And in here, it's still about fifty.",
       "visual": "hero riveting a steel patch on the heater, Sam holding the lamp, alarm hanging above / the four eating porridge in coats, relaxed, heater dark behind them / cutaway of the silo in savage blue cold, the small room still glowing soft amber (reuse)",
       "pause_after": 0.35
     },
@@ -668,8 +668,8 @@
     {
       "id": "p084",
       "chapter": "The Coldest Week",
-      "text": "Four people. About four hundred watts. It was never the thermostat. On those nights when everyone was home, Gary was turning himself down, because he wasn't needed.",
-      "tts_text": "Four people. About four hundred watts. It was never the thermostat. On those nights when everyone was home, Gary was turning himself down, because he wasn't needed.",
+      "text": "Four people, and one of them is small. About three hundred and sixty watts. It was never the thermostat. On those nights when everyone was home, Gary was turning himself down, because he wasn't needed.",
+      "tts_text": "Four people, and one of them is small. About three hundred and sixty watts. It was never the thermostat. On those nights when everyone was home, Gary was turning himself down, because he wasn't needed.",
       "visual": "hero looking from the dark heater to the glowing sleepers / cutaway of the room with four figures glowing like embers inside golden grain, blue cold outside",
       "pause_after": 0.35
     },
@@ -738,6 +738,6 @@
       "pause_after": 3.0
     }
   ],
-  "word_count": 3398,
-  "estimated_minutes": 22.7
+  "word_count": 3421,
+  "estimated_minutes": 22.8
 }
