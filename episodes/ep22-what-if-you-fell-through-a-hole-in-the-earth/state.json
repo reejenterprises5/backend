@@ -89,7 +89,11 @@
     {
       "t": "2026-12-28T12:23:52+00:00",
       "msg": "voice: p002 done (54 credits); worker restart ~9 min"
+    },
+    {
+      "t": "2026-12-28T12:27:30+00:00",
+      "msg": "WAIT: voice: ElevenLabs busy, p003 not started, not charged"
     }
   ],
-  "updated": "2026-12-28T12:23:52+00:00"
+  "updated": "2026-12-28T12:27:30+00:00"
 }
