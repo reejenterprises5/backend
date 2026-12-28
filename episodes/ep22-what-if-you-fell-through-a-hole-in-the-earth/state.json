@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-28T03:00:36+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -117,7 +117,43 @@
     {
       "t": "2026-12-28T15:32:29+00:00",
       "msg": "voice: p004 done (59 credits), p005 session gAga9spZeSHATd4JMre1"
+    },
+    {
+      "t": "2026-12-28T15:34:31+00:00",
+      "msg": "voice: p005 done (90 credits), p006 session q6UkDeS5feHnAzLdMkRt"
+    },
+    {
+      "t": "2026-12-28T15:34:42+00:00",
+      "msg": "voice: p006 done (55 credits), p007 session eqMcJ4xi2x5yRw6qQlFW"
+    },
+    {
+      "t": "2026-12-28T15:34:55+00:00",
+      "msg": "voice: p007 done (62 credits), p008 session B1W4zVMr2Vu3oFan49J6"
+    },
+    {
+      "t": "2026-12-28T15:35:19+00:00",
+      "msg": "voice: p008-p009 done (66+61); all 9 lines, 679 credits, 1 take each"
+    },
+    {
+      "t": "2026-12-28T15:35:19+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-28T15:35:19+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-28T15:35:43+00:00",
+      "msg": "check_voice: 0 lines need regenerating, 1 pause warnings"
+    },
+    {
+      "t": "2026-12-28T15:35:52+00:00",
+      "msg": "voice check: 9/9 pass, 0% error; 1 pause warning p002; full voice sent"
+    },
+    {
+      "t": "2026-12-28T15:35:52+00:00",
+      "msg": "WAIT: owner: voice preview gate"
     }
   ],
-  "updated": "2026-12-28T15:32:29+00:00"
+  "updated": "2026-12-28T15:35:52+00:00"
 }
