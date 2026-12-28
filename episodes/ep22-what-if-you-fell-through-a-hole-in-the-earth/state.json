@@ -4,14 +4,14 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-28T03:00:36+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
-    "visuals": "pending",
+    "voice_check": "done",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -26,7 +26,10 @@
       "at": "2026-12-28T12:06:57+00:00",
       "note": "Owner: Yes, approve the script"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-28T15:36:43+00:00",
+      "note": "Owner: Yes, approve the voice (full voice heard)"
+    },
     "final_watch": null
   },
   "log": [
@@ -153,7 +156,23 @@
     {
       "t": "2026-12-28T15:35:52+00:00",
       "msg": "WAIT: owner: voice preview gate"
+    },
+    {
+      "t": "2026-12-28T15:36:43+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-28T15:36:43+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-28T15:36:43+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-28T15:36:44+00:00",
+      "msg": "timing built: 51.3s"
     }
   ],
-  "updated": "2026-12-28T15:35:52+00:00"
+  "updated": "2026-12-28T15:36:44+00:00"
 }
