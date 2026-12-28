@@ -42,7 +42,7 @@ sf.write('work/mix.wav',np.stack([m,m],1),SR);act=q>.02;print('voice/bed dB',20*
 # subtitles
 def ts(x):return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
 def st(x):return f"{int(x//3600):02d}:{int(x%3600//60):02d}:{int(x%60):02d},{int(x%1*1000):03d}"
-L=["[Script Info]\nPlayResX: 1920\nPlayResY: 1080\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: D,Inter,46,&H00FFFFFF,&H00100B0B,&H00000000,-1,1,4,0,2,200,200,38\n[Events]\nFormat: Layer,Start,End,Style,Text"];srt=[];k=1
+L=["[Script Info]\nPlayResX: 1920\nPlayResY: 1080\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: D,Inter,56,&H00FFFFFF,&H00100B0B,&H00000000,-1,1,4,0,2,200,200,38\n[Events]\nFormat: Layer,Start,End,Style,Text"];srt=[];k=1
 import re
 for g in T['segs']:
     w=g['text'].split();parts=[];cur=[]

@@ -12,7 +12,7 @@ Y,B_,WH,R=(255,194,26),(143,220,255),(255,255,255),(255,96,60)
 # shot, start, zoom from->to, pan x/y (px, near things move most), effects
 C=[('s1a',0,1.10,1.02,60,0,'snow'),('s1b',w('s1',3.6),1.02,1.13,-30,0,'snow'),('s1c',w('s1',6.8),1.10,1.03,0,60,'snow'),
 ('s2a',ST['s2'],1.02,1.10,40,0,'snow'),('s2b',w('s2',4.7),1.02,1.15,0,-20,'shake,ember'),('s2c',w('s2',10.2),1.03,1.12,20,0,'snow2'),
-('s3b',ST['s3'],1.04,1.11,-40,0,'dust,warm'),('s3a',w('s3',3.4),1.02,1.22,0,-30,'snow,warm'),('s3c',w('s3',8.0),1.18,1.04,50,0,'dust'),
+('s3b',ST['s3'],1.04,1.11,-40,0,'dust,warm'),('s3a',w('s3',3.4),1.01,1.07,0,0,'snow,warm'),('s3d',w('s3',5.3),1.04,1.13,30,0,'dust,warm'),('s3c',w('s3',8.0),1.18,1.04,50,0,'dust'),
 ('s4a',ST['s4'],1.02,1.16,0,40,'dust'),('s4b',w('s4',8.2),1.05,1.14,-20,0,'warm,dust'),
 ('s5a',ST['s5'],1.02,1.09,40,0,'warm,dust'),('s5b',w('s5',5.2),1.04,1.13,0,0,'warm,dust'),
 ('s6',ST['s6'],1.02,1.10,0,0,'warm'),
@@ -24,20 +24,19 @@ C=[('s1a',0,1.10,1.02,60,0,'snow'),('s1b',w('s1',3.6),1.02,1.13,-30,0,'snow'),('
 ('s12a',ST['s12'],1.02,1.14,0,-30,'snow'),('s12b',w('s12',5.5),1.02,1.20,0,0,'grain')]
 # text, x, y, size, colour, start, end, font
 A,P='anton-latin-400-normal','patrick-hand-latin-400-normal'
-X=[('300 TONS OF WHEAT',960,170,130,Y,w('s1',8),ST['s2'],A),
-('DAY 1',300,150,120,Y,w('s2',0),w('s2',4.6),A),('12:00 NOON',1500,140,96,WH,w('s2',10.6),ST['s3'],A),('−40°',1500,310,190,B_,w('s2',11.8),ST['s3'],A),
+X=[('300 TONS OF WHEAT',1450,880,115,Y,w('s1',8),ST['s2'],A),
+('DAY 1',300,150,120,Y,w('s2',0),w('s2',4.6),A),('12:00 NOON',340,150,96,WH,w('s2',10.6),ST['s3'],A),('−40°',340,320,190,B_,w('s2',11.8),ST['s3'],A),
 ('6 FT WIDE',400,150,110,Y,w('s3',1.6),w('s3',3.4),A),('7 FT OF WHEAT',430,150,100,Y,w('s3',5.6),w('s3',7.9),A),('TRAPPED AIR',960,170,130,B_,w('s3',9.2),ST['s4'],A),
 ('AIR IN',380,170,110,B_,w('s4',.6),w('s4',4.7),A),('FUMES OUT',1500,170,110,R,w('s4',2.5),w('s4',4.7),A),('THE ONLY DOOR',960,170,120,WH,w('s4',7.0),w('s4',8.2),A),
-('1,000 YEARS OF FOOD',960,150,120,Y,w('s5',3.8),w('s5',5.2),A),('FOOD = WALLS',960,150,140,Y,w('s5',7.1),ST['s6'],A),
-('WHEAT ABOVE:  30 ft',960,440,120,(52,44,58),w('s6',2.7),ST['s7'],P),('DAYS TO GO:  364',960,610,120,(176,48,28),w('s6',4.9),ST['s7'],P),
+('1,000 YEARS OF FOOD',960,110,110,Y,w('s5',3.8),w('s5',5.2),A),('FOOD = WALLS',480,150,140,Y,w('s5',7.1),ST['s6'],A),
 ('DAY 12',300,150,120,Y,w('s7',0),w('s7',4.1),A),('DAY 26',300,150,120,Y,w('s7',4.2),w('s7',7.4),A),('DAY 40',300,150,120,Y,w('s7',7.5),ST['s8'],A),
-('NIGHT 41',330,150,120,Y,w('s8',.5),w('s8',3.2),A),('ssssssss',1480,260,120,(236,206,140),w('s8',4.1),ST['s9'],P),
+('NIGHT 41',1050,140,120,Y,w('s8',.5),w('s8',1.9),A),('ssssssss',1480,260,120,(236,206,140),w('s8',4.1),ST['s9'],P),
 ('SHOUT',340,170,170,Y,w('s11',.3),w('s11',3),A),('they know you exist',340,310,64,WH,w('s11',1.0),w('s11',3),P),('STAY QUIET',380,170,150,B_,w('s11',3.5),ST['s12'],A),('no walls by morning',380,310,64,WH,w('s11',4.8),ST['s12'],P),
-('22 FT',330,210,190,WH,w('s12',1.1),w('s12',2.4),A),('21 FT',330,210,190,WH,w('s12',2.5),w('s12',3.5),A),('20 FT',330,210,190,R,w('s12',3.6),w('s12',5.4),A),
-('324 DAYS TO GO',960,150,120,R,w('s12',5.6),w('s12',7.1),A),('WHAT WOULD YOU DO?',960,160,140,Y,w('s12',7.2),END,A)]
+('22 FT',1560,250,190,WH,w('s12',1.1),w('s12',2.4),A),('21 FT',1560,250,190,WH,w('s12',2.5),w('s12',3.5),A),('20 FT',1560,250,190,R,w('s12',3.6),w('s12',5.4),A),
+('324 DAYS TO GO',960,860,120,R,w('s12',5.6),w('s12',7.1),A),('WHAT WOULD YOU DO?',960,850,140,Y,w('s12',7.2),END,A)]
 @lru_cache(8)
 def load(k):
-    f=f"{SRC}/{k}_{PICK.get(k,1)}"
+    f=f"{SRC}/{k[:-1]}_{k[-1]}" if k[-1] in 'AB' else f"{SRC}/{k}_{PICK.get(k,1)}"
     im=cv2.resize(cv2.imread(f+'.png'),(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
     im=np.clip(im+.55*(im-cv2.GaussianBlur(im,(0,0),1.6)),0,255)
     d=cv2.imread(f+'_depth.png',0).astype(np.float32);lo,hi=np.percentile(d,(2,98));d=np.clip((d-lo)/(hi-lo+1),0,1)
@@ -76,6 +75,7 @@ def put(f,s,x,y,size,col,a,b,font,t):
     h,q=sp.shape[:2];x0=int(np.clip(x-q/2,0,W-q));y0=int(np.clip(y-h/2,0,H-h));al=sp[...,3:]/255*o;z=f[y0:y0+h,x0:x0+q];z[:]=z*(1-al)+sp[...,2::-1]*al
 def base(i,t,extra=0):
     k,a,z0,z1,px,py,fx=C[i];b=C[i+1][1] if i+1<len(C) else END;u=np.clip((t-a)/(b-a),0,1.1);im,d,warm=load(k)
+    if k=='s6' and t>=w('s6',2.8):im=load('s6A' if t<w('s6',5.0) else 's6B')[0]
     e=u;z=z0+(z1-z0)*e;q=e-.5;sx=sy=0
     if 'shake' in fx:sx,sy=5*math.sin(t*31),5*math.sin(t*27+1)
     if 'tremble' in fx:sx,sy=2.5*math.sin(t*61),2*math.sin(t*53+1)
