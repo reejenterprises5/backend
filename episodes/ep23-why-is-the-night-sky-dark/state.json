@@ -89,7 +89,11 @@
     {
       "t": "2026-12-29T06:24:15+00:00",
       "msg": "ElevenLabs balance before: 2109 of 10000 used"
+    },
+    {
+      "t": "2026-12-29T06:24:29+00:00",
+      "msg": "voice: ElevenLabs flow o73nPmlCYnr0UIpeGNH1 (never regenerate; check this flow first after a restart)"
     }
   ],
-  "updated": "2026-12-29T06:24:15+00:00"
+  "updated": "2026-12-29T06:24:29+00:00"
 }
