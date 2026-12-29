@@ -16,7 +16,7 @@ def hsh(s):return sum(ord(c)*(i+7)*31 for i,c in enumerate(s))
 MOVES=[(1.03,1.14,30,0),(1.13,1.03,-40,0),(1.07,1.10,90,0),(1.04,1.15,0,-30),(1.07,1.10,-90,0),(1.15,1.04,20,20)]
 SLOW='p046a p054a p060a p068a p076a p076c p079a p086a p075b p059a p022a p089a p091b'.split()
 # clips: [shot, picture, start, zoom0, zoom1, panx, pany, focus x,y (0..1) or None, fx]; shots over 8.5 s get a closer second half
-FOCUS={'p010a':(.42,.72),'p049b':(.5,.7)};CARDX={'p049b':1480,'p070b':1480}   # hand-set close-up centres; logbook card on the right
+FOCUS={'p070b':(.72,.5),'p010a':(.42,.72),'p049b':(.5,.7)};CARDX={'p049b':1480}   # hand-set close-up centres; logbook card on the right
 C=[]
 for i,(k,t,pic,fx) in enumerate(SHOT):
     e=SHOT[i+1][1] if i+1<len(SHOT) else END;z0,z1,px,py=MOVES[(i*5+hsh(k)//97)%6]
