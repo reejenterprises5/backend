@@ -27,14 +27,27 @@ def load(plan):
     if plan=='sequential':p.enable_sequential_cpu_offload()
     else:p.vae.to(dev)
     p.vae.enable_tiling();return p
+# float16 is ~7x faster than bfloat16 on a T4 but its range is tiny. Every overflow-prone product here is followed by an
+# RMSNorm that divides any constant back out, so shrink the inputs first and keep the running sum in float32.
+def half_safe(t):
+    from diffusers.models.transformers.transformer_z_image import ZImageTransformerBlock
+    pre=lambda m,f:m.register_forward_pre_hook(f)
+    for m in t.modules():
+        if isinstance(m,ZImageTransformerBlock):
+            pre(m,lambda m,a:(a[0].float(),)+tuple(a[1:]))
+            pre(m.feed_forward.w3,lambda m,a:(a[0]/64,))
+            pre(m.attention.to_v,lambda m,a:(a[0]/16,))
+            m.feed_forward.w1.register_forward_hook(lambda m,a,o:o.clamp(-6e4,6e4))
+    for f in t.all_final_layer.values():pre(f.linear,lambda m,a:(a[0].to(m.weight.dtype),))
+def emb(x):return (x.to(dev).float()/64).to(DT) if DT==torch.float16 else x.to(dev,DT)   # RMSNorm comes first here too
 def paint(p,j,s):
-    return p(prompt=None,prompt_embeds=[x.to(dev,DT) for x in E[j['id']]],height=H,width=W,num_inference_steps=9,guidance_scale=0.0,generator=torch.Generator('cpu').manual_seed(s)).images[0]
+    return p(prompt=None,prompt_embeds=[emb(x) for x in E[j['id']]],height=H,width=W,num_inference_steps=9,guidance_scale=0.0,generator=torch.Generator('cpu').manual_seed(s)).images[0]
 def ok(im):
     import numpy as np;a=np.asarray(im).astype(float);return a.std()>12 and np.abs(a[1:]-a[:-1]).mean()<45
 p=None;t=time.time()
 if torch.cuda.is_available():
     try:
-        DT=torch.float16;p=load('split');p.vae.to(torch.float32);t=time.time();im=paint(p,JOBS[0],JOBS[0]['seeds'][0]);im.save('_fp16test.png');g=ok(im);print('float16',round(time.time()-t,1),'s good' if g else 's BAD picture',flush=True)
+        DT=torch.float16;p=load('split');half_safe(p.transformer);p.vae.to(torch.float32);t=time.time();im=paint(p,JOBS[0],JOBS[0]['seeds'][0]);im.save('_fp16test.png');g=ok(im);print('float16',round(time.time()-t,1),'s good' if g else 's BAD picture',flush=True)
         if not g:p=None
     except Exception:traceback.print_exc();p=None
     if p is None:DT=torch.bfloat16
