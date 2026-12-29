@@ -4,14 +4,14 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-29T05:37:25+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
-    "visuals": "pending",
+    "voice_check": "done",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -26,7 +26,10 @@
       "at": "2026-12-29T06:24:15+00:00",
       "note": "Owner: Yes, approve the script and record it (OK for about 675 ElevenLabs credits, Adam)"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-29T09:27:40+00:00",
+      "note": "Owner: Yes (full voice heard)"
+    },
     "final_watch": null
   },
   "log": [
@@ -125,7 +128,23 @@
     {
       "t": "2026-12-29T08:37:54+00:00",
       "msg": "WAIT: owner: voice_preview gate"
+    },
+    {
+      "t": "2026-12-29T09:27:40+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-29T09:27:40+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-29T09:27:40+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-29T09:27:41+00:00",
+      "msg": "timing built: 52.4s"
     }
   ],
-  "updated": "2026-12-29T08:37:54+00:00"
+  "updated": "2026-12-29T09:27:41+00:00"
 }
