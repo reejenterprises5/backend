@@ -93,7 +93,15 @@
     {
       "t": "2026-12-29T06:24:29+00:00",
       "msg": "voice: ElevenLabs flow o73nPmlCYnr0UIpeGNH1 (never regenerate; check this flow first after a restart)"
+    },
+    {
+      "t": "2026-12-29T08:09:00+00:00",
+      "msg": "voice: p001-p003 generated; worker restart gap about 1 h 40 min between p002 and p003"
+    },
+    {
+      "t": "2026-12-29T08:29:18+00:00",
+      "msg": "voice: p004 started"
     }
   ],
-  "updated": "2026-12-29T06:24:29+00:00"
+  "updated": "2026-12-29T08:29:18+00:00"
 }
