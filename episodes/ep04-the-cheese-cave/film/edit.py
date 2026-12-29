@@ -61,5 +61,7 @@ for p in P:
             elif w!='and':q+=U[w]
         a=at(p['id'],'Candles burning');LOG.append((U[m[1]],q,a,at(p['id'],'Days to go'),SEG[p['id']]['end']-.1 if p['pause_after']>1 else at(p['id'],'Days to go')+4.5))
 CH=[(c['title'],c['start']) for c in TM['chapters']]
+X=[x for x in X if x[0]!='DAY 365']                        # that chapter's title already says it
+X=[x[:2]+(290,)+x[3:] if x[2]<250 and any(x[5]<c+3.1 and x[6]>c for _,c in CH[1:]) else x for x in X]   # below the chapter title, not on it
 if __name__=='__main__':
     print(len(SHOT),'shots; longest',sorted(((round(d,1),s[0]) for d,s in zip(ls,SHOT)),reverse=True)[:14],'shortest',sorted((round(d,1),s[0]) for d,s in zip(ls,SHOT))[:8]);print(LOG);print(CH)
