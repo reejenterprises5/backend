@@ -36,19 +36,19 @@ Y,B_,WH,R=(255,194,26),(143,220,255),(255,255,255),(255,96,60);A,H='anton-latin-
 def L(s,p,frm,to=None,x=960,y=150,size=110,col=Y,font=A,hold=2.2):
     pid=f'p{p:03d}';a=at(pid,frm);b=at(pid,to,True)+.5 if to else a+hold;return (s,x,y,size,col,a,b,font)
 X=[L('1,000,000 LB OF CHEESE',1,'a million pounds','cheese in it'),L('2,000 YEARS OF FOOD',1,"There's enough","thousand years"),L('25,000 BLOCKS',2,'twenty-five thousand'),L('−1',2,'gone as neatly',"pulled tooth",y=300,size=190,col=R),
-L('12:00 NOON',3,"It's lunchtime",hold=3.2),L('100 FT DOWN',5,'a hundred feet'),L('36°F',9,'thirty-six degrees',hold=1.8,col=B_,size=150),L('60°F, FOREVER',9,'about sixty',hold=3),L('−30° OUTSIDE',10,'minus thirty',col=B_,hold=2),
+L('12:00 NOON',3,"It's lunchtime",hold=3.2),L('100 FT DOWN',5,'a hundred feet',x=430),L('36°F',9,'thirty-six degrees',hold=1.8,col=B_,size=150),L('60°F, FOREVER',9,'about sixty',hold=3,x=400),L('−30° OUTSIDE',10,'minus thirty',col=B_,hold=2),
 L('1 BLOCK = 1 PERSON, 1 MONTH',12,'one forty-pound',"about a month"),L('300 BLOCKS. 6 TONS.',13,'It takes three','six tons'),L('“FINALLY.”',16,'Finally',hold=2,font=H,size=150),L('160 STEPS',17,'a hundred and sixty'),
 L('CARBON DIOXIDE SINKS HERE',20,'the bad air',"in a bath",col=B_,y=130),L('10 CANDLES, 5 MINUTES',21,'you light all','blow them out'),L('A LATE WARNING',22,"It's a warning",'late one',col=R),L('−40°',24,'minus forty',col=B_,size=170,hold=1.8,x=330),
 L('1. NEVER SLEEP ON THE FLOOR',26,'Never sleep','on the floor',y=130,size=84),L('2. NEVER SKIP THE SHAFT',26,'Never skip','the shaft',y=130,size=84),L('3. NEVER TRUST A HEADACHE',26,'Never trust','a headache',y=130,size=84),
 L('DAY 13',27,'By day',hold=2),L('DAY 16',30,'On day',hold=2),L('COLBY',30,'You name him',hold=2.2),L('DAY 19',32,'On day',hold=2),L('DAY 22',33,'On day',hold=2),L('NIGHT 23',34,'on night',hold=2.4,col=B_),
 L('900 MICE',36,'nine hundred',hold=2),L('NIGHT 30',38,'On night',hold=2.4,col=B_),L('NIGHT 38',39,'On night',hold=2.2,col=B_),L('4 PEOPLE',40,'There are four','of them',size=170,col=R),L('NIGHT 45',42,'On night',hold=2,col=B_),L('NIGHT 46',42,'on night forty-six',hold=2.2,col=B_),
 L('DAY 47',47,'day forty-seven',hold=2),L('DAY 48',50,'Day forty-eight',hold=1.8),L('−50°',51,'minus fifty',col=B_,size=150,hold=1.6),L('10 MORE MINUTES',68,'ten more',hold=2),
-L('“THAT’S BRIAN.”',69,"that's Brian",hold=2.4,font=H,size=150),L('47 DAYS',74,'For forty-seven',hold=3),
+L('“THAT’S BRIAN.”',69,"that's Brian",hold=2.4,font=H,size=150,x=560),L('47 DAYS',74,'For forty-seven',hold=3),
 L('Dear upstairs,',76,'dear upstairs','for the air',x=960,y=230,size=74,col=(40,34,60),font=H),L('We have taken one cheese. Sorry.',76,'We have taken','for the air',y=335,size=70,col=(40,34,60),font=H),L('There are four of us.',76,'There are four','for the air',y=430,size=70,col=(40,34,60),font=H),
 L('You keep the top open,',76,'You keep the top','for the air',y=525,size=70,col=(40,34,60),font=H),L("we'll keep the bottom.",76,"and we'll keep",'for the air',y=610,size=70,col=(40,34,60),font=H),L('Thank you for the air.',76,'Thank you','for the air',y=705,size=70,col=(40,34,60),font=H),
 L('do you have any crackers?',76,'do you have','any crackers',y=180,size=110,font=H,col=WH),L('6 AM. EVERY DAY.',80,'at six every',hold=2.4),L('Dear downstairs. No crackers.',81,'Dear downstairs','No crackers',y=140,size=96,font=H,col=WH),L('Yes to everything else.',81,'Yes to everything','else',y=140,size=96,font=H,col=WH),
 L('DAY 200',82,'day two hundred',hold=2),L('DAY 239',83,'on day two hundred',hold=2.4),L('6 FT OF ICE',83,'six feet',col=B_,hold=2),L('DAY 245',85,'on day two hundred',hold=2.2),L('DAY 365',87,'Day three',hold=2.8,size=170),
-L('PEOPLE IN THE CAVE: 5',91,'People in the cave','five',font=H,size=120),L('+ COLBY',91,'And Colby',hold=2.8,font=H,size=140,y=310),L('WOULD YOU HAVE BUILT THE WALL?',92,'Would you have','in the comments',y=880,size=120)]
+L('PEOPLE IN THE CAVE: 5',91,'People in the cave','five',font=H,size=120),L('+ COLBY',91,'And Colby',hold=2.8,font=H,size=140,y=260,x=520),L('WOULD YOU HAVE BUILT THE WALL?',92,'Would you have','in the comments',y=880,size=120)]
 PAPER=(at('p076','dear upstairs')-.35,at('p076','for the air',True)+.55)
 LOG=[]                                                    # logbook card: candles / days, shown while George reads the numbers
 for p in P:

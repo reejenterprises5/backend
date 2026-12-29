@@ -16,6 +16,7 @@ def hsh(s):return sum(ord(c)*(i+7)*31 for i,c in enumerate(s))
 MOVES=[(1.03,1.14,30,0),(1.13,1.03,-40,0),(1.07,1.10,90,0),(1.04,1.15,0,-30),(1.07,1.10,-90,0),(1.15,1.04,20,20)]
 SLOW='p046a p054a p060a p068a p076a p076c p079a p086a p075b p059a p022a p089a p091b'.split()
 # clips: [shot, picture, start, zoom0, zoom1, panx, pany, focus x,y (0..1) or None, fx]; shots over 8.5 s get a closer second half
+FOCUS={'p010a':(.42,.72),'p049b':(.5,.7)};CARDX={'p049b':1480,'p070b':1480}   # hand-set close-up centres; logbook card on the right
 C=[]
 for i,(k,t,pic,fx) in enumerate(SHOT):
     e=SHOT[i+1][1] if i+1<len(SHOT) else END;z0,z1,px,py=MOVES[(i*5+hsh(k)//97)%6]
@@ -108,7 +109,8 @@ CN=cv2.imread
 def card(f,l,t):
     c,g,a,b,e=l
     if not a-.35<=t<e:return
-    u=min(1,(t-a+.35)/.3);u=1-(1-u)**3;v=min(1,max(0,(e-t)/.25));cx=430-int((1-u)*900);cy=800
+    u=min(1,(t-a+.35)/.3);u=1-(1-u)**3;v=min(1,max(0,(e-t)/.25));cx=430-int((1-u)*900);cy=800;k=[s[0] for s in SHOT if s[1]<=a+.3][-1]
+    if k in CARDX:cx=CARDX[k]+int((1-u)*900)
     blit(f,paper(700,250,3),cx,cy,v)
     ink=(45,38,66);S=lambda s,z,col=ink,font=H:sprite(s,z,col,font)
     if u>.98:
@@ -125,6 +127,7 @@ def base(i,t):
     if 'shake' in fx:sx,sy=5*math.sin(t*31),5*math.sin(t*27+1)
     else:sx,sy=2.2*math.sin(t*.9+i),1.8*math.sin(t*1.3+i*2)          # a hand-held breath
     cx,cy=W_/2,H_/2;ox=oy=0
+    F=FOCUS.get(k,F)
     if fo:ox=np.clip(F[0]*W_-cx,-1,1e9) if 0 else F[0]*W_-cx;oy=F[1]*H_-cy;lim=(1-1/z)/2;ox=np.clip(ox,-lim*W_,lim*W_);oy=np.clip(oy,-lim*H_,lim*H_)
     Z=z*(1+.55*(z1-z0)*q*(d-.5));br=2.2*math.sin(t*1.9+i)*d
     mx=(gx-cx)/Z+cx+ox+px*q*(d-.35)+sx;my=(gy-cy)/Z+cy+oy+py*q*(d-.35)+sy+br
