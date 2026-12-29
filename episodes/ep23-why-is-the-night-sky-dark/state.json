@@ -4,12 +4,12 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-29T05:37:25+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -22,7 +22,10 @@
       "at": "2026-12-29T05:56:48+00:00",
       "note": "Owner: Yes (title 1, Ep22 look, Adam voice; credits still to be asked before use)"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-29T06:24:15+00:00",
+      "note": "Owner: Yes, approve the script and record it (OK for about 675 ElevenLabs credits, Adam)"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -74,7 +77,19 @@
     {
       "t": "2026-12-29T06:00:35+00:00",
       "msg": "WAIT: owner: script gate"
+    },
+    {
+      "t": "2026-12-29T06:24:15+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-29T06:24:15+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-29T06:24:15+00:00",
+      "msg": "ElevenLabs balance before: 2109 of 10000 used"
     }
   ],
-  "updated": "2026-12-29T06:00:35+00:00"
+  "updated": "2026-12-29T06:24:15+00:00"
 }
