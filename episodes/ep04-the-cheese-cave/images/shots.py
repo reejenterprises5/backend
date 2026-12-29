@@ -1,4 +1,4 @@
-STYLE="Polished 2D cartoon illustration for an animated survival story, thick clean black ink outlines, richly detailed hand-painted background, dramatic cinematic lighting, soft shading, warm orange lamplight against cold dark blue darkness, high detail, widescreen. No text, no letters, no watermark. "
+STYLE="Polished 2D cartoon illustration for an animated survival story, thick clean black ink outlines, richly detailed hand-painted background, dramatic cinematic lighting, soft shading, rich colours, high detail, widescreen. No text, no letters, no watermark. "
 B="with a large perfectly round plain white head, two small solid black oval eyes, thin expressive black eyebrows, simple black line mouth, no nose, no ears, very thin black line arms and legs, round white mitten hands"
 HERO=f"a simple cartoon stick-figure man {B}, no hair, wearing a bright orange knitted beanie with a white pom-pom and a dark teal winter parka with a cream fur collar"
 WALT=f"an old cartoon stick-figure grandfather {B}, a big bushy white moustache, a brown flat cap and a mustard yellow winter coat"
@@ -57,3 +57,5 @@ def build():
             m=next((' The faces are very expressive: '+a+'.' for a,r in MOOD if re.search(r,v) and re.search('hero|Walt|Ada|Tess|Pip|face',v)),'')
             SHOTS[k]=t+'.'+m+' '+''.join(x+'. ' for x in extra)
 build()
+from retakes import NEW
+SHOTS.update(NEW)
