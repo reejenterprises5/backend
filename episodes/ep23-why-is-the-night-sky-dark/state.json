@@ -8,7 +8,7 @@
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "running",
+    "script": "done",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -50,7 +50,31 @@
     {
       "t": "2026-12-29T05:56:48+00:00",
       "msg": "step script -> running"
+    },
+    {
+      "t": "2026-12-29T05:58:17+00:00",
+      "msg": "prep_script: 9 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-29T05:58:23+00:00",
+      "msg": "prep_script: 9 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-29T06:00:35+00:00",
+      "msg": "prep_script: 9 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2026-12-29T06:00:35+00:00",
+      "msg": "step script -> done"
+    },
+    {
+      "t": "2026-12-29T06:00:35+00:00",
+      "msg": "fact-check: 21 claims, 20 OK, 1 CHECK; manager changed on-screen sign to JUST SUNSET?, no spoken line changed"
+    },
+    {
+      "t": "2026-12-29T06:00:35+00:00",
+      "msg": "WAIT: owner: script gate"
     }
   ],
-  "updated": "2026-12-29T05:56:48+00:00"
+  "updated": "2026-12-29T06:00:35+00:00"
 }

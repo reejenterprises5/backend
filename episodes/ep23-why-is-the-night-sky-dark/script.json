@@ -1,0 +1,81 @@
+{
+  "title": "Why Is the Night Sky Dark?",
+  "paragraphs": [
+    {
+      "id": "p001",
+      "chapter": "Why is the night sky dark?",
+      "text": "You've seen the night sky your whole life, but have you ever wondered why it's dark? Many think the Sun has simply set, but the reality is completely different.",
+      "tts_text": "You've seen the night sky your whole life, but have you ever wondered why it's dark? Many think the Sun has simply set, but the reality is completely different.",
+      "visual": "NASA Goldstone night-sky photo above the hill, slowly zooming, credit pill \"NASA/JPL-Caltech\" (anim none). Beat 1 (frame one, no fade-in): the kid is already looking up and the orange line is already sweeping, from steep up-left of the middle over to the right edge and back; his eyes and mouth react as it passes, he blinks, his head stays in place. Beat 2: at word:wondered, headline \"WHY DARK?\" pops; from then on the line sweeps only below it, with its far end between y 500 and y 880 at the right side. Beat 3: at word:Many, the headline fades out, the line swings to steep up (through x 340, y 800) and stays there; a pale yellow cartoon Sun (x 680, radius 100) shows low above the hill and sinks behind it, fully hidden by word:set; a white sign \"JUST SUNSET?\" pops above it (x 680, y 800) at word:Sun. Beat 4: at word:completely, a black `cross` with a white rim lands on the sign and the kid shrugs.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p002",
+      "chapter": "Why is the night sky dark?",
+      "text": "Imagine endless space, full of stars that have always shone.",
+      "tts_text": "Imagine endless space, full of stars that have always shone.",
+      "visual": "The photo, its credit pill, the sign and the cross fade out together in the first half second; a drawn dark-blue sky fades in behind the same hill. Beat 1: headline \"IMAGINE\" pops at word:Imagine. Beat 2: at word:endless, a slow camera push into the sky begins (the star layers slide apart, near ones faster). Beat 3: from word:stars to the end, white and pale yellow stars pop in layer behind layer, big near ones first, then smaller and smaller ones, with some dark gaps still left. The orange line stays steep, swaying a little. The kid looks up, wide-eyed.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p003",
+      "chapter": "Why is the night sky dark?",
+      "text": "Look anywhere and you'd hit a star, like trees in a forest.",
+      "tts_text": "Look anywhere and you'd hit a star, like trees in a forest.",
+      "visual": "Same drawn sky, \"IMAGINE\" stays up. Beat 1: the orange line swings to three spots and each time stops on a star, which gives a small white ring: (400, 560) at word:Look, (860, 620) at word:anywhere, (640, 520) at word:star. Beat 2: at word:trees, the stars stretch down into tall blue-grey tree trunks at the same spots, near ones wide and dark, far ones thin and pale, until no gap is left between them; they stand behind the kid and the hill, and he looks amazed. The line now ends on a trunk. Beat 3: the trunks hold still to the end of the scene.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p004",
+      "chapter": "Why is the night sky dark?",
+      "text": "Far stars look fainter, but their numbers make up for it. The whole sky should blaze like the Sun.",
+      "tts_text": "Far stars look fainter, but their numbers make up for it. The whole sky should blaze like the Sun.",
+      "visual": "\"IMAGINE\" stays up. Beat 1: in the first half second the trunks shrink back into stars and the orange line fades out; the stars behind dim. A white balance scale stands in the open sky (centre x 640, y 520-960): one big pale yellow star in its left pan, tipped down, `tag` \"1 NEAR STAR\" above it. Beat 2: at word:Far, one tiny faint star drops into the right pan, which stays high. Beat 3: at word:numbers, a stream of tiny stars pours into the right pan, `tag` \"MANY FAR STARS\" pops above it, and the scale is level at word:up. Beat 4: at word:whole, the scale and both tags fade out, the orange line fades back in, and star after star closes the gaps in one slow, even fade until the whole sky is solid pale yellow at word:Sun. Beat 5: at word:blaze, sunglasses drop onto the kid's face; the line sweeps slowly and finds no dark spot.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p005",
+      "chapter": "Why is the night sky dark?",
+      "text": "But stars only began shining under fourteen billion years ago.",
+      "tts_text": "But stars only began shining under fourteen billion years ago.",
+      "visual": "Beat 1: at word:But, a black `cross` with a white rim lands on \"IMAGINE\", the sunglasses go, and the pale yellow sky starts a slow fade to dark blue, done by word:shining; no stars are left. \"IMAGINE\" and its cross are gone by then too. Beat 2: from word:shining, the first stars switch on one by one, white, about twelve in all, with wide dark gaps between them, and stay on. Beat 3: at word:fourteen, headline \"UNDER 14 BILLION YEARS\" (two lines) pops where \"IMAGINE\" was. The orange line is there all the time, its far end drifting slowly between y 520 and y 800, touching no star.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p006",
+      "chapter": "Why is the night sky dark?",
+      "text": "So the farthest starlight hasn't arrived, leaving dark gaps.",
+      "tts_text": "So the farthest starlight hasn't arrived, leaving dark gaps.",
+      "visual": "The headline is gone from the first frame; the same twelve near stars stay. Beat 1: at word:farthest, three far-off stars show as small pale outlines at the right (x 760-900, y 500-700), and white light dots set out from them toward the kid. Beat 2: at word:hasn't, `tag` \"STILL ON THE WAY\" pops under the dots (x 700, y 910); the dots keep moving but are only about halfway when the scene ends, never reaching him. Beat 3: at word:gaps, the orange line, which has been sliding past the near stars at the left, settles in a gap at (430, 480) and its tip runs on into the dark. It never crosses the light dots.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p007",
+      "chapter": "Why is the night sky dark?",
+      "text": "Big Bang light fills them, but it's stretched until we can't see it.",
+      "tts_text": "Big Bang light fills them, but it's stretched until we can't see it.",
+      "visual": "The outlined far stars, the light dots and \"STILL ON THE WAY\" fade out in the first half second; the near stars stay. Beat 1: at word:Big, a faint, even violet glow fades in behind the whole sky, in every gap at once, and the tip of the orange line comes to rest on it at (470, 330). Beat 2: at word:fills, one violet light wave with short ripples appears in the open sky (x 480-920, y 700) and drifts slowly to the left, never past x 440. Beat 3: at word:stretched, its ripples pull longer and longer while wave and glow dim together. Beat 4: at word:can't, `tag` \"INVISIBLE TO US\" pops under the wave (x 700, y 880); by word:see the wave and the glow have faded out and the gaps look dark again. The kid squints and shrugs without moving his head. The line stays.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p008",
+      "chapter": "Why is the night sky dark?",
+      "text": "So night is dark because stars had a beginning.",
+      "tts_text": "So night is dark because stars had a beginning.",
+      "visual": "The drawn sky, its stars and \"INVISIBLE TO US\" fade out while the Hubble Ultra Deep Field photo fades in above the hill, slowly zooming, credit pill \"NASA, ESA, S. Beckwith (STScI), and the HUDF Team\" (anim none). Beat 1: the orange line swings right at once, threads between the galaxies and settles by word:dark with its tip in a black gap near (860, 560); pick the exact gap from the photo and let it move with the zoom. Beat 2: headline \"STARS HAD A BEGINNING\" (two lines) pops at word:stars, above the line. The kid looks up with a big smile and throws up one arm.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p009",
+      "chapter": "Why is the night sky dark?",
+      "text": "If that surprised you, like, comment, and subscribe for more.",
+      "tts_text": "If that surprised you, like, comment, and subscribe for more.",
+      "visual": "The Hubble photo, its credit pill, the headline and the orange line are gone; the NASA Goldstone night sky is back above the hill, slowly zooming, credit pill \"NASA/JPL-Caltech\" (anim none). Beat 1: the kid smiles and waves from the first frame to the last. Beat 2: three stacked pill `button`s (centre x 540; y 330, 480 and 630) pop in one by one on the spoken words: LIKE (white) at word:like, COMMENT (white) at word:comment, SUBSCRIBE (orange) at word:subscribe.",
+      "pause_after": 1.5
+    }
+  ],
+  "word_count": 121,
+  "estimated_minutes": 0.9,
+  "estimated_seconds": 51.9,
+  "estimate_wpm": 154
+}
