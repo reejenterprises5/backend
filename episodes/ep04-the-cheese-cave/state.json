@@ -10,9 +10,9 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
-    "assembly": "pending",
-    "final_check": "pending",
+    "visuals": "done",
+    "assembly": "done",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -119,7 +119,19 @@
     {
       "t": "2026-12-29T04:56:22+00:00",
       "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-29T16:35:01+00:00",
+      "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-29T16:35:01+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-29T16:35:01+00:00",
+      "msg": "step final_check -> done"
     }
   ],
-  "updated": "2026-12-29T04:56:22+00:00"
+  "updated": "2026-12-29T16:35:01+00:00"
 }
