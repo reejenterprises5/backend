@@ -4,11 +4,11 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-29T05:37:25+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2026-12-29T05:56:48+00:00",
+      "note": "Owner: Yes (title 1, Ep22 look, Adam voice; credits still to be asked before use)"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -39,7 +42,15 @@
     {
       "t": "2026-12-29T05:40:53+00:00",
       "msg": "WAIT: owner: outline gate"
+    },
+    {
+      "t": "2026-12-29T05:56:48+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2026-12-29T05:56:48+00:00",
+      "msg": "step script -> running"
     }
   ],
-  "updated": "2026-12-29T05:40:53+00:00"
+  "updated": "2026-12-29T05:56:48+00:00"
 }
