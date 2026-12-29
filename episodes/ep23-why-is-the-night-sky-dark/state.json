@@ -180,7 +180,15 @@
     {
       "t": "2026-12-29T14:06:54+00:00",
       "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-29T14:09:43+00:00",
+      "msg": "final check: PASS 9/9 scenes, -14.4 LUFS, 52.40 s; cover frame time moved to 10.7 s in metadata"
+    },
+    {
+      "t": "2026-12-29T14:09:43+00:00",
+      "msg": "WAIT: owner: final_watch gate"
     }
   ],
-  "updated": "2026-12-29T14:06:54+00:00"
+  "updated": "2026-12-29T14:09:43+00:00"
 }

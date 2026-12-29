@@ -1,0 +1,97 @@
+{
+  "checked": "2026-12-29T14:07:14+00:00",
+  "pass": true,
+  "checks": [
+    {
+      "check": "exists: episode.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: episode-no-subs.mp4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: captions.srt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: chapters.txt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "exists: script.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "episode.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 52.40s audio 52.40s"
+    },
+    {
+      "check": "episode.mp4: length matches plan",
+      "pass": true,
+      "detail": "52.40s vs plan 52.40s"
+    },
+    {
+      "check": "episode.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "episode-no-subs.mp4: video/audio length match",
+      "pass": true,
+      "detail": "video 52.40s audio 52.40s"
+    },
+    {
+      "check": "episode-no-subs.mp4: length matches plan",
+      "pass": true,
+      "detail": "52.40s vs plan 52.40s"
+    },
+    {
+      "check": "episode-no-subs.mp4: frame size 1080x1920",
+      "pass": true,
+      "detail": "(1080, 1920)"
+    },
+    {
+      "check": "Shorts length <= 3:00",
+      "pass": true,
+      "detail": "52.4s"
+    },
+    {
+      "check": "captions end inside video",
+      "pass": true,
+      "detail": "last cue 50.9s"
+    },
+    {
+      "check": "chapters start at 0:00",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "at least 3 chapters",
+      "pass": true,
+      "detail": "n/a for Shorts (no chapter markers)"
+    },
+    {
+      "check": "loudness -14 LUFS +-1 LU (Shorts)",
+      "pass": true,
+      "detail": "-14.4 LUFS"
+    }
+  ],
+  "frames_reviewed_by_claude": true,
+  "owner_watched": false,
+  "claude_notes": [
+    "Compared 72 full frames (8 around each of the 9 scenes) from final/episode.mp4 at key words, plus zoomed crops at transitions, with the Visual notes: right picture on the right word in all 9 scenes. On-screen text spelled correctly; subtitles clear of drawings in all frames viewed.",
+    "Colour scan at 5 fps: no stray orange found besides the line of sight and SUBSCRIBE (the area around the kid's head was excluded and checked by eye).",
+    "Minor: 21.33-22.73 s the picture is completely still (scale scene, 'look fainter').",
+    "Minor: credit pills miss a few frames of the photo cross-fades: about 11.27-11.35 s (Goldstone, nearly gone) and 42.87-42.95 s (Hubble, just appearing).",
+    "Minor: in the Hubble scene (43.7-46.6 s) the line touches a few small galaxies on its way; its tip is in a dark gap.",
+    "metadata.md cover frame: at 5.5 s a subtitle IS burned into episode.mp4; only episode-no-subs.mp4 is clean there. Backup 46.4 s is clean in both by caption timing (last cue there ends 46.31 s).",
+    "Claude cannot hear audio: the owner must watch once with sound (final_watch gate)."
+  ]
+}

@@ -9,9 +9,9 @@ Format: YouTube Short, 9:16. Narration: ElevenLabs "Adam - Dominant, Firm" AI vo
 4. What if the Stars Had Always Been Shining? (42 chars)
 
 # Cover frame (no image generated)
-**About 0:05.5**: the beanie kid looks up along the orange line into a starry NASA night sky, under the big headline "WHY DARK?". It asks the question without giving the answer away.
-Backup: about 0:46.4, the Hubble photo with "STARS HAD A BEGINNING". This one does give the answer away.
-Both times come from the scene plan. Check them, and that no subtitle is showing, in the finished video.
+**About 0:10.7**: the kid shrugs under the starry NASA night sky, next to the crossed-out sign "JUST SUNSET?". No subtitle is showing and it doesn't give the answer away.
+Backup: about 0:46.4, the Hubble photo with "STARS HAD A BEGINNING". No subtitle either, but it gives the answer away.
+Both times were checked in the finished episode.mp4. ("WHY DARK?" always has a subtitle under it, so it was not picked.)
 
 # Description
 Why is the night sky dark? Many people think the Sun has simply set. But sunset is only part of the answer.
