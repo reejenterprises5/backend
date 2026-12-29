@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-29T05:37:25+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -101,7 +101,31 @@
     {
       "t": "2026-12-29T08:29:18+00:00",
       "msg": "voice: p004 started"
+    },
+    {
+      "t": "2026-12-29T08:36:55+00:00",
+      "msg": "voice: all 9 lines generated, one take each, 675 credits, no busy answers"
+    },
+    {
+      "t": "2026-12-29T08:36:55+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-29T08:36:55+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-29T08:37:21+00:00",
+      "msg": "check_voice: 1 lines need regenerating, 0 pause warnings"
+    },
+    {
+      "t": "2026-12-29T08:37:54+00:00",
+      "msg": "voice check: 9/9 OK, no pause warnings; p002 'shone' heard as 'shown' (same sound) accepted; ElevenLabs balance 2723 used (last line may not be counted yet)"
+    },
+    {
+      "t": "2026-12-29T08:37:54+00:00",
+      "msg": "WAIT: owner: voice_preview gate"
     }
   ],
-  "updated": "2026-12-29T08:29:18+00:00"
+  "updated": "2026-12-29T08:37:54+00:00"
 }
