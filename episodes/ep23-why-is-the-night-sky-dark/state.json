@@ -1,0 +1,45 @@
+{
+  "episode": 23,
+  "topic": "why is the night sky dark",
+  "target_minutes": 1.0,
+  "format": "short_vertical",
+  "created": "2026-12-29T05:37:25+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "done",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-29T05:37:25+00:00",
+      "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-29T05:37:25+00:00",
+      "msg": "owner picked topic 1: Why Is the Night Sky Dark? (branch claude/ep23, from claude/ep22)"
+    },
+    {
+      "t": "2026-12-29T05:40:53+00:00",
+      "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-29T05:40:53+00:00",
+      "msg": "WAIT: owner: outline gate"
+    }
+  ],
+  "updated": "2026-12-29T05:40:53+00:00"
+}
