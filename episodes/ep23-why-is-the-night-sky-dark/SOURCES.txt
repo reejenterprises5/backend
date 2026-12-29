@@ -1,0 +1,20 @@
+Episode 23 photos (both from www.nasa.gov, fetched 2026-12-29; originals in work/assets/src/)
+
+1. goldstone.png (p001, p002 start, p009) - Goldstone's DSS-15 antenna and the Milky Way (PIA26718), 1980x3000 px
+   Page:   https://www.nasa.gov/image-article/goldstones-dss-15-antenna-and-the-milky-way/
+   File:   https://www.nasa.gov/wp-content/uploads/2026/01/pia26718orig.png
+   Credit on the page: "Image credit: NASA/JPL-Caltech".  On screen: "Image: NASA/JPL-Caltech"
+
+2. hudf.jpg (p008) - Hubble Ultra Deep Field (STScI-PRC04-07a), 2239x2233 px
+   Page:   https://www.nasa.gov/image-detail/hubble_ultra_deep_field_stsci-prc04-07a/   (shows no credit line)
+   File:   https://www.nasa.gov/wp-content/uploads/2017/02/hubble_ultra_deep_field_stsci-prc04-07a.jpg
+   Credit taken from NASA's lithograph of the same picture: https://www.nasa.gov/pdf/283957main_Hubble_Deep_Field_Lithograph.pdf
+   "Credit for Hubble image: NASA, ESA, S. Beckwith (STScI), and the HUDF Team."
+   The lithograph picture was laid next to hudf.jpg: same field, same galaxies (the lithograph is turned 90 degrees and cropped).
+   On screen: "NASA, ESA, S. Beckwith (STScI), and the HUDF Team"
+
+Rights: no separate copyright notice was looked for beyond the credit lines above. NASA material is generally not copyrighted in the US.
+
+Edits made for the video (work/assets/):
+- goldstone-bg.jpg: upper sky only (x 40-1571, y 0-1935 px), no antenna or ground; cooled towards blue, more so near the horizon. Lower part of the frame is covered by the drawn hill. Slow zoom.
+- hudf-bg.jpg: x 300-2044, y 8-2213 px; orange, red and yellow galaxies recoloured to blue-white, about 12 % brighter, black slightly blue. Lower part of the frame is covered by the drawn hill. Slow zoom.

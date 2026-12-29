@@ -1,0 +1,81 @@
+{
+"p001": {"elements": [
+  {"type": "photo", "at": -0.5, "path": "episodes/ep23-why-is-the-night-sky-dark/work/assets/goldstone-bg.jpg", "darken": 0, "desat": 0, "zoom": [1.0, 1.35], "continuous": true, "anim": "none"},
+  {"type": "lowsun", "at": "word:Many", "x": 680, "y": [[5.32, 1190], [5.75, 1200], [6.7, 1530]], "alpha": [[5.32, 0], [5.6, 1]], "until": "word:but#2"},
+  {"type": "hill", "at": -0.5},
+  {"type": "credit", "at": -0.5, "text": "Image: NASA/JPL-Caltech", "anim": "none", "x": 920, "y": 60},
+  {"type": "gazer", "at": -0.5, "tip": [[-1.3, 250, 420], [-0.5, 300, 390], [1.15, 1050, 690], [2.35, 470, 430], [3.18, 760, 520], [4.2, 985, 862], [5.2, 780, 540], [5.86, 340, 800], [12, 340, 800]], "looks": [[-9, {}], [0.75, {"mood": "wow"}], [2.1, {}], [3.18, {"mood": "wow"}], [5.32, {}], [7.54, {"mood": "calm"}], [8.68, {"pose": "shrug", "mood": "worried"}]], "blinks": [2.0, 4.55, 7.2]},
+  {"type": "headline", "at": "word:wondered", "text": "WHY DARK?", "y": 290, "size": 150, "dur": 0.35, "until": "word:Many"},
+  {"type": "headline", "at": "word:Many", "text": "WHY DARK?", "y": 290, "size": 150, "dur": 0.001, "anim": "fade", "out": 0.4, "until": 5.72, "sync": false},
+  {"type": "crossout", "text": "JUST SUNSET?", "x": 680, "y": 800, "w": 430, "h": 130, "size": 190, "width": 32, "at": "word:Sun", "dur": 0.35, "cross": 8.68}
+]},
+"p002": {"elements": [
+  {"type": "nightsky", "at": -0.5, "field": [[2.68, 0], [5.2, 1]], "dust": [[0, 0], [0.5, 1]], "push": [[0.48, 0], [1.0, 0.06], [4.9, 0.92], [5.47, 1]]},
+  {"type": "photo", "at": -0.5, "path": "episodes/ep23-why-is-the-night-sky-dark/work/assets/goldstone-bg.jpg", "darken": 0, "desat": 0, "zoom": [1.0, 1.35], "continuous": true, "anim": "fade", "dur": 0.4, "out": 0.5, "until": 0.5},
+  {"type": "hill", "at": -0.5},
+  {"type": "credit", "at": -0.5, "text": "Image: NASA/JPL-Caltech", "anim": "none", "x": 920, "y": 60, "until": 0.4},
+  {"type": "gazer", "at": -0.5, "tip": [[-9, 340, 800], [0, 340, 800], [1.5, 300, 700], [3.0, 385, 610], [4.5, 330, 640], [5.59, 400, 560]], "looks": [[-9, {"pose": "shrug", "mood": "worried"}], [0.25, {"mood": "smile"}], [1.06, {"mood": "wow"}], [2.68, {"mood": "wow", "face": "wide"}]], "blinks": [1.8]},
+  {"type": "crossout", "text": "JUST SUNSET?", "x": 680, "y": 800, "w": 430, "h": 130, "size": 190, "width": 32, "at": -0.5, "dur": 0.3, "cross": -0.45, "alpha": [[0, 1], [0.45, 0]], "until": 0.5},
+  {"type": "headline", "at": "word:Imagine", "text": "IMAGINE", "y": 290, "size": 150, "dur": 0.35}
+]},
+"p003": {"elements": [
+  {"type": "nightsky", "at": -0.5, "field": 1, "dust": 1, "trunks": [[2.72, 0], [3.62, 1]]},
+  {"type": "hill", "at": -0.5},
+  {"type": "hitring", "at": -0.5, "hits": [[0.1, 400, 560], [0.6, 860, 620], [1.6, 640, 520]]},
+  {"type": "gazer", "at": -0.5, "tip": [[-14.47, 340, 800], [-5.47, 340, 800], [-3.97, 300, 700], [-2.47, 385, 610], [-0.97, 330, 640], [0.12, 400, 560], [0.27, 400, 560], [0.62, 860, 620], [1.12, 860, 620], [1.6, 640, 520], [9, 640, 520]], "looks": [[-9, {"mood": "wow", "face": "wide"}], [1.62, {}], [2.72, {"mood": "wow", "face": "wide"}]], "blinks": [2.2]},
+  {"type": "headline", "at": -0.5, "text": "IMAGINE", "y": 290, "size": 150, "dur": 0.35, "sync": false}
+]},
+"p004": {"elements": [
+  {"type": "nightsky", "at": -0.5, "field": 1, "dust": 1, "trunks": [[0, 1], [0.5, 0]], "dim": [[0, 1], [0.5, 0.38]], "fill": [[4.1, 0], [6.26, 1]]},
+  {"type": "hill", "at": -0.5},
+  {"type": "starscale", "at": -0.5, "alpha": [[0.05, 0], [0.4, 1], [4.1, 1], [4.5, 0]], "tilt": [[2.2, 14], [2.92, 0]], "one": 0.12, "pour": [2.1, 2.98], "until": 4.52},
+  {"type": "gazer", "at": -0.5, "tip": [[0, 640, 520], [0.6, 640, 520], [3.9, 420, 530], [4.1, 425, 530], [5.7, 880, 690], [7.39, 735, 600], [8.4, 650, 560]], "line": [[0, 1], [0.45, 0], [4.22, 0], [4.7, 1]], "shades": [5.54, 99], "looks": [[-9, {"mood": "wow", "face": "wide"}], [0.4, {}], [2.2, {"mood": "wow"}], [4.1, {"mood": "wow", "face": "wide"}], [5.24, {"mood": "wow"}], [5.6, {}]], "blinks": [1.5, 3.5]},
+  {"type": "headline", "at": -0.5, "text": "IMAGINE", "y": 290, "size": 150, "dur": 0.35, "sync": false},
+  {"type": "tag", "at": 0.1, "text": "1 NEAR STAR", "x": 455, "y": 505, "size": 38, "dur": 0.3, "until": "word:whole"},
+  {"type": "tag", "at": "word:whole", "text": "1 NEAR STAR", "x": 455, "y": 505, "size": 38, "dur": 0.001, "anim": "fade", "out": 0.4, "until": 4.5},
+  {"type": "tag", "at": "word:numbers", "text": "MANY FAR STARS", "x": 815, "y": 505, "size": 38, "dur": 0.3, "until": "word:whole"},
+  {"type": "tag", "at": "word:whole", "text": "MANY FAR STARS", "x": 815, "y": 505, "size": 38, "dur": 0.001, "anim": "fade", "out": 0.4, "until": 4.5}
+]},
+"p005": {"elements": [
+  {"type": "nightsky", "at": -0.5, "wash": [[0, 1], [1.3, 0]], "first": [1.34, 4.3]},
+  {"type": "hill", "at": -0.5},
+  {"type": "gazer", "at": -0.5, "tip": [[-7.39, 640, 520], [-6.79, 640, 520], [-3.49, 420, 530], [-3.29, 425, 530], [-1.69, 880, 690], [0, 735, 600], [1.5, 770, 770], [3.2, 560, 560], [4.91, 500, 600], [5.61, 470, 610], [6.9, 352, 560]], "shades": [-9, 0.0], "looks": [[-9, {}], [0.16, {"mood": "calm"}], [1.34, {"mood": "wow"}], [3.2, {}]], "blinks": [0.9, 3.0]},
+  {"type": "headline", "at": -0.5, "text": "IMAGINE", "y": 290, "size": 150, "dur": 0.35, "anim": "fade", "out": 0.45, "until": 1.25, "sync": false},
+  {"type": "crossout", "at": -0.5, "x": 540, "y": 290, "size": 230, "width": 40, "cross": 0.0, "alpha": [[0.8, 1], [1.25, 0]], "until": 1.27, "allow_overlap": true},
+  {"type": "headline", "at": "word:fourteen", "text": "UNDER 14 BILLION\nYEARS", "y": 300, "size": 104, "dur": 0.35}
+]},
+"p006": {"elements": [
+  {"type": "nightsky", "at": -0.5, "first": [-20, -19]},
+  {"type": "hill", "at": -0.5},
+  {"type": "starlight", "at": -0.5, "s0": 0.62},
+  {"type": "gazer", "at": -0.5, "tip": [[-12.3, 640, 520], [-11.7, 640, 520], [-8.4, 420, 530], [-8.2, 425, 530], [-6.6, 880, 690], [-4.91, 735, 600], [-3.41, 770, 770], [-1.71, 560, 560], [0.0, 500, 600], [0.7, 470, 610], [1.99, 352, 560], [2.9, 372, 600], [3.64, 398, 596], [4.35, 430, 480], [9, 430, 480]], "looks": [[-9, {}], [0.48, {"mood": "wow"}], [1.9, {"mood": "calm"}], [3.64, {}]], "blinks": [1.4, 3.3]},
+  {"type": "tag", "at": "word:hasn't", "text": "STILL ON THE WAY", "x": 705, "y": 922, "size": 38, "dur": 0.3}
+]},
+"p007": {"elements": [
+  {"type": "nightsky", "at": -0.5, "first": [-20, -19], "glow": [[0, 0], [0.95, 0.55], [2.54, 0.55], [3.9, 0]]},
+  {"type": "hill", "at": -0.5},
+  {"type": "starlight", "at": -0.5, "s0": -4.29, "alpha": [[0, 1], [0.45, 0]], "until": 0.5},
+  {"type": "violetwave", "at": "word:fills", "alpha": [[0.96, 0], [1.3, 1], [2.6, 1], [3.95, 0]], "lam": [[2.5, 46], [3.6, 330]]},
+  {"type": "gazer", "at": -0.5, "tip": [[0, 430, 480], [0.9, 470, 330], [9, 470, 330]], "looks": [[-9, {}], [0.24, {"mood": "wow"}], [2.54, {"mood": "calm", "eyes": 0.45}], [3.5, {"pose": "shrug", "mood": "worried", "eyes": 0.45}]], "blinks": [1.7]},
+  {"type": "tag", "at": -0.5, "text": "STILL ON THE WAY", "x": 705, "y": 922, "size": 38, "dur": 0.3, "anim": "fade", "out": 0.45, "until": 0.45},
+  {"type": "tag", "at": "word:can't", "text": "INVISIBLE TO US", "x": 700, "y": 880, "size": 38, "dur": 0.3}
+]},
+"p008": {"elements": [
+  {"type": "nightsky", "at": -0.5, "first": [-20, -19], "until": 0.62},
+  {"type": "photo", "at": 0, "path": "episodes/ep23-why-is-the-night-sky-dark/work/assets/hudf-bg.jpg", "darken": 0, "desat": 0, "zoom": [1.0, 1.06], "anim": "fade", "dur": 0.6},
+  {"type": "hill", "at": -0.5},
+  {"type": "credit", "at": 0.12, "text": "NASA, ESA, S. Beckwith (STScI), and the HUDF Team", "anim": "none", "x": 920, "y": 60},
+  {"type": "gazer", "at": -0.5, "tip": [[0, 470, 330], [0.45, 700, 430], [0.82, 809.5, 579.1], [2.3, 815.7, 570.3], [3.79, 822.0, 561.4]], "looks": [[-9, {"pose": "shrug", "mood": "worried", "eyes": 0.45}], [0.3, {"mood": "wow"}], [1.2, {}], [1.74, {"pose": "point_up", "flip": true}]], "blinks": [1.0]},
+  {"type": "tag", "at": -0.5, "text": "INVISIBLE TO US", "x": 700, "y": 880, "size": 38, "dur": 0.3, "anim": "fade", "out": 0.45, "until": 0.45},
+  {"type": "headline", "at": "word:stars", "text": "STARS HAD\nA BEGINNING", "y": 300, "size": 116, "dur": 0.35}
+]},
+"p009": {"elements": [
+  {"type": "photo", "at": -0.5, "path": "episodes/ep23-why-is-the-night-sky-dark/work/assets/goldstone-bg.jpg", "darken": 0, "desat": 0, "zoom": [1.0, 1.06], "continuous": false, "anim": "none"},
+  {"type": "hill", "at": -0.5},
+  {"type": "credit", "at": -0.5, "text": "Image: NASA/JPL-Caltech", "anim": "none", "x": 920, "y": 60},
+  {"type": "gazer", "at": -0.5, "looks": [[-9, {"pose": "wave"}]], "blinks": [1.1, 3.4]},
+  {"type": "button", "at": "word:like", "kind": "like", "x": 540, "y": 330, "dur": 0.35},
+  {"type": "button", "at": "word:comment", "kind": "comment", "x": 540, "y": 480, "dur": 0.35},
+  {"type": "button", "at": "word:subscribe", "kind": "subscribe", "x": 540, "y": 630, "dur": 0.35}
+]}
+}

@@ -144,7 +144,15 @@
     {
       "t": "2026-12-29T09:27:41+00:00",
       "msg": "timing built: 52.4s"
+    },
+    {
+      "t": "2026-12-29T14:01:32+00:00",
+      "msg": "visuals: stills ready (render_scenes --check 0 issues)"
+    },
+    {
+      "t": "2026-12-29T14:01:32+00:00",
+      "msg": "visuals: stills OK - manager compared all 9 contact sheets with every script Beat; full render started"
     }
   ],
-  "updated": "2026-12-29T09:27:41+00:00"
+  "updated": "2026-12-29T14:01:32+00:00"
 }

@@ -4724,3 +4724,421 @@ for _n, (_f, _b) in {
     if _b is None:
         BACKDROP.add(_n)
 TEXTY.add("signpop")
+
+
+# ---- Ep23 dark-night-sky props: the kid on a pale hill with the ORANGE LINE OF SIGHT, and one drawn sky that can be a star field,
+# a forest of trunks, a solid bright sky or a dark sky with a violet glow. Speed rule as before: hill, kid and sprites are painted
+# once; the sky is a stretched one-pixel column plus plain shapes. (k) = number or keyframes [[s, v], ...] in speech seconds.
+HILL_Y = 1365                                                # top of the hill in every scene
+EYE23 = (240.5, 1126.5)                                      # the kid's eye: x 224, feet on HILL_Y, height 300, looking up
+SKY23 = {"dark": ("#0E1743", "#31509E"), "bright": ("#FFF1AE", "#FFF1AE"), "violet": ("#4A3A9C", "#7A62C9")}
+STAR_TONES = ("#FFFFFF", "#FFF6CF", "#FFEFA6")
+VIOLET = "#B79BFF"
+FIRST_STARS = ((90, 560, 17), (965, 470, 19), (610, 480, 16), (150, 860, 14), (1005, 720, 13), (290, 500, 15), (770, 112, 15),
+               (620, 1040, 14), (95, 122, 16), (900, 1060, 15), (400, 124, 13), (1022, 112, 17))     # in switch-on order
+
+
+def _full(el):
+    return None
+
+
+def _paint_hill(pen):
+    pts = [(-20, HILL_Y)] + [(x, HILL_Y + 5 * math.sin(x / 190.0)) for x in range(-20, 1121, 20)] + [(1120, 1940), (-20, 1940)]
+    pen.poly(pts, "#C6D3E0")
+    pen.line([(x, y + 16) for x, y in pts[1:-2]], "#DCE6EF", 14)
+    pen.line(pts[1:-2], INK, 9)
+    for x, y, w in ((120, 1660, 60), (820, 1640, 80), (470, 1735, 70), (930, 1790, 56), (240, 1830, 80), (660, 1865, 64)):
+        pen.line([(x, y), (x + w / 2, y - 9), (x + w, y)], "#A9BACB", 6)
+
+
+@lru_cache(maxsize=4)
+def _hill_tex(ss):
+    im = Image.new("RGBA", (sm.W * ss, (sm.H - 1340) * ss), (0, 0, 0, 0))
+    _paint_hill(Pen(im, 0, 1340, ss))
+    return im, im.getchannel("A")
+
+
+def draw_hill(pen, el, p, t, ts, tg):
+    """Pale blue-grey hill, the same in every scene: full width from y 1365 down, empty behind the subtitles."""
+    im, m = _hill_tex(pen.ss)
+    pen.img.paste(im, (0, 1340 * pen.ss), m)
+
+
+# -- kid + line of sight
+def tip_at(tips, ts):
+    """End of the line: tips [[s, x, y], ...] are turned about the eye (angle + length), so a sweep is an arc, not a chord."""
+    q = [(s, math.atan2(x - EYE23[0], EYE23[1] - y), math.hypot(x - EYE23[0], y - EYE23[1])) for s, x, y in tips]
+    a, r = glide([[s, v] for s, v, _ in q], ts), glide([[s, v] for s, _, v in q], ts)
+    return EYE23[0] + r * math.sin(a), EYE23[1] - r * math.cos(a)
+
+
+@lru_cache(maxsize=4)
+def _shades23(ss):
+    img, lp = sub_layer(80, 40, ss)
+    for x in (-16.5, 16.5):
+        lp.rrect(x - 15, -10, x + 15, 10, 7, INK, 0)
+        lp.line([(x - 8, -5), (x - 2, -5)], "white", 3)
+    lp.line([(-4, -5), (4, -5)], INK, 5)
+    return img
+
+
+def draw_gazer(pen, el, p, t, ts, tg):
+    """The beanie kid on the hill (x 224, feet y 1365, h 300) and the orange line from his eye. looks [[s, {pose, mood, eyes,
+    face: wide, flip}], ...] = steps (always looking up, so the eye never moves); blinks [s, ...]; tip [[s, x, y], ...] = end of the
+    line (leave out = no line); line (k) = its alpha; shades [on, off] = seconds the sunglasses drop on and go."""
+    look = {"pose": "look_up", "mood": "smile", "h": 300, "look": "up"} | dict(_step(el.get("looks") or [[-99, {}]], ts, {}))
+    wide = look.pop("face", None) == "wide"
+    shut = any(0 <= ts - b < 0.13 for b in el.get("blinks", []))
+    if shut:
+        look["eyes"], wide = 0, False
+    wavy = "wave" in look["pose"]
+    wt = round((tg * 7 / (2 * math.pi) % 1.0) * 24) / 24 * 2 * math.pi / 7 if wavy else 0.0
+    img = _kid22(json.dumps(look, sort_keys=True), pen.ss, wt)
+    pen.ellipse(224, HILL_Y + 3, 88, 12, "#33506A", alpha=0.38)
+    cx, cy = pen.P(224, HILL_Y - 156)
+    pen.img.paste(img, (int(round(cx - img.width / 2)), int(round(cy - img.height / 2))), img)
+    ex, ey = EYE23
+    if wide:
+        for x in (207.5, ex):
+            pen.ellipse(x, ey, 14, 15, "white", 3)
+            pen.ellipse(x, ey - 2, 6, 6.6, INK)
+    on, off = el.get("shades", (99, 99))
+    glass = on - 0.3 <= ts < off + 0.3
+    if glass:
+        u = min(1.0, max(0.0, (ts - on + 0.3) / 0.3))
+        v = max(0.0, (ts - off) / 0.3)
+        dy, al = -230 * (1 - u * u) - 190 * v * v, min(1.0, 5 * u) * (1 - v)
+        g = _shades23(pen.ss)
+        gx, gy = pen.P(224, ey + dy)
+        m = g.getchannel("A")
+        pen.img.paste(g, (int(gx - g.width / 2), int(gy - g.height / 2)), m.point(lambda q: int(q * al)) if al < 1 else m)
+    al = glide(el.get("line", 1.0), ts, 1.0)
+    if el.get("tip") and al > 0.01:
+        x, y = tip_at(el["tip"], ts)
+        if al < 1:                                           # fading: draw on a small layer so edge and core fade as one
+            x0, y0 = min(x, ex) - 14, min(y, ey) - 14
+            lay = Image.new("RGBA", (int((abs(x - ex) + 28) * pen.ss), int((abs(y - ey) + 28) * pen.ss)), (0, 0, 0, 0))
+            Pen(lay, x0, y0, pen.ss).oline([(ex, ey), (x, y)], "accent", 12, 3)
+            pen.img.paste(lay, tuple(int(q) for q in pen.P(x0, y0)), lay.getchannel("A").point(lambda q: int(q * al)))
+        else:
+            pen.oline([(ex, ey), (x, y)], "accent", 12, 3)
+        if not shut and not glass and look.get("eyes", 1) > 0.9:
+            pen.ellipse(ex, ey, 5.4, 6.2, INK)               # his pupil stays visible at the start of the line
+
+
+# -- the sky
+@lru_cache(maxsize=8)
+def _field23(_=0):
+    """Stars (x, y, r, tone, turn, near 0-1, order 0-1, trunk) - trunk = (half width, colour, outline) for those that become trees."""
+    import random
+    r, out = random.Random(23), []
+    hits = ((400, 560), (640, 520), (860, 620))
+
+    def clear(x, y, s):                                      # nothing big in front of the three stars the line stops on
+        for hx, hy in hits:
+            dx, dy = hx - EYE23[0], hy - EYE23[1]
+            L = math.hypot(dx, dy)
+            f = ((x - EYE23[0]) * dx + (y - EYE23[1]) * dy) / L
+            if 0 < f < L + 60 and abs((x - EYE23[0]) * dy - (y - EYE23[1]) * dx) / L < s + 14:
+                return False
+        return all(math.hypot(x - a[0], y - a[1]) > 1.25 * (s + a[2]) + 6 for a in out)
+
+    near = [(400, 560), (640, 520), (860, 620), (84, 700), (1000, 800), (520, 1010), (250, 330), (760, 1100), (985, 330), (90, 200)]
+    for i, (x, y) in enumerate(near):
+        s = (31, 28, 33, 29, 27, 24, 25, 26, 24, 23)[i]
+        out.append((x, y, s, 2 if i % 3 != 1 else 1, r.uniform(-14, 14), 1.0, 0.13 * i / 10, (s * 1.6, "#4C5B76", 6)))
+    for n, s0, s1, o0, o1, dep, tr in ((17, 10, 14, 0.13, 0.36, 0.55, (20, "#7687A3", 4)), (46, 5, 7.5, 0.36, 0.66, 0.28, (17, "#A7B6CA", 2.5)),
+                                       (300, 1.6, 3.6, 0.66, 1.0, 0.1, None)):
+        for i in range(n):
+            s = r.uniform(s0, s1)
+            for _t in range(300):
+                x = (i + r.uniform(0.2, 0.8)) * 1080 / n if tr else r.uniform(10, 1070)
+                y = r.uniform(110, 1290)
+                if clear(x, y, s):
+                    break
+            else:
+                continue
+            out.append((x, y, s, r.randrange(3), r.uniform(-20, 20), dep, o0 + (o1 - o0) * (r.random() if n > 40 else i / n), tr))
+    return out
+
+
+def _star23(pen, x, y, r, c, turn=0.0, alpha=1.0, outline=True):
+    """Star sign: big = five soft points with a dark edge, middle = four thin points, small = dot."""
+    if r < 4.5:
+        pen.ellipse(x, y, r, r, c, alpha=alpha)
+        return
+    five = r >= 11
+    n, inner = (5, 0.56) if five else (4, 0.34)
+    k = 1.12 if five else 1.45
+    pts = []
+    for j in range(2 * n):
+        a, q = math.pi * j / n - math.pi / 2 + math.radians(turn), r * k * (1 if j % 2 == 0 else inner)
+        pts.append((x + q * math.cos(a), y + q * math.sin(a)))
+    if five and outline and alpha > 0.55:
+        pen.line(pts + pts[:2], INK, max(5, r * 0.36))
+    pen.poly(pts, c, alpha=alpha)
+
+
+@lru_cache(maxsize=2)
+def _fill_map(_=0):
+    """When each sky pixel gets covered while star after star closes the gaps (0 first .. 235 last), painted once."""
+    import random
+    r = random.Random(7)
+    im = Image.new("L", (sm.W * 2, HILL_Y * 2 + 20), 235)
+    d = ImageDraw.Draw(im)
+    disc = [(r.uniform(-20, 1100), r.uniform(-20, 1390), r.uniform(26, 58), 45 + 190 * (i / 1500) ** 0.8) for i in range(1500)]
+    disc += [(x, y, s * 2.2 + 6, 40 * o) for x, y, s, _c, _t, _n, o, _k in _field23()]
+    for x, y, s, v in sorted(disc, key=lambda q: -q[3]):
+        d.ellipse([2 * (x - s), 2 * (y - s), 2 * (x + s), 2 * (y + s)], fill=int(v))
+    return im.reduce(2)
+
+
+@lru_cache(maxsize=24)
+def _sky23(wash, glow, w, h):
+    col1 = Image.new("RGB", (1, 128))
+    for i in range(128):
+        u = i / 127
+        c = _mix(SKY23["dark"][0], SKY23["dark"][1], u ** 1.3)
+        c = _mix(c, _mix(SKY23["violet"][0], SKY23["violet"][1], u), glow / 255)
+        v = wash / 255                                       # yellow <-> pale blue <-> dark blue (straight mixing turns muddy)
+        c = _mix(c, "#A9BFEA", v * 2) if v < 0.5 else _mix("#A9BFEA", SKY23["bright"][0], v * 2 - 1)
+        col1.putpixel((0, i), rgba(c)[:3])
+    return col1.resize((w, h), Image.BILINEAR)
+
+
+def draw_nightsky(pen, el, p, t, ts, tg):
+    """Drawn sky (backdrop) above the hill. Dark blue, or: wash (k) 0-1 = solid pale yellow; glow (k) 0-1 = even violet everywhere.
+    field (k) 0-1 = how many of the endless stars are out, near big ones first; dim (k) = their alpha; push (k) 0-1 = camera push
+    (near stars slide apart faster); dust (k) = faint far specks; trunks (k) 0-1 = the stars stretch into a wall of tree trunks; fill (k) 0-1 = star after star
+    closes every gap until the sky is solid yellow; first = [start, end] seconds in which the twelve first stars switch on."""
+    ss = pen.ss
+    q = lambda k: int(round(255 * max(0.0, min(1.0, glide(el.get(k, 0), ts)))))
+    w, h = pen.img.width, (HILL_Y + 10) * ss
+    pen.img.paste(_sky23(q("wash"), q("glow"), w, h), (0, 0))
+    f, dim, push, tr, fill = (glide(el.get(k, d), ts, d) for k, d in (("field", 0), ("dim", 1), ("push", 1), ("trunks", 0), ("fill", 0)))
+    dust = glide(el.get("dust", 0), ts)
+    if dust > 0.02 and fill < 1:                             # faint specks that make the camera push visible
+        q4 = _rnd(41, 260)
+        for i in range(65):
+            dep = 0.35 + 0.65 * q4[4 * i + 2]
+            z = 1 - 0.62 * dep * (1 - push)
+            pen.ellipse(540 + (q4[4 * i] * 1240 - 620) * z, 620 + (q4[4 * i + 1] * 1440 - 640) * z, 2 + 1.7 * dep, 2 + 1.7 * dep, "#CFE0FF", alpha=0.6 * dust * dim)
+    if f > 0 and fill < 1:
+        trees = []
+        for i, (x, y, r, c, turn, near, order, trunk) in enumerate(_field23()):
+            u = min(1.0, max(0.0, (f * 1.06 - order) / 0.05))
+            if u <= 0:
+                continue
+            z = 1 - 0.36 * near * (1 - push)
+            x, y = 540 + (x - 540) * z, 620 + (y - 620) * z
+            if trunk and tr > 0:
+                trees.append((near, x, y, r, STAR_TONES[c], trunk, i))
+                continue
+            _star23(pen, x, y, r * z * (back(u) if near > 0.2 else u), STAR_TONES[c], turn, dim)
+        for near, x, y, r, c, (hw, tone, ow), i in sorted(trees, key=lambda q: q[0]):
+            v = min(1.0, max(0.0, tr * 1.3 - 0.3 * ((i * 37) % 10) / 10))
+            v = v * v * (3 - 2 * v)
+            if v < 0.03:
+                _star23(pen, x, y, r, c, 0, dim)
+                continue
+            down, up = min(1.0, v * 1.5), max(0.0, v * 1.5 - 0.5)
+            hw2 = _lerp(r * 0.6, hw, v)
+            y0, y1 = _lerp(y - r * 0.6, -40, up), _lerp(y + r * 0.6, 1420, down)
+            pen.rrect(x - hw2, y0, x + hw2, y1, min(hw2, 24), _mix(c, tone, min(1.0, v * 1.8)), ow)
+            if near > 0.5 and v > 0.75:                      # a little bark
+                b = (v - 0.75) * 4
+                for j in range(9):
+                    bx, by = x + hw * (((i * 7 + j * 5) % 11) / 11 - 0.5) * 1.2, 70 + j * 150 + (i * 53) % 110
+                    pen.line([(bx, by), (bx, by + 46)], INK, 4, alpha=0.3 * b)
+    if 0 < fill:
+        if fill >= 1:
+            pen.img.paste(rgba(SKY23["bright"][0])[:3], (0, 0, w, h))
+        else:
+            e, soft = fill * 262, 26
+            m = _fill_map().point([int(255 * max(0.0, min(1.0, (e - v) / soft))) for v in range(256)])
+            m = m if ss == 1 else m.resize((m.width * ss, m.height * ss), Image.NEAREST)
+            pen.img.paste(rgba(SKY23["bright"][0])[:3], (0, 0), m)
+    if el.get("first"):
+        s0, s1 = el["first"]
+        for i, (x, y, r) in enumerate(FIRST_STARS):
+            u = (ts - s0 - (s1 - s0) * i / len(FIRST_STARS)) / 0.4
+            if u > 0:
+                _star23(pen, x, y, r * back(u), "#FFFFFF", (i * 23) % 40 - 20)
+
+
+def draw_hitring(pen, el, p, t, ts, tg):
+    """Small white ring that opens around a star the line has stopped on: at = [[s, x, y], ...]; fades after 0.75 s."""
+    for s, x, y in el["hits"]:
+        u = (ts - s) / 0.75
+        if 0 <= u < 1:
+            r, al = 40 + 20 * ease(min(1.0, u * 2)), min(1.0, 2.2 * (1 - u))
+            pen.arc(x, y, r + 3, r + 3, 0, 360, INK, 15) if al > 0.9 else None
+            pen.d.arc(pen.box(x - r, y - r, x + r, y + r), 0, 360, fill=rgba("white", al), width=pen.w(8))
+
+
+def draw_lowsun(pen, el, p, t, ts, tg):
+    """Pale yellow cartoon Sun: x, y (k), r 100, alpha (k). List it before the hill and it sinks behind it."""
+    al = glide(el.get("alpha", 1.0), ts, 1.0)
+    if al < 0.01:
+        return
+    x, y, r = el["x"], glide(el["y"], ts), el.get("r", 100)
+    im = _sun23(r, pen.ss)
+    cx, cy = pen.P(x, y)
+    m = im.getchannel("A")
+    pen.img.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), m.point(lambda v: int(v * al)) if al < 1 else m)
+
+
+@lru_cache(maxsize=4)
+def _sun23(r, ss):
+    img, lp = sub_layer(3.4 * r, 3.4 * r, ss)
+    for i in range(12):
+        a = math.pi * i / 6
+        lp.oline([(1.24 * r * math.cos(a), 1.24 * r * math.sin(a)), (1.46 * r * math.cos(a), 1.46 * r * math.sin(a))], "#FFF1AE", 0.13 * r, 5)
+    lp.ellipse(0, 0, r, r, "#FFF1AE", 8)
+    lp.arc(0, 0, 0.74 * r, 0.74 * r, 195, 255, "white", 0.1 * r)
+    return img
+
+
+def draw_crossout(pen, el, p, t, ts, tg):
+    """White text sign (text, w, h; pops in over `dur`) and / or a black cross with a white rim that lands at second `cross`
+    (size, width). Without text only the cross. alpha (k) fades both as one."""
+    al = glide(el.get("alpha", 1.0), ts, 1.0)
+    if al < 0.01:
+        return
+    if el.get("text"):
+        _stamp(pen, _tex21("sign", el["text"], el.get("w", 430), el.get("h", 130)), el["x"], el["y"], max(0.05, back(p)), min(al, 4 * p))
+    k = (ts - el.get("cross", 99)) / 0.35
+    if k > 0:
+        im = _cross23(el.get("size", 180), el.get("width", 30), round(min(1.0, k) * 20) / 20, pen.ss)
+        cx, cy = pen.P(el["x"], el["y"])
+        m = im.getchannel("A")
+        pen.img.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), m.point(lambda v: int(v * al)) if al < 1 else m)
+
+
+@lru_cache(maxsize=48)
+def _cross23(size, width, k, ss):
+    img, lp = sub_layer(size + width + 40, size + width + 40, ss)
+    draw_cross(lp, {"x": 0, "y": 0, "size": size, "width": width, "color": "ink", "outline_color": "white"}, k, 0)
+    return img
+
+
+# -- balance scale
+def draw_starscale(pen, el, p, t, ts, tg):
+    """White balance scale (centre x 640, y 560-960): one big star in the left pan against far stars in the right one.
+    alpha (k); tilt (k, deg, + = left side down); one = second the single faint star drops in; pour = [start, end] of the stream."""
+    al = glide(el.get("alpha", 1.0), ts, 1.0)
+    if al < 0.01:
+        return
+    ss = pen.ss
+    lay = Image.new("RGBA", (740 * ss, 500 * ss), (0, 0, 0, 0))
+    lp = Pen(lay, 340, 480, ss)
+    X, Y, arm = 640, 592, 170
+    a = math.radians(glide(el.get("tilt", 14), ts))
+    L, R = (X - arm * math.cos(a), Y + arm * math.sin(a)), (X + arm * math.cos(a), Y - arm * math.sin(a))
+    lp.rrect(X - 105, 928, X + 105, 960, 14, "white", 6)
+    lp.rrect(X - 14, Y, X + 14, 936, 8, "white", 6)
+    PH = 168                                                 # pan below the end of the beam
+    pour = el.get("pour", (99, 100))
+    heap = _heap23()
+    for (bx, by), left in ((L, True), (R, False)):
+        for s in (-1, 1):
+            lp.line([(bx, by), (bx + s * 84, by + PH)], INK, 8)
+            lp.line([(bx, by), (bx + s * 84, by + PH)], "white", 3)
+        if left:
+            _star23(lp, bx, by + PH - 48, 54, "#FFEFA6", 0)
+        else:
+            u = (ts - el.get("one", 99)) / 0.45
+            if u > 0:
+                _star23(lp, bx, by + PH - 8 - 150 * (1 - min(1.0, u) ** 2), 9, "#FFFFFF", 0, 0.85)
+            for i, (hx, hy, r, c) in enumerate(heap):
+                land = pour[0] + 0.45 + (pour[1] - pour[0] - 0.45) * (i / len(heap)) ** 0.8
+                v = (ts - land + 0.45) / 0.45
+                if v <= 0:
+                    continue
+                v = min(1.0, v)
+                sx, sy = 1050 - 26 * ((i * 7) % 5) / 5, 566 + 11 * ((i * 11) % 7)
+                fx, fy = bx + hx, by + PH - 8 - hy
+                mx, my = fx + 40, sy - 20
+                qx = (1 - v) ** 2 * sx + 2 * v * (1 - v) * mx + v * v * fx
+                qy = (1 - v) ** 2 * sy + 2 * v * (1 - v) * my + v * v * fy
+                lp.ellipse(qx, qy, r, r, STAR_TONES[c], 1.5)
+        pan = ellipse_pts(bx, by + PH, 96, 40, 0, 180, 24)
+        lp.poly(pan, "white", 6)
+        lp.line([(bx - 96, by + PH), (bx + 96, by + PH)], INK, 7)
+    lp.oline([L, (X, Y), R], "white", 15, 6)
+    lp.ellipse(X, Y, 19, 19, "white", 6)
+    m = lay.getchannel("A")
+    pen.img.paste(lay, (340 * ss, 480 * ss), m.point(lambda v: int(v * al)) if al < 1 else m)
+
+
+@lru_cache(maxsize=2)
+def _heap23(_=0):
+    """Resting places of the many small stars: a heap in the right pan (dx, height, r, tone), bottom row first."""
+    import random
+    r, out, row = random.Random(5), [], 0
+    while row < 7:
+        n = 13 - 2 * row
+        for i in range(n):
+            out.append(((i - (n - 1) / 2) * 11.5 + r.uniform(-2, 2), 3 + row * 9.5 + r.uniform(-1.5, 1.5), r.uniform(4.6, 6.6), r.randrange(3)))
+        row += 1
+    return out
+
+
+# -- far starlight and the stretched violet wave
+FAR_STARS = ((775, 505), (888, 548), (866, 652))
+
+
+def draw_starlight(pen, el, p, t, ts, tg):
+    """Three far-off stars (pale outlines at the right) and light dots on their way to the kid. s0 = second they set out (keep it
+    equal minus the scene length at a cut), speed 0.1 = share of the way per second; alpha (k)."""
+    al = glide(el.get("alpha", 1.0), ts, 1.0)
+    if al < 0.01 or ts < el["s0"] - 0.35:
+        return
+    pop = back(min(1.0, max(0.0, (ts - el["s0"] + 0.35) / 0.35)))
+    for i, (x, y) in enumerate(FAR_STARS):
+        pts = []
+        for j in range(10):
+            a, q = math.pi * j / 5 - math.pi / 2, 27 * pop * (1 if j % 2 == 0 else 0.55)
+            pts.append((x + q * math.cos(a), y + q * math.sin(a)))
+        pen.line(pts + pts[:2], "#C9D8FF", 4, alpha=0.75 * al)
+        for k in range(14):
+            f = el.get("speed", 0.1) * (ts - el["s0"] - 0.42 * k)
+            if f <= 0:
+                break
+            qx, qy = _lerp(x, EYE23[0], f), _lerp(y, EYE23[1], f)
+            if math.hypot(qx - x, qy - y) < 30:
+                continue
+            r = 7.5 if k == 0 else 5
+            pen.ellipse(qx, qy, r, r, "#FFFFFF", alpha=al)
+
+
+def draw_violetwave(pen, el, p, t, ts, tg):
+    """One violet light wave in the open sky, y 700, x 480-920, drifting left. lam (k) = length of a ripple in px, alpha (k)."""
+    al = glide(el.get("alpha", 1.0), ts, 1.0)
+    if al < 0.01:
+        return
+    x0, x1, lam = 484 - 34 * min(1.0, max(0.0, (ts - 0.9) / 3.2)), 918 - 34 * min(1.0, max(0.0, (ts - 0.9) / 3.2)), glide(el.get("lam", 46), ts)
+    mid, pts = (x0 + x1) / 2, []
+    for i in range(221):
+        x = _lerp(x0, x1, i / 220)
+        env = math.sin(math.pi * i / 220) ** 0.45
+        pts.append((x, 700 - 52 * env * math.cos(2 * math.pi * (x - mid) / lam)))
+    lay = Image.new("RGBA", (500 * pen.ss, 160 * pen.ss), (0, 0, 0, 0))
+    lp = Pen(lay, 432, 620, pen.ss)
+    lp.oline(pts, VIOLET, 11, 4)
+    m = lay.getchannel("A")
+    pen.img.paste(lay, (432 * pen.ss, 620 * pen.ss), m.point(lambda v: int(v * al)) if al < 1 else m)
+
+
+for _n, (_f, _b) in {
+        "nightsky": (draw_nightsky, None), "hill": (draw_hill, None),
+        "gazer": (draw_gazer, lambda el: (100, 1030, 350, 1380)),    # the kid; the line itself has no layout box
+        "hitring": (draw_hitring, _full), "lowsun": (draw_lowsun, _full), "starlight": (draw_starlight, _full),
+        "crossout": (draw_crossout, lambda el: (el["x"] - el.get("w", 180) / 2, el["y"] - el.get("h", 180) / 2, el["x"] + el.get("w", 180) / 2 + 8, el["y"] + el.get("h", 180) / 2 + 12)),
+        "starscale": (draw_starscale, lambda el: (375, 565, 905, 965)),
+        "violetwave": (draw_violetwave, lambda el: (440, 636, 925, 764))}.items():
+    SPECS[_n] = dict(bbox=_b or _frame_box, draw=_f, anim="none", uses_p=True, live=lambda el: True)
+    sm.DRAW[_n] = _direct(_f)
+    if _b is None:
+        BACKDROP.add(_n)
+TEXTY.add("crossout")

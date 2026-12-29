@@ -128,6 +128,12 @@ identical element that ends at the same moment, e.g. a kid that moves sideways).
 | pull | ep22. The orange gravity arrow, centre (230, 825): len (k) 380 full - 0 = round dot, angle (k) 0 down / 180 up |
 | penguin | ep22. x (k), y 1060, h 210, look (k) -1..1, up (k) flippers, wave, lean (k), hops [[s, height, seconds], ...], blinks [s], turn (k), alpha (k). Black beak, pink feet |
 | airburst / signpop / centerline / wallbump | ep22. Puffs out of both tunnel ends at `s` / white sign that pops in place (x, y, text, w, h) / dashed line across the tunnel, y (k) / round close-up of the kid bumping the wall at `hit` |
+| hill | ep23. Pale blue-grey hill from y 1365 down, full width, empty behind the subtitles (backdrop; list after the sky / photo / `lowsun`) |
+| gazer | ep23. Beanie kid, fixed at x 224, feet y 1365, h 300, always looking up, + the ORANGE LINE OF SIGHT from his eye (240, 1127): tip [[s, x, y], ...] turns about the eye (leave out = no line), line (k) alpha, looks [[s, {pose, mood, eyes, face: wide, flip}], ...], blinks [s], shades [on, off]. The line has no layout box. At a cut give both scenes the same tip |
+| nightsky | ep23. Drawn sky (backdrop): field (k) 0-1 endless stars, near ones first; dust (k) faint specks; push (k) camera push; dim (k); trunks (k) stars stretch into a wall of trees; fill (k) star after star until solid pale yellow; wash (k) 1 = that yellow, back to dark at 0; glow (k) even violet; first [s0, s1] twelve lone stars switch on (positions `cartoon.FIRST_STARS`) |
+| hitring / lowsun / crossout | ep23. White ring around a star, hits [[s, x, y], ...] / pale yellow Sun x, y (k), r 100, alpha (k), sinks behind a `hill` listed after it / sign (text, w, h) and / or black cross at second `cross`, alpha (k) fades both as one |
+| starscale | ep23. White balance scale around x 640, y 565-960: one big star against far stars; tilt (k, deg), one = second, pour [s0, s1], alpha (k) |
+| starlight / violetwave | ep23. Three outlined far stars at the right + light dots on the way to the kid (s0, speed, alpha (k)) / violet wave at y 700, x 450-920, lam (k) ripple length, alpha (k) |
 
 Kid extras (ep16): `hat: "none"` (+ `hair` colour), `scarf: false`, `shades: true`, `shiver` (true or px). Cross: `outline_color` (e.g. white rim on a black cross).
 Kid extras (ep14): `suit: true` (white spacesuit, glass helmet, backpack), `float: true` (bobs, no shadow; smooth across scenes),
