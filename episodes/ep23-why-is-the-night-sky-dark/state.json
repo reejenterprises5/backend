@@ -11,7 +11,7 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -152,7 +152,15 @@
     {
       "t": "2026-12-29T14:01:32+00:00",
       "msg": "visuals: stills OK - manager compared all 9 contact sheets with every script Beat; full render started"
+    },
+    {
+      "t": "2026-12-29T14:04:29+00:00",
+      "msg": "visuals: full render done, 9 scenes, 1572 frames, 116 s, no re-renders"
+    },
+    {
+      "t": "2026-12-29T14:04:29+00:00",
+      "msg": "step visuals -> done"
     }
   ],
-  "updated": "2026-12-29T14:01:32+00:00"
+  "updated": "2026-12-29T14:04:29+00:00"
 }
