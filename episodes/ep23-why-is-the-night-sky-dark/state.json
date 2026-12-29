@@ -4,7 +4,7 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-29T05:37:25+00:00",
-  "step": "visuals",
+  "step": "final_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -12,8 +12,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "pending",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "running",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -160,7 +160,27 @@
     {
       "t": "2026-12-29T14:04:29+00:00",
       "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-29T14:04:47+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-29T14:05:24+00:00",
+      "msg": "burned subtitles: Inter 58 px bold text #222222, outline #F7F4EC 5 px, shadow 2, text bottom at y 1540 (from subs-vertical.ass)"
+    },
+    {
+      "t": "2026-12-29T14:05:24+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-29T14:05:30+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-29T14:06:54+00:00",
+      "msg": "step final_check -> running"
     }
   ],
-  "updated": "2026-12-29T14:04:29+00:00"
+  "updated": "2026-12-29T14:06:54+00:00"
 }
