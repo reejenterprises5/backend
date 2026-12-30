@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-30T07:01:34+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -117,7 +117,31 @@
     {
       "t": "2026-12-30T16:45:36+00:00",
       "msg": "WAIT: voice: p008 busy again (owner-requested retry), not charged; same node 1EzikUWHYAPS8MG4AaLV"
+    },
+    {
+      "t": "2026-12-30T17:46:37+00:00",
+      "msg": "voice: all 9 lines generated, one take each, 670 credits; busy answers: p002 x1, p003 x3, p008 x2, none charged"
+    },
+    {
+      "t": "2026-12-30T17:46:37+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2026-12-30T17:46:37+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2026-12-30T17:47:07+00:00",
+      "msg": "check_voice: 1 lines need regenerating, 1 pause warnings"
+    },
+    {
+      "t": "2026-12-30T17:47:20+00:00",
+      "msg": "voice check: 9/9 OK; p007 'plains' heard as 'planes' (same sound) accepted; pause warning p005 after 'slightly'; balance 3454/10000 used, 670 this episode"
+    },
+    {
+      "t": "2026-12-30T17:47:20+00:00",
+      "msg": "WAIT: owner: voice_preview gate (full voice)"
     }
   ],
-  "updated": "2026-12-30T16:45:36+00:00"
+  "updated": "2026-12-30T17:47:20+00:00"
 }
