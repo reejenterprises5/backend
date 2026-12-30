@@ -11,7 +11,7 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -160,7 +160,31 @@
     {
       "t": "2026-12-30T17:50:21+00:00",
       "msg": "timing built: 51.2s"
+    },
+    {
+      "t": "2026-12-30T17:53:26+00:00",
+      "msg": "visuals: photos prepared (green fringe muted, dark plains traced), drawing new elements"
+    },
+    {
+      "t": "2026-12-30T18:00:33+00:00",
+      "msg": "visuals: speed test ok, slowest new element about 3 s per video second"
+    },
+    {
+      "t": "2026-12-30T18:00:33+00:00",
+      "msg": "visuals: stills ready (0 layout issues)"
+    },
+    {
+      "t": "2026-12-30T18:03:15+00:00",
+      "msg": "render_scenes: 9 scenes rendered"
+    },
+    {
+      "t": "2026-12-30T18:03:19+00:00",
+      "msg": "step visuals -> done"
+    },
+    {
+      "t": "2026-12-30T18:03:19+00:00",
+      "msg": "visuals: manager review - p001 cross moved to the sign's corner (it hid N'T, sign read DOES SPIN); all 9 rendered in 82 s"
     }
   ],
-  "updated": "2026-12-30T17:50:21+00:00"
+  "updated": "2026-12-30T18:03:19+00:00"
 }

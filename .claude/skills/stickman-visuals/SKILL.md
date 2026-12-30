@@ -134,6 +134,13 @@ identical element that ends at the same moment, e.g. a kid that moves sideways).
 | hitring / lowsun / crossout | ep23. White ring around a star, hits [[s, x, y], ...] / pale yellow Sun x, y (k), r 100, alpha (k), sinks behind a `hill` listed after it / sign (text, w, h) and / or black cross at second `cross`, alpha (k) fades both as one |
 | starscale | ep23. White balance scale around x 640, y 565-960: one big star against far stars; tilt (k, deg), one = second, pour [s0, s1], alpha (k) |
 | starlight / violetwave | ep23. Three outlined far stars at the right + light dots on the way to the kid (s0, speed, alpha (k)) / violet wave at y 700, x 450-920, lam (k) ripple length, alpha (k) |
+| floor | ep24. Flat pale blue-grey panel (hill colour) from y 1365 down (backdrop); `y: 0` = whole frame. If it cuts something off on purpose, give it `"allow_overlap": true` |
+| nasamoon | ep24. Real Moon photo cut to a disc: path, disc [cx, cy, r] in photo px, x, y (k), r 240, grow (k), bounce = second of a 4 % bump; flag {len, aim [x, y]} or {len, deg} = waving ORANGE FLAG in the middle; plains = JSON outlines (in disc radii) drawn in white during draw [s0, s1]. Add a `credit` yourself (`--check` does not ask) |
+| watcher | ep24. Beanie kid whose eyes follow a point: x, y (feet), h 300, target [x, y] or [[s, x, y], ...], looks [[s, {pose, mood, wide, flip}], ...], blinks [s] |
+| orbitview | ep24. Orbit from above the north pole: small Earth at (540, 850) + kid, Moon on a 320 px circle with the flag. lap [s0, s1, deg0, deg1, soft] (0 = right, bigger = anticlockwise); one turn per lap, or hold = deg: the Moon does not turn; ring (faint circle), trail (white dots), looks, blinks, hop = second |
+| tidelock | ep24. Close view: Earth's edge + kid at the left, Moon (640, 850) r 180 spins `fast` turns a second; stretch, arrows [on, off], brake, lock = seconds. Keep tags outside the circle the flag sweeps (280 px); slide the stars with `space` sy |
+| chairlap | ep24. Room from above, kid walks lap [s0, s1, -90, 270, soft] around a chair; door, window, clock, plant light up each quarter |
+| farphoto | ep24. DSCOVR EPIC far side photo (backdrop): path, zoom (k) about the Moon, ring [s0, s1]. Add a `credit` yourself |
 
 Kid extras (ep16): `hat: "none"` (+ `hair` colour), `scarf: false`, `shades: true`, `shiver` (true or px). Cross: `outline_color` (e.g. white rim on a black cross).
 Kid extras (ep14): `suit: true` (white spacesuit, glass helmet, backpack), `float: true` (bobs, no shadow; smooth across scenes),

@@ -1,0 +1,71 @@
+{
+"p001": {"elements": [
+  {"type": "space", "at": -0.5, "dark": 1, "n": 46, "seed": 2216},
+  {"type": "nasamoon", "at": -0.5, "path": "episodes/ep24-why-do-we-only-see-one-side-of-the-moon/work/assets/moon_near_far.jpg", "disc": [394.5, 396, 389], "x": 640, "y": [[-1.3, 1260], [2.8, 960]], "r": 240, "flag": {"len": 170, "aim": [224, 1130]}},
+  {"type": "hill", "at": -0.5, "allow_overlap": true},
+  {"type": "credit", "at": -0.5, "text": "NASA/JPL-Caltech", "anim": "none", "x": 920, "y": 60},
+  {"type": "watcher", "at": -0.5, "x": 224, "y": 1365, "h": 300, "target": [[-1.3, 480, 1180], [2.8, 482, 1020]], "looks": [[-9, {"pose": "wave"}], [3.0, {}], [6.2, {"mood": "wow"}], [8.36, {"pose": "shrug", "mood": "worried"}]], "blinks": [1.7, 4.9, 7.5]},
+  {"type": "headline", "at": "word:wondered", "text": "WHY ONE SIDE?", "y": 290, "size": 130, "dur": 0.35, "until": "word:Many"},
+  {"type": "headline", "at": "word:Many", "text": "WHY ONE SIDE?", "y": 290, "size": 130, "dur": 0.001, "anim": "fade", "out": 0.4, "until": 6.02, "sync": false},
+  {"type": "crossout", "text": "DOESN'T SPIN?", "x": 640, "y": 580, "w": 480, "h": 130, "size": 110, "width": 26, "at": "word:doesn't", "dur": 0.35, "cross": 8.36, "cross_off": [225, -30]}
+]},
+"p002": {"elements": [
+  {"type": "space", "at": -0.5, "dark": 1, "n": 46, "seed": 2216},
+  {"type": "floor", "at": -0.5},
+  {"type": "tag", "at": -0.5, "text": "NOT TO SCALE", "x": 200, "y": 1310, "size": 34, "anim": "none"},
+  {"type": "orbitview", "at": -0.5, "lap": [0, 4.34, 0, 360, 0.4], "ring": true, "blinks": [1.5, 3.7]},
+  {"type": "headline", "at": "word:matching", "text": "1 TRIP = 1 SPIN", "y": 290, "size": 130, "dur": 0.35}
+]},
+"p003": {"elements": [
+  {"type": "floor", "at": -0.5, "y": 0},
+  {"type": "chairlap", "at": -0.5, "lap": [0, 3.56, -90, 270, 0.3]},
+  {"type": "headline", "at": "word:turned", "text": "1 LAP = 1 TURN", "y": 270, "size": 130, "dur": 0.35}
+]},
+"p004": {"elements": [
+  {"type": "space", "at": -0.5, "dark": 1, "n": 46, "seed": 2216},
+  {"type": "floor", "at": -0.5},
+  {"type": "tag", "at": -0.5, "text": "NOT TO SCALE", "x": 200, "y": 1310, "size": 34, "anim": "none"},
+  {"type": "orbitview", "at": -0.5, "lap": [0, 2.76, 0, 180, 0.3], "ring": true, "hold": 180, "looks": [[-9, {}], [2.24, {"wide": true}]], "blinks": [1.2]},
+  {"type": "headline", "at": "word:If", "text": "IF IT\nDIDN'T SPIN", "y": 292, "size": 112, "dur": 0.35}
+]},
+"p005": {"elements": [
+  {"type": "space", "at": -0.5, "dark": 1, "n": 46, "seed": 2216, "sy": [[0, 0], [7.47, 260]]},
+  {"type": "tidelock", "at": -0.5, "stretch": 2.84, "arrows": [4.48, 5.8], "brake": 4.48, "lock": 6.4, "looks": [[-9, {"mood": "wow"}], [4.9, {"mood": "calm"}], [6.4, {"pose": "wave"}]], "blinks": [2.3]},
+  {"type": "floor", "at": -0.5, "allow_overlap": true},
+  {"type": "tag", "at": -0.5, "text": "NOT TO SCALE", "x": 200, "y": 1310, "size": 34, "anim": "none"},
+  {"type": "tag", "at": "word:stretched", "text": "STRETCH EXAGGERATED", "x": 640, "y": 1190, "size": 36, "dur": 0.3}
+]},
+"p006": {"elements": [
+  {"type": "farphoto", "at": -0.5, "path": "episodes/ep24-why-do-we-only-see-one-side-of-the-moon/work/assets/epic-muted.png", "zoom": [[0, 1.0], [4.19, 1.06]], "ring": [2.36, 3.14]},
+  {"type": "floor", "at": -0.5},
+  {"type": "credit", "at": -0.5, "text": "NASA/NOAA", "anim": "none", "x": 920, "y": 60},
+  {"type": "crossout", "text": "DARK SIDE", "x": 540, "y": 300, "w": 430, "h": 130, "size": 170, "width": 30, "at": "word:far", "dur": 0.3, "cross": 1.38, "alpha": [[2.34, 1], [2.7, 0]], "until": 2.72},
+  {"type": "tag", "at": "word:sun", "text": "FAR SIDE", "sync": false, "x": 325, "y": 1160, "size": 38, "dur": 0.3, "drift": [[0, 0, 0], [4.19, 0, 14]]}
+]},
+"p007": {"elements": [
+  {"type": "space", "at": -0.5, "dark": 1, "n": 46, "seed": 2216},
+  {"type": "floor", "at": -0.5},
+  {"type": "credit", "at": -0.5, "text": "NASA/JPL-Caltech", "anim": "none", "x": 920, "y": 60},
+  {"type": "nasamoon", "at": -0.5, "path": "episodes/ep24-why-do-we-only-see-one-side-of-the-moon/work/assets/moon_near_far.jpg", "disc": [394.5, 396, 389], "x": 290, "y": 760, "r": 210, "grow": [[0, 0.96], [3.63, 1.0]], "plains": "episodes/ep24-why-do-we-only-see-one-side-of-the-moon/work/assets/near-plains.json", "draw": [2.06, 3.28], "flag": {"len": 90, "deg": 90}},
+  {"type": "nasamoon", "at": -0.5, "path": "episodes/ep24-why-do-we-only-see-one-side-of-the-moon/work/assets/moon_near_far.jpg", "disc": [1202, 396, 389], "x": 790, "y": 760, "r": 210, "grow": [[0, 0.96], [3.63, 1.0]], "bounce": 1.64},
+  {"type": "tag", "at": -0.5, "text": "NEAR SIDE", "x": 290, "y": 1030, "size": 38, "anim": "none"},
+  {"type": "tag", "at": -0.5, "text": "FAR SIDE", "x": 790, "y": 1030, "size": 38, "anim": "none"}
+]},
+"p008": {"elements": [
+  {"type": "space", "at": -0.5, "dark": 1, "n": 46, "seed": 2216},
+  {"type": "floor", "at": -0.5},
+  {"type": "tag", "at": -0.5, "text": "NOT TO SCALE", "x": 200, "y": 1310, "size": 34, "anim": "none"},
+  {"type": "orbitview", "at": -0.5, "lap": [0, 3.44, 0, 360, 0.3], "trail": true, "looks": [[-9, {}], [3.44, {"pose": "marble"}]], "blinks": [1.6], "hop": 3.48},
+  {"type": "headline", "at": "word:spins", "text": "ONE SPIN\nPER TRIP", "y": 292, "size": 112, "dur": 0.35}
+]},
+"p009": {"elements": [
+  {"type": "space", "at": -0.5, "dark": 1, "n": 46, "seed": 2216},
+  {"type": "nasamoon", "at": -0.5, "path": "episodes/ep24-why-do-we-only-see-one-side-of-the-moon/work/assets/moon_near_far.jpg", "disc": [394.5, 396, 389], "x": 640, "y": 960, "r": 240, "flag": {"len": 170, "aim": [224, 1130]}},
+  {"type": "hill", "at": -0.5, "allow_overlap": true},
+  {"type": "credit", "at": -0.5, "text": "NASA/JPL-Caltech", "anim": "none", "x": 920, "y": 60},
+  {"type": "watcher", "at": -0.5, "x": 224, "y": 1365, "h": 300, "target": [482, 1020], "looks": [[-9, {"pose": "wave"}]], "blinks": [1.1, 3.6]},
+  {"type": "button", "at": "word:like", "kind": "like", "x": 540, "y": 260, "dur": 0.35},
+  {"type": "button", "at": "word:comment", "kind": "comment", "x": 540, "y": 410, "dur": 0.35},
+  {"type": "button", "at": "word:subscribe", "kind": "subscribe", "x": 540, "y": 560, "dur": 0.35}
+]}
+}

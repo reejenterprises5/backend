@@ -5001,7 +5001,7 @@ def _sun23(r, ss):
 
 def draw_crossout(pen, el, p, t, ts, tg):
     """White text sign (text, w, h; pops in over `dur`) and / or a black cross with a white rim that lands at second `cross`
-    (size, width). Without text only the cross. alpha (k) fades both as one."""
+    (size, width), centred on the sign or moved by cross_off [dx, dy] so it hides no key word. Without text only the cross. alpha (k) fades both as one."""
     al = glide(el.get("alpha", 1.0), ts, 1.0)
     if al < 0.01:
         return
@@ -5010,7 +5010,8 @@ def draw_crossout(pen, el, p, t, ts, tg):
     k = (ts - el.get("cross", 99)) / 0.35
     if k > 0:
         im = _cross23(el.get("size", 180), el.get("width", 30), round(min(1.0, k) * 20) / 20, pen.ss)
-        cx, cy = pen.P(el["x"], el["y"])
+        dx, dy = el.get("cross_off", (0, 0))
+        cx, cy = pen.P(el["x"] + dx, el["y"] + dy)
         m = im.getchannel("A")
         pen.img.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), m.point(lambda v: int(v * al)) if al < 1 else m)
 
@@ -5142,3 +5143,456 @@ for _n, (_f, _b) in {
     if _b is None:
         BACKDROP.add(_n)
 TEXTY.add("crossout")
+
+
+# ---- Ep24 one-side-of-the-Moon props: the ORANGE FLAG on the Moon that always aims at the beanie kid. Angles here are in ordinary
+# "math" degrees: 0 = right, 90 = up, 180 = left, growing ANTICLOCKWISE (= the way the Moon orbits and spins seen from above Earth's
+# north pole). Speed rule as before: photo faces, Earth, room and kid are painted once, then only moved, turned, scaled or faded; only
+# flag cloth, eyes, outlines and dots are drawn per frame. (k) = number or keyframes [[s, v], ...] in speech seconds.
+FLOOR24 = "#C6D3E0"                                          # the hill colour, so subtitles look the same in every scene
+
+
+def _dir24(deg):
+    a = math.radians(deg)
+    return math.cos(a), -math.sin(a)
+
+
+def flag24(pen, x, y, deg, L, tg, wave=1.0):
+    """Orange flag: pole foot at x, y, pole (white, L px) pointing along `deg`, waving cloth on its clockwise side near the tip."""
+    dx, dy = _dir24(deg)
+    nx, ny = _dir24(deg - 90)                                # clockwise side on screen (up when the pole points left)
+    w = max(5.0, 0.055 * L)
+    ow = max(2.6, 0.024 * L)
+    pen.oline([(x, y), (x + L * dx, y + L * dy)], "white", w, ow)
+    n, out, hi, lo = 12, 0.80 * L, 0.96 * L, 0.42 * L
+    edge = lambda base: [(x + dx * (base + q) + nx * s, y + dy * (base + q) + ny * s) for s, q in
+                         ((out * i / n + 0.4 * w, wave * 0.075 * L * min(1.0, 2.2 * i / n) * math.sin(5.4 * i / n - 7.5 * tg)) for i in range(n + 1))]
+    pts = edge(hi) + edge(lo)[::-1]
+    pen.line(pts + pts[:2], INK, 2 * ow + 1)
+    pen.poly(pts, "accent")
+
+
+def kid24(pen, x, y, h, spec, target, ts, tg, blinks=(), hop=0.0):
+    """Beanie kid (feet at x, y) with big white eyes whose pupils aim at target (x, y) or None = straight ahead.
+    spec: pose, mood, flip, wide (true = wide-eyed). Body stills are cached; only the eyes are drawn per frame."""
+    spec = dict(spec)
+    wide = bool(spec.pop("wide", False))
+    shut = any(0 <= ts - b < 0.13 for b in blinks or ())
+    look = {"pose": "stand", "mood": "wow" if wide else "smile", "h": h} | spec
+    if shut:
+        look["eyes"] = 0
+    wt = round((tg * 7 / (2 * math.pi) % 1.0) * 24) / 24 * 2 * math.pi / 7 if "wave" in look["pose"] else 0.0
+    u, y = h / 100, y - hop
+    img = _kid22(json.dumps(look, sort_keys=True), pen.ss, wt)
+    cx, cy = pen.P(x, y - 0.52 * h)
+    pen.img.paste(img, (int(round(cx - img.width / 2)), int(round(cy - img.height / 2))), img)
+    if shut:
+        return
+    ey = y - 77.5 * u
+    dx, dy = ((target[0] - x), (target[1] - ey)) if target else (0.0, 0.0)
+    d = math.hypot(dx, dy)
+    k = min(1.0, d / (30 * u)) / d if d > 1 else 0.0
+    rx, ry, rp = (5.5, 6.3, 2.2) if wide else (5.0, 5.4, 2.5)
+    for sx in (-5.9, 5.9):
+        ex = x + sx * u
+        pen.ellipse(ex, ey, rx * u, ry * u, "white", max(1.6, 0.9 * u))
+        pen.ellipse(ex + dx * k * (rx - rp - 0.7) * u, ey + dy * k * (ry - rp - 0.7) * u, rp * u, rp * u, INK)
+
+
+@lru_cache(maxsize=4)
+def _floor24(y, ss):
+    im = Image.new("RGB", (sm.W * ss, max(1, (sm.H - y) * ss)), FLOOR24)
+    if y > 0:
+        p = Pen(im, 0, y, ss)
+        p.d.rectangle(p.box(-9, y, sm.W + 9, y + 9), fill=INK)
+        p.d.rectangle(p.box(-9, y + 9, sm.W + 9, y + 22), fill="#DCE6EF")
+    return im
+
+
+def draw_floor(pen, el, p, t, ts, tg):
+    """Flat pale blue-grey panel from y (1365) to the bottom, the same colour as `hill`; y 0 = the whole frame."""
+    y = int(el.get("y", HILL_Y))
+    pen.img.paste(_floor24(y, pen.ss), (0, y * pen.ss))
+
+
+# -- the real Moon, cut to a disc
+@lru_cache(maxsize=4)
+def _face24(path, cx, cy, r):
+    """Photo disc (premultiplied, 1 texture px per photo px) with a thick #222 edge just outside the photo."""
+    m = 0.05 * r
+    im = Image.open(REPO / path).convert("RGB")
+    n = int(2 * (r + m))
+    x0, y0 = int(round(cx - r - m)), int(round(cy - r - m))
+    ph = Image.new("RGB", (n, n), (0, 0, 0))
+    ph.paste(im.crop((max(0, x0), max(0, y0), x0 + n, y0 + n)), (max(0, -x0), max(0, -y0)))
+    c = n / 2
+
+    def mask(q):
+        a = Image.new("L", (4 * n, 4 * n), 0)
+        ImageDraw.Draw(a).ellipse([4 * (c - q), 4 * (c - q), 4 * (c + q), 4 * (c + q)], fill=255)
+        return a.reduce(4)
+
+    out = Image.new("RGBA", (n, n), rgba(INK))
+    out.paste(ph, (0, 0), mask(r - 3))
+    out.putalpha(mask(r + 0.04 * r))
+    return _pm(out)
+
+
+@lru_cache(maxsize=2)
+def _plains24(path):
+    return json.loads((REPO / path).read_text())
+
+
+def _nasa_at(el, ts):
+    z = keyed(el.get("grow", 1.0), ts, 1.0)
+    b = el.get("bounce")
+    if b is not None and 0 < ts - b < 0.5:
+        z *= 1 + 0.04 * math.sin(math.pi * (ts - b) / 0.5)
+    return smooth(el["x"], ts), smooth(el["y"], ts), el.get("r", 240) * z
+
+
+def draw_nasamoon(pen, el, p, t, ts, tg):
+    """Real photo of the Moon cut to a round disc: path, disc [cx, cy, r] in photo px, x, y (k, eased), r 240, grow (k) size factor,
+    bounce = second of one gentle 4 % bump. flag = {len, aim: [x, y]} (aims at that point) or {len, deg} plants the orange flag in the
+    middle. plains = JSON file of outlines in disc radii ([[[x, y], ...], ...]) drawn in white during draw [s0, s1]."""
+    x, y, r = _nasa_at(el, ts)
+    cx, cy, rp = el["disc"]
+    im = _face24(el["path"], cx, cy, rp)
+    k = rp / el.get("r", 240)                                # texture px per frame px at grow 1
+    z = r / el.get("r", 240)
+    half = im.width / 2 / k * z
+    _blit(_CV(pen), im, x - half, y - half, z, k)
+    if el.get("plains") and ts > el["draw"][0]:
+        u = min(1.0, (ts - el["draw"][0]) / (el["draw"][1] - el["draw"][0]))
+        for q in _plains24(el["plains"]):
+            pts = [(x + a * r, y + b * r) for a, b in q + q[:1]]
+            pts = pts[:max(2, int(math.ceil(u * len(pts))))]
+            pen.line(pts, INK, 11, alpha=1.0)
+            pen.line(pts, "white", 6)
+    f = el.get("flag")
+    if f:
+        deg = math.degrees(math.atan2(y - f["aim"][1], f["aim"][0] - x)) if f.get("aim") else f.get("deg", 90)
+        L = f.get("len", 170)
+        pen.ellipse(x, y, 0.10 * L, 0.07 * L, "#5E646C", max(2.6, 0.02 * L))
+        flag24(pen, x, y, deg, L, tg)
+
+
+def nasamoon_bbox(el):
+    r = el.get("r", 240) * max(_kvals(el.get("grow"), 1.0)) * (1.04 if el.get("bounce") is not None else 1.0)
+    xs, ys = _kvals(el["x"]), _kvals(el["y"])
+    b = max(ys) + r
+    return (min(xs) - r, min(ys) - r, max(xs) + r, min(b, HILL_Y - 5) if b > HILL_Y else b - 0.1 * r)   # hidden by the hill / round corner
+
+
+def draw_watcher(pen, el, p, t, ts, tg):
+    """Beanie kid whose eyes follow something: x, y (feet), h 300, target = [x, y] or keyframes [[s, x, y], ...] (eased),
+    looks [[s, {pose, mood, wide, flip}], ...] = steps, blinks [s, ...]."""
+    x, y, h = el["x"], el["y"], el.get("h", 300)
+    q = el.get("target")
+    if q and isinstance(q[0], list):
+        q = (smooth([[k[0], k[1]] for k in q], ts), smooth([[k[0], k[2]] for k in q], ts))
+    pen.ellipse(x, y + 3, 0.29 * h, 0.04 * h, "#33506A", alpha=0.38)
+    kid24(pen, x, y, h, _step(el.get("looks") or [[-99, {}]], ts, {}), q, ts, tg, el.get("blinks"))
+
+
+# -- cartoon Moon and Earth seen from above the north pole
+@lru_cache(maxsize=2)
+def _surface24(n):
+    """Moon surface, n px per radius, flag direction = right (0 deg). One dark patch, one crater, both off-centre; no outline."""
+    im = Image.new("RGB", (int(2.4 * n), int(2.4 * n)), "#D9DEE4")
+    pen = Pen(im, -1.2, -1.2, n)
+    patch = _smooth_loop([(0.30, -0.78), (0.62, -0.52), (0.52, -0.22), (0.18, -0.16), (-0.14, -0.30), (-0.20, -0.62), (0.02, -0.80)])
+    pen.poly(patch, "#8793A2")
+    pen.d.line([pen.P(*q) for q in patch + patch[:2]], fill="#6F7B8A", width=int(0.045 * n), joint="curve")
+    pen.ellipse(-0.36, 0.40, 0.235, 0.235, "#6F7B8A")
+    pen.ellipse(-0.36, 0.40, 0.185, 0.185, "#B4BDC8")
+    pen.ellipse(-0.33, 0.43, 0.13, 0.13, "#C6CED7")
+    return im
+
+
+def moon24(pen, x, y, r, phi, a=1.0, b=1.0, axis=180.0):
+    """Cartoon Moon turned by phi (surface and flag foot), outline stretched by a along `axis` (degrees) and b across it.
+    The stretch does NOT turn with phi: the surface slides through the stretched shape. Returns the flag's foot."""
+    ss, n = pen.ss, int(round(r * 1.5 * pen.ss))
+    tex = _surface24(n)
+    half = int(math.ceil(r * max(a, 1.0) * ss)) + 4
+    ux, uy = _dir24(axis)
+    s00, s01, s11 = 1 / b + (1 / a - 1 / b) * ux * ux, (1 / a - 1 / b) * ux * uy, 1 / b + (1 / a - 1 / b) * uy * uy
+    c, s = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    q = n / (r * ss)
+    m = [q * v for v in (c * s00 - s * s01, c * s01 - s * s11, s * s00 + c * s01, s * s01 + c * s11)]
+    o = tex.width / 2
+    cx, cy = pen.P(x, y)
+    px, py = int(round(cx)), int(round(cy))
+    hx, hy = half + cx - px, half + cy - py
+    im = tex.transform((2 * half, 2 * half), Image.AFFINE,
+                       (m[0], m[1], o - m[0] * hx - m[1] * hy, m[2], m[3], o - m[2] * hx - m[3] * hy), Image.BILINEAR)
+    fwd = lambda vx, vy: (lambda e: (x + b * vx + (a - b) * e * ux, y + b * vy + (a - b) * e * uy))(vx * ux + vy * uy)
+    rim = [fwd(r * math.cos(math.pi * i / 60), r * math.sin(math.pi * i / 60)) for i in range(121)]
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).polygon([(pen.P(*v)[0] - px + half, pen.P(*v)[1] - py + half) for v in rim], fill=255)
+    pen.img.paste(im, (px - half, py - half), mask)
+    pen.line(rim, INK, 8)
+    dx, dy = _dir24(phi)
+    return fwd(r * dx, r * dy)
+
+
+@lru_cache(maxsize=4)
+def _polar24(R, rot_deg, x0, y0, x1, y1):
+    """Cartoon Earth from above the north pole, centre (0, 0), radius R; only the box x0..y1 is painted. Longitude rot_deg points
+    right and longitudes grow anticlockwise."""
+    import numpy as np
+    flat, _r, _l, w = _globe_map()
+    k = 2.0
+    yy, xx = np.mgrid[0:int((y1 - y0) * k), 0:int((x1 - x0) * k)]
+    xx, yy = x0 + (xx + 0.5) / k, y0 + (yy + 0.5) / k
+    d = np.hypot(xx, yy)
+    lat = np.arccos(np.clip(d / R, 0, 1))
+    lon = np.degrees(np.arctan2(-yy, xx)) + rot_deg
+    row = np.clip(((0.5 - lat / math.pi) * 1080).astype(int), 0, 1079)
+    c = ((lon + 180) % 360 / 360 * w).astype(int) % w
+    rgb = flat[row, c].astype(float)
+    inner = np.clip((R - 9 - d) * k + 0.5, 0, 1)[..., None]
+    rgb = rgb * inner + np.array(rgba(INK)[:3]) * (1 - inner)
+    al = np.clip((R - d) * k + 0.5, 0, 1) * 255
+    return _pm(Image.fromarray(np.dstack([rgb, al]).astype("uint8"), "RGBA"))
+
+
+ORBIT24 = (540, 850, 320, 80, 110)                           # Earth centre x, y, orbit radius, Moon radius, Earth radius
+
+
+def lap_angle(lap, ts):
+    """Moon's place on its orbit. lap [s0, s1, deg0, deg1, soft]: even speed from s0, slowing to a stop over the last `soft` s."""
+    s0, s1, d0, d1, soft = (list(lap) + [0.5])[:5]
+    T = s1 - s0
+    v = 1 / (T - soft / 2)
+    q = min(max(ts - s0, 0.0), T)
+    f = v * q if q < T - soft else 1 - v * (T - q) ** 2 / (2 * soft)
+    return d0 + (d1 - d0) * f
+
+
+def draw_orbitview(pen, el, p, t, ts, tg):
+    """Orbit seen from above the north pole: small Earth at (540, 850) with the kid (170 px) in front, Moon (radius 80) on a 320 px
+    circle with the flag on its rim. lap [s0, s1, deg0, deg1, soft] (see lap_angle; deg1 > deg0 = anticlockwise). Default: one turn per
+    lap, the flag always points at the kid; hold = degrees: the Moon does not turn, the flag keeps that direction. ring true = thin faint
+    orbit circle; trail true = white dots left behind the Moon; looks / blinks as in `watcher`; hop = second of a small jump."""
+    X, Y, D, r, R = ORBIT24
+    if el.get("ring"):
+        pen.d.ellipse(pen.box(X - D, Y - D, X + D, Y + D), outline=rgba("white", 0.38), width=pen.w(4))
+    a = lap_angle(el["lap"], ts)
+    if el.get("trail"):
+        a0, n = el["lap"][2], 40
+        for i in range(n):
+            if a - a0 >= 360 * i / n:
+                ux, uy = _dir24(a0 + 360 * i / n)
+                pen.ellipse(X + D * ux, Y + D * uy, 7, 7, "white")
+    _blit(_CV(pen), _polar24(R, -60, -R - 2, -R - 2, R + 2, R + 2), X - R - 2, Y - R - 2, 1.0, 2.0)
+    ux, uy = _dir24(a)
+    mx, my = X + D * ux, Y + D * uy
+    j = ts - el.get("hop", 99)
+    hop = 16 * math.sin(math.pi * j / 0.36) if 0 < j < 0.36 else 0.0
+    kid24(pen, X, Y + 85, 170, _step(el.get("looks") or [[-99, {}]], ts, {}), (mx, my), ts, tg, el.get("blinks"), hop)
+    phi = el["hold"] if el.get("hold") is not None else a + 180
+    fx, fy = moon24(pen, mx, my, r, phi)
+    flag24(pen, fx, fy, phi, 70, tg)
+
+
+def orbitview_bbox(el):
+    X, Y, D, r, _R = ORBIT24
+    pad = 76 if el.get("hold") is not None else 0            # a flag that does not turn sticks out on the far side
+    return (X - D - r - pad, Y - D - r, X + D + r, Y + D + r)
+
+
+def spin24(el, ts):
+    """Direction of the flag while the spin slows down and locks at 180 (left, on the kid) at second `lock`."""
+    s0, s1, w, q = el["brake"], el["lock"], el.get("fast", 1.05), 1.6
+    left = w * (s1 - s0) / q * ((s1 - max(ts, s0)) / (s1 - s0)) ** q if ts < s1 else 0.0
+    return 180 - 360 * (left + w * max(0.0, s0 - ts))
+
+
+@lru_cache(maxsize=2)
+def _tug24(ss):
+    img, lp = sub_layer(120, 70, ss)
+    lp.oline([(44, 0), (-14, 0)], "white", 13, 5)
+    head = [(-50, 0), (-12, -25), (-12, 25)]
+    lp.line(head + head[:2], INK, 10)
+    lp.poly(head, "white")
+    lp.line([(30, 0), (-20, 0)], "white", 13)
+    return img.rotate(-17, resample=Image.BICUBIC, expand=True)
+
+
+def draw_tidelock(pen, el, p, t, ts, tg):
+    """Close view from above: Earth's edge at the left with the kid (x 180, feet y 980), Moon (radius 180) at (640, 850) spinning
+    anticlockwise `fast` turns a second. stretch = second its outline stretches 12 % (near end 20 deg ahead of the line to Earth, it
+    does not turn with the surface); arrows [on, off] = white arrows that tug the near bulge back; the spin slows from `brake` and locks
+    at `lock` with the flag on the kid and the bulge on the line to Earth. looks / blinks as in `watcher`."""
+    _blit(_CV(pen), _polar24(680, 5, 360, -680, 682, 520), 0, 170, 1.0, 2.0)
+    phi = spin24(el, ts)
+    u = ease(min(1.0, max(0.0, (ts - el["stretch"]) / 0.8)))
+    v = min(1.0, max(0.0, (ts - el["brake"]) / (el["lock"] - el["brake"])))
+    v = v * v * (3 - 2 * v)
+    hold = math.floor(ts / 0.14) * 0.14                      # eyes jump from place to place, they do not glide
+    ex, ey = _dir24(spin24(el, min(hold, ts) if ts < el["lock"] - 0.8 else ts))
+    kid24(pen, 180, 980, 260, _step(el.get("looks") or [[-99, {}]], ts, {}), (640 + 250 * ex, 850 + 250 * ey), ts, tg, el.get("blinks"))
+    fx, fy = moon24(pen, 640, 850, 180, phi, 1 + 0.12 * u, 1 - 0.05 * u, 200 - 20 * v)
+    on, off = el["arrows"]
+    if on < ts < off + 0.4:
+        k, al = back(min(1.0, (ts - on) / 0.3)), 1 - max(0.0, (ts - off) / 0.4)
+        im = _tug24(pen.ss)
+        if k < 0.999 or k > 1.001:
+            im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BILINEAR)
+        m = im.getchannel("A")
+        m = m.point(lambda q: int(q * al)) if al < 1 else m
+        pull = 5 * math.sin(2 * math.pi * 1.2 * (ts - on))   # small steady tug
+        for x, y in ((386, 868), (396, 936)):
+            cx, cy = pen.P(x - pull, y - 0.3 * pull)
+            pen.img.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), m)
+    flag24(pen, fx, fy, phi, 100, tg)
+
+
+# -- the walk around the chair, from above
+def _paint_room24(pen):
+    pen.rrect(80, 470, 920, 1250, 10, INK)
+    pen.rrect(102, 492, 898, 1228, 4, "#F3EAD7")
+    for y in range(600, 1228, 122):
+        pen.line([(106, y), (894, y)], "#E4D8BF", 4)
+    # chair: four feet, seat, back rest at the top
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            pen.ellipse(540 + 50 * sx, 852 + 50 * sy, 13, 13, "#2A5CA6", 5)
+    pen.rrect(480, 792, 600, 912, 20, "#3B7DD8", 7)
+    pen.rrect(498, 822, 582, 896, 12, "#6AA2EC")
+    pen.rrect(472, 778, 608, 808, 14, "#2A5CA6", 7)
+
+
+ROOM24 = {"door": (540, 474), "window": (91, 850), "clock": (540, 1232), "plant": (866, 850)}
+
+
+def _paint_item24(pen, kind, lit):
+    """One wall thing, centre (0, 0). Unlit = the same thing, greyer."""
+    c = (lambda q: q) if lit else (lambda q: _mix(q, "#9AA3AD", 0.45))
+    if kind == "door":
+        pen.rrect(-62, -70, 62, 70, 8, c("#2A9BA8"), 7)
+        for y0, y1 in ((-54, -6), (10, 54)):
+            pen.rrect(-42, y0, 42, y1, 6, c("#57BCC7"), 4)
+        pen.ellipse(47, 4, 7, 7, c("#FFF1AE"), 3)
+    elif kind == "window":
+        pen.rrect(-34, -90, 34, 90, 8, c("#FFFFFF"), 7)
+        pen.rrect(-20, -76, 20, 76, 3, c("#BFE6FF"), 4)
+        pen.line([(-20, 0), (20, 0)], INK, 5)
+        pen.line([(-10, -48), (8, -62)], "white", 5)
+        pen.line([(-10, 40), (8, 26)], "white", 5)
+    elif kind == "clock":
+        pen.ellipse(0, 0, 52, 52, c("#FFFFFF"), 8)
+        for i in range(12):
+            a = math.pi * i / 6
+            pen.line([(38 * math.cos(a), 38 * math.sin(a)), (33 * math.cos(a), 33 * math.sin(a))], INK, 3)
+        pen.line([(0, 0), (0, -27)], INK, 5)
+        pen.line([(0, 0), (18, 8)], INK, 6)
+    else:
+        pen.poly([(-26, 16), (26, 16), (19, 62), (-19, 62)], c("#FFFFFF"), 6)
+        for deg, L in ((90, 74), (55, 62), (125, 62), (25, 46), (155, 46)):
+            dx, dy = _dir24(deg)
+            px, py = _dir24(deg - 90)
+            q = _smooth_loop([(0, 14), (dx * L * 0.5 + px * 13, 14 + dy * L * 0.5 + py * 13), (dx * L, 14 + dy * L),
+                              (dx * L * 0.5 - px * 13, 14 + dy * L * 0.5 - py * 13)])
+            pen.line(q + q[:2], INK, 9)
+            pen.poly(q, c("#4CB86B"))
+        pen.rrect(-31, 10, 31, 24, 5, c("#FFFFFF"), 5)
+
+
+@lru_cache(maxsize=12)
+def _room_tex(kind, lit=False):
+    if kind == "room":
+        im, pen = _sheet(860, 800, 2.0, None, 70, 460)
+        _paint_room24(pen)
+        return _pm(im)
+    im, pen = _sheet(360, 360, 2.0, None, -180, -180)
+    if kind == "glow":
+        g = Image.radial_gradient("L").resize(im.size, Image.BILINEAR)
+        im = Image.new("RGBA", im.size, rgba("#FFE873"))
+        im.putalpha(g.point(lambda v: int(245 * max(0.0, min(1.0, 1.5 * (1 - v / 160))) ** 1.3)))
+    else:
+        _paint_item24(pen, kind, lit)
+    return _pm(im)
+
+
+@lru_cache(maxsize=16)
+def _topkid24(step, ss):
+    """Beanie kid from straight above, facing up, both arms forward. step 0-7 = place in the side-step (feet)."""
+    img, lp = sub_layer(260, 260, ss)
+    s = math.sin(2 * math.pi * step / 8)
+    for k, off in ((-1, max(0, s)), (1, max(0, -s))):
+        lp.ellipse(20 * k + 12 * s, -4 - 10 * off, 13, 24, "#333333", 5)
+    for k in (-1, 1):
+        lp.oline([(46 * k, 2), (42 * k, -42), (12 * k, -66)], "blue", 19, 5)
+        lp.ellipse(8 * k, -68, 11, 11, "skin", 5)
+    lp.rrect(-60, -25, 60, 29, 27, "blue", 6)
+    lp.ellipse(0, -11, 31, 31, "skin", 5)                    # a little of his face shows in front of the beanie
+    lp.ellipse(0, 4, 36, 34, "darkred", 6)
+    lp.ellipse(0, 6, 27, 25, "red")
+    lp.ellipse(0, 7, 11, 11, "red", 5)
+    return img
+
+
+def draw_chairlap(pen, el, p, t, ts, tg):
+    """Square room from above (x 80-920, y 470-1250) with a blue chair in the middle; the kid walks one lap anticlockwise around it,
+    always facing it and holding the flag out: lap [s0, s1, deg0, deg1, soft] (start at the bottom = -90). Door, window, clock and
+    plant get a pale-yellow glow when he faces them (every quarter lap; the door from the start) and keep it."""
+    cv = _CV(pen)
+    _blit(cv, _room_tex("room"), 70, 460)
+    s0, s1 = el["lap"][:2]
+    a0 = el["lap"][2]
+    a = lap_angle(el["lap"], ts)
+    lit = [1.0] + [ease(min(1.0, max(0.0, (a - a0 - 90 * i + 14) / 16))) for i in (1, 2, 3)]
+    for (kind, (x, y)), v in zip(ROOM24.items(), lit):
+        if v > 0:
+            _blit(cv, _room_tex("glow"), x - 180, y - 180, 1.0, 2.0, v)
+        _blit(cv, _room_tex(kind), x - 180, y - 180)
+        if v > 0:
+            _blit(cv, _room_tex(kind, True), x - 180, y - 180, 1.0, 2.0, v)
+    ux, uy = _dir24(a)
+    x, y = 540 + 230 * ux, 850 + 230 * uy
+    walking = s0 <= ts < s1
+    pen.ellipse(x + 5, y + 9, 62, 58, "#6B5B3E", alpha=0.25)
+    sway = 2.5 * math.sin(2 * math.pi * 1.9 * ts) if walking else 0.0
+    img = _topkid24(int(ts * 1.9 * 8) % 8 if walking else 0, pen.ss).rotate(a + 90 + sway, resample=Image.BICUBIC)
+    fx, fy = _dir24(a + 180)                                 # facing the chair
+    flag24(pen, x + 60 * fx, y + 60 * fy, a + 180, 80, tg)
+    cx, cy = pen.P(x, y)
+    pen.img.paste(img, (int(round(cx - img.width / 2)), int(round(cy - img.height / 2))), img)
+
+
+# -- the sunlit far side in front of Earth (DSCOVR EPIC)
+EPIC24 = (326.4, 925.0, 172.0)                               # the Moon in the frame at zoom 1: centre x, y and ring radius
+
+
+@lru_cache(maxsize=2)
+def _epic24(path):
+    return Image.open(REPO / path).convert("RGB")
+
+
+def draw_farphoto(pen, el, p, t, ts, tg):
+    """DSCOVR EPIC photo (path) at frame width, top edge at y 250, black above and below (backdrop; list `floor` after it). zoom (k,
+    linear) about the Moon; ring [s0, s1] = seconds in which a white ring draws itself around the Moon. Needs a `credit`."""
+    im = _epic24(el["path"])
+    z, (x, y, r) = keyed(el.get("zoom", 1.0), ts, 1.0), EPIC24
+    pen.img.paste((0, 0, 0), (0, 0, pen.img.width, HILL_Y * pen.ss))
+    _blit(_CV(pen), im, x * (1 - z), y - (y - 250) * z, z, im.width / sm.W)
+    if el.get("ring") and ts > el["ring"][0]:
+        u = ease(min(1.0, (ts - el["ring"][0]) / (el["ring"][1] - el["ring"][0])))
+        pts = ellipse_pts(x, y, r * z, r * z, 90, 90 + 360 * u, 90)
+        pen.line(pts, INK, 13)
+        pen.line(pts, "white", 7)
+
+
+for _n, (_f, _b) in {
+        "floor": (draw_floor, None), "farphoto": (draw_farphoto, None),
+        "nasamoon": (draw_nasamoon, nasamoon_bbox), "orbitview": (draw_orbitview, orbitview_bbox),
+        "watcher": (draw_watcher, lambda el: (el["x"] - 0.42 * el.get("h", 300), el["y"] - 1.1 * el.get("h", 300), el["x"] + 0.42 * el.get("h", 300), el["y"] + 15)),
+        "tidelock": (draw_tidelock, lambda el: (355, 565, 925, 1135)),                    # the whole circle swept by the flag
+        "chairlap": (draw_chairlap, lambda el: (57, 404, 932, 1292))}.items():
+    SPECS[_n] = dict(bbox=_b or _frame_box, draw=_f, anim="none", uses_p=True, live=lambda el: True)
+    sm.DRAW[_n] = _direct(_f)
+    if _b is None:
+        BACKDROP.add(_n)

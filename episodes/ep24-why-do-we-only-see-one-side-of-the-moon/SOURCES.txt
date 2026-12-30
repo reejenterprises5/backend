@@ -9,3 +9,8 @@ epic_farside.png (line 6) - sunlit far side in front of Earth, DSCOVR EPIC, 16 J
   Page: https://www.nasa.gov/feature/goddard/from-a-million-miles-away-nasa-camera-shows-moon-crossing-face-of-earth
   File: https://www.nasa.gov/wp-content/uploads/2015/08/epicearthmoonstill.png
   Credit on screen: NASA/NOAA
+
+Edits made for the video (work/assets/ and pipeline/cartoon.py):
+- moon_near_far.jpg: file unchanged. Each face is cut to a round disc when drawn (near side centre 394.5, 396; far side centre 1202, 396; radius 389 px) with a dark cartoon edge. Shown at 480 px (lines 1, 9) and 420 px (line 7) across, smaller than in the file (about 780 px).
+- near-plains.json: outline of the large dark plains, traced from the brightness of the near-side photo; drawn in white in line 7.
+- epic-muted.png: made from epic_farside.png. The thin green fringe on the Moon's right edge is turned to neutral grey, and the last pixel row (a stray grey line) is black. Nothing else changed. In the video: black continued above and below, slow 6 % zoom toward the Moon, white ring added.
