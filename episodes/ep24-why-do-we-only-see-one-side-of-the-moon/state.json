@@ -1,0 +1,45 @@
+{
+  "episode": 24,
+  "topic": "why do we only see one side of the moon",
+  "target_minutes": 1.0,
+  "format": "short_vertical",
+  "created": "2026-12-30T07:01:34+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "done",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2026-12-30T07:01:34+00:00",
+      "msg": "step idea -> running"
+    },
+    {
+      "t": "2026-12-30T07:01:34+00:00",
+      "msg": "owner picked the Moon topic from three offered; same format as Ep23; ElevenLabs balance 2784/10000 used"
+    },
+    {
+      "t": "2026-12-30T07:05:25+00:00",
+      "msg": "step idea -> done"
+    },
+    {
+      "t": "2026-12-30T07:05:26+00:00",
+      "msg": "WAIT: owner: outline gate"
+    }
+  ],
+  "updated": "2026-12-30T07:05:26+00:00"
+}
