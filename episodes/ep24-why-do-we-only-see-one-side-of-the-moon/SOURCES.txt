@@ -1,0 +1,11 @@
+Episode 24 photo sources (both from www.nasa.gov, downloaded 2026-12-30)
+
+moon_near_far.jpg (lines 1, 7, 9) - near side left, far side right; from Lunar Reconnaissance Orbiter observations
+  Page: https://www.nasa.gov/image-detail/e1-moon-near-far/
+  File: https://www.nasa.gov/wp-content/uploads/2025/05/e1-moon-near-far.jpg
+  Credit on screen: NASA/JPL-Caltech
+
+epic_farside.png (line 6) - sunlit far side in front of Earth, DSCOVR EPIC, 16 July 2015
+  Page: https://www.nasa.gov/feature/goddard/from-a-million-miles-away-nasa-camera-shows-moon-crossing-face-of-earth
+  File: https://www.nasa.gov/wp-content/uploads/2015/08/epicearthmoonstill.png
+  Credit on screen: NASA/NOAA
