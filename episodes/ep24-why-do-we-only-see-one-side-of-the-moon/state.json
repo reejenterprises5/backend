@@ -4,14 +4,14 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-30T07:01:34+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
-    "visuals": "pending",
+    "voice_check": "done",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -26,7 +26,10 @@
       "at": "2026-12-30T09:17:38+00:00",
       "note": "Yes - script approved incl. line 5 'friction inside'; about 670 ElevenLabs credits OK, one take per line"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2026-12-30T17:50:20+00:00",
+      "note": "Yes (full voice heard)"
+    },
     "final_watch": null
   },
   "log": [
@@ -141,7 +144,23 @@
     {
       "t": "2026-12-30T17:47:20+00:00",
       "msg": "WAIT: owner: voice_preview gate (full voice)"
+    },
+    {
+      "t": "2026-12-30T17:50:20+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2026-12-30T17:50:20+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2026-12-30T17:50:20+00:00",
+      "msg": "step visuals -> running"
+    },
+    {
+      "t": "2026-12-30T17:50:21+00:00",
+      "msg": "timing built: 51.2s"
     }
   ],
-  "updated": "2026-12-30T17:47:20+00:00"
+  "updated": "2026-12-30T17:50:21+00:00"
 }
