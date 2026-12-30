@@ -113,7 +113,11 @@
     {
       "t": "2026-12-30T16:45:06+00:00",
       "msg": "WAIT: voice: p003-p007 done (owner asked for a retry at 16:35 UTC and it worked); 553 credits so far; p008 busy at 16:45, not charged; rerun node 1EzikUWHYAPS8MG4AaLV, never create a new one"
+    },
+    {
+      "t": "2026-12-30T16:45:36+00:00",
+      "msg": "WAIT: voice: p008 busy again (owner-requested retry), not charged; same node 1EzikUWHYAPS8MG4AaLV"
     }
   ],
-  "updated": "2026-12-30T16:45:06+00:00"
+  "updated": "2026-12-30T16:45:36+00:00"
 }
