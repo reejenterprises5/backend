@@ -85,7 +85,15 @@
     {
       "t": "2026-12-30T09:17:55+00:00",
       "msg": "voice: ElevenLabs flow zAZ8iuuHz9lB2H0rR6up (never regenerate; check this flow first after a restart); balance before 2784/10000"
+    },
+    {
+      "t": "2026-12-30T09:44:18+00:00",
+      "msg": "voice: worker restart after p001 was started (about 26 min gap)"
+    },
+    {
+      "t": "2026-12-30T15:23:15+00:00",
+      "msg": "WAIT: voice: p001 done (159 credits); p002 busy at 15:22 UTC, not charged; rerun node YmURqLnegYEuMVGF67yV, never create a new one"
     }
   ],
-  "updated": "2026-12-30T09:17:55+00:00"
+  "updated": "2026-12-30T15:23:15+00:00"
 }
