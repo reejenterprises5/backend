@@ -93,7 +93,11 @@
     {
       "t": "2026-12-30T15:23:15+00:00",
       "msg": "WAIT: voice: p001 done (159 credits); p002 busy at 15:22 UTC, not charged; rerun node YmURqLnegYEuMVGF67yV, never create a new one"
+    },
+    {
+      "t": "2026-12-30T15:32:11+00:00",
+      "msg": "WAIT: voice: p002 done (76 credits); p003 busy at 15:30 UTC, not charged; rerun node huZWWnUAZIXMAFSwmZ2c, never create a new one"
     }
   ],
-  "updated": "2026-12-30T15:23:15+00:00"
+  "updated": "2026-12-30T15:32:11+00:00"
 }
