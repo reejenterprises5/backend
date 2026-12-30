@@ -4,12 +4,12 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-30T07:01:34+00:00",
-  "step": "script",
+  "step": "voiceover",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "pending",
+    "voiceover": "running",
     "voice_check": "pending",
     "visuals": "pending",
     "assembly": "pending",
@@ -22,7 +22,10 @@
       "at": "2026-12-30T07:39:04+00:00",
       "note": "Approve outline (title 1, 59% note goes in the description)"
     },
-    "script": null,
+    "script": {
+      "at": "2026-12-30T09:17:38+00:00",
+      "note": "Yes - script approved incl. line 5 'friction inside'; about 670 ElevenLabs credits OK, one take per line"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -70,7 +73,15 @@
     {
       "t": "2026-12-30T07:44:40+00:00",
       "msg": "WAIT: owner: script gate (line 5 reworded: friction inside)"
+    },
+    {
+      "t": "2026-12-30T09:17:38+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2026-12-30T09:17:38+00:00",
+      "msg": "step voiceover -> running"
     }
   ],
-  "updated": "2026-12-30T07:44:40+00:00"
+  "updated": "2026-12-30T09:17:38+00:00"
 }
