@@ -81,7 +81,11 @@
     {
       "t": "2026-12-30T09:17:38+00:00",
       "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2026-12-30T09:17:55+00:00",
+      "msg": "voice: ElevenLabs flow zAZ8iuuHz9lB2H0rR6up (never regenerate; check this flow first after a restart); balance before 2784/10000"
     }
   ],
-  "updated": "2026-12-30T09:17:38+00:00"
+  "updated": "2026-12-30T09:17:55+00:00"
 }
