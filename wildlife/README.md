@@ -9,7 +9,5 @@ Owner decision 2026-12-22: built from scratch, does not use `episodes/`, `pipeli
 - Always label as AI-generated; animal facts must be checked; no fake "real footage" claims
 - ElevenLabs free plan is non-commercial only: needs a paid plan before a monetized upload
 
-`00-old-60s-test/` = the earlier 60-second test (kept for its prompts).
-
 ## Video 1: `01-cassowary-father/`
-`progress.md` (READ FIRST: where we are, what is next), `script.md` (approved), `factcheck.md`, `shotlist.md`, `flow-prompts.md` (daily batches of 5), `schedule.md`. Change prompts in `build_shots.py`, then run it.
+`progress.md` (READ FIRST: where we are, what is next), `script.md` (approved), `factcheck.md`, `shotlist.md`, `flow-prompts.md` (daily batches of 5). Change prompts in `build_shots.py`, then run it.
