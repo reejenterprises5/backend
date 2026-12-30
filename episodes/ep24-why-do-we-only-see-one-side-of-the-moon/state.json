@@ -109,7 +109,11 @@
     {
       "t": "2026-12-30T16:04:56+00:00",
       "msg": "photos: both NASA photos fetched during the voice wait, see SOURCES.txt"
+    },
+    {
+      "t": "2026-12-30T16:45:06+00:00",
+      "msg": "WAIT: voice: p003-p007 done (owner asked for a retry at 16:35 UTC and it worked); 553 credits so far; p008 busy at 16:45, not charged; rerun node 1EzikUWHYAPS8MG4AaLV, never create a new one"
     }
   ],
-  "updated": "2026-12-30T16:04:56+00:00"
+  "updated": "2026-12-30T16:45:06+00:00"
 }
