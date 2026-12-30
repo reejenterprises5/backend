@@ -101,7 +101,11 @@
     {
       "t": "2026-12-30T15:43:39+00:00",
       "msg": "WAIT: voice: p003 busy again at 15:44 UTC, not charged; next try in 20 min, same node huZWWnUAZIXMAFSwmZ2c"
+    },
+    {
+      "t": "2026-12-30T16:04:39+00:00",
+      "msg": "WAIT: voice: p003 busy again at 16:05 UTC (3rd time), not charged; next try in 60 min, same node huZWWnUAZIXMAFSwmZ2c"
     }
   ],
-  "updated": "2026-12-30T15:43:39+00:00"
+  "updated": "2026-12-30T16:04:39+00:00"
 }
