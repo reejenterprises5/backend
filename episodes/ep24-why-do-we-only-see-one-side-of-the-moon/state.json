@@ -30,7 +30,10 @@
       "at": "2026-12-30T17:50:20+00:00",
       "note": "Yes (full voice heard)"
     },
-    "final_watch": null
+    "final_watch": {
+      "at": "2026-12-31T14:12:28+00:00",
+      "note": "Approve final video, metadata"
+    }
   },
   "log": [
     {
@@ -216,7 +219,11 @@
     {
       "t": "2026-12-31T14:09:17+00:00",
       "msg": "WAIT: owner: final_watch gate"
+    },
+    {
+      "t": "2026-12-31T14:12:28+00:00",
+      "msg": "owner approved final_watch"
     }
   ],
-  "updated": "2026-12-31T14:09:17+00:00"
+  "updated": "2026-12-31T14:12:28+00:00"
 }
