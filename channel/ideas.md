@@ -30,6 +30,7 @@ Scores 1-5: C = curiosity, D = demand, G = gap, F = fit, E = evergreen.
 | 20 | What If You Travel in a Straight Line Forever? (owner's own topic) | S |
 | 21 | Why Isn't Empty Space Truly Empty? (owner's own topic) | S |
 | 22 | What If You Fell Through a Hole in the Earth? (backlog 3) | S |
+| 24 | Why Do We Only See One Side of the Moon? | S |
 
 (Episodes 3-12 have no folders in `episodes/`. The repo history shows that Ep13
 was numbered by hand, so 3-12 were probably never made here. If the owner

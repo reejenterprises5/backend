@@ -3,6 +3,24 @@
 Newest first. `retrospective-coach` adds a section after every episode;
 `performance-analyst` adds audience lessons. Read before starting an episode.
 
+## Episode 24 - Why Do We Only See One Side of the Moon? (Short, 2026-12-31)
+- Time: created 30 Dec 07:01, final approved 31 Dec 14:12 UTC, 31 h 11 min in all. Per step (actual vs guide): idea/outline 4 min (10), script + fact-check 6 min (20 + 15), voice 8 h 29 min (~60), voice check 1 min (15), visuals 13 min (60-120), assembly and final check 1 min (25). Gate waits: outline 34 min, script 1 h 33 min, voice 3 min, final 3 min. Two long gaps came from worker restarts: about 5.6 h during the voice and 20 h between render and assembly.
+- Voice: 0/9 lines retaken, one Adam take each, 670 credits (1 per character). "Busy" 6 times (p002 x1, p003 x3, p008 x2), never charged; re-running the same node always worked in the end.
+- Whisper heard "planes" for "plains": same sound, accepted, no retake. The owner heard the full voice, not a 30 s preview, and approved it.
+- `voice_preview.py --seconds 90` gave only 37.8 s of a 50 s voice. The full file was joined by hand with ffmpeg and its length checked.
+- Length: estimate 51.9 s, final 51.2 s. Good match.
+- Fact-check: 22 claims, 20 OK, 2 CHECK. "Drag" became "friction inside" before the script gate; the 59% wobble went in the description.
+- Visuals: 0 layout issues, but the stills review caught a cross that hid the "N'T" of "DOESN'T SPIN?", so the sign said the opposite. Fixed before the render with the new `cross_off` option. **A cross must never cover a word that changes the meaning.**
+- Render: 82 s for 51.2 s of video, 1.6 s per video second (Ep21 2.7). Large art was painted once, then only moved. No scene had to be rendered twice.
+- New elements: `floor`, `nasamoon`, `watcher`, `orbitview`, `tidelock`, `chairlap`, `farphoto`. Example: `channel/examples/ep24-moon-one-side-scenes.json`.
+- Final QA: 16/16 checks pass, -14.4 LUFS. Known and accepted: the real far-side photo looks dim while the voice says it isn't dark (shown to the owner).
+- Owner feedback: all four gates approved first time, no change requests.
+- Keep doing: stop at stills and compare every sheet with the script beats before rendering; fetch photos during the voice wait.
+
+### Proposals for pipeline-optimizer
+1. Add a full-voice option to `voice_preview.py` that joins every line and checks the length. **Safe.**
+2. Let `check_voice.py` accept known same-sound words (plains/planes, shone/shown). **Safe.**
+
 ## Episode 21 - Why Isn't Empty Space Truly Empty? (Short, 2026-12-27)
 - Time: created 26 Dec 13:11, final approved 27 Dec 05:47 UTC, 16 h 36 min in all. Per step (actual vs guide): idea/outline 2 min (10), script + fact-check 4 min (20 + 15), voice 7 h 35 min (~60), voice check 1 min (15), visuals 11 min (60-120), assembly 10 min including two fixes (20), final check 2 min (5). Gate waits: outline 48 min, script 1 min, voice 4 h 28 min, final 3 h 15 min. Slowest step: voice, because ElevenLabs was busy and several worker restarts added gaps of 40-70 min between lines.
 - Voice: 0/9 lines retaken, one Adam take each, 0% word error. The 9 lines were made between 16:20 and 21:41. Two pause warnings (p003 comma after "light", p008 comma after "particle"). Claude cannot hear audio; the owner got the full 54 s voice instead of a 30 s preview and approved it.
