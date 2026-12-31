@@ -4,7 +4,7 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2026-12-30T07:01:34+00:00",
-  "step": "visuals",
+  "step": "final_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
@@ -12,8 +12,8 @@
     "voiceover": "done",
     "voice_check": "done",
     "visuals": "done",
-    "assembly": "pending",
-    "final_check": "pending",
+    "assembly": "done",
+    "final_check": "running",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -184,7 +184,27 @@
     {
       "t": "2026-12-30T18:03:19+00:00",
       "msg": "visuals: manager review - p001 cross moved to the sign's corner (it hid N'T, sign read DOES SPIN); all 9 rendered in 82 s"
+    },
+    {
+      "t": "2026-12-31T14:08:21+00:00",
+      "msg": "step assembly -> running"
+    },
+    {
+      "t": "2026-12-31T14:08:35+00:00",
+      "msg": "burned subtitles: Inter 58 px bold text #222222, outline #F7F4EC 5 px, shadow 2, text bottom at y 1540 (from subs-vertical.ass)"
+    },
+    {
+      "t": "2026-12-31T14:08:35+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2026-12-31T14:08:35+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2026-12-31T14:08:35+00:00",
+      "msg": "step final_check -> running"
     }
   ],
-  "updated": "2026-12-30T18:03:19+00:00"
+  "updated": "2026-12-31T14:08:35+00:00"
 }
