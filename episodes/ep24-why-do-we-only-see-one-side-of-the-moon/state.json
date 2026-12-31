@@ -13,7 +13,7 @@
     "voice_check": "done",
     "visuals": "done",
     "assembly": "done",
-    "final_check": "running",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -204,7 +204,19 @@
     {
       "t": "2026-12-31T14:08:35+00:00",
       "msg": "step final_check -> running"
+    },
+    {
+      "t": "2026-12-31T14:09:17+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2026-12-31T14:09:17+00:00",
+      "msg": "final check: all PASS, 51.2 s, -14.4 LUFS; manager viewed frames every 1.8 s"
+    },
+    {
+      "t": "2026-12-31T14:09:17+00:00",
+      "msg": "WAIT: owner: final_watch gate"
     }
   ],
-  "updated": "2026-12-31T14:08:35+00:00"
+  "updated": "2026-12-31T14:09:17+00:00"
 }
