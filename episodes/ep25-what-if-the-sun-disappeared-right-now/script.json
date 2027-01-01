@@ -38,7 +38,7 @@
       "chapter": "What if the Sun disappeared right now?",
       "text": "Gravity is late too. For those eight minutes, Earth circles an empty spot.",
       "tts_text": "Gravity is late too. For those eight minutes, Earth circles an empty spot.",
-      "visual": "Gone from the first frame: the hill, the big kid, his drink and sunglasses, the glow, Jupiter and its tag. New: the orbit view on the drawn dark-blue sky with still stars, the pale panel, a thin faint white orbit circle, and tag \"NOT TO SCALE\" (x 200, y 1310, anim none). Beat 1 (frame one): headline \"REWIND\" with a small double arrow pointing left shows at y 260 and fades out by word:late. Earth, a small blue, green and white cartoon with the tiny kid on top, is already moving at the lower left and keeps circling the dashed outline at a steady pace. A straight white pull line joins Earth to the empty middle and turns with it. Beat 2: at word:late, headline \"GRAVITY IS LATE TOO\" (two lines) pops. Beat 3: at word:those, the orange streak, about 100 px long, sets out from the outline straight to the right, toward the point (860, 850) where Earth will be. Beat 4: at word:empty, the dashed outline pulses gently once. The tiny kid looks at the empty spot, puzzled. At the end Earth is at the lower right, still on its circle, still joined to the middle.",
+      "visual": "Gone from the first frame: the hill, the big kid, his drink and sunglasses, the glow, Jupiter and its tag. New: the orbit view on the drawn dark-blue sky with still stars, the pale panel, a thin faint white orbit circle, and tag \"NOT TO SCALE, MOTION EXAGGERATED\" (two lines, lower left, above y 1365, anim none). Beat 1 (frame one): headline \"REWIND\" with a small double arrow pointing left shows at y 260 and fades out by word:late. Earth, a small blue, green and white cartoon with the tiny kid on top, is already moving at the lower left and keeps circling the dashed outline at a steady pace. A straight white pull line joins Earth to the empty middle and turns with it. Beat 2: at word:late, headline \"GRAVITY IS LATE TOO\" (two lines) pops. Beat 3: from frame one, the orange streak, about 100 px long, is just leaving the outline and moves steadily straight to the right, slowly enough to arrive at word:stops in line 6, toward the point (860, 850) where Earth will be. Beat 4: at word:empty, the dashed outline pulses gently once. The tiny kid looks at the empty spot, puzzled. At the end Earth is at the lower right, still on its circle, still joined to the middle.",
       "pause_after": 0.35
     },
     {
@@ -52,9 +52,9 @@
     {
       "id": "p007",
       "chapter": "What if the Sun disappeared right now?",
-      "text": "Stored heat fades. Within weeks, most land would likely freeze.",
-      "tts_text": "Stored heat fades. Within weeks, most land would likely freeze.",
-      "visual": "Gone from the first frame: the orbit view, small Earth, dotted path and \"NOT TO SCALE\". New: the dark hill of line 4 with its dark-blue starry sky, without Sun, Moon or Jupiter. The kid is back in his place, sunglasses gone, the teal drink standing in the grass beside him (x 520, y 1325). The orange glow is at full strength under his feet. Beat 1 (frame one): the glow is already shrinking slowly toward the middle and keeps fading; it is completely gone at word:freeze. Beat 2: at word:weeks, headline \"WEEKS LATER\" pops, a teal blanket drops around the kid's shoulders, and he starts to shiver with small white breath puffs. Beat 3: from word:most, white frost creeps over the grass from both edges of the frame toward him and closes at word:freeze. It stays above y 1365. Beat 4: at word:freeze, the drink turns to solid pale ice with a small bounce.",
+      "text": "Stored heat fades. Within weeks, much of the land would likely freeze.",
+      "tts_text": "Stored heat fades. Within weeks, much of the land would likely freeze.",
+      "visual": "Gone from the first frame: the orbit view, small Earth, dotted path and its tag. New: the dark hill of line 4 with its dark-blue starry sky, without Sun, Moon or Jupiter. The kid is back in his place, sunglasses gone, the teal drink standing in the grass beside him (x 520, y 1325). The orange glow is at full strength under his feet. Beat 1 (frame one): the glow is already shrinking slowly toward the middle and keeps fading; it is completely gone at word:freeze. Beat 2: at word:weeks, headline \"WEEKS LATER\" pops, a teal blanket drops around the kid's shoulders, and he starts to shiver with small white breath puffs. Beat 3: from word:much, white frost creeps over the grass from both edges of the frame toward him and closes at word:freeze. It stays above y 1365. Beat 4: at word:freeze, the drink turns to solid pale ice with a small bounce.",
       "pause_after": 0.35
     },
     {
@@ -74,8 +74,8 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 120,
+  "word_count": 122,
   "estimated_minutes": 0.9,
-  "estimated_seconds": 51.6,
+  "estimated_seconds": 52.3,
   "estimate_wpm": 154
 }
