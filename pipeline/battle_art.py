@@ -213,7 +213,7 @@ def mail_pattern(size=10):
 # 0 = weapon points up, positive = tips toward the facing side.
 BASE = dict(lean=0, bob=0, tilt=0, turn=1.0, look=(.35, 0), hx=0, hy=0,
             hand_f=(64, -150), hand_b=(-66, -150), foot_f=(27, 0), foot_b=(-25, 0),
-            weapon=0, shield_rot=0, wind=0, blink=0, behind=0)   # behind=1: weapon arm passes behind the head
+            weapon=0, shield_rot=0, wind=0, blink=0, flutter=0)
 POSES = {
     "stand": {},
     "guard": dict(hand_f=(62, -165), hand_b=(-108, -168), weapon=0),
@@ -221,9 +221,9 @@ POSES = {
     "akimbo": dict(hand_f=(92, -172), hand_b=(-46, -140), foot_f=(30, 0), foot_b=(-30, 0), weapon=-8),
     "command": dict(hand_f=(130, -250), hand_b=(-46, -140), foot_f=(34, 0), foot_b=(-32, 0), wind=-22),
     "plant": dict(hand_f=(72, -152), hand_b=(-104, -170), weapon=180, foot_f=(34, 0), foot_b=(-34, 0)),
-    "raise": dict(hand_f=(66, -170), hand_b=(-112, -262), weapon=8, foot_f=(40, 0), foot_b=(-32, 0), lean=6, behind=1),
-    "throw": dict(hand_f=(78, -190), hand_b=(-96, -285), weapon=72, foot_f=(46, 0), foot_b=(-38, 0), lean=-8, tilt=-4, behind=1),
-    "charge": dict(hand_f=(88, -185), hand_b=(-122, -232), weapon=14, foot_f=(66, -12), foot_b=(-62, -10), lean=26, tilt=6, wind=-26, behind=1),
+    "raise": dict(hand_f=(66, -170), hand_b=(-112, -262), weapon=8, foot_f=(40, 0), foot_b=(-32, 0), lean=6),
+    "throw": dict(hand_f=(78, -190), hand_b=(-96, -285), weapon=72, foot_f=(46, 0), foot_b=(-38, 0), lean=-8, tilt=-4),
+    "charge": dict(hand_f=(88, -185), hand_b=(-122, -232), weapon=14, foot_f=(66, -12), foot_b=(-62, -10), lean=26, tilt=6, wind=-26),
     "thrust": dict(hand_f=(80, -180), hand_b=(-50, -200), weapon=82, foot_f=(54, 0), foot_b=(-50, 0), lean=16, tilt=3),
 }
 EXPR = {
@@ -289,6 +289,18 @@ OUTFITS = {
                       weapon="longsword", shield="gaul_b", hair="#B8692F", moustache="long", belt=True),
     "gaul_teal": dict(body="cloth", tunic="teal", sleeve="long", legs=("#7B8A4B", "#E9D69A", "#33421F"), head="mane",
                       weapon="spear", shield="gaul", hair="#8A4B28", moustache="short", belt=True),
+    "gaul_elder": dict(body="cloth", tunic="#8C6B43", sleeve="long", legs=("#5D7A4C", "#D9CFA0", "#2F4428"), head="bald", weapon="spear",
+                       shield="gaul", shield_col="#B8862F", hair="#C9C6BE", moustache="short", beard=True, belt=True),
+    "gaul_young": dict(body="cloth", tunic="#6FB0BF", sleeve="long", legs=("#7A6A52", "#E7DDB8", "#40341F"), head="short", weapon="longsword",
+                       shield="gaul_b", shield_col="#4F7F3C", hair="#B4502C", belt=True),
+    "gaul_bare": dict(body="bare", tunic="skin", sleeve="long", legs=("#2F6FA8", "#E3C65B", "#173A5C"), head="topknot", weapon="longsword",
+                      shield="gaul", shield_col="#2A7F86", hair="#D9B25E", moustache="long", torc=True, belt=True),
+    "gaul_noble": dict(body="mail", tunic="blue_d", sleeve="long", legs=("#4C8C4A", "#E9D69A", "#21472A"), head="gallic", weapon="spear",
+                       shield="gaul_b", shield_col="#1F4B78", shield_dec="#F0B93A", hair="#8C4A26", moustache="short", beard=True, belt=True),
+    "gaul_hunter": dict(body="cloth", tunic="#6C7C38", sleeve="long", legs=("#55708C", "#DDD3AE", "#23364B"), head="mane", weapon="spear",
+                        shield="gaul", shield_col="#3E6B8E", hair="#E0BE72", beard=True, moustache="short", cloak="#4A5B3A", fur=True, belt=True),
+    "gaul_tall": dict(body="cloth", tunic="#3C7D6B", sleeve="long", legs=("#8A8F4E", "#F0E6C0", "#3B431D"), head="topknot", weapon="spear",
+                      shield="gaul_b", shield_col="#57803A", hair="#4B3226", moustache="long", belt=True),
 }
 
 
@@ -331,12 +343,12 @@ def draw_weapon(ctx, kind, x, y, ang, lw=6, t=0.0):
         ell(ctx, 30, -262, 5); ink(ctx, "ink", 0)
     elif kind == "vexillum":
         tube(ctx, [(0, 165), (0, -290)], "wood", 8, lw, False)
-        s = math.sin(t * 5) * 5
+        s, s2 = math.sin(t * 5) * 8, math.sin(t * 5 - 1.1) * 7 if t else 0
         poly(ctx, [(0, -318), (11, -294), (0, -280), (-11, -294)]); ink(ctx, "brass", lw * .8)
         ctx.new_path()
         ctx.move_to(-48, -270); ctx.line_to(48, -270)
-        ctx.curve_to(54 + s, -235, 44 + s, -205, 50 + s, -170)
-        ctx.line_to(-46 + s, -166)
+        ctx.curve_to(54 + s2 * .4, -235, 44 + s, -205, 50 + s, -170 + s2 * .5)
+        ctx.curve_to(18 + s, -160 - s2, -14 + s, -172 + s2, -46 + s, -166 - s2 * .5)
         ctx.curve_to(-54 + s, -205, -44, -235, -48, -270)
         ink(ctx, "crimson", lw, shade=sh(lambda c: c.rectangle(14, -280, 60, 130)))
         draw_sun_emblem(ctx, s / 2, -218, 24)
@@ -353,7 +365,8 @@ def draw_sun_emblem(ctx, x, y, r, c="gold"):
 
 
 def draw_flame(ctx, x, y, r, t=0.0, lw=5):
-    w = math.sin(t * 9) * r * .15
+    w = (math.sin(t * 9) + .6 * math.sin(t * 15.7)) * r * .13
+    r *= 1 + (.07 * math.sin(t * 12.3) if t else 0)
     curve(ctx, [(x - r * .55, y + r * .3), (x - r * .6, y - r * .4), (x - r * .1 + w, y - r * 1.0), (x + r * .15 + w * 2, y - r * 1.9),
                 (x + r * .35 + w, y - r * .9), (x + r * .65, y - r * .3), (x + r * .45, y + r * .35), (x, y + r * .55)], True)
     ink(ctx, "#F26A1B", lw)
@@ -370,7 +383,7 @@ def oval_long(ctx, w, h, p=2.5):
     poly(ctx, pts)
 
 
-def draw_shield(ctx, kind, x, y, rot=0.0, lw=7, s=1.0):
+def draw_shield(ctx, kind, x, y, rot=0.0, lw=7, s=1.0, col=None, dec="#F0DFA6"):
     """scutum = Republican curved oval; gaul = long oval; gaul_b = long hexagon."""
     if not kind:
         return
@@ -395,7 +408,7 @@ def draw_shield(ctx, kind, x, y, rot=0.0, lw=7, s=1.0):
         ell(ctx, -6, -10, 4, 9); ink(ctx, "bronze_l", 0)
     else:
         w, h = 54, 116
-        col, dec = ("green" if kind == "gaul" else "blue"), "#F0DFA6"
+        col = col or ("green" if kind == "gaul" else "blue")
         if kind == "gaul":
             shape = lambda d=0: oval_long(ctx, w - d, h - d, 2.15)
         else:
@@ -422,29 +435,30 @@ def draw_face(ctx, o, e, turn, look, lw, detail, blink, sweat=0.0, mouth_t=0.0):
     fx = 15 * turn
     helm = o["head"] in ("montefortino", "coolus", "gallic")
     ey = 10 if helm else 0
-    op = e["open"] * (1 - blink)
+    op = e["open"]
     for sx in (-1, 1):
-        far = sx * turn > 0
-        x = fx + sx * 22 * (1 - .10 * abs(turn) * far)
-        rx, ry = 14.5 * (.92 if far else 1) * (1.1 if op > 1.2 else 1), 18 * min(op, 1.3)
-        if op < .12:
-            line(ctx, [(x - 12, ey), (x, ey + 5), (x + 12, ey)], "ink", lw * .8, True)
-        else:
-            ctx.new_path(); ell(ctx, x, ey, rx, ry); path = ctx.copy_path()
-            src(ctx, "white"); ctx.fill_preserve()
-            ctx.save(); ctx.clip()
-            pr = 8.4 * e["pupil"]
-            px, py = x + look[0] * 8, ey + look[1] * 9
-            if detail:
-                ell(ctx, px, py, pr + 3.4); ink(ctx, "#8A5A2B", 1.6)
-            ell(ctx, px, py, pr, pr * 1.12); ink(ctx, "ink", 0)
-            ell(ctx, px - pr * .3, py - pr * .42, pr * .34); ink(ctx, "white", 0)
-            if e["brow"] > 3:       # upper lid cuts the eye on stern faces
-                b = e["brow"] * .45
-                poly(ctx, [(x - 24, ey - 30), (x + 24, ey - 30), (x + 24, ey - 12 - sx * b), (x - 24, ey - 12 + sx * b)])
-                src(ctx, "skin2"); ctx.fill()
-            ctx.restore()
-            ctx.new_path(); ctx.append_path(path); src(ctx, "ink"); ctx.set_line_width(lw * .62); ctx.stroke()
+        far = max(0.0, sx * turn)               # 0..1: how far this eye turns away
+        x = fx + sx * 22 * (1 - .10 * far)
+        rx, ry = 14.5 * (1 - .08 * far) * (1 + .1 * clamp((op - 1.1) / .15)), 18 * min(op, 1.35)
+        ctx.new_path(); ell(ctx, x, ey, rx, ry); path = ctx.copy_path()
+        src(ctx, "white"); ctx.fill_preserve()
+        ctx.save(); ctx.clip()
+        pr = 8.4 * e["pupil"]
+        px, py = x + look[0] * 8, ey + look[1] * 9
+        if detail:
+            ell(ctx, px, py, pr + 3.4); ink(ctx, "#8A5A2B", 1.6)
+        ell(ctx, px, py, pr, pr * 1.12); ink(ctx, "ink", 0)
+        ell(ctx, px - pr * .3, py - pr * .42, pr * .34); ink(ctx, "white", 0)
+        b, up = max(0, e["brow"]) * .45, 12 * (1 - clamp(e["brow"] / 5))      # upper lid lowers on stern faces
+        if up < 12:
+            poly(ctx, [(x - 24, ey - 40), (x + 24, ey - 40), (x + 24, ey - 12 - up - sx * b), (x - 24, ey - 12 - up + sx * b)])
+            src(ctx, "skin2"); ctx.fill()
+        if blink > 0:                           # eyelid slides down
+            yl = ey - ry + 2 * ry * min(blink, 1)
+            ctx.rectangle(x - 30, ey - 50, 60, yl - ey + 50); src(ctx, "skin2"); ctx.fill()
+            line(ctx, [(x - rx - 2, yl - 3), (x, yl + 2 * (1 - blink)), (x + rx + 2, yl - 3)], "ink", lw * .7, True)
+        ctx.restore()
+        ctx.new_path(); ctx.append_path(path); src(ctx, "ink"); ctx.set_line_width(lw * .62); ctx.stroke()
         by = ey - 25 + e["lift"]
         b = e["brow"]
         inner, outer = (x - sx * 15, by + b), (x + sx * 17, by - b * .35 + 1)
@@ -453,7 +467,7 @@ def draw_face(ctx, o, e, turn, look, lw, detail, blink, sweat=0.0, mouth_t=0.0):
         if detail:
             line(ctx, [(x - 11, ey + 26), (x, ey + 29), (x + 11, ey + 25)], mix("skin2", "ink", .35), lw * .4, True)
     if o.get("nose"):
-        d = 1 if turn >= 0 else -1
+        d = o.get("nose_dir", 1 if turn >= 0 else -1)      # pass nose_dir -1..1 to turn it smoothly
         line(ctx, [(fx + d * 1, ey + 6), (fx + d * 11, ey + 21), (fx + d * 9, ey + 27), (fx - d * 1, ey + 27)], "ink", lw * .6, True)
     if o.get("age"):
         for sx in (-1, 1):
@@ -463,6 +477,10 @@ def draw_face(ctx, o, e, turn, look, lw, detail, blink, sweat=0.0, mouth_t=0.0):
     ms = o.get("moustache")
     if ms:
         my += 3
+    if o.get("beard"):
+        ctx.new_path()
+        curve(ctx, [(-62, 14), (-58, 50), (-34, 80), (fx * .6, 96), (40, 78), (59, 48), (63, 12), (fx + 34, 22), (fx, my - 16), (fx - 36, 22)], True)
+        ink(ctx, o["hair"], lw * .85, shade=sh(lambda c: c.rectangle(-90, 0, 52, 120), .18))
     wv = {"flat": [(-12, 0), (0, 1), (13, -1)], "smirk": [(-13, 1), (4, 5), (19, -5)], "frown": [(-15, 5), (0, -2), (15, 5)],
           "wobble": [(-18, 4), (-8, -2), (2, 4), (11, -1), (19, 5)]}
     if m in wv:
@@ -474,6 +492,8 @@ def draw_face(ctx, o, e, turn, look, lw, detail, blink, sweat=0.0, mouth_t=0.0):
     else:
         big = m == "shout"
         rx, ry = (18, 13 + 4 * mouth_t) if big else (11, 12 + 3 * mouth_t)
+        mo = e.get("open_mouth", 1)             # 0..1+, blends a shut mouth into an open one
+        rx, ry = rx * (.75 + .25 * mo), max(1.2, ry * mo)
         cy = my + 6
         ctx.new_path(); ell(ctx, fx, cy, rx, ry)
         def inside(c):
@@ -488,9 +508,8 @@ def draw_face(ctx, o, e, turn, look, lw, detail, blink, sweat=0.0, mouth_t=0.0):
             curve(ctx, [(fx, my - 14), (fx + sx * 13, my - 15), (fx + sx * 27, my - 5), (fx + sx * (32 if L > 30 else 30), my - 10 + L),
                         (fx + sx * 24, my - 6 + L * .55), (fx + sx * 14, my - 4)], True)
             ink(ctx, o["hair"], lw * .75)
-    if sweat:
-        for x, y, k in ((-50, -22, 1), (52, 20, .8)):
-            y += 10 * (sweat - 1)
+    if sweat:      # True/number = two fixed drops, or a list of (x, y, scale) to animate
+        for x, y, k in (sweat if isinstance(sweat, (list, tuple)) else ((-50, -22, 1), (52, 20, .8))):
             curve(ctx, [(x, y - 15 * k), (x + 8 * k, y + 3 * k), (x, y + 10 * k), (x - 8 * k, y + 3 * k)], True)
             ink(ctx, "#A9DDF2", lw * .5)
 
@@ -516,7 +535,7 @@ def draw_head(ctx, o, expr, turn=1.0, look=(.35, 0), lw=7, detail=False, blink=0
     # --- skull
     ctx.new_path(); ell(ctx, 0, 0, R)
     def shade(c):
-        c.new_path(); c.rectangle(-R * 2, -R * 2, R * 4, R * 4); ell(c, 15 * d if k > .2 else 9, -7, R * 1.02)
+        c.new_path(); c.rectangle(-R * 2, -R * 2, R * 4, R * 4); ell(c, 9 + (15 * d - 9) * clamp((k - .3) / .4), -7, R * 1.02)
         c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); src(c, "#8A3A2A", .27); c.fill(); c.set_fill_rule(cairo.FILL_RULE_WINDING)
     ink(ctx, "skin", lw, shade=shade)
     if o.get("firelight"):       # torch light on both cheeks
@@ -527,7 +546,7 @@ def draw_head(ctx, o, expr, turn=1.0, look=(.35, 0), lw=7, detail=False, blink=0
             pts += [(sx * (R * .80 * math.cos(q) + 2), R * math.sin(q)) for q in np.linspace(1.35, -1.2, 24)]
             poly(ctx, pts); src(ctx, "#FF8A2A", .62 * o["firelight"]); ctx.fill()
         ctx.restore()
-    if hd in ("laurel", "spikes"):
+    if hd in ("laurel", "spikes", "bald", "short", "topknot"):
         for sx in ((-1, 1) if k < .3 else (-1,)):
             ctx.new_path(); ell(ctx, sx * 64, 10, 10, 15); ink(ctx, "skin2", lw * .8)
             line(ctx, [(sx * 65, 4), (sx * 61, 11), (sx * 65, 16)], "ink", lw * .45, True)
@@ -597,6 +616,16 @@ def draw_head(ctx, o, expr, turn=1.0, look=(.35, 0), lw=7, detail=False, blink=0
         ink(ctx, hair, lw, shade=lambda c: sh(lambda q: oval_long(q, 78, 74, 2), .38, "#8A5A2B")(c))
         for q in ([(28, -48), (18, -70), (2, -88)], [(-2, -50), (-22, -70), (-44, -88)], [(-30, -40), (-56, -58), (-78, -68)], [(-48, -20), (-70, -30), (-94, -32)]):
             line(ctx, q, mix(hair, "ink", .55), lw * .5, True)
+    elif hd == "bald":     # older man: hair only round the sides
+        for sx in (-1, 1):
+            curve(ctx, [(sx * 60, -32), (sx * 78, -22), (sx * 80, 6), (sx * 70, 24), (sx * 60, 6), (sx * 62, -14)], True); ink(ctx, hair, lw * .9)
+        ell(ctx, 20, -48, 11, 5, .4); ink(ctx, mix("skin", "white", .7), 0)
+    elif hd in ("short", "topknot"):
+        if hd == "topknot":
+            curve(ctx, [(-22, -74), (-40, -104 + wind * .1), (-72 + wind * .4, -108), (-92 + wind, -78), (-70 + wind * .4, -84), (-44, -62)], True); ink(ctx, hair, lw)
+            line(ctx, [(-40, -76), (-22, -84)], "ink", 15); line(ctx, [(-40, -76), (-22, -84)], "gold", 7)
+        curve(ctx, [(-70, 10), (-76, -30), (-50, -68), (-8, -82), (40, -74), (70, -36), (70, -8), (60, -22), (48, -38), (34, -26), (20, -42), (2, -30), (-14, -44), (-32, -30), (-52, -22), (-58, 4)], True)
+        ink(ctx, hair, lw, shade=hsh)
 
 
 # ------------------------------------------------------------------ whole figure
@@ -625,8 +654,11 @@ def draw_figure(ctx, kind, x, y, h=400, facing=1, pose="stand", expr="calm", lw=
         b = -44 + bob
         pts = [(c0 - 34, ch[1] - 6), (c0 - 62, ch[1] + 50), (-88 + wind * .6, -110), (-102 + wind, b), (-70 + wind, b + 10), (-40 + wind * .8, b - 2), (-8 + wind * .6, b + 12),
                (28 + wind * .4, b), (66 + wind * .2, b + 8), (78 + wind * .1, -110), (c0 + 58, ch[1] + 50), (c0 + 34, ch[1] - 6)]
+        if p["flutter"]:       # a wave travels along the hem
+            k = (0, .1, .45, 1, 1, .85, .7, .55, .45, .25, .05, 0)
+            pts = [(q[0] + p["flutter"] * k[i] * math.sin(t * 7 - i * .55), q[1] + p["flutter"] * .6 * k[i] * math.sin(t * 7 - i * 1.15)) for i, q in enumerate(pts)]
         curve(ctx, pts, True); ink(ctx, cl, lw, shade=sh(lambda c: c.rectangle(-48, -250, 104, 260), .28))
-        for q in ([(-62 + wind * .5, -150), (-72 + wind * .9, b)], [(60, -150), (56 + wind * .2, b + 2)]):
+        for q in ([(-62 + wind * .5, -150), (pts[3][0] * .72, pts[4][1] - 8)], [(60, -150), (56 + wind * .2, b + 2)]):
             line(ctx, q, mix(cl, "ink", .45), lw * .6)
     # legs
     bare = o["legs"] == "bare"
@@ -662,6 +694,7 @@ def draw_figure(ctx, kind, x, y, h=400, facing=1, pose="stand", expr="calm", lw=
         ctx.new_path(); ell(ctx, *q, 13.5); ink(ctx, "skin", lw * .85)
 
     hf = arm("f")
+    tube(ctx, [(c0, ch[1] + 6), (head[0], head[1] + 30)], "skin2", 30, lw, False)      # neck: only shows when the head lifts
     # torso
     hem = -84 + bob
     ctx.new_path()
@@ -671,8 +704,8 @@ def draw_figure(ctx, kind, x, y, h=400, facing=1, pose="stand", expr="calm", lw=
         if o["body"] == "cuirass":      # leather strips
             for i in range(6):
                 rrect(ctx, hip[0] - 49 + i * 16.8, -132 + bob, 14, 40, 5); ink(ctx, "leather", lw * .6)
-    low = {"mail": -106 + bob, "cuirass": -122 + bob, "cloth": hem}[o["body"]]
-    flare = {"mail": 43, "cuirass": 37, "cloth": 50}[o["body"]]
+    low = {"mail": -106 + bob, "cuirass": -122 + bob, "cloth": hem, "bare": -128 + bob}[o["body"]]
+    flare = {"mail": 43, "cuirass": 37, "cloth": 50, "bare": 38}[o["body"]]
     def body():
         ctx.new_path()
         ctx.move_to(c0 - 24, ch[1] - 9); ctx.curve_to(c0 - 42, ch[1] - 6, c0 - 42, ch[1] + 14, c0 - 38, ch[1] + 30)
@@ -697,6 +730,11 @@ def draw_figure(ctx, kind, x, y, h=400, facing=1, pose="stand", expr="calm", lw=
             line(ctx, [(c0 - 14, ch[1] + yy), (c0 + 14, ch[1] + yy)], dk, lw * .42)
         ctx.new_path(); rrect(ctx, hip[0] - 35, -142 + bob, 70, 15, 6); ink(ctx, "crimson_d", lw * .7)
         ell(ctx, hip[0], -134 + bob, 9); ink(ctx, "gold", lw * .6)
+    elif o["body"] == "bare":      # bare-chested fighter: trousers come up to the belt
+        ctx.new_path(); poly(ctx, [(hip[0] - 37, -146 + bob), (hip[0] + 37, -146 + bob), (hip[0] + 36, -100 + bob), (hip[0], -90 + bob), (hip[0] - 36, -100 + bob)]); ink(ctx, check_pattern(*o["legs"]), lw)
+        body(); ink(ctx, "skin", lw, shade=tsh)
+        for sx in (-1, 1):
+            line(ctx, [(c0 + sx * 5, ch[1] + 44), (c0 + sx * 16, ch[1] + 49), (c0 + sx * 27, ch[1] + 42)], mix("skin2", "ink", .5), lw * .5, True)
     else:
         ink(ctx, o["tunic"], lw, shade=tsh)
         ctx.save(); body(); ctx.clip()
@@ -725,21 +763,18 @@ def draw_figure(ctx, kind, x, y, h=400, facing=1, pose="stand", expr="calm", lw=
         src(ctx, "ink"); ctx.set_line_width(20); ctx.stroke_preserve(); src(ctx, "gold"); ctx.set_line_width(10); ctx.stroke()
         for sx in (-1, 1):
             ell(ctx, c0 + sx * 9, ch[1] + 13, 8); ink(ctx, "gold", lw * .7)
-    elif not o.get("cloak"):
-        tube(ctx, [(c0 - 18, ch[1] - 6), (c0, ch[1] + 2), (c0 + 18, ch[1] - 6)], o["tunic"] if o["body"] == "cloth" else "crimson_l", 9, lw * .8)
-    def weapon_arm():
-        _, hb = ik(shb, (p["hand_b"][0] + lean * .6, p["hand_b"][1] + bob), 50, 52, 1)
-        draw_weapon(ctx, o["weapon"], *hb, p["weapon"], lw * .85, t)
-        hand_dot(arm("b"))
-
-    if p["behind"] > .5:
-        weapon_arm()
+    elif not o.get("cloak") and o["body"] != "bare":
+        tube(ctx, [(c0 - 18, ch[1] - 6), (c0, ch[1] + 2), (c0 + 18, ch[1] - 6)], "crimson_l" if o["tunic"] == "tunic_r" else o["tunic"], 9, lw * .8)
+    # weapon arm: always in front of the body and behind the head, so blends never pop
+    _, hb = ik(shb, (p["hand_b"][0] + lean * .6, p["hand_b"][1] + bob), 50, 52, 1)
+    draw_weapon(ctx, o["weapon"], *hb, p["weapon"], lw * .85, t)
+    hand_dot(arm("b"))
     # head
     ctx.save(); ctx.translate(*head); ctx.rotate(math.radians(p["tilt"]))
     draw_head(ctx, o, expr, p["turn"], p["look"], lw, detail, p["blink"], sweat, wind, mouth_t)
     ctx.restore()
     if o["shield"]:
-        draw_shield(ctx, o["shield"], hf[0] + 4, hf[1] + 16, p["shield_rot"], lw)
+        draw_shield(ctx, o["shield"], hf[0] + 4, hf[1] + 16, p["shield_rot"], lw, 1.0, o.get("shield_col"), o.get("shield_dec", "#F0DFA6"))
     else:
         if o.get("item") == "scroll":
             ctx.save(); ctx.translate(hf[0] + 3, hf[1]); ctx.rotate(.22)
@@ -748,8 +783,6 @@ def draw_figure(ctx, kind, x, y, h=400, facing=1, pose="stand", expr="calm", lw=
                 ctx.new_path(); rrect(ctx, -8, yy - 5, 16, 10, 4); ink(ctx, "leather", lw * .7)
             ctx.restore()
         hand_dot(hf)
-    if p["behind"] <= .5:
-        weapon_arm()
     ctx.restore()
 
 
@@ -997,18 +1030,24 @@ def map_hill(ctx, x, y, rx, ry, levels=3, rise=26, c0="#97A064", c1="#C3C78B", l
         ctx.new_path(); ell(ctx, x, y - i * rise, rx * k, ry * k); ink(ctx, col, lw, mix(col, "ink", .4))
 
 
-def ring_wall(ctx, cx, cy, rx, ry, a0, a1, n=150, h=30, towers=14):
-    """Palisade + towers along part of an ellipse, painted back to front."""
+def ring_wall(ctx, cx, cy, rx, ry, a0, a1, n=150, h=30, towers=14, grow=None):
+    """Palisade + towers along part of an ellipse, painted back to front.
+    grow(angle, is_tower) -> height factor 0..1+ lets the wall rise piece by piece."""
     items = [(a0 + (a1 - a0) * i / n, 0) for i in range(n + 1)] + [(2 * math.pi * i / towers + .11, 1) for i in range(towers)]
     ctx.new_path()
     for a, k in sorted((q for q in items if a0 <= q[0] <= a1), key=lambda q: math.sin(q[0])):
         x, y = ring_pt(cx, cy, rx, ry, a)
+        g = grow(a, k) if grow else 1
+        if g <= .02:
+            continue
+        ctx.save(); ctx.translate(0, y * (1 - g)); ctx.scale(1, g)
         if k:
             rrect(ctx, x - 16, y - 54, 32, 54, 3); ink(ctx, "wood", 4)
             line(ctx, [(x - 12, y - 6), (x + 12, y - 32)], "wood_d", 4); line(ctx, [(x + 12, y - 6), (x - 12, y - 32)], "wood_d", 4)
             ctx.new_path(); rrect(ctx, x - 22, y - 68, 44, 22, 3); ink(ctx, "crimson", 4)
         else:
             poly(ctx, [(x - 7, y), (x - 7, y - h + 7), (x, y - h), (x + 7, y - h + 7), (x + 7, y)]); ink(ctx, "wood_l", 2.6)
+        ctx.restore()
 
 
 # ------------------------------------------------------------------ perspective camera for wall scenes
@@ -1063,6 +1102,7 @@ def tower3(ctx, cam, s, size=2.6, base=2.0, deck=6.1, lw=.04, crew=None):
 
 # ================================================================== sample scenes
 GAULS = ("gaul", "gaul_blue", "gaul_teal")
+ALL_GAULS = GAULS + ("gaul_elder", "gaul_young", "gaul_bare", "gaul_noble", "gaul_hunter", "gaul_tall")
 
 
 def scene_characters(ss=2):
