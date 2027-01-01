@@ -19,6 +19,7 @@ import argparse
 import math
 import random
 import time
+from collections import OrderedDict
 from functools import lru_cache
 from pathlib import Path
 
@@ -972,7 +973,35 @@ def draw_figure(ctx, kind, x, y, h=400, facing=1, pose="stand", expr="calm", lw=
 
 
 # ------------------------------------------------------------------ sprites (cached figures for crowds)
-@lru_cache(maxsize=512)
+SPRITE_BUDGET = 1100 * 2 ** 20            # bytes of cached figures per process (4 render workers must fit in 15 GB)
+_sprites, _sprite_bytes = OrderedDict(), 0
+
+
+def sprite_cache(fn):
+    """Like lru_cache, but all figure caches share one memory budget: big crowds of big figures used to fill the machine."""
+    def get(*key):
+        global _sprite_bytes
+        k = (fn.__name__, key)
+        if k in _sprites:
+            _sprites.move_to_end(k)
+            return _sprites[k][0]
+        v = fn(*key)
+        s = v[0] if isinstance(v, tuple) else v
+        size = s.get_stride() * s.get_height()
+        _sprites[k] = (v, size)
+        _sprite_bytes += size
+        while _sprite_bytes > SPRITE_BUDGET and len(_sprites) > 1:
+            _sprite_bytes -= _sprites.popitem(last=False)[1][1]
+        return v
+
+    def clear():
+        global _sprite_bytes
+        _sprites.clear(); _sprite_bytes = 0
+    get.cache_clear = clear
+    return get
+
+
+@sprite_cache
 def _sprite(kind, px, facing, pose, expr, lw, over, tint, rim, ss):
     w, h = int(px * 2.2 * ss) + 4, int(px * 2.1 * ss) + 4
     ox, oy = w / ss / 2, px * 1.8

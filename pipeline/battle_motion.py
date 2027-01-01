@@ -24,7 +24,7 @@ from PIL import Image
 
 from battle_art import (ALL_GAULS, EXPR, H, W, Cam, Canvas, arrow, clamp, cloud, curve, draw_figure, draw_weapon, ease, ell, get_pose,
                         glow, hills, hut, ink, label, lerp_pose, line, map_hill, mix, poly, rgba, ring_pt, ring_wall, sky, src, text, tower3,
-                        tree, tube, walk_pose, wall_stake)
+                        tree, tube, walk_pose, wall_stake, sprite_cache)
 
 FPS = 30
 TAU = 2 * math.pi
@@ -184,7 +184,7 @@ def draw_live(cv, kind, x, y, h, facing=1, pose="stand", expr="calm", sx=1.0, sy
     c.restore()
 
 
-@lru_cache(maxsize=1600)
+@sprite_cache
 def _cycle_sprite(kind, cycle, i, px, facing, expr_name, lw, over):
     n, dur, fn, mouth = CYCLES[cycle]
     u = i / n

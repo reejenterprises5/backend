@@ -144,7 +144,19 @@
     {
       "t": "2027-01-01T17:56:20+00:00",
       "msg": "step visuals -> running"
+    },
+    {
+      "t": "2027-01-01T18:08:50+00:00",
+      "msg": "generate_voice: 47 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2027-01-01T18:13:09+00:00",
+      "msg": "check_voice: 2 lines need regenerating"
+    },
+    {
+      "t": "2027-01-01T18:13:20+00:00",
+      "msg": "timing built: 709.7s"
     }
   ],
-  "updated": "2027-01-01T17:56:20+00:00"
+  "updated": "2027-01-01T18:13:20+00:00"
 }

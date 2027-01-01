@@ -390,7 +390,7 @@ def main():
     t0 = time.time()
     if len(todo) >= a.workers:               # one clip per core, longest first
         todo.sort(key=lambda j: -j[2])
-        with Pool(a.workers) as pool:
+        with Pool(a.workers, maxtasksperchild=4) as pool:      # fresh workers now and then give memory back
             for i, (pid, sec, took) in enumerate(pool.imap_unordered(render_clip, todo), 1):
                 print(f"[{i}/{len(todo)}] {pid}: {sec:.1f}s of video in {took:.0f}s", flush=True)
     else:                                    # few clips: share the frames between cores

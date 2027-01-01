@@ -342,8 +342,7 @@
        "shake"
       ],
       "face": 1,
-      "seed": 5,
-      "at": "say:a land that"
+      "seed": 5
      },
      {
       "kinds": [
@@ -371,17 +370,17 @@
       ],
       "face": 1,
       "seed": 8,
-      "at": "say:Many different"
+      "at": "say:a land that"
      }
     ],
     "cam": [
      [
-      700,
+      760,
       540,
-      1.18
+      1.14
      ],
      [
-      1060,
+      1000,
       540,
       1.0
      ]
@@ -1382,7 +1381,7 @@
      },
      {
       "kind": "caesar",
-      "x": 1790,
+      "x": 1725,
       "y": 760,
       "h": 330,
       "face": -1,
