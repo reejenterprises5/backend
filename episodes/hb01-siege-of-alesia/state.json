@@ -144,7 +144,11 @@
     {
       "t": "2027-01-01T17:56:20+00:00",
       "msg": "step visuals -> running"
+    },
+    {
+      "t": "2027-01-01T18:02:30+00:00",
+      "msg": "47 scenes laid out, 0 layout issues on final timing. Handed over to a new session at the owner's request: render, review, assemble, QA, final_watch. Use --workers 2 (4 workers ran out of memory)."
     }
   ],
-  "updated": "2027-01-01T17:56:20+00:00"
+  "updated": "2027-01-01T18:02:30+00:00"
 }

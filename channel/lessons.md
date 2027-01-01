@@ -27,3 +27,8 @@ _(filled in from analytics)_
 - **Download deliverables right away** - session files are deleted when the session
   ends, until GitHub access is fixed.
 - **Very short lines** like "They spin." are the usual voice problem - merge or extend them.
+
+## History battles pilot (2027-01-01)
+- `render_battle.py` with 4 workers reached 3.4 GB in one worker and the container ran out of memory. Use `--workers 2` and do not run `--check` while rendering.
+- Kokoro mispronounces some ancient names. Check phonemes first and put fixes in `EP/pronunciation.json`.
+- Owner does not want the "your whole life" wording in the Alesia opening (this episode only).

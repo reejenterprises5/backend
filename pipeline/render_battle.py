@@ -352,7 +352,7 @@ def main():
             continue
         if pid not in scenes:
             missing.append(pid); continue
-        jobs.append((pid, build_shots(scenes[pid], segs[pid], p), round(segs[pid]["duration"] * FPS), p))
+        jobs.append((pid, build_shots(scenes[pid], segs[pid], p), round(segs[pid]["end"] * FPS) - round(segs[pid]["start"] * FPS), p))      # cumulative rounding: no drift against the voice
     if a.still:
         im = frame_image(jobs[0][1], float(a.still[1])); out = a.out or "still.png"; im.save(out); print(out)
         return
