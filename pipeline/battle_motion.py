@@ -551,13 +551,23 @@ def _pilum(cv, cam, t, r, s0, s1, o1, tint):
     draw_weapon(c, "pilum", 0, 0, 0, 6); c.restore()
 
 
-def shot_wall(cv, t):
+def _night_sky(cv):
+    sky(cv, "night", 440)
+    rnd = random.Random(2)
+    for _ in range(80):
+        ell(cv.ctx, rnd.uniform(0, W), rnd.uniform(0, 340), rnd.uniform(1.2, 2.8)); ink(cv.ctx, "#E8ECF6", 0)
+    hills(cv, 408, 22, "#22305A", 5, 300); hills(cv, 436, 9, "#1C274C", 7, 260)
+
+
+def shot_wall(cv, t, light="dusk", caesar=True, look_both=False, horn=True, speed=1):
     c = cv.ctx
+    t *= speed
+    flames = []
     d = 1.3 * (.12 * ease(t / 6.2) + .88 * (t / 6.2))            # slow dolly toward the wall, real parallax
     cam = Cam(z0=7.5 - d, z1=40 - d)
-    c.save(); push(cv, 1100, 430, 1 + .018 * d); put(cv, _dusk)
+    c.save(); push(cv, 1100, 430, 1 + .018 * d); put(cv, _dusk if light != "night" else _night_sky)
     for x, y, s, a, v in ((250, 120, 1.9, .30, 9), (1150, 190, 1.5, .35, 6), (1700, 110, 2.1, .32, 11), (800, 70, 1.2, .25, 7)):
-        c.save(); c.translate(x + v * t, y); c.scale(1.5, .42); cloud(c, 0, 0, s, "#FFB070", a); c.restore()
+        c.save(); c.translate(x + v * t, y); c.scale(1.5, .42); cloud(c, 0, 0, s, "#FFB070" if light != "night" else "#5A6C9A", a); c.restore()
     c.restore()
     g = cairo.LinearGradient(0, 438, 0, H)
     for q, col in ((0, "#CF9A5E"), (.3, "#A08A54"), (1, "#565239")):
@@ -586,7 +596,7 @@ def shot_wall(cv, t):
     it, ds = [], .42
     it += [(cam.z(-3 + i * ds, 0), "stake", i) for i in range(155)]
     it += [(cam.z(s, -1.1), "roman", s) for s in (2.5, 11.6, 13.8, 16.0, 18.4, 26.8, 29.3, 31.5, 34, 36.5, 46, 49, 52)]
-    it += [(cam.z(4.4, -1.0), "caesar", 0), (cam.z(8.6, 5.7), "horn", 0)]
+    it += ([(cam.z(4.4, -1.0), "caesar", 0)] if caesar else []) + ([(cam.z(8.6, 5.7), "horn", 0)] if horn else [])
     it += [(cam.z(s, 1.3), "ladder", s) for s in (13.4, 25)]
     it += [(cam.z(s, -.2), "tower", s) for s in (7.0, 21.5, 39.5, 56)]
     for g in WALL_GAULS:
@@ -633,7 +643,7 @@ def shot_wall(cv, t):
             x, y, m = cam(v, -1.1, 2.35)
             p, armed = throw_pose(t, THROWS.get(v, ()))
             near = z < 15
-            draw_live(cv, "legionary" if int(v * 10) % 2 else "legionary2", x, y, m * 2.45, 1, idle(p, t, v), expr("fierce"), tint=_wall_tint(z + d),
+            draw_live(cv, "legionary" if int(v * 10) % 2 else "legionary2", x, y, m * 2.45, 1, {**idle(p, t, v), **(dict(turn=math.cos(t * 1.5 + v), look=(.9 * math.cos(t * 1.5 + v), 0)) if look_both and armed else {})}, expr("fierce" if not look_both else "worried"), tint=_wall_tint(z + d),
                       weapon="pilum" if armed else None, shield=None, lw=7 if near else 8)
         elif k == "caesar":
             x, y, m = cam(4.4, -1.0, 3.3)
@@ -656,7 +666,7 @@ def shot_wall(cv, t):
             for a in (1,):                  # torch on the front corner
                 x, y = cam(v + a * 2.6, .25, 7.1)[:2]
                 fl = 1 + .12 * math.sin(t * 13 + v + a * 2) + .07 * math.sin(t * 21 + a)
-                glow(c, x, y - m * .55, m * 1.5 * fl, "#FFB347", .5)
+                glow(c, x, y - m * .55, m * 1.5 * fl, "#FFB347", .5); flames.append((x, y, m, t + v + a * 1.7, fl))
                 c.save(); c.translate(x, y); c.scale(m * .0062, m * .0062); draw_weapon(c, "torch", 0, -46, 0, 6, t + v + a * 1.7); c.restore()
         elif k == "horn":
             x, y, m = cam(8.6, 5.7)
@@ -670,6 +680,11 @@ def shot_wall(cv, t):
             if -250 < x < W + 250:
                 _shadow(c, x, y, m)
                 soldier(cv, kind, x, y, m * 2.35, t, dist, ta, cyc, sd, -1, live=z < 15 or w == "torch" and z < 24, tint=_wall_tint(z + d), weapon=w)
+    if light == "night":             # moonlight over everything, then the fires again
+        c.save(); c.set_operator(cairo.OPERATOR_MULTIPLY); c.rectangle(0, 0, W, H); src(c, "#7283CC"); c.fill(); c.restore()
+        for x, y, m, tt, fl in flames:
+            glow(c, x, y - m * .55, m * 3.2 * fl, "#FFA63C", .6)
+            c.save(); c.translate(x, y); c.scale(m * .0062, m * .0062); draw_weapon(c, "torch", 0, -46, 0, 6, tt); c.restore()
     vignette(cv, .35)
 
 

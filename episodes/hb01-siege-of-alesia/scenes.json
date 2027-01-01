@@ -1,0 +1,7513 @@
+{
+ "p001": {
+  "shots": [
+   {
+    "type": "closeup",
+    "who": "caesar",
+    "bg": "crowds",
+    "light": "dusk",
+    "expr": "worried",
+    "look": "front",
+    "close_in": 2.2,
+    "sweat": "say:ever wondered",
+    "keys": [
+     {
+      "at": "say:Julius Caesar",
+      "look": "left"
+     },
+     {
+      "at": "say:but have",
+      "look": "right"
+     },
+     {
+      "at": "say:how he won",
+      "look": "left",
+      "expr": "shock"
+     },
+     {
+      "at": "say:while he was",
+      "look": "right",
+      "expr": "worried"
+     },
+     {
+      "at": "say:Most people",
+      "look": "left"
+     },
+     {
+      "at": "say:surrounded army",
+      "look": "right"
+     },
+     {
+      "at": "say:doomed",
+      "look": "down"
+     },
+     {
+      "at": "say:but the reality",
+      "look": "front",
+      "expr": "calm"
+     },
+     {
+      "at": "say:completely different",
+      "expr": "smirk",
+      "punch": 0.07
+     }
+    ]
+   }
+  ]
+ },
+ "p002": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": {
+     "at": "say:trapped inside",
+     "dur": 1.8
+    },
+    "outer": {
+     "at": "say:ring of walls",
+     "dur": 1.9
+    },
+    "romans": {
+     "at": "say:walls. Then+0.5"
+    },
+    "town": {
+     "at": "say:It's+0.3",
+     "mood": "idle"
+    },
+    "west": {
+     "at": "say:turns up+0.9",
+     "mood": "angry"
+    },
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 172,
+     "face": 1,
+     "pose": "akimbo",
+     "expr": "calm",
+     "a": 180,
+     "at": "say:That leaves",
+     "keys": [
+      {
+       "at": "say:strip of ground",
+       "pose": "stand",
+       "expr": "worried",
+       "look": [
+        -0.9,
+        0
+       ],
+       "face": -1
+      },
+      {
+       "at": "say:between the two",
+       "look": [
+        0.9,
+        0
+       ],
+       "face": 1
+      }
+     ]
+    },
+    "camp": false,
+    "cam": {
+     "keys": [
+      {
+       "v": [
+        1150,
+        560,
+        1.28
+       ]
+      },
+      {
+       "at": "say:ring of walls",
+       "v": [
+        1100,
+        550,
+        1.1
+       ]
+      },
+      {
+       "at": "say:turns up+0.9",
+       "v": [
+        960,
+        540,
+        1.0
+       ]
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "TRAPPED GAULS",
+      "x": 1210,
+      "y": 728,
+      "size": 38,
+      "bar": "blue",
+      "at": "say:enemy army trapped+0.5"
+     },
+     {
+      "text": "RELIEF ARMY",
+      "x": 262,
+      "y": 420,
+      "size": 42,
+      "bar": "green",
+      "at": "say:outside it"
+     },
+     {
+      "text": "ROMANS",
+      "x": 1640,
+      "y": 205,
+      "size": 38,
+      "bar": "crimson",
+      "at": "say:soldiers in"
+     }
+    ]
+   }
+  ]
+ },
+ "p003": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "camp",
+    "light": "day",
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 760,
+      "y": 850,
+      "h": 520,
+      "face": 1,
+      "pose": "hold",
+      "expr": "proud",
+      "item": "scroll_open",
+      "keys": [
+       {
+        "at": "say:Almost everything",
+        "look": [
+         0.4,
+         0.5
+        ]
+       },
+       {
+        "at": "say:written by Caesar",
+        "expr": "smirk",
+        "look": [
+         0,
+         0
+        ]
+       },
+       {
+        "at": "say:describing his+0.25",
+        "expr": "caught",
+        "look": [
+         1,
+         -0.2
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "legionary",
+      "x": 330,
+      "y": 800,
+      "h": 330,
+      "face": 1,
+      "pose": "stand",
+      "expr": "stern"
+     },
+     {
+      "kind": "legionary2",
+      "x": 1660,
+      "y": 800,
+      "h": 330,
+      "face": -1,
+      "pose": "stand",
+      "expr": "stern"
+     }
+    ],
+    "labels": [
+     {
+      "kind": "stamp",
+      "x": 1270,
+      "y": 330,
+      "at": "say:describing his",
+      "size": 84,
+      "rot": -8
+     }
+    ],
+    "cam": [
+     [
+      960,
+      520,
+      1.02
+     ],
+     [
+      930,
+      500,
+      1.1
+     ]
+    ]
+   },
+   {
+    "type": "closeup",
+    "who": "caesar",
+    "bg": "camp",
+    "light": "day",
+    "expr": "caught",
+    "look": "right",
+    "keys": [
+     {
+      "at": "say:eye on him",
+      "look": "left",
+      "expr": "worried"
+     },
+     {
+      "at": "say:But first",
+      "look": "front",
+      "expr": "calm"
+     },
+     {
+      "at": "say:end up in",
+      "look": "up",
+      "expr": "stern"
+     },
+     {
+      "at": "say:spot like",
+      "look": "left",
+      "expr": "worried"
+     }
+    ],
+    "at": "say:So we'll"
+   }
+  ]
+ },
+ "p004": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "gaul_hills",
+    "light": "day",
+    "crowds": [
+     {
+      "kinds": [
+       "gaul",
+       "gaul_hunter",
+       "gaul_young"
+      ],
+      "x": [
+       60,
+       460
+      ],
+      "y": [
+       790,
+       850
+      ],
+      "h": [
+       290,
+       330
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": [
+       "idle",
+       "taunt"
+      ],
+      "face": -1,
+      "seed": 3
+     },
+     {
+      "kinds": [
+       "gaul_blue",
+       "gaul_bare",
+       "gaul_noble"
+      ],
+      "x": [
+       760,
+       1160
+      ],
+      "y": [
+       770,
+       820
+      ],
+      "h": [
+       270,
+       310
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": [
+       "idle",
+       "shake"
+      ],
+      "face": 1,
+      "seed": 5,
+      "at": "say:a land that"
+     },
+     {
+      "kinds": [
+       "gaul_teal",
+       "gaul_elder",
+       "gaul_tall"
+      ],
+      "x": [
+       1460,
+       1860
+      ],
+      "y": [
+       790,
+       850
+      ],
+      "h": [
+       290,
+       330
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": [
+       "taunt",
+       "idle"
+      ],
+      "face": 1,
+      "seed": 8,
+      "at": "say:Many different"
+     }
+    ],
+    "cam": [
+     [
+      700,
+      540,
+      1.18
+     ],
+     [
+      1060,
+      540,
+      1.0
+     ]
+    ]
+   },
+   {
+    "type": "stage",
+    "set": "gaul_hills",
+    "light": "day",
+    "crowds": [
+     {
+      "kinds": [
+       "gaul",
+       "gaul_hunter",
+       "gaul_young"
+      ],
+      "x": [
+       60,
+       520
+      ],
+      "y": [
+       780,
+       850
+      ],
+      "h": [
+       300,
+       340
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": "idle",
+      "face": -1,
+      "seed": 3,
+      "keys": [
+       {
+        "at": "say:great many",
+        "face": 1,
+        "cycle": "shake",
+        "spread": 0.5
+       }
+      ]
+     },
+     {
+      "kinds": [
+       "gaul_blue",
+       "gaul_bare",
+       "gaul_noble"
+      ],
+      "x": [
+       1080,
+       1440
+      ],
+      "y": [
+       720,
+       770
+      ],
+      "h": [
+       270,
+       300
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": "idle",
+      "face": 1,
+      "seed": 5,
+      "keys": [
+       {
+        "at": "say:did, behind",
+        "face": -1,
+        "cycle": "shake"
+       }
+      ]
+     },
+     {
+      "kinds": [
+       "gaul_teal",
+       "gaul_elder",
+       "gaul_tall"
+      ],
+      "x": [
+       1480,
+       1880
+      ],
+      "y": [
+       790,
+       850
+      ],
+      "h": [
+       300,
+       340
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": "idle",
+      "face": 1,
+      "seed": 8,
+      "keys": [
+       {
+        "at": "say:behind a",
+        "face": -1,
+        "cycle": "shake"
+       }
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "kind": "vercingetorix",
+      "x": 560,
+      "y": 870,
+      "h": 470,
+      "face": 1,
+      "pose": "stand",
+      "expr": "stern",
+      "keys": [
+       {
+        "at": "+0.2",
+        "x": 900,
+        "y": 870,
+        "dur": 2.2
+       },
+       {
+        "at": "say:young nobleman",
+        "pose": "raise",
+        "expr": "fierce"
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "VERCINGETORIX",
+      "x": 900,
+      "y": 300,
+      "size": 58,
+      "bar": "blue",
+      "at": "say:named"
+     }
+    ],
+    "cam": [
+     [
+      960,
+      540,
+      1.0
+     ],
+     [
+      930,
+      530,
+      1.1
+     ]
+    ],
+    "at": "say:But that"
+   }
+  ]
+ },
+ "p005": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "gergovia",
+    "light": "day",
+    "actors": [
+     {
+      "kind": "vercingetorix",
+      "x": 1100,
+      "y": 0,
+      "h": 230,
+      "face": -1,
+      "pose": "plant",
+      "expr": "stern",
+      "slope": true,
+      "keys": [
+       {
+        "at": "say:Vercingetorix beat",
+        "pose": "command",
+        "expr": "shout"
+       },
+       {
+        "at": "say:had to leave",
+        "pose": "plant",
+        "expr": "proud"
+       }
+      ]
+     },
+     {
+      "kind": "caesar",
+      "x": 250,
+      "y": 0,
+      "h": 360,
+      "face": 1,
+      "pose": "halt",
+      "expr": "fierce",
+      "slope": true,
+      "keys": [
+       {
+        "at": "say:beat him",
+        "pose": "akimbo",
+        "expr": "stern"
+       },
+       {
+        "at": "say:had to leave",
+        "face": -1,
+        "expr": "worried"
+       }
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "kinds": "romans",
+      "x": [
+       430,
+       900
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "h": [
+       190,
+       190
+      ],
+      "rows": 1,
+      "cols": 7,
+      "cycle": "idle",
+      "face": 1,
+      "slope": true,
+      "seed": 2,
+      "keys": [
+       {
+        "at": "say:attacked",
+        "dx": 90,
+        "dy": 0,
+        "gait": "walk",
+        "dur": 1.4
+       },
+       {
+        "at": "say:beat him",
+        "dx": -330,
+        "dy": 0,
+        "backward": true,
+        "dur": 3.4,
+        "cycle": "alert"
+       }
+      ]
+     },
+     {
+      "kinds": "gauls",
+      "x": [
+       1190,
+       1860
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "h": [
+       185,
+       185
+      ],
+      "rows": 1,
+      "cols": 7,
+      "cycle": "idle",
+      "face": -1,
+      "slope": true,
+      "seed": 4,
+      "keys": [
+       {
+        "at": "say:beat him",
+        "cycle": "shake"
+       },
+       {
+        "at": "say:had to leave",
+        "cycle": "cheer"
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "GERGOVIA",
+      "x": 1500,
+      "y": 86,
+      "size": 50,
+      "bar": "green",
+      "at": "say:Gergovia"
+     }
+    ]
+   }
+  ]
+ },
+ "p006": {
+  "shots": [
+   {
+    "type": "map",
+    "town": {
+     "at": "say:back to another+0.6",
+     "mood": "idle"
+    },
+    "camp": false,
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       130,
+       620
+      ],
+      "y": [
+       640,
+       760
+      ],
+      "h": [
+       104,
+       120
+      ],
+      "rows": 3,
+      "cols": 5,
+      "cycle": "run",
+      "face": 1,
+      "until": "+6.4",
+      "seed": 3,
+      "keys": [
+       {
+        "at": "+0.1",
+        "dx": 900,
+        "dy": -90,
+        "gait": "run",
+        "dur": 5.5,
+        "spread": 1.0
+       }
+      ]
+     }
+    ],
+    "figures": [
+     {
+      "kind": "caesar",
+      "x": -120,
+      "y": 760,
+      "h": 172,
+      "face": 1,
+      "pose": "stand",
+      "expr": "stern",
+      "keys": [
+       {
+        "at": "say:hill town",
+        "x": 470,
+        "y": 740,
+        "dur": 3.2
+       },
+       {
+        "at": "say:eighty thousand",
+        "pose": "chin"
+       },
+       {
+        "at": "say:though some",
+        "expr": "caught",
+        "look": [
+         1,
+         -0.5
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "legionary2",
+      "x": -240,
+      "y": 770,
+      "h": 104,
+      "face": 1,
+      "pose": "guard",
+      "expr": "stern",
+      "shield": null,
+      "keys": [
+       {
+        "at": "say:hill town",
+        "x": 330,
+        "y": 750,
+        "dur": 3.2
+       }
+      ]
+     },
+     {
+      "kind": "legionary",
+      "x": -310,
+      "y": 730,
+      "h": 104,
+      "face": 1,
+      "pose": "guard",
+      "expr": "stern",
+      "keys": [
+       {
+        "at": "say:hill town",
+        "x": 270,
+        "y": 700,
+        "dur": 3.2
+       }
+      ]
+     },
+     {
+      "kind": "legionary2",
+      "x": -360,
+      "y": 800,
+      "h": 104,
+      "face": 1,
+      "pose": "guard",
+      "expr": "stern",
+      "shield": null,
+      "keys": [
+       {
+        "at": "say:hill town",
+        "x": 215,
+        "y": 790,
+        "dur": 3.2
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "ALESIA",
+      "x": 1210,
+      "y": 330,
+      "size": 60,
+      "bar": "blue",
+      "at": "say:called Alesia"
+     },
+     {
+      "kind": "stamp",
+      "x": 640,
+      "y": 250,
+      "at": "say:eighty thousand",
+      "size": 64,
+      "rot": -8,
+      "second": "80,000"
+     }
+    ],
+    "cam": [
+     [
+      900,
+      560,
+      1.06
+     ],
+     [
+      1000,
+      540,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "p007": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "hillfoot",
+    "light": "day",
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 620,
+      "y": 1010,
+      "h": 540,
+      "face": 1,
+      "pose": "stand",
+      "expr": "calm",
+      "back": true
+     },
+     {
+      "kind": "legionary2",
+      "x": 1330,
+      "y": 990,
+      "h": 470,
+      "face": -1,
+      "pose": "guard",
+      "expr": "calm",
+      "keys": [
+       {
+        "at": "say:at the bottom",
+        "pose": "up",
+        "expr": "worried"
+       },
+       {
+        "at": "say:climb a high",
+        "expr": "shock",
+        "look": [
+         -0.4,
+         -1
+        ]
+       }
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       790,
+       1350
+      ],
+      "y": [
+       226,
+       226
+      ],
+      "h": [
+       88,
+       88
+      ],
+      "rows": 1,
+      "cols": 9,
+      "cycle": "idle",
+      "face": -1,
+      "seed": 4
+     }
+    ],
+    "cam": {
+     "keys": [
+      {
+       "v": [
+        960,
+        760,
+        1.25
+       ]
+      },
+      {
+       "at": "say:climb a high",
+       "v": [
+        960,
+        400,
+        1.16
+       ]
+      },
+      {
+       "at": "say:rain of",
+       "v": [
+        1040,
+        330,
+        1.34
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "stage",
+    "set": "hillfoot",
+    "light": "day",
+    "cam": [
+     [
+      960,
+      620,
+      1.12
+     ],
+     [
+      960,
+      560,
+      1.05
+     ]
+    ],
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       790,
+       1350
+      ],
+      "y": [
+       226,
+       226
+      ],
+      "h": [
+       88,
+       88
+      ],
+      "rows": 1,
+      "cols": 9,
+      "cycle": [
+       "shake",
+       "taunt"
+      ],
+      "face": -1,
+      "seed": 4
+     }
+    ],
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 700,
+      "y": 1000,
+      "h": 560,
+      "face": 1,
+      "pose": "up",
+      "expr": "stern",
+      "keys": [
+       {
+        "at": "say:how badly",
+        "pose": "stand",
+        "expr": "worried",
+        "look": [
+         0.8,
+         -0.4
+        ]
+       },
+       {
+        "at": "say:He decided",
+        "pose": "chin",
+        "expr": "stern",
+        "look": [
+         0,
+         0
+        ]
+       },
+       {
+        "at": "say:too strong",
+        "pose": "akimbo",
+        "expr": "calm"
+       }
+      ]
+     },
+     {
+      "kind": "legionary2",
+      "x": 1290,
+      "y": 1000,
+      "h": 490,
+      "face": -1,
+      "pose": "up",
+      "expr": "worried",
+      "keys": [
+       {
+        "at": "say:how badly",
+        "pose": "wipe"
+       },
+       {
+        "at": "say:He decided",
+        "pose": "guard",
+        "expr": "worried",
+        "look": [
+         -0.9,
+         0
+        ]
+       }
+      ]
+     }
+    ],
+    "at": "say:and Gergovia"
+   }
+  ]
+ },
+ "p008": {
+  "shots": [
+   {
+    "type": "map",
+    "light": "day",
+    "town": {
+     "mood": "idle"
+    },
+    "camp": false,
+    "arrows": [
+     {
+      "path": "food_w",
+      "color": "gold",
+      "w": 26,
+      "at": "say:carry food-0.9",
+      "keys": [
+       {
+        "at": "say:up to it",
+        "u": 0
+       }
+      ]
+     },
+     {
+      "path": "food_n",
+      "color": "gold",
+      "w": 26,
+      "at": "say:carry food-0.5",
+      "keys": [
+       {
+        "at": "say:strongest",
+        "u": 0
+       }
+      ]
+     },
+     {
+      "path": "food_s",
+      "color": "gold",
+      "w": 26,
+      "at": "say:carry food-0.1",
+      "keys": [
+       {
+        "at": "say:becomes",
+        "u": 0
+       }
+      ]
+     },
+     {
+      "path": "food_e",
+      "color": "gold",
+      "w": 26,
+      "at": "say:every path",
+      "keys": [
+       {
+        "at": "say:leads down+0.6",
+        "u": 0
+       }
+      ]
+     },
+     {
+      "path": "food_n",
+      "color": "gold",
+      "w": 26,
+      "at": "say:lock up"
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 560,
+     "y": 820,
+     "h": 190,
+     "face": 1,
+     "pose": "chin",
+     "expr": "stern",
+     "keys": [
+      {
+       "at": "say:weapon was",
+       "pose": "stand",
+       "expr": "proud"
+      },
+      {
+       "at": "say:up to it-0.4",
+       "pose": "halt",
+       "expr": "stern"
+      },
+      {
+       "at": "say:every path+0.3",
+       "expr": "worried",
+       "look": [
+        1,
+        -0.3
+       ]
+      },
+      {
+       "at": "say:leads down",
+       "pose": "halt"
+      },
+      {
+       "at": "say:How do you",
+       "pose": "scratch",
+       "expr": "worried",
+       "look": [
+        0.7,
+        -0.7
+       ]
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "FOOD",
+      "x": 560,
+      "y": 470,
+      "size": 52,
+      "bar": "accent",
+      "at": "say:carry food"
+     }
+    ],
+    "cam": [
+     [
+      1000,
+      560,
+      1.06
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "p009": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": {
+     "at": "say:build a wall",
+     "dur": 8.0,
+     "round": true
+    },
+    "town": {
+     "mood": "idle"
+    },
+    "camp": false,
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 172,
+     "face": 1,
+     "pose": "chin",
+     "expr": "stern",
+     "a": 276,
+     "point_run": true,
+     "keys": [
+      {
+       "at": "say:build a wall",
+       "a": 612,
+       "dur": 7.6,
+       "gait": "run"
+      },
+      {
+       "at": "say:with twenty-three",
+       "pose": "akimbo",
+       "expr": "proud",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "INNER WALL",
+      "x": 330,
+      "y": 300,
+      "size": 52,
+      "bar": "crimson",
+      "at": "say:whole hill"
+     },
+     {
+      "text": "16 KM",
+      "x": 330,
+      "y": 420,
+      "size": 72,
+      "bar": "accent",
+      "at": "say:sixteen kilometres"
+     },
+     {
+      "kind": "stamp",
+      "x": 330,
+      "y": 620,
+      "at": "say:He says",
+      "size": 52,
+      "rot": -8
+     }
+    ],
+    "cam": [
+     [
+      1040,
+      560,
+      1.06
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "p010": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "dig",
+    "light": "day",
+    "props": [
+     {
+      "prop": "stakes",
+      "x0": 560,
+      "x1": 1700,
+      "y": 742,
+      "n": 22,
+      "h": 150,
+      "grow": {
+       "at": "say:dug ditches",
+       "until": "say:enemy army"
+      },
+      "z": 743
+     }
+    ],
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       600,
+       1340
+      ],
+      "y": [
+       322,
+       322
+      ],
+      "h": [
+       86,
+       86
+      ],
+      "rows": 1,
+      "cols": 10,
+      "cycle": "idle",
+      "face": -1,
+      "seed": 3,
+      "shadow": false,
+      "keys": [
+       {
+        "at": "say:enemy army",
+        "cycle": "shake"
+       }
+      ]
+     },
+     {
+      "kinds": "workers",
+      "x": [
+       140,
+       520
+      ],
+      "y": [
+       1010,
+       1010
+      ],
+      "h": [
+       270,
+       270
+      ],
+      "rows": 1,
+      "cols": 2,
+      "cycle": "dig",
+      "face": 1,
+      "shield": null,
+      "weapon": "shovel",
+      "seed": 6
+     },
+     {
+      "kinds": "workers",
+      "x": [
+       700,
+       1240
+      ],
+      "y": [
+       1016,
+       1016
+      ],
+      "h": [
+       270,
+       270
+      ],
+      "rows": 1,
+      "cols": 3,
+      "cycle": "dig",
+      "face": -1,
+      "shield": null,
+      "weapon": "shovel",
+      "seed": 12
+     }
+    ],
+    "actors": [
+     {
+      "kind": "legionary2",
+      "x": 430,
+      "y": 742,
+      "h": 250,
+      "face": 1,
+      "pose": "hammer_up",
+      "expr": "calm",
+      "shield": null,
+      "weapon": "hammer",
+      "keys": [
+       {
+        "at": "say:dug ditches",
+        "pose": "hammer_down",
+        "d": 0.3
+       },
+       {
+        "at": "say:earth into",
+        "pose": "hammer_up"
+       },
+       {
+        "at": "say:cut down",
+        "pose": "hammer_down",
+        "d": 0.3
+       },
+       {
+        "at": "say:fence on",
+        "pose": "hammer_up"
+       },
+       {
+        "at": "say:while an",
+        "pose": "guard",
+        "face": 1,
+        "expr": "worried",
+        "look": [
+         0.9,
+         -0.6
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "caesar",
+      "x": 1790,
+      "y": 760,
+      "h": 330,
+      "face": -1,
+      "pose": "akimbo",
+      "expr": "calm",
+      "keys": [
+       {
+        "at": "say:piled the",
+        "pose": "command"
+       },
+       {
+        "at": "say:while an",
+        "pose": "akimbo",
+        "expr": "stern",
+        "look": [
+         -0.8,
+         -0.7
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "stage",
+    "set": "hillside",
+    "light": "day",
+    "cam": [
+     [
+      900,
+      540,
+      1.06
+     ],
+     [
+      1040,
+      560,
+      1.06
+     ]
+    ],
+    "props": [
+     {
+      "prop": "palisade",
+      "x0": 1380,
+      "x1": 1960,
+      "y": 850,
+      "h": 150,
+      "z": 851
+     }
+    ],
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       120,
+       620
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "h": [
+       220,
+       220
+      ],
+      "rows": 1,
+      "cols": 6,
+      "cycle": "shake",
+      "face": 1,
+      "slope": true,
+      "seed": 5,
+      "keys": [
+       {
+        "at": "+0.1",
+        "dx": 560,
+        "dy": 0,
+        "gait": "run",
+        "dur": 3.6
+       }
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "kind": "legionary2",
+      "x": 1310,
+      "y": 0,
+      "h": 290,
+      "face": -1,
+      "pose": "dig_lift",
+      "expr": "calm",
+      "slope": true,
+      "shield": null,
+      "weapon": "shovel",
+      "keys": [
+       {
+        "at": "+0.5",
+        "expr": "shock",
+        "pose": "guard"
+       },
+       {
+        "at": "+1.6",
+        "face": 1,
+        "x": 1480,
+        "gait": "run",
+        "dur": 1.2
+       }
+      ]
+     },
+     {
+      "kind": "legionary",
+      "x": 1560,
+      "y": 846,
+      "h": 300,
+      "face": -1,
+      "pose": "guard",
+      "expr": "fierce",
+      "z": 840
+     },
+     {
+      "kind": "legionary",
+      "x": 1740,
+      "y": 846,
+      "h": 300,
+      "face": -1,
+      "pose": "guard",
+      "expr": "fierce",
+      "z": 840
+     }
+    ],
+    "at": "say:while an"
+   }
+  ]
+ },
+ "p011": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "town": {
+     "mood": "worried"
+    },
+    "camp": false,
+    "light": "night",
+    "gap": {
+     "angle": 250,
+     "width": 17,
+     "closes": "say:bring back"
+    },
+    "arrows": [
+     {
+      "pts": [
+       [
+        1190,
+        520
+       ],
+       [
+        1060,
+        400
+       ],
+       [
+        1010,
+        300
+       ],
+       [
+        940,
+        60
+       ]
+      ],
+      "color": "blue",
+      "w": 34,
+      "at": "say:sent his",
+      "dur": 1.3,
+      "until": "say:every man"
+     },
+     {
+      "pts": [
+       [
+        1190,
+        520
+       ],
+       [
+        1060,
+        400
+       ],
+       [
+        1000,
+        310
+       ],
+       [
+        760,
+        300
+       ],
+       [
+        120,
+        180
+       ]
+      ],
+      "color": "blue",
+      "w": 34,
+      "at": "say:horsemen out",
+      "dur": 1.5,
+      "until": "say:every man"
+     },
+     {
+      "pts": [
+       [
+        1190,
+        520
+       ],
+       [
+        1060,
+        400
+       ],
+       [
+        1020,
+        300
+       ],
+       [
+        1250,
+        160
+       ],
+       [
+        1800,
+        120
+       ]
+      ],
+      "color": "blue",
+      "w": 34,
+      "at": "say:middle of",
+      "dur": 1.5,
+      "until": "say:every man"
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 560,
+     "y": 800,
+     "h": 180,
+     "face": 1,
+     "pose": "akimbo",
+     "expr": "stern",
+     "keys": [
+      {
+       "at": "say:middle of",
+       "expr": "shock",
+       "look": [
+        0.6,
+        -0.9
+       ]
+      },
+      {
+       "at": "say:bring back",
+       "pose": "command",
+       "expr": "shout"
+      },
+      {
+       "at": "say:old enough",
+       "pose": "akimbo",
+       "expr": "stern"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "HORSEMEN",
+      "x": 480,
+      "y": 360,
+      "size": 50,
+      "bar": "blue",
+      "at": "say:horsemen out+0.6"
+     }
+    ],
+    "cam": [
+     [
+      1060,
+      520,
+      1.1
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "p012": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "town",
+    "light": "day",
+    "props": [
+     {
+      "prop": "grain",
+      "x": 480,
+      "y": 830,
+      "n": 10,
+      "s": 1.15,
+      "keys": [
+       {
+        "at": "say:little at",
+        "n": 9
+       },
+       {
+        "at": "say:thirty days",
+        "n": 8
+       },
+       {
+        "at": "say:run out",
+        "n": 7
+       }
+      ],
+      "z": 800
+     }
+    ],
+    "actors": [
+     {
+      "kind": "vercingetorix",
+      "x": 960,
+      "y": 860,
+      "h": 440,
+      "face": 1,
+      "pose": "hold",
+      "expr": "stern",
+      "weapon": null,
+      "item": "bowl",
+      "keys": [
+       {
+        "at": "say:handed out",
+        "pose": "offer"
+       },
+       {
+        "at": "say:little at",
+        "item": null
+       },
+       {
+        "at": "say:Caesar says",
+        "pose": "akimbo",
+        "expr": "stern"
+       },
+       {
+        "at": "say:rescuers",
+        "expr": "worried",
+        "look": [
+         0.9,
+         -0.5
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "gaul_young",
+      "x": 1260,
+      "y": 860,
+      "h": 400,
+      "face": -1,
+      "pose": "guard",
+      "expr": "calm",
+      "shield": null,
+      "weapon": null,
+      "keys": [
+       {
+        "at": "say:handed out",
+        "pose": "offer"
+       },
+       {
+        "at": "say:little at",
+        "pose": "hold",
+        "item": "bowl",
+        "expr": "sad",
+        "look": [
+         0.5,
+         0.9
+        ]
+       },
+       {
+        "at": "say:Would the",
+        "expr": "worried",
+        "look": [
+         0.9,
+         -0.4
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "gaul_elder",
+      "x": 1540,
+      "y": 850,
+      "h": 370,
+      "face": -1,
+      "pose": "guard",
+      "expr": "worried",
+      "shield": null
+     },
+     {
+      "kind": "gaul_blue",
+      "x": 1740,
+      "y": 850,
+      "h": 390,
+      "face": -1,
+      "pose": "guard",
+      "expr": "calm",
+      "shield": null,
+      "keys": [
+       {
+        "at": "say:Would the",
+        "expr": "worried"
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "ABOUT 30 DAYS",
+      "x": 480,
+      "y": 290,
+      "size": 54,
+      "bar": "accent",
+      "at": "say:thirty days"
+     },
+     {
+      "kind": "stamp",
+      "x": 1290,
+      "y": 270,
+      "at": "say:Caesar says",
+      "size": 56,
+      "rot": -8
+     }
+    ]
+   }
+  ]
+ },
+ "p013": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "rampart",
+    "light": "day",
+    "actors": [
+     {
+      "kind": "legionary2",
+      "x": 860,
+      "y": 850,
+      "h": 470,
+      "face": 1,
+      "pose": "dig",
+      "expr": "calm",
+      "shield": null,
+      "weapon": "shovel",
+      "keys": [
+       {
+        "at": "+0.5",
+        "pose": "dig_lift"
+       },
+       {
+        "at": "say:another Gallic",
+        "pose": "wipe",
+        "expr": "happy"
+       },
+       {
+        "at": "say:Instead of",
+        "pose": "relaxed",
+        "expr": "happy"
+       },
+       {
+        "at": "say:build a second",
+        "face": -1,
+        "expr": "calm",
+        "look": [
+         0.8,
+         -0.2
+        ]
+       },
+       {
+        "at": "say:longer than",
+        "expr": "shock"
+       },
+       {
+        "at": "say:faced the",
+        "face": 1,
+        "pose": "down",
+        "expr": "sad"
+       }
+      ]
+     },
+     {
+      "kind": "caesar",
+      "x": -120,
+      "y": 850,
+      "h": 480,
+      "face": 1,
+      "pose": "stand",
+      "expr": "calm",
+      "keys": [
+       {
+        "at": "say:being called",
+        "x": 540,
+        "dur": 2.4
+       },
+       {
+        "at": "say:Instead of",
+        "pose": "offer"
+       },
+       {
+        "at": "say:build a second",
+        "pose": "akimbo",
+        "expr": "proud"
+       },
+       {
+        "at": "say:faced the",
+        "pose": "command",
+        "expr": "stern"
+       }
+      ]
+     }
+    ],
+    "cam": [
+     [
+      900,
+      520,
+      1.06
+     ],
+     [
+      860,
+      500,
+      1.14
+     ]
+    ],
+    "props": []
+   }
+  ]
+ },
+ "p014": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": {
+     "at": "say:The outer",
+     "dur": 2.4
+    },
+    "romans": {
+     "at": "say:The Romans"
+    },
+    "town": {
+     "mood": "idle"
+    },
+    "camp": false,
+    "glow": [
+     {
+      "part": "inner",
+      "color": "#FF9A1F",
+      "at": "say:The inner",
+      "until": "say:The outer"
+     },
+     {
+      "part": "outer",
+      "color": "#FF9A1F",
+      "at": "say:outer wall+2.6",
+      "until": "say:The Romans"
+     }
+    ],
+    "chevrons": [
+     {
+      "ring": "inner",
+      "at": "say:faces the town",
+      "until": "say:The Romans+2"
+     },
+     {
+      "ring": "outer",
+      "at": "say:countryside",
+      "until": "say:The Romans+2"
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 172,
+     "face": 1,
+     "pose": "akimbo",
+     "expr": "proud",
+     "a": 180,
+     "at": "say:live in",
+     "keys": [
+      {
+       "at": "say:strip between",
+       "pose": "command"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "KEEP THEM IN",
+      "x": 330,
+      "y": 330,
+      "size": 50,
+      "bar": "blue",
+      "at": "say:keeps the trapped"
+     },
+     {
+      "text": "KEEP THEM OUT",
+      "x": 330,
+      "y": 460,
+      "size": 50,
+      "bar": "green",
+      "at": "say:keeps the rescuers"
+     },
+     {
+      "text": "ROMANS",
+      "x": 330,
+      "y": 620,
+      "size": 50,
+      "bar": "crimson",
+      "at": "say:The Romans+0.5"
+     }
+    ],
+    "cam": [
+     [
+      1130,
+      560,
+      1.16
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "p015": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "cutaway",
+    "light": "day",
+    "actors": [
+     {
+      "kind": "gaul",
+      "x": 180,
+      "y": 607,
+      "h": 330,
+      "face": 1,
+      "pose": "poke",
+      "expr": "worried",
+      "shield": null,
+      "weapon": "stick",
+      "keys": [
+       {
+        "at": "say:nobody would",
+        "pose": "guard"
+       },
+       {
+        "at": "say:iron hooks",
+        "expr": "shock",
+        "pose": "poke",
+        "look": [
+         0.6,
+         0.9
+        ]
+       },
+       {
+        "at": "say:hidden in",
+        "x": 560,
+        "dur": 1.6
+       },
+       {
+        "at": "say:covered pits",
+        "pose": "guard",
+        "expr": "worried"
+       },
+       {
+        "at": "say:covered pits+0.2",
+        "pose": "poke",
+        "d": 0.3
+       },
+       {
+        "at": "say:which Caesar",
+        "expr": "shock",
+        "pose": "open",
+        "d": 0.2
+       },
+       {
+        "at": "say:Then came",
+        "x": 300,
+        "backward": true,
+        "dur": 1.6
+       },
+       {
+        "at": "say:only then",
+        "expr": "worried",
+        "pose": "scratch"
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "prop": "cover",
+      "x": 640
+     },
+     {
+      "prop": "cover",
+      "x": 760,
+      "open_at": "say:covered pits+0.5"
+     },
+     {
+      "prop": "cover",
+      "x": 880
+     },
+     {
+      "prop": "lily",
+      "x": 760,
+      "at": "say:nicknamed"
+     }
+    ],
+    "crowds": [
+     {
+      "kinds": "romans",
+      "x": [
+       1690,
+       1900
+      ],
+      "y": [
+       442,
+       442
+      ],
+      "h": [
+       190,
+       190
+      ],
+      "rows": 1,
+      "cols": 2,
+      "cycle": "idle",
+      "face": -1,
+      "seed": 3,
+      "z": 400
+     }
+    ],
+    "labels": [
+     {
+      "text": "HOOKS",
+      "x": 420,
+      "y": 790,
+      "size": 46,
+      "bar": "accent",
+      "at": "say:iron hooks"
+     },
+     {
+      "text": "LILIES",
+      "x": 760,
+      "y": 820,
+      "size": 46,
+      "bar": "accent",
+      "at": "say:lilies"
+     },
+     {
+      "text": "BRANCHES",
+      "x": 1078,
+      "y": 770,
+      "size": 46,
+      "bar": "accent",
+      "at": "say:pointed branches"
+     },
+     {
+      "text": "DITCHES",
+      "x": 1370,
+      "y": 830,
+      "size": 46,
+      "bar": "accent",
+      "at": "say:the ditches"
+     }
+    ],
+    "cam": [
+     [
+      960,
+      540,
+      1.0
+     ],
+     [
+      960,
+      540,
+      1.02
+     ]
+    ]
+   }
+  ]
+ },
+ "p016": {
+  "shots": [
+   {
+    "type": "map",
+    "mode": "old",
+    "found_at": "say:found traces",
+    "gaps_at": "say:But the real",
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 190,
+     "face": 1,
+     "pose": "stand",
+     "expr": "proud",
+     "a": 180,
+     "item": "pen",
+     "keys": [
+      {
+       "at": "say:found traces",
+       "pose": "akimbo"
+      },
+      {
+       "at": "say:seem to",
+       "expr": "caught",
+       "look": [
+        0.8,
+        -0.5
+       ]
+      },
+      {
+       "at": "say:which isn't",
+       "pose": "write",
+       "expr": "worried"
+      },
+      {
+       "at": "say:Caesar gives",
+       "expr": "smirk"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "FOUND",
+      "x": 360,
+      "y": 330,
+      "size": 54,
+      "bar": "accent",
+      "at": "say:found traces"
+     },
+     {
+      "text": "GAPS",
+      "x": 360,
+      "y": 470,
+      "size": 54,
+      "at": "say:have had gaps"
+     }
+    ],
+    "cam": [
+     [
+      1010,
+      540,
+      1.06
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "p017": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "rampart_town",
+    "light": "dusk",
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 470,
+      "y": 900,
+      "h": 540,
+      "face": 1,
+      "pose": "akimbo",
+      "expr": "calm",
+      "back": true
+     },
+     {
+      "kind": "legionary",
+      "x": 1700,
+      "y": 880,
+      "h": 400,
+      "face": -1,
+      "pose": "guard",
+      "expr": "calm",
+      "back": true
+     }
+    ],
+    "props": [
+     {
+      "prop": "glowwin",
+      "x": 960,
+      "y": 236,
+      "z": 300
+     }
+    ],
+    "crowds": [
+     {
+      "kinds": [
+       "gaul",
+       "villager_f",
+       "gaul_blue",
+       "villager_old",
+       "child_g",
+       "villager_m",
+       "gaul_teal",
+       "villager_f2",
+       "child_b"
+      ],
+      "x": [
+       700,
+       1230
+      ],
+      "y": [
+       288,
+       288
+      ],
+      "h": [
+       84,
+       84
+      ],
+      "rows": 1,
+      "cols": 9,
+      "cycle": "still",
+      "face": -1,
+      "seed": 3,
+      "jit": 0.05,
+      "z": 310,
+      "shadow": false
+     }
+    ],
+    "cam": [
+     [
+      960,
+      520,
+      1.03
+     ],
+     [
+      980,
+      470,
+      1.12
+     ]
+    ]
+   },
+   {
+    "type": "stage",
+    "set": "rampart_town",
+    "light": "dusk",
+    "props": [
+     {
+      "prop": "glowwin",
+      "x": 960,
+      "y": 236,
+      "z": 300
+     }
+    ],
+    "crowds": [
+     {
+      "kinds": [
+       "gaul",
+       "villager_f",
+       "gaul_blue",
+       "villager_old",
+       "child_g",
+       "villager_m",
+       "gaul_teal",
+       "villager_f2",
+       "child_b"
+      ],
+      "x": [
+       700,
+       1230
+      ],
+      "y": [
+       288,
+       288
+      ],
+      "h": [
+       84,
+       84
+      ],
+      "rows": 1,
+      "cols": 9,
+      "cycle": "still",
+      "face": -1,
+      "seed": 3,
+      "jit": 0.05,
+      "z": 310,
+      "shadow": false
+     }
+    ],
+    "cam": [
+     [
+      960,
+      290,
+      2.0
+     ],
+     [
+      970,
+      285,
+      2.25
+     ]
+    ],
+    "at": "say:not everyone"
+   }
+  ]
+ },
+ "p018": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "town",
+    "light": "overcast",
+    "still": true,
+    "cam": [
+     [
+      960,
+      540,
+      1.0
+     ],
+     [
+      960,
+      545,
+      1.03
+     ]
+    ],
+    "crowds": [
+     {
+      "kinds": [
+       "gaul",
+       "gaul_blue",
+       "gaul_teal",
+       "gaul_hunter"
+      ],
+      "x": [
+       180,
+       1740
+      ],
+      "y": [
+       700,
+       700
+      ],
+      "h": [
+       250,
+       250
+      ],
+      "rows": 1,
+      "cols": 7,
+      "cycle": "still",
+      "face": 1,
+      "expr": "sad",
+      "seed": 4,
+      "jit": 0.08
+     }
+    ],
+    "actors": [
+     {
+      "kind": "villager_old",
+      "x": 520,
+      "y": 850,
+      "h": 350,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "still": true
+     },
+     {
+      "kind": "villager_f",
+      "x": 700,
+      "y": 860,
+      "h": 360,
+      "face": 1,
+      "pose": "down",
+      "expr": "blank",
+      "still": true
+     },
+     {
+      "kind": "child_g",
+      "x": 810,
+      "y": 866,
+      "h": 215,
+      "face": -1,
+      "pose": "down",
+      "expr": "blank",
+      "still": true
+     },
+     {
+      "kind": "villager_m",
+      "x": 1010,
+      "y": 860,
+      "h": 375,
+      "face": -1,
+      "pose": "down",
+      "expr": "sad",
+      "still": true
+     },
+     {
+      "kind": "child_b",
+      "x": 1130,
+      "y": 866,
+      "h": 235,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "still": true
+     },
+     {
+      "kind": "villager_f2",
+      "x": 1260,
+      "y": 858,
+      "h": 355,
+      "face": -1,
+      "pose": "down",
+      "expr": "sad",
+      "still": true
+     },
+     {
+      "kind": "villager_f",
+      "x": 1440,
+      "y": 850,
+      "h": 345,
+      "face": -1,
+      "pose": "down",
+      "expr": "blank",
+      "still": true
+     }
+    ],
+    "labels": [
+     {
+      "text": "THE MANDUBII",
+      "x": 960,
+      "y": 200,
+      "size": 56,
+      "at": "say:Mandubii, and"
+     }
+    ]
+   },
+   {
+    "type": "stage",
+    "set": "town",
+    "light": "overcast",
+    "enter": "fade",
+    "still": true,
+    "cam": [
+     [
+      960,
+      560,
+      1.3
+     ],
+     [
+      960,
+      560,
+      1.34
+     ]
+    ],
+    "crowds": [
+     {
+      "kinds": [
+       "gaul_blue",
+       "gaul_teal"
+      ],
+      "x": [
+       420,
+       1500
+      ],
+      "y": [
+       730,
+       730
+      ],
+      "h": [
+       280,
+       280
+      ],
+      "rows": 1,
+      "cols": 4,
+      "cycle": "still",
+      "face": 1,
+      "expr": "sad",
+      "seed": 9,
+      "jit": 0.05
+     }
+    ],
+    "actors": [
+     {
+      "kind": "villager_f",
+      "x": 760,
+      "y": 880,
+      "h": 440,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "still": true
+     },
+     {
+      "kind": "child_g",
+      "x": 900,
+      "y": 886,
+      "h": 262,
+      "face": -1,
+      "pose": "down",
+      "expr": "blank",
+      "still": true,
+      "keys": [
+       {
+        "at": "say:couldn't fight",
+        "look": [
+         0.2,
+         -0.8
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "villager_m",
+      "x": 1080,
+      "y": 880,
+      "h": 455,
+      "face": -1,
+      "pose": "down",
+      "expr": "blank",
+      "still": true,
+      "keys": [
+       {
+        "at": "say:made to",
+        "look": [
+         0.4,
+         0.9
+        ],
+        "expr": "sad"
+       }
+      ]
+     }
+    ],
+    "at": "say:the leaders"
+   }
+  ]
+ },
+ "p019": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "hillside",
+    "light": "overcast",
+    "still": true,
+    "cam": [
+     [
+      960,
+      540,
+      1.0
+     ],
+     [
+      985,
+      545,
+      1.04
+     ]
+    ],
+    "props": [
+     {
+      "prop": "palisade",
+      "x0": 1400,
+      "x1": 1960,
+      "y": 850,
+      "h": 170,
+      "z": 851
+     }
+    ],
+    "actors": [
+     {
+      "kind": "villager_m",
+      "x": 520,
+      "y": 0,
+      "h": 235,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "slope": true,
+      "still": true,
+      "keys": [
+       {
+        "at": "+0.2",
+        "x": 1270,
+        "dur": 8.6
+       },
+       {
+        "at": "say:Caesar writes+0.6",
+        "look": [
+         0.5,
+         -0.7
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "villager_f",
+      "x": 420,
+      "y": 0,
+      "h": 228,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "slope": true,
+      "still": true,
+      "keys": [
+       {
+        "at": "+0.3",
+        "x": 1150,
+        "dur": 8.6
+       },
+       {
+        "at": "say:Caesar writes+0.6",
+        "look": [
+         0.5,
+         -0.7
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "child_b",
+      "x": 350,
+      "y": 0,
+      "h": 150,
+      "face": 1,
+      "pose": "down",
+      "expr": "blank",
+      "slope": true,
+      "still": true,
+      "keys": [
+       {
+        "at": "+0.3",
+        "x": 1080,
+        "dur": 8.6
+       },
+       {
+        "at": "say:Caesar writes+0.6",
+        "look": [
+         0.5,
+         -0.7
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "villager_old",
+      "x": 250,
+      "y": 0,
+      "h": 225,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "slope": true,
+      "still": true,
+      "keys": [
+       {
+        "at": "+0.4",
+        "x": 985,
+        "dur": 8.6
+       },
+       {
+        "at": "say:Caesar writes+0.6",
+        "look": [
+         0.5,
+         -0.7
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "villager_f2",
+      "x": 150,
+      "y": 0,
+      "h": 228,
+      "face": 1,
+      "pose": "down",
+      "expr": "blank",
+      "slope": true,
+      "still": true,
+      "keys": [
+       {
+        "at": "+0.4",
+        "x": 880,
+        "dur": 8.6
+       },
+       {
+        "at": "say:Caesar writes+0.6",
+        "look": [
+         0.5,
+         -0.7
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "child_g",
+      "x": 80,
+      "y": 0,
+      "h": 138,
+      "face": 1,
+      "pose": "down",
+      "expr": "blank",
+      "slope": true,
+      "still": true,
+      "keys": [
+       {
+        "at": "+0.5",
+        "x": 805,
+        "dur": 8.6
+       },
+       {
+        "at": "say:Caesar writes+0.6",
+        "look": [
+         0.5,
+         -0.7
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "p020": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "hillside",
+    "light": "overcast",
+    "still": true,
+    "cam": [
+     [
+      960,
+      560,
+      1.0
+     ],
+     [
+      960,
+      555,
+      1.03
+     ]
+    ],
+    "props": [
+     {
+      "prop": "palisade",
+      "x0": -20,
+      "x1": 1960,
+      "y": 1010,
+      "h": 190,
+      "z": 860
+     }
+    ],
+    "actors": [
+     {
+      "kind": "villager_old",
+      "x": 800,
+      "y": 0,
+      "h": 120,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "slope": true,
+      "still": true
+     },
+     {
+      "kind": "villager_f2",
+      "x": 868,
+      "y": 0,
+      "h": 122,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "slope": true,
+      "still": true
+     },
+     {
+      "kind": "child_g",
+      "x": 920,
+      "y": 0,
+      "h": 76,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "slope": true,
+      "still": true
+     },
+     {
+      "kind": "villager_m",
+      "x": 985,
+      "y": 0,
+      "h": 126,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "slope": true,
+      "still": true
+     },
+     {
+      "kind": "child_b",
+      "x": 1036,
+      "y": 0,
+      "h": 80,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "slope": true,
+      "still": true
+     },
+     {
+      "kind": "villager_f",
+      "x": 1090,
+      "y": 0,
+      "h": 122,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "slope": true,
+      "still": true
+     },
+     {
+      "kind": "legionary2",
+      "x": 250,
+      "y": 1040,
+      "h": 400,
+      "face": 1,
+      "pose": "guard",
+      "expr": "calm",
+      "back": true,
+      "still": true,
+      "shield": null,
+      "z": 900
+     },
+     {
+      "kind": "legionary",
+      "x": 560,
+      "y": 1040,
+      "h": 400,
+      "face": 1,
+      "pose": "guard",
+      "expr": "calm",
+      "back": true,
+      "still": true,
+      "z": 900
+     },
+     {
+      "kind": "legionary2",
+      "x": 1330,
+      "y": 1040,
+      "h": 410,
+      "face": -1,
+      "pose": "guard",
+      "expr": "blank",
+      "still": true,
+      "shield": null,
+      "z": 900,
+      "keys": [
+       {
+        "at": "say:refused",
+        "look": [
+         0.5,
+         0.95
+        ],
+        "expr": "sad"
+       }
+      ]
+     },
+     {
+      "kind": "caesar",
+      "x": 1680,
+      "y": 1040,
+      "h": 430,
+      "face": -1,
+      "pose": "down",
+      "expr": "blank",
+      "still": true,
+      "z": 905
+     }
+    ]
+   }
+  ]
+ },
+ "p021": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "hilltop",
+    "light": [
+     {
+      "v": "dusk"
+     },
+     {
+      "at": "say:no news",
+      "v": "night",
+      "dur": 9.5
+     }
+    ],
+    "still": true,
+    "cam": [
+     [
+      960,
+      560,
+      1.0
+     ],
+     [
+      960,
+      520,
+      1.06
+     ]
+    ],
+    "actors": [
+     {
+      "kind": "vercingetorix",
+      "x": 760,
+      "y": 1000,
+      "h": 500,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "back": true,
+      "still": true,
+      "weapon": null
+     }
+    ]
+   }
+  ]
+ },
+ "p022": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "romans": true,
+    "town": {
+     "mood": [
+      {
+       "v": "idle"
+      },
+      {
+       "at": "say:In the town",
+       "v": "cheer"
+      }
+     ]
+    },
+    "west": {
+     "at": "say:they came+1.2",
+     "mood": "angry"
+    },
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 176,
+     "face": 1,
+     "pose": "stand",
+     "expr": "calm",
+     "a": 180,
+     "keys": [
+      {
+       "at": "say:they came",
+       "face": -1,
+       "expr": "worried",
+       "look": [
+        0.9,
+        0
+       ]
+      },
+      {
+       "at": "say:In the town",
+       "face": 1,
+       "look": [
+        0.9,
+        -0.3
+       ],
+       "expr": "stern"
+      },
+      {
+       "at": "say:one enemy",
+       "face": -1,
+       "look": [
+        0.9,
+        0
+       ]
+      },
+      {
+       "at": "say:another behind",
+       "look": [
+        0,
+        0
+       ],
+       "face": 1,
+       "expr": "caught"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "RELIEF ARMY",
+      "x": 262,
+      "y": 340,
+      "size": 42,
+      "bar": "green",
+      "at": "say:The relief"
+     },
+     {
+      "text": "TRAPPED GAULS",
+      "x": 1210,
+      "y": 728,
+      "size": 38,
+      "bar": "blue",
+      "at": "say:people cheered"
+     }
+    ],
+    "cam": {
+     "keys": [
+      {
+       "v": [
+        700,
+        560,
+        1.25
+       ]
+      },
+      {
+       "at": "say:In the town",
+       "v": [
+        1060,
+        560,
+        1.16
+       ]
+      },
+      {
+       "at": "say:one enemy",
+       "v": [
+        960,
+        540,
+        1.0
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "p023": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "field",
+    "light": "day",
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       -60,
+       1980
+      ],
+      "y": [
+       440,
+       790
+      ],
+      "h": [
+       92,
+       290
+      ],
+      "rows": 6,
+      "cols": 10,
+      "cycle": [
+       "idle",
+       "shake",
+       "taunt"
+      ],
+      "face": 1,
+      "grow": {
+       "at": "+0.3",
+       "until": "say:quarter of"
+      },
+      "seed": 3
+     }
+    ],
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 420,
+      "y": 1000,
+      "h": 560,
+      "face": 1,
+      "pose": "hold",
+      "expr": "proud",
+      "item": "scroll_open",
+      "z": 2000,
+      "keys": [
+       {
+        "at": "say:He says",
+        "pose": "hold",
+        "expr": "proud",
+        "look": [
+         0.6,
+         0.5
+        ]
+       },
+       {
+        "at": "say:quarter of",
+        "expr": "happy",
+        "look": [
+         0,
+         0
+        ]
+       },
+       {
+        "at": "say:without counting",
+        "expr": "smirk"
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "kind": "count",
+      "to": 250000,
+      "x": 1210,
+      "y": 230,
+      "size": 190,
+      "at": "say:quarter of",
+      "dur": 1.5
+     },
+     {
+      "kind": "stamp",
+      "x": 1330,
+      "y": 410,
+      "at": "say:soldiers on",
+      "size": 70,
+      "rot": -8
+     }
+    ],
+    "cam": [
+     [
+      960,
+      540,
+      1.0
+     ],
+     [
+      960,
+      520,
+      1.05
+     ]
+    ]
+   }
+  ]
+ },
+ "p024": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "field",
+    "light": "day",
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       -60,
+       1980
+      ],
+      "y": [
+       440,
+       790
+      ],
+      "h": [
+       92,
+       290
+      ],
+      "rows": 6,
+      "cols": 10,
+      "cycle": [
+       "idle",
+       "shake"
+      ],
+      "face": 1,
+      "vanish": {
+       "at": "say:A crowd",
+       "until": "say:Their estimates",
+       "keep": 2
+      },
+      "seed": 3
+     }
+    ],
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 420,
+      "y": 1000,
+      "h": 560,
+      "face": 1,
+      "pose": "hold",
+      "expr": "proud",
+      "item": "scroll_open",
+      "z": 2000,
+      "keys": [
+       {
+        "at": "say:believe him",
+        "expr": "caught",
+        "look": [
+         1,
+         -0.2
+        ]
+       },
+       {
+        "at": "say:hard to feed",
+        "pose": "down",
+        "expr": "worried",
+        "item": null,
+        "look": [
+         0,
+         0
+        ]
+       },
+       {
+        "at": "say:bigger victory",
+        "look": [
+         -0.9,
+         0
+        ]
+       },
+       {
+        "at": "say:Their estimates",
+        "look": [
+         0.9,
+         -0.6
+        ],
+        "expr": "stern"
+       },
+       {
+        "at": "say:probably outnumbered",
+        "expr": "worried",
+        "pose": "scratch",
+        "look": [
+         0.3,
+         0
+        ]
+       },
+       {
+        "at": "say:us to think",
+        "expr": "smirk",
+        "pose": "akimbo"
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "kind": "count",
+      "to": 250000,
+      "text": "250,000",
+      "x": 1210,
+      "y": 230,
+      "size": 190,
+      "until": "say:Their estimates"
+     },
+     {
+      "kind": "stamp",
+      "x": 1330,
+      "y": 410,
+      "at": "-5",
+      "size": 70,
+      "rot": -8,
+      "until": "say:Their estimates"
+     },
+     {
+      "kind": "count",
+      "to": 1,
+      "text": "50,000 TO 100,000?",
+      "x": 1200,
+      "y": 240,
+      "size": 120,
+      "at": "say:often between",
+      "dur": 0.1
+     }
+    ],
+    "cam": [
+     [
+      960,
+      520,
+      1.05
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "p025": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "romans": true,
+    "town": {
+     "mood": "idle"
+    },
+    "west": {
+     "mood": "angry"
+    },
+    "light": [
+     {
+      "v": "noon"
+     },
+     {
+      "at": "say:noon almost",
+      "v": "golden",
+      "dur": 3
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 172,
+     "face": -1,
+     "pose": "stand",
+     "expr": "stern",
+     "a": 212,
+     "keys": [
+      {
+       "at": "say:noon almost",
+       "pose": "akimbo"
+      },
+      {
+       "at": "say:charged",
+       "pose": "command",
+       "expr": "shout"
+      },
+      {
+       "at": "say:drove the",
+       "pose": "akimbo",
+       "expr": "proud"
+      }
+     ]
+    },
+    "arrows": [
+     {
+      "path": "plain_green",
+      "color": "green",
+      "w": 58,
+      "at": "say:between horsemen",
+      "u": 0.8,
+      "keys": [
+       {
+        "at": "say:while both",
+        "u": 1.0
+       },
+       {
+        "at": "say:lasted from",
+        "u": 0.74
+       },
+       {
+        "at": "say:almost until",
+        "u": 1.0
+       },
+       {
+        "at": "say:sunset",
+        "u": 0.8
+       },
+       {
+        "at": "say:charged",
+        "u": 0.6
+       },
+       {
+        "at": "say:drove the",
+        "u": 0,
+        "dur": 1.2
+       }
+      ]
+     },
+     {
+      "pts": [
+       [
+        830,
+        742
+       ],
+       [
+        700,
+        748
+       ],
+       [
+        560,
+        728
+       ],
+       [
+        440,
+        690
+       ]
+      ],
+      "color": "crimson",
+      "w": 58,
+      "at": "say:between horsemen+0.3",
+      "u": 0.56,
+      "keys": [
+       {
+        "at": "say:while both",
+        "u": 0.48
+       },
+       {
+        "at": "say:lasted from",
+        "u": 0.6
+       },
+       {
+        "at": "say:almost until",
+        "u": 0.48
+       },
+       {
+        "at": "say:sunset",
+        "u": 0.57
+       },
+       {
+        "at": "say:charged",
+        "u": 0.68
+       },
+       {
+        "at": "say:drove the",
+        "u": 1.0,
+        "dur": 1.6
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "HORSEMEN",
+      "x": 500,
+      "y": 828,
+      "size": 44,
+      "bar": "accent",
+      "at": "say:horsemen"
+     }
+    ],
+    "cam": {
+     "keys": [
+      {
+       "v": [
+        700,
+        600,
+        1.3
+       ]
+      },
+      {
+       "at": "say:while both",
+       "v": [
+        760,
+        590,
+        1.16
+       ]
+      },
+      {
+       "at": "say:Then the",
+       "v": [
+        700,
+        600,
+        1.3
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "p026": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "field",
+    "light": "night",
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       -700,
+       500
+      ],
+      "y": [
+       700,
+       860
+      ],
+      "h": [
+       250,
+       330
+      ],
+      "rows": 3,
+      "cols": 4,
+      "cycle": "walk",
+      "face": 1,
+      "seed": 6,
+      "expr": "fierce",
+      "keys": [
+       {
+        "at": "+0.0",
+        "dx": 900,
+        "dy": 0,
+        "dur": 6,
+        "spread": 0
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "prop": "ladder",
+      "x": -20,
+      "y": 668,
+      "h": 14,
+      "lean": 430,
+      "rung": [
+       0,
+       40
+      ],
+      "linear": true,
+      "z": 1000,
+      "keys": [
+       {
+        "at": "+0.0",
+        "x": 880,
+        "dur": 6
+       }
+      ]
+     },
+     {
+      "prop": "ladder",
+      "x": -560,
+      "y": 672,
+      "h": 14,
+      "lean": 430,
+      "rung": [
+       0,
+       40
+      ],
+      "linear": true,
+      "z": 1000,
+      "keys": [
+       {
+        "at": "+0.0",
+        "x": 340,
+        "dur": 6
+       }
+      ]
+     },
+     {
+      "prop": "flame",
+      "x": 1560,
+      "y": 700
+     },
+     {
+      "prop": "flame",
+      "x": 1800,
+      "y": 720
+     },
+     {
+      "prop": "palisade",
+      "x0": 1480,
+      "x1": 1960,
+      "y": 820,
+      "h": 170,
+      "z": 700
+     }
+    ],
+    "cam": [
+     [
+      1000,
+      560,
+      1.05
+     ],
+     [
+      1060,
+      560,
+      1.08
+     ]
+    ]
+   },
+   {
+    "type": "wall",
+    "light": "night",
+    "caesar": false,
+    "look_both": true,
+    "horn": true,
+    "skip": 1.0,
+    "at": "say:then raised"
+   }
+  ]
+ },
+ "p027": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "romans": true,
+    "town": {
+     "mood": "angry"
+    },
+    "west": {
+     "mood": "angry"
+    },
+    "light": [
+     {
+      "v": "night"
+     },
+     {
+      "at": "say:By dawn",
+      "v": "morning",
+      "dur": 2.5
+     }
+    ],
+    "alert": true,
+    "arrows": [
+     {
+      "path": "west_push",
+      "color": "green",
+      "w": 46,
+      "at": "+0.3",
+      "u": 0.95,
+      "keys": [
+       {
+        "at": "say:hooks and",
+        "u": 0.72
+       },
+       {
+        "at": "say:By dawn+0.4",
+        "u": 0,
+        "dur": 1.4
+       }
+      ]
+     },
+     {
+      "path": "west_low",
+      "color": "green",
+      "w": 46,
+      "at": "+0.8",
+      "u": 0.9,
+      "keys": [
+       {
+        "at": "say:the pits",
+        "u": 0.68
+       },
+       {
+        "at": "say:By dawn+0.7",
+        "u": 0,
+        "dur": 1.4
+       }
+      ]
+     },
+     {
+      "path": "town_west",
+      "color": "blue",
+      "w": 44,
+      "at": "say:can't see the traps",
+      "u": 0.85,
+      "keys": [
+       {
+        "at": "say:the pits",
+        "u": 0.66
+       },
+       {
+        "at": "say:By dawn+0.9",
+        "u": 0,
+        "dur": 1.4
+       }
+      ]
+     }
+    ],
+    "flash": [
+     {
+      "a": 176,
+      "at": "say:ran into",
+      "until": "say:By dawn"
+     },
+     {
+      "a": 148,
+      "at": "say:the pits",
+      "until": "say:By dawn+0.3"
+     }
+    ],
+    "figures": [
+     {
+      "kind": "legionary2",
+      "x": 1130,
+      "y": 338,
+      "h": 104,
+      "face": -1,
+      "pose": "guard",
+      "expr": "fierce",
+      "at": "say:while Mark",
+      "keys": [
+       {
+        "at": "say:called men",
+        "x": 880,
+        "y": 404,
+        "gait": "run",
+        "dur": 1.6
+       },
+       {
+        "at": "say:called men+1.6",
+        "x": 745,
+        "y": 520,
+        "gait": "run",
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "kind": "legionary",
+      "x": 1210,
+      "y": 352,
+      "h": 104,
+      "face": -1,
+      "pose": "guard",
+      "expr": "fierce",
+      "at": "say:while Mark+0.1",
+      "keys": [
+       {
+        "at": "say:called men+0.2",
+        "x": 930,
+        "y": 390,
+        "gait": "run",
+        "dur": 1.6
+       },
+       {
+        "at": "say:called men+1.8",
+        "x": 780,
+        "y": 480,
+        "gait": "run",
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "kind": "labienus",
+      "x": 1000,
+      "y": 350,
+      "h": 130,
+      "face": -1,
+      "pose": "command",
+      "expr": "shout",
+      "at": "say:while Mark",
+      "name": "antony",
+      "bright": true,
+      "crest": "#A81F2B",
+      "cloak": "#4A5F7A",
+      "keys": [
+       {
+        "at": "say:called men",
+        "pose": "raise"
+       }
+      ]
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 172,
+     "face": -1,
+     "pose": "command",
+     "expr": "shout",
+     "a": 122,
+     "keys": [
+      {
+       "at": "say:over from",
+       "pose": "stand",
+       "expr": "worried",
+       "face": 1
+      },
+      {
+       "at": "say:broken anywhere",
+       "pose": "wipe",
+       "expr": "calm"
+      },
+      {
+       "at": "say:Why did",
+       "pose": "akimbo",
+       "expr": "stern",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "MARK ANTONY",
+      "x": 1000,
+      "y": 92,
+      "size": 48,
+      "bar": "crimson",
+      "at": "say:Mark Antony",
+      "until": "say:Why did"
+     }
+    ],
+    "cam": [
+     [
+      800,
+      560,
+      1.14
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "p028": {
+  "shots": [
+   {
+    "type": "closeup",
+    "who": "caesar",
+    "bg": "stakes",
+    "light": "day",
+    "expr": "calm",
+    "look": "front",
+    "keys": [
+     {
+      "at": "say:or at least",
+      "look": "left",
+      "expr": "caught"
+     },
+     {
+      "at": "say:how we read",
+      "look": "front",
+      "expr": "smirk"
+     }
+    ]
+   },
+   {
+    "type": "map",
+    "mode": "diagram",
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 190,
+     "face": 1,
+     "pose": "stand",
+     "expr": "worried",
+     "a": 180,
+     "keys": [
+      {
+       "at": "say:On a map",
+       "expr": "worried",
+       "look": [
+        0.8,
+        0
+       ]
+      },
+      {
+       "at": "say:but watch",
+       "expr": "smirk",
+       "pose": "akimbo",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "signs": [
+     {
+      "x": 545,
+      "y": 480,
+      "at": "say:looks awful-0.6",
+      "until": "say:but watch"
+     },
+     {
+      "x": 880,
+      "y": 480,
+      "at": "say:looks awful-0.2",
+      "until": "say:but watch+0.2"
+     }
+    ],
+    "glow": [
+     {
+      "part": "strip",
+      "at": "say:but watch"
+     }
+    ],
+    "labels": [
+     {
+      "text": "THE STRONG PLACE?",
+      "x": 1210,
+      "y": 170,
+      "size": 54,
+      "bar": "accent",
+      "at": "say:strong place"
+     }
+    ],
+    "cam": [
+     [
+      900,
+      540,
+      1.1
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ],
+    "at": "say:The middle"
+   }
+  ]
+ },
+ "p029": {
+  "shots": [
+   {
+    "type": "map",
+    "mode": "diagram",
+    "glow": [
+     {
+      "part": "inner",
+      "color": "#FF9A1F",
+      "at": "say:lay between",
+      "until": "say:They could"
+     },
+     {
+      "part": "outer",
+      "color": "#FF9A1F",
+      "at": "say:lay between",
+      "until": "say:They could"
+     }
+    ],
+    "arrows": [
+     {
+      "path": "town_west",
+      "color": "blue",
+      "w": 48,
+      "at": "say:but Caesar's",
+      "keys": [
+       {
+        "at": "say:strike at",
+        "u": 0.7
+       },
+       {
+        "at": "say:same moment",
+        "u": 1.0,
+        "dur": 0.35
+       }
+      ]
+     },
+     {
+      "path": "west_push",
+      "color": "green",
+      "w": 48,
+      "at": "say:but Caesar's",
+      "keys": [
+       {
+        "at": "say:strike at",
+        "u": 0.7
+       },
+       {
+        "at": "say:same moment",
+        "u": 1.0,
+        "dur": 0.35
+       }
+      ]
+     }
+    ],
+    "figures": [
+     {
+      "kind": "vercingetorix",
+      "x": 1210,
+      "y": 660,
+      "h": 170,
+      "face": -1,
+      "pose": "stand",
+      "expr": "calm",
+      "keys": [
+       {
+        "at": "say:same side",
+        "pose": "raise",
+        "expr": "happy"
+       },
+       {
+        "at": "say:strike at",
+        "pose": "command",
+        "expr": "shout"
+       },
+       {
+        "at": "say:couldn't join+0.5",
+        "pose": "down",
+        "expr": "sad"
+       }
+      ]
+     },
+     {
+      "kind": "gaul_bare",
+      "x": 250,
+      "y": 710,
+      "h": 170,
+      "face": 1,
+      "pose": "stand",
+      "expr": "calm",
+      "weapon": null,
+      "keys": [
+       {
+        "at": "say:same side+0.5",
+        "pose": "raise",
+        "expr": "cheer"
+       },
+       {
+        "at": "say:couldn't join+0.5",
+        "pose": "down",
+        "expr": "sad"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": [
+       330,
+       505
+      ],
+      "to": [
+       1080,
+       505
+      ],
+      "at": "say:Gallic armies",
+      "snap": "say:couldn't join"
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 176,
+     "face": 1,
+     "pose": "akimbo",
+     "expr": "calm",
+     "a": 140,
+     "keys": [
+      {
+       "at": "say:couldn't join",
+       "expr": "smirk"
+      }
+     ]
+    },
+    "cam": [
+     [
+      780,
+      560,
+      1.14
+     ],
+     [
+      780,
+      560,
+      1.2
+     ]
+    ]
+   }
+  ]
+ },
+ "p030": {
+  "shots": [
+   {
+    "type": "map",
+    "mode": "diagram",
+    "tokens": [
+     {
+      "a": 15,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 50,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 122,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 158,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 194,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 230,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 266,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 302,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 338,
+      "s": 0.4,
+      "keys": []
+     }
+    ],
+    "flash": [
+     {
+      "a": 186,
+      "at": "say:fewer men",
+      "r": 60
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "a": 140,
+     "h": 180,
+     "face": 1,
+     "pose": "akimbo",
+     "expr": "calm",
+     "keys": [
+      {
+       "at": "say:Caesar says",
+       "pose": "open",
+       "expr": "proud"
+      },
+      {
+       "at": "say:fewer men",
+       "pose": "command",
+       "expr": "stern"
+      }
+     ]
+    },
+    "cam": [
+     [
+      960,
+      540,
+      1.0
+     ],
+     [
+      960,
+      540,
+      1.03
+     ]
+    ]
+   },
+   {
+    "type": "stage",
+    "set": "stakes",
+    "light": "day",
+    "crowds": [
+     {
+      "kinds": "romans",
+      "x": [
+       620,
+       1300
+      ],
+      "y": [
+       770,
+       850
+      ],
+      "h": [
+       330,
+       380
+      ],
+      "rows": 2,
+      "cols": 4,
+      "cycle": "idle",
+      "face": 1,
+      "seed": 4,
+      "keys": [
+       {
+        "at": "say:they could",
+        "dx": 1900,
+        "dy": 0,
+        "gait": "run",
+        "dur": 3.2,
+        "spread": 0.3
+       }
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 330,
+      "y": 870,
+      "h": 450,
+      "face": 1,
+      "pose": "akimbo",
+      "expr": "calm",
+      "keys": [
+       {
+        "at": "say:armies call",
+        "pose": "offer"
+       },
+       {
+        "at": "say:they could-0.2",
+        "pose": "command",
+        "expr": "shout"
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "RESERVES",
+      "x": 960,
+      "y": 230,
+      "size": 64,
+      "bar": "crimson",
+      "at": "say:reserves"
+     }
+    ],
+    "at": "say:That left"
+   },
+   {
+    "type": "map",
+    "mode": "diagram",
+    "tokens": [
+     {
+      "a": 15,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 50,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 122,
+      "s": 0.4,
+      "keys": []
+     },
+     {
+      "a": 158,
+      "s": 0.4,
+      "keys": [
+       {
+        "at": "say:move along",
+        "a": 166,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 194,
+      "s": 0.4,
+      "keys": [
+       {
+        "at": "say:move along",
+        "a": 184,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 230,
+      "s": 0.4,
+      "keys": [
+       {
+        "at": "say:move along",
+        "a": 206,
+        "dur": 1.3
+       },
+       {
+        "at": "say:they were needed",
+        "a": 262,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 266,
+      "s": 0.4,
+      "keys": [
+       {
+        "at": "say:they were needed",
+        "a": 280,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 302,
+      "s": 0.4,
+      "keys": [
+       {
+        "at": "say:they were needed",
+        "a": 298,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 338,
+      "s": 0.4,
+      "keys": [
+       {
+        "at": "say:they were needed",
+        "a": 318,
+        "dur": 1.3
+       }
+      ]
+     }
+    ],
+    "flash": [
+     {
+      "a": 186,
+      "until": "say:move along+1.3",
+      "r": 60
+     },
+     {
+      "a": 290,
+      "at": "say:wherever they-0.4",
+      "until": "say:they were needed+1.4",
+      "r": 60
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "a": 140,
+     "h": 180,
+     "face": -1,
+     "pose": "command",
+     "expr": "shout",
+     "keys": [
+      {
+       "at": "say:wherever they",
+       "face": 1,
+       "pose": "akimbo",
+       "expr": "stern"
+      },
+      {
+       "at": "say:they were needed-0.2",
+       "pose": "command",
+       "expr": "shout"
+      }
+     ]
+    },
+    "cam": [
+     [
+      960,
+      540,
+      1.0
+     ],
+     [
+      1000,
+      540,
+      1.04
+     ]
+    ],
+    "at": "say:move along"
+   }
+  ]
+ },
+ "p031": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "stakes",
+    "light": "day",
+    "props": [
+     {
+      "prop": "stakes",
+      "x0": 156,
+      "x1": 826,
+      "y": 870,
+      "n": 10,
+      "h": 250,
+      "z": 700
+     },
+     {
+      "prop": "stakes",
+      "x0": 930,
+      "x1": 1940,
+      "y": 870,
+      "n": 15,
+      "h": 250,
+      "z": 700
+     },
+     {
+      "prop": "stakes",
+      "x0": 826,
+      "x1": 930,
+      "y": 870,
+      "n": 2,
+      "h": 250,
+      "z": 701,
+      "grow": {
+       "at": "+0.9",
+       "until": "+3.9"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 690,
+      "y": 890,
+      "h": 500,
+      "face": 1,
+      "pose": "hammer_up",
+      "expr": "stern",
+      "weapon": "hammer",
+      "keys": [
+       {
+        "at": "+0.9",
+        "pose": "hammer_down",
+        "d": 0.28
+       },
+       {
+        "at": "+1.6",
+        "pose": "hammer_up",
+        "d": 0.5
+       },
+       {
+        "at": "+2.3",
+        "pose": "hammer_down",
+        "d": 0.28
+       },
+       {
+        "at": "+3.0",
+        "pose": "hammer_up",
+        "d": 0.5
+       },
+       {
+        "at": "+3.7",
+        "pose": "hammer_down",
+        "d": 0.28
+       },
+       {
+        "at": "say:built it",
+        "pose": "down",
+        "weapon": null,
+        "expr": "calm"
+       },
+       {
+        "at": "say:built it+0.7",
+        "pose": "offer"
+       },
+       {
+        "at": "say:built it+1.0",
+        "pose": "down",
+        "d": 0.3
+       },
+       {
+        "at": "say:on purpose-0.4",
+        "pose": "fold",
+        "expr": "smirk",
+        "look": [
+         0,
+         0
+        ]
+       }
+      ]
+     }
+    ],
+    "cam": [
+     [
+      900,
+      560,
+      1.05
+     ],
+     [
+      790,
+      540,
+      1.24
+     ]
+    ]
+   }
+  ]
+ },
+ "p032": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "romans": true,
+    "town": {
+     "mood": "idle"
+    },
+    "weak": {
+     "at": "say:north stood"
+    },
+    "camp": true,
+    "figures": [
+     {
+      "kind": "legionary2",
+      "x": 840,
+      "y": 300,
+      "h": 104,
+      "face": 1,
+      "pose": "guard",
+      "expr": "worried",
+      "at": "say:So one"
+     },
+     {
+      "kind": "legionary",
+      "x": 910,
+      "y": 306,
+      "h": 104,
+      "face": 1,
+      "pose": "guard",
+      "expr": "worried",
+      "at": "say:So one+0.15"
+     },
+     {
+      "kind": "legionary2",
+      "x": 980,
+      "y": 300,
+      "h": 104,
+      "face": 1,
+      "pose": "guard",
+      "expr": "worried",
+      "at": "say:So one+0.3"
+     },
+     {
+      "kind": "gaul_hunter",
+      "x": 890,
+      "y": 176,
+      "h": 104,
+      "face": 1,
+      "pose": "guard",
+      "expr": "calm",
+      "at": "say:where an",
+      "shield": null,
+      "keys": [
+       {
+        "at": "say:had found+0.6",
+        "pose": "raise",
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "kind": "gaul_blue",
+      "x": 1050,
+      "y": 176,
+      "h": 104,
+      "face": -1,
+      "pose": "guard",
+      "expr": "calm",
+      "at": "say:where an+0.4",
+      "shield": null,
+      "keys": [
+       {
+        "at": "say:had found",
+        "expr": "happy"
+       }
+      ]
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 172,
+     "face": 1,
+     "pose": "akimbo",
+     "expr": "smirk",
+     "a": 285,
+     "keys": [
+      {
+       "at": "say:north stood",
+       "expr": "stern",
+       "look": [
+        -0.3,
+        -0.9
+       ]
+      },
+      {
+       "at": "say:charge down",
+       "expr": "worried",
+       "pose": "stand"
+      },
+      {
+       "at": "say:had found",
+       "expr": "shock",
+       "pose": "chin"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "WEAK POINT",
+      "x": 1330,
+      "y": 120,
+      "size": 54,
+      "bar": "accent",
+      "at": "say:charge down"
+     }
+    ],
+    "cam": {
+     "keys": [
+      {
+       "v": [
+        1060,
+        600,
+        1.1
+       ]
+      },
+      {
+       "at": "say:north stood+1",
+       "v": [
+        1010,
+        340,
+        1.3
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "p033": {
+  "shots": [
+   {
+    "type": "closeup",
+    "who": "caesar",
+    "bg": "northcamp",
+    "light": "day",
+    "expr": "calm",
+    "look": "front",
+    "keys": [
+     {
+      "at": "say:the enemy finds",
+      "look": "left",
+      "expr": "worried"
+     },
+     {
+      "at": "say:in your",
+      "look": "up",
+      "expr": "shock"
+     }
+    ]
+   },
+   {
+    "type": "stage",
+    "set": "crest",
+    "light": "day",
+    "props": [
+     {
+      "prop": "palisade",
+      "x0": 1240,
+      "x1": 1960,
+      "y": 900,
+      "h": 90,
+      "z": 900
+     }
+    ],
+    "actors": [
+     {
+      "kind": "gaul_cousin",
+      "x": 640,
+      "y": 0,
+      "h": 300,
+      "face": 1,
+      "pose": "guard",
+      "expr": "stern",
+      "slope": true,
+      "weapon": "longsword",
+      "z": 900,
+      "keys": [
+       {
+        "at": "say:The Gauls picked",
+        "pose": "raise",
+        "expr": "fierce"
+       },
+       {
+        "at": "say:Vercingetorix's",
+        "pose": "command",
+        "expr": "shout"
+       }
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       -40,
+       560
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "h": [
+       230,
+       230
+      ],
+      "rows": 1,
+      "cols": 8,
+      "cycle": [
+       "idle",
+       "shake",
+       "taunt"
+      ],
+      "face": 1,
+      "grow": {
+       "at": "say:camp below",
+       "until": "say:attack it"
+      },
+      "slope": true,
+      "seed": 7
+     },
+     {
+      "kinds": "romans",
+      "x": [
+       1360,
+       1880
+      ],
+      "y": [
+       870,
+       870
+      ],
+      "h": [
+       260,
+       260
+      ],
+      "rows": 1,
+      "cols": 5,
+      "cycle": "alert",
+      "face": -1,
+      "seed": 3,
+      "z": 870,
+      "weapon": "pilum"
+     }
+    ],
+    "labels": [
+     {
+      "text": "TWO LEGIONS",
+      "x": 1560,
+      "y": 560,
+      "size": 48,
+      "bar": "crimson",
+      "at": "say:just two"
+     },
+     {
+      "text": "VERCINGETORIX'S COUSIN",
+      "x": 1200,
+      "y": 150,
+      "size": 48,
+      "bar": "blue",
+      "at": "say:Vercingetorix's"
+     }
+    ],
+    "cam": [
+     [
+      1010,
+      560,
+      1.05
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ],
+    "at": "say:For Julius"
+   }
+  ]
+ },
+ "p034": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "romans": true,
+    "town": {
+     "mood": [
+      {
+       "v": "idle"
+      },
+      {
+       "at": "say:Vercingetorix saw",
+       "v": "angry"
+      }
+     ]
+    },
+    "west": {
+     "mood": "angry"
+    },
+    "light": [
+     {
+      "v": "night"
+     },
+     {
+      "at": "say:Then, at",
+      "v": "noon",
+      "dur": 1.0
+     }
+    ],
+    "weak": {
+     "at": "say:attacked"
+    },
+    "arrows": [
+     {
+      "path": "loop",
+      "color": "green",
+      "w": 46,
+      "at": "+0.3",
+      "dur": 4.0
+     },
+     {
+      "path": "strike",
+      "color": "green",
+      "w": 60,
+      "at": "say:attacked",
+      "dur": 0.45
+     },
+     {
+      "path": "town_north",
+      "color": "blue",
+      "w": 46,
+      "at": "say:led his",
+      "dur": 0.7
+     },
+     {
+      "path": "west_push",
+      "color": "green",
+      "w": 40,
+      "at": "say:hit in",
+      "dur": 0.6
+     }
+    ],
+    "flash": [
+     {
+      "a": 250,
+      "at": "say:attacked+0.4",
+      "r": 58
+     },
+     {
+      "a": 262,
+      "ring": "inner",
+      "at": "say:inner wall",
+      "r": 48
+     },
+     {
+      "a": 178,
+      "at": "say:hit in+0.5",
+      "r": 50
+     },
+     {
+      "a": 20,
+      "ring": "inner",
+      "at": "say:several places",
+      "r": 46
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 172,
+     "face": -1,
+     "pose": "stand",
+     "expr": "calm",
+     "a": 145,
+     "keys": [
+      {
+       "at": "say:attacked+0.3",
+       "face": 1,
+       "expr": "shock",
+       "look": [
+        -0.2,
+        -0.9
+       ]
+      },
+      {
+       "at": "say:inner wall",
+       "face": -1,
+       "look": [
+        0.8,
+        -0.4
+       ]
+      },
+      {
+       "at": "say:hit in",
+       "face": 1,
+       "look": [
+        0.9,
+        0
+       ]
+      },
+      {
+       "at": "say:several places",
+       "face": -1,
+       "pose": "open",
+       "expr": "worried"
+      }
+     ]
+    },
+    "cam": [
+     [
+      960,
+      500,
+      1.06
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "p035": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "lookout",
+    "light": "day",
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 420,
+      "y": 528,
+      "h": 350,
+      "face": 1,
+      "pose": "halt",
+      "expr": "stern",
+      "z": 990,
+      "keys": [
+       {
+        "at": "+0.9",
+        "face": -1,
+        "look": [
+         0.9,
+         0
+        ]
+       },
+       {
+        "at": "say:see the whole",
+        "face": 1,
+        "look": [
+         0.9,
+         0.2
+        ]
+       },
+       {
+        "at": "say:send help",
+        "pose": "command",
+        "expr": "shout"
+       },
+       {
+        "at": "say:one of his",
+        "pose": "akimbo",
+        "expr": "stern"
+       },
+       {
+        "at": "say:A cohort",
+        "expr": "calm"
+       }
+      ]
+     },
+     {
+      "kind": "labienus",
+      "x": 900,
+      "y": 900,
+      "h": 400,
+      "face": -1,
+      "pose": "stand",
+      "expr": "stern",
+      "at": "say:camp below",
+      "keys": [
+       {
+        "at": "say:Labienus, one",
+        "expr": "calm"
+       },
+       {
+        "at": "say:best officers",
+        "pose": "raise",
+        "expr": "shout",
+        "face": 1
+       },
+       {
+        "at": "say:six cohorts+0.5",
+        "x": 1500,
+        "dur": 4
+       }
+      ]
+     }
+    ],
+    "crowds": [
+     {
+      "kinds": "romans",
+      "x": [
+       300,
+       490
+      ],
+      "y": [
+       868,
+       900
+      ],
+      "h": [
+       150,
+       165
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": "idle",
+      "face": 1,
+      "seed": 2,
+      "jit": 0.08,
+      "at": "say:with six-1.20",
+      "keys": [
+       {
+        "at": "say:six cohorts+1.25",
+        "dx": 900,
+        "dy": 0,
+        "gait": "walk",
+        "dur": 9
+       }
+      ]
+     },
+     {
+      "kinds": "romans",
+      "x": [
+       550,
+       740
+      ],
+      "y": [
+       868,
+       900
+      ],
+      "h": [
+       150,
+       165
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": "idle",
+      "face": 1,
+      "seed": 3,
+      "jit": 0.08,
+      "at": "say:with six-1.05",
+      "keys": [
+       {
+        "at": "say:six cohorts+1.00",
+        "dx": 900,
+        "dy": 0,
+        "gait": "walk",
+        "dur": 9
+       }
+      ]
+     },
+     {
+      "kinds": "romans",
+      "x": [
+       800,
+       990
+      ],
+      "y": [
+       868,
+       900
+      ],
+      "h": [
+       150,
+       165
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": "idle",
+      "face": 1,
+      "seed": 4,
+      "jit": 0.08,
+      "at": "say:with six-0.90",
+      "keys": [
+       {
+        "at": "say:six cohorts+0.75",
+        "dx": 900,
+        "dy": 0,
+        "gait": "walk",
+        "dur": 9
+       }
+      ]
+     },
+     {
+      "kinds": "romans",
+      "x": [
+       1050,
+       1240
+      ],
+      "y": [
+       868,
+       900
+      ],
+      "h": [
+       150,
+       165
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": "idle",
+      "face": 1,
+      "seed": 5,
+      "jit": 0.08,
+      "at": "say:with six-0.75",
+      "keys": [
+       {
+        "at": "say:six cohorts+0.50",
+        "dx": 900,
+        "dy": 0,
+        "gait": "walk",
+        "dur": 9
+       }
+      ]
+     },
+     {
+      "kinds": "romans",
+      "x": [
+       1300,
+       1490
+      ],
+      "y": [
+       868,
+       900
+      ],
+      "h": [
+       150,
+       165
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": "idle",
+      "face": 1,
+      "seed": 6,
+      "jit": 0.08,
+      "at": "say:with six-0.60",
+      "keys": [
+       {
+        "at": "say:six cohorts+0.25",
+        "dx": 900,
+        "dy": 0,
+        "gait": "walk",
+        "dur": 9
+       }
+      ]
+     },
+     {
+      "kinds": "romans",
+      "x": [
+       1550,
+       1740
+      ],
+      "y": [
+       868,
+       900
+      ],
+      "h": [
+       150,
+       165
+      ],
+      "rows": 2,
+      "cols": 3,
+      "cycle": "idle",
+      "face": 1,
+      "seed": 7,
+      "jit": 0.08,
+      "at": "say:with six-0.45",
+      "keys": [
+       {
+        "at": "say:six cohorts+0.00",
+        "dx": 900,
+        "dy": 0,
+        "gait": "walk",
+        "dur": 9
+       }
+      ]
+     },
+     {
+      "kinds": "romans",
+      "x": [
+       900,
+       1880
+      ],
+      "y": [
+       694,
+       694
+      ],
+      "h": [
+       120,
+       120
+      ],
+      "rows": 1,
+      "cols": 7,
+      "cycle": "alert",
+      "face": 1,
+      "seed": 3,
+      "z": 100
+     }
+    ],
+    "labels": [
+     {
+      "text": "LABIENUS",
+      "x": 1000,
+      "y": 330,
+      "size": 54,
+      "bar": "crimson",
+      "at": "say:sent Labienus",
+      "until": "say:cohort was"
+     },
+     {
+      "text": "6 COHORTS",
+      "x": 1420,
+      "y": 210,
+      "size": 54,
+      "bar": "accent",
+      "at": "say:six cohorts"
+     }
+    ],
+    "cam": [
+     [
+      960,
+      540,
+      1.0
+     ],
+     [
+      960,
+      540,
+      1.04
+     ]
+    ]
+   }
+  ]
+ },
+ "p036": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "romans": true,
+    "town": {
+     "mood": "angry"
+    },
+    "camp": true,
+    "clear": [
+     106,
+     117,
+     128,
+     140
+    ],
+    "flash": [
+     {
+      "a": 300,
+      "ring": "inner",
+      "at": "+0.3",
+      "until": "say:called Fabius+1.9",
+      "r": 54
+     },
+     {
+      "a": 265,
+      "ring": "inner",
+      "at": "say:tearing",
+      "until": "say:line held",
+      "r": 54
+     },
+     {
+      "a": 30,
+      "ring": "inner",
+      "at": "say:with hooks",
+      "until": "say:line held+0.3",
+      "r": 50
+     }
+    ],
+    "tokens": [
+     {
+      "a": 128,
+      "s": 0.5,
+      "keys": [
+       {
+        "at": "say:Brutus with",
+        "a": 262,
+        "dur": 1.9
+       }
+      ]
+     },
+     {
+      "a": 117,
+      "s": 0.5,
+      "keys": [
+       {
+        "at": "say:called Fabius",
+        "a": 298,
+        "dur": 2.0
+       }
+      ]
+     },
+     {
+      "a": 106,
+      "s": 0.5,
+      "keys": [
+       {
+        "at": "say:fresh troops",
+        "a": 36,
+        "dur": 1.7
+       }
+      ]
+     }
+    ],
+    "arrows": [
+     {
+      "path": "town_north",
+      "color": "blue",
+      "w": 42,
+      "at": "+0.1",
+      "keys": [
+       {
+        "at": "say:line held",
+        "u": 0
+       }
+      ]
+     },
+     {
+      "path": "town_east",
+      "color": "blue",
+      "w": 42,
+      "at": "say:with hooks-0.3",
+      "keys": [
+       {
+        "at": "say:line held",
+        "u": 0
+       }
+      ]
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 190,
+     "face": 1,
+     "pose": "akimbo",
+     "expr": "stern",
+     "a": 146,
+     "keys": [
+      {
+       "at": "say:Caesar sent",
+       "pose": "command",
+       "expr": "shout",
+       "face": -1
+      },
+      {
+       "at": "say:more soldiers",
+       "pose": "akimbo",
+       "expr": "stern"
+      },
+      {
+       "at": "say:then another",
+       "pose": "command",
+       "expr": "shout"
+      },
+      {
+       "at": "say:After that",
+       "pose": "akimbo",
+       "expr": "fierce"
+      },
+      {
+       "at": "say:fresh troops-0.2",
+       "a": 50,
+       "dur": 1.9,
+       "gait": "run"
+      },
+      {
+       "at": "say:line held",
+       "pose": "akimbo",
+       "expr": "proud"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "DECIMUS BRUTUS",
+      "x": 360,
+      "y": 300,
+      "size": 50,
+      "bar": "crimson",
+      "at": "say:Brutus with"
+     },
+     {
+      "text": "FABIUS",
+      "x": 360,
+      "y": 420,
+      "size": 50,
+      "bar": "crimson",
+      "at": "say:Fabius. After"
+     }
+    ],
+    "cam": [
+     [
+      1020,
+      560,
+      1.06
+     ],
+     [
+      960,
+      540,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "p037": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "northcamp",
+    "light": "day",
+    "props": [
+     {
+      "prop": "palisade",
+      "x0": 1010,
+      "x1": 1960,
+      "y": 920,
+      "h": 90,
+      "z": 905,
+      "stake": 30
+     }
+    ],
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       -260,
+       620
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "h": [
+       280,
+       280
+      ],
+      "rows": 1,
+      "cols": 7,
+      "cycle": "walk",
+      "face": 1,
+      "slope": true,
+      "seed": 4,
+      "z": 800,
+      "keys": [
+       {
+        "at": "+0.0",
+        "dx": 300,
+        "dy": 0,
+        "gait": "walk",
+        "dur": 6,
+        "cycle": [
+         "shake",
+         "taunt",
+         "bang"
+        ]
+       }
+      ]
+     },
+     {
+      "kinds": "romans",
+      "x": [
+       1260,
+       1560
+      ],
+      "y": [
+       880,
+       880
+      ],
+      "h": [
+       290,
+       290
+      ],
+      "rows": 1,
+      "cols": 3,
+      "cycle": "idle",
+      "face": -1,
+      "seed": 3,
+      "z": 880
+     },
+     {
+      "kinds": "romans",
+      "x": [
+       2050,
+       2600
+      ],
+      "y": [
+       880,
+       880
+      ],
+      "h": [
+       290,
+       290
+      ],
+      "rows": 1,
+      "cols": 4,
+      "cycle": "run",
+      "face": -1,
+      "z": 884,
+      "seed": 8,
+      "keys": [
+       {
+        "at": "say:gathered more",
+        "dx": -720,
+        "dy": 0,
+        "gait": "run",
+        "dur": 2.4
+       }
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "kind": "labienus",
+      "x": 1110,
+      "y": 885,
+      "h": 360,
+      "face": -1,
+      "pose": "guard",
+      "expr": "fierce",
+      "z": 890,
+      "keys": [
+       {
+        "at": "say:Labienus gathered",
+        "pose": "raise",
+        "expr": "shout"
+       },
+       {
+        "at": "say:sent word",
+        "face": 1,
+        "pose": "command"
+       },
+       {
+        "at": "say:Who was",
+        "face": 1,
+        "pose": "raise",
+        "expr": "worried",
+        "look": [
+         0.8,
+         -0.5
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "caesar",
+      "x": 1940,
+      "y": 520,
+      "h": 120,
+      "face": -1,
+      "pose": "stand",
+      "expr": "fierce",
+      "at": "say:sent word-0.1",
+      "enter": "none",
+      "z": 700,
+      "keys": [
+       {
+        "at": "say:sent word",
+        "x": 1260,
+        "y": 580,
+        "gait": "run",
+        "dur": 6.0
+       }
+      ]
+     }
+    ],
+    "cam": [
+     [
+      940,
+      560,
+      1.04
+     ],
+     [
+      1020,
+      550,
+      1.1
+     ]
+    ]
+   },
+   {
+    "type": "stage",
+    "set": "plain",
+    "light": "day",
+    "crowds": [
+     {
+      "kinds": "romans",
+      "x": [
+       -820,
+       160
+      ],
+      "y": [
+       720,
+       850
+      ],
+      "h": [
+       300,
+       360
+      ],
+      "rows": 2,
+      "cols": 6,
+      "cycle": "run",
+      "face": 1,
+      "seed": 5,
+      "keys": [
+       {
+        "at": "+0.0",
+        "dx": 900,
+        "dy": 0,
+        "gait": "run",
+        "dur": 3.9
+       }
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 260,
+      "y": 880,
+      "h": 470,
+      "face": 1,
+      "pose": "command",
+      "expr": "fierce",
+      "wind": 46,
+      "flutter": 14,
+      "keys": [
+       {
+        "at": "+0.0",
+        "x": 1380,
+        "gait": "run",
+        "dur": 3.9
+       }
+      ]
+     }
+    ],
+    "cam": [
+     [
+      860,
+      540,
+      1.0
+     ],
+     [
+      1060,
+      540,
+      1.06
+     ]
+    ],
+    "at": "say:Caesar was"
+   }
+  ]
+ },
+ "p038": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "romans": true,
+    "town": {
+     "mood": "idle"
+    },
+    "weak": {
+     "at": "+0.2"
+    },
+    "arrows": [
+     {
+      "path": "cavalry",
+      "color": "crimson",
+      "w": 44,
+      "at": "say:cavalry was",
+      "dur": 3.2
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 190,
+     "face": -1,
+     "pose": "command",
+     "expr": "stern",
+     "a": 398,
+     "keys": [
+      {
+       "at": "say:As Caesar",
+       "expr": "fierce"
+      },
+      {
+       "at": "say:he gave",
+       "a": 330,
+       "dur": 3.4,
+       "gait": "run"
+      },
+      {
+       "at": "say:He says",
+       "a": 262,
+       "dur": 3.6,
+       "gait": "run"
+      }
+     ]
+    },
+    "figures": [
+     {
+      "kind": "gaul",
+      "x": 820,
+      "y": 190,
+      "h": 116,
+      "face": 1,
+      "pose": "guard",
+      "expr": "fierce",
+      "shield": null,
+      "keys": [
+       {
+        "at": "say:enemy knew",
+        "face": 1,
+        "expr": "shock",
+        "look": [
+         0.7,
+         0.8
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "gaul_teal",
+      "x": 910,
+      "y": 160,
+      "h": 116,
+      "face": -1,
+      "pose": "guard",
+      "expr": "fierce",
+      "shield": null,
+      "keys": [
+       {
+        "at": "say:enemy knew",
+        "face": 1,
+        "expr": "shock",
+        "look": [
+         0.7,
+         0.8
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "gaul_bare",
+      "x": 1000,
+      "y": 186,
+      "h": 116,
+      "face": 1,
+      "pose": "guard",
+      "expr": "fierce",
+      "shield": null,
+      "keys": [
+       {
+        "at": "say:enemy knew",
+        "face": 1,
+        "expr": "shock",
+        "look": [
+         0.7,
+         0.8
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "gaul_noble",
+      "x": 1085,
+      "y": 160,
+      "h": 116,
+      "face": -1,
+      "pose": "guard",
+      "expr": "fierce",
+      "shield": null,
+      "keys": [
+       {
+        "at": "say:enemy knew",
+        "face": 1,
+        "expr": "shock",
+        "look": [
+         0.7,
+         0.8
+        ]
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "CAVALRY",
+      "x": 1690,
+      "y": 180,
+      "size": 50,
+      "bar": "crimson",
+      "at": "say:cavalry was"
+     },
+     {
+      "text": "WEAK POINT",
+      "x": 440,
+      "y": 200,
+      "size": 50,
+      "bar": "accent",
+      "at": "say:join Labienus"
+     }
+    ],
+    "cam": [
+     [
+      1100,
+      480,
+      1.08
+     ],
+     [
+      1060,
+      440,
+      1.14
+     ]
+    ]
+   },
+   {
+    "type": "closeup",
+    "who": "caesar",
+    "bg": "plain",
+    "light": "day",
+    "expr": "fierce",
+    "look": "front",
+    "keys": [
+     {
+      "at": "say:which he",
+      "look": "left",
+      "expr": "stern"
+     },
+     {
+      "at": "say:stand out",
+      "look": "front",
+      "expr": "smirk",
+      "punch": 0.05
+     }
+    ],
+    "at": "say:colour of"
+   }
+  ]
+ },
+ "p039": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "overshoulder",
+    "light": "day",
+    "crowds": [
+     {
+      "kinds": "romans",
+      "x": [
+       620,
+       1560
+      ],
+      "y": [
+       690,
+       690
+      ],
+      "h": [
+       270,
+       270
+      ],
+      "rows": 1,
+      "cols": 7,
+      "cycle": [
+       "bang",
+       "shake"
+      ],
+      "face": -1,
+      "seed": 5,
+      "weapon": "gladius",
+      "keys": [
+       {
+        "at": "say:fought back",
+        "dx": 0,
+        "dy": 60,
+        "backward": true,
+        "dur": 1.6
+       }
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "kind": "labienus",
+      "x": 830,
+      "y": 730,
+      "h": 310,
+      "face": -1,
+      "pose": "guard",
+      "expr": "fierce",
+      "keys": [
+       {
+        "at": "+0.3",
+        "pose": "raise",
+        "expr": "shout"
+       },
+       {
+        "at": "say:fought back",
+        "pose": "command",
+        "y": 780
+       }
+      ]
+     },
+     {
+      "kind": "caesar",
+      "x": 1120,
+      "y": 730,
+      "h": 330,
+      "face": -1,
+      "pose": "command",
+      "expr": "shout",
+      "weapon": "gladius",
+      "keys": [
+       {
+        "at": "say:fought back",
+        "pose": "raise",
+        "y": 790
+       }
+      ]
+     },
+     {
+      "kind": "gaul_blue",
+      "x": 230,
+      "y": 1060,
+      "h": 600,
+      "face": 1,
+      "pose": "guard",
+      "expr": "fierce",
+      "back": true,
+      "z": 1060
+     },
+     {
+      "kind": "gaul_bare",
+      "x": 1720,
+      "y": 1060,
+      "h": 590,
+      "face": -1,
+      "pose": "raise",
+      "expr": "fierce",
+      "back": true,
+      "z": 1060
+     },
+     {
+      "kind": "gaul_teal",
+      "x": 560,
+      "y": 1090,
+      "h": 540,
+      "face": 1,
+      "pose": "raise",
+      "expr": "fierce",
+      "back": true,
+      "z": 1090,
+      "keys": [
+       {
+        "at": "say:fought back",
+        "pose": "guard"
+       }
+      ]
+     }
+    ],
+    "cam": [
+     [
+      960,
+      560,
+      1.0
+     ],
+     [
+      960,
+      560,
+      1.07
+     ]
+    ]
+   },
+   {
+    "type": "stage",
+    "set": "mid",
+    "light": "day",
+    "actors": [],
+    "crowds": [
+     {
+      "kinds": "gauls",
+      "x": [
+       380,
+       1560
+      ],
+      "y": [
+       830,
+       830
+      ],
+      "h": [
+       330,
+       330
+      ],
+      "rows": 1,
+      "cols": 6,
+      "cycle": "idle",
+      "face": -1,
+      "seed": 5,
+      "weapon": null,
+      "shield": null,
+      "keys": [
+       {
+        "at": "say:appeared behind+0.2",
+        "face": 1,
+        "cycle": "alert",
+        "expr": "shock"
+       },
+       {
+        "at": "say:attackers broke",
+        "dx": -1900,
+        "dy": 0,
+        "gait": "run",
+        "dur": 3.6,
+        "expr": "worried"
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "prop": "riders",
+      "y": 0,
+      "at": "+0.1",
+      "rise": "say:horsemen appeared",
+      "z": -2
+     },
+     {
+      "prop": "dust",
+      "x": 960,
+      "y": 500,
+      "w": 700,
+      "n": 14,
+      "s": 1.1,
+      "at": "say:horsemen appeared",
+      "z": 0
+     },
+     {
+      "prop": "ladder",
+      "x": 560,
+      "y": 900,
+      "h": 40,
+      "lean": 300,
+      "at": "say:attackers broke+0.2",
+      "z": 900
+     },
+     {
+      "prop": "ladder",
+      "x": 1160,
+      "y": 900,
+      "h": 40,
+      "lean": 300,
+      "at": "say:attackers broke+0.2",
+      "z": 900
+     }
+    ],
+    "cam": [
+     [
+      960,
+      540,
+      1.0
+     ],
+     [
+      960,
+      520,
+      1.06
+     ]
+    ],
+    "at": "say:Then horsemen"
+   }
+  ]
+ },
+ "p040": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "romans": true,
+    "town": {
+     "mood": [
+      {
+       "v": "idle"
+      },
+      {
+       "at": "say:pulled back",
+       "v": "sad"
+      }
+     ],
+     "leader": false
+    },
+    "light": "dusk",
+    "arrows": [
+     {
+      "path": "strike",
+      "color": "green",
+      "w": 54,
+      "keys": [
+       {
+        "at": "+0.4",
+        "u": 0,
+        "dur": 2.0
+       }
+      ]
+     },
+     {
+      "path": "town_north",
+      "color": "blue",
+      "w": 44,
+      "keys": [
+       {
+        "at": "say:The men",
+        "u": 0,
+        "dur": 1.4
+       }
+      ]
+     }
+    ],
+    "figures": [
+     {
+      "kind": "labienus",
+      "x": 930,
+      "y": 318,
+      "h": 150,
+      "face": 1,
+      "pose": "guard",
+      "expr": "worried",
+      "bright": true,
+      "keys": [
+       {
+        "at": "say:only because",
+        "pose": "sit_ground",
+        "expr": "sad"
+       },
+       {
+        "at": "say:lasted long",
+        "item": "flask",
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "kind": "legionary2",
+      "x": 1040,
+      "y": 318,
+      "h": 136,
+      "face": -1,
+      "pose": "guard",
+      "expr": "calm",
+      "shield": null,
+      "weapon": null,
+      "item": "flask",
+      "bright": true,
+      "keys": [
+       {
+        "at": "say:his soldiers",
+        "pose": "offer"
+       },
+       {
+        "at": "say:lasted long",
+        "item": null,
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "kind": "vercingetorix",
+      "x": 1214,
+      "y": 650,
+      "h": 160,
+      "face": 1,
+      "pose": "raise",
+      "expr": "fierce",
+      "bright": true,
+      "keys": [
+       {
+        "at": "say:The men from",
+        "pose": "relaxed",
+        "expr": "stern"
+       },
+       {
+        "at": "say:Vercingetorix do",
+        "pose": "down",
+        "expr": "sad"
+       }
+      ]
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 172,
+     "face": -1,
+     "pose": "stand",
+     "expr": "stern",
+     "a": 300,
+     "keys": [
+      {
+       "at": "say:lasted long",
+       "expr": "calm",
+       "pose": "akimbo"
+      },
+      {
+       "at": "say:So what",
+       "face": 1,
+       "look": [
+        0.3,
+        0.8
+       ]
+      }
+     ]
+    },
+    "cam": {
+     "keys": [
+      {
+       "v": [
+        1030,
+        370,
+        1.32
+       ]
+      },
+      {
+       "at": "say:The men from",
+       "v": [
+        1060,
+        370,
+        1.32
+       ]
+      },
+      {
+       "at": "say:So what",
+       "v": [
+        1160,
+        520,
+        1.4
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "p041": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "town",
+    "light": "morning",
+    "actors": [
+     {
+      "kind": "vercingetorix",
+      "x": 960,
+      "y": 880,
+      "h": 460,
+      "face": 1,
+      "pose": "plant",
+      "expr": "sad",
+      "keys": [
+       {
+        "at": "say:called a",
+        "pose": "stand",
+        "expr": "stern"
+       },
+       {
+        "at": "say:fought for",
+        "pose": "open",
+        "weapon": null
+       },
+       {
+        "at": "say:offered to",
+        "pose": "open",
+        "expr": "calm"
+       },
+       {
+        "at": "say:whichever",
+        "pose": "down",
+        "expr": "sad"
+       }
+      ]
+     },
+     {
+      "kind": "chief1",
+      "x": 420,
+      "y": 830,
+      "h": 390,
+      "face": 1,
+      "pose": "down",
+      "expr": "worried",
+      "keys": [
+       {
+        "at": "say:offered to",
+        "face": 1,
+        "look": [
+         0.9,
+         0
+        ]
+       },
+       {
+        "at": "say:hand him",
+        "look": [
+         -0.6,
+         0.2
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "chief2",
+      "x": 640,
+      "y": 770,
+      "h": 350,
+      "face": 1,
+      "pose": "down",
+      "expr": "sad",
+      "keys": [
+       {
+        "at": "say:hand him",
+        "face": -1,
+        "look": [
+         0.8,
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "chief3",
+      "x": 1290,
+      "y": 770,
+      "h": 350,
+      "face": -1,
+      "pose": "down",
+      "expr": "worried",
+      "keys": [
+       {
+        "at": "say:hand him+0.3",
+        "face": 1,
+        "look": [
+         0.9,
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "chief4",
+      "x": 1510,
+      "y": 830,
+      "h": 400,
+      "face": -1,
+      "pose": "down",
+      "expr": "sad",
+      "keys": [
+       {
+        "at": "say:offered to",
+        "look": [
+         0.9,
+         0
+        ]
+       },
+       {
+        "at": "say:whichever",
+        "look": [
+         0,
+         0.9
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "gaul_elder",
+      "x": 1740,
+      "y": 860,
+      "h": 390,
+      "face": -1,
+      "pose": "down",
+      "expr": "sad",
+      "shield": null,
+      "weapon": null
+     }
+    ],
+    "props": [
+     {
+      "prop": "sword",
+      "x": 930,
+      "y": 935,
+      "rot": 86,
+      "at": "say:fought for+0.1",
+      "z": 950
+     }
+    ],
+    "labels": [
+     {
+      "kind": "stamp",
+      "x": 1240,
+      "y": 260,
+      "at": "say:Caesar says",
+      "size": 58,
+      "rot": -8
+     }
+    ],
+    "cam": [
+     [
+      960,
+      540,
+      1.0
+     ],
+     [
+      960,
+      540,
+      1.1
+     ]
+    ]
+   }
+  ]
+ },
+ "p042": {
+  "shots": [
+   {
+    "type": "closeup",
+    "who": "vercingetorix",
+    "bg": "stakes",
+    "light": "day",
+    "expr": "stern",
+    "look": "front",
+    "keys": [
+     {
+      "at": "say:how Vercingetorix",
+      "look": "left"
+     },
+     {
+      "at": "say:surrendered to",
+      "look": "down",
+      "expr": "sad"
+     }
+    ]
+   },
+   {
+    "type": "split",
+    "left": {
+     "set": "stakes",
+     "light": "day",
+     "actors": [
+      {
+       "kind": "caesar",
+       "x": 960,
+       "y": 860,
+       "h": 430,
+       "face": 1,
+       "pose": "akimbo",
+       "expr": "stern",
+       "keys": [
+        {
+         "at": "+0.3",
+         "x": 1210,
+         "dur": 1.9
+        },
+        {
+         "at": "say:He sits-0.1",
+         "face": -1
+        },
+        {
+         "at": "say:He sits+0.15",
+         "pose": "sit"
+        },
+        {
+         "at": "say:handed over",
+         "expr": "calm"
+        }
+       ]
+      },
+      {
+       "kind": "chief2",
+       "x": 140,
+       "y": 830,
+       "h": 380,
+       "face": 1,
+       "pose": "down",
+       "expr": "sad",
+       "keys": [
+        {
+         "at": "say:Gallic leaders are",
+         "x": 640,
+         "dur": 3.2
+        }
+       ]
+      },
+      {
+       "kind": "verc_plain",
+       "x": 300,
+       "y": 870,
+       "h": 430,
+       "face": 1,
+       "pose": "down",
+       "expr": "stern",
+       "keys": [
+        {
+         "at": "say:Gallic leaders are",
+         "x": 800,
+         "dur": 3.2
+        },
+        {
+         "at": "say:handed over",
+         "pose": "slump",
+         "expr": "sad"
+        }
+       ]
+      },
+      {
+       "kind": "chief1",
+       "x": 90,
+       "y": 870,
+       "h": 390,
+       "face": 1,
+       "pose": "down",
+       "expr": "sad",
+       "keys": [
+        {
+         "at": "say:Gallic leaders are",
+         "x": 590,
+         "dur": 3.2
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "prop": "chair",
+       "x": 1210,
+       "y": 860,
+       "s": 1.07,
+       "z": 859
+      }
+     ]
+    },
+    "right": {
+     "set": "stakes",
+     "light": "golden",
+     "actors": [
+      {
+       "kind": "caesar",
+       "x": 1090,
+       "y": 860,
+       "h": 400,
+       "face": -1,
+       "pose": "sit",
+       "expr": "stern"
+      }
+     ],
+     "props": [
+      {
+       "prop": "chair",
+       "x": 1090,
+       "y": 860,
+       "s": 1,
+       "z": 859
+      }
+     ]
+    },
+    "left_lit": "-9",
+    "right_lit": "+99",
+    "labels": [
+     {
+      "text": "CAESAR'S VERSION",
+      "x": 480,
+      "y": 130,
+      "size": 50,
+      "bar": "crimson",
+      "at": "say:own version"
+     }
+    ],
+    "at": "say:Caesar's own"
+   }
+  ]
+ },
+ "p043": {
+  "shots": [
+   {
+    "type": "split",
+    "left": {
+     "set": "stakes",
+     "light": "day",
+     "actors": [
+      {
+       "kind": "caesar",
+       "x": 1210,
+       "y": 860,
+       "h": 430,
+       "face": -1,
+       "pose": "sit",
+       "expr": "calm"
+      },
+      {
+       "kind": "chief2",
+       "x": 640,
+       "y": 830,
+       "h": 380,
+       "face": 1,
+       "pose": "down",
+       "expr": "sad"
+      },
+      {
+       "kind": "verc_plain",
+       "x": 800,
+       "y": 870,
+       "h": 430,
+       "face": 1,
+       "pose": "slump",
+       "expr": "sad",
+       "keys": [
+        {
+         "at": "say:But Plutarch",
+         "pose": "stand",
+         "expr": "shock",
+         "look": [
+          1,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "chief1",
+       "x": 590,
+       "y": 870,
+       "h": 390,
+       "face": 1,
+       "pose": "down",
+       "expr": "sad"
+      }
+     ],
+     "props": [
+      {
+       "prop": "chair",
+       "x": 1210,
+       "y": 860,
+       "s": 1.07,
+       "z": 859
+      }
+     ]
+    },
+    "right": {
+     "set": "stakes",
+     "light": "golden",
+     "props": [
+      {
+       "prop": "chair",
+       "x": 1090,
+       "y": 860,
+       "s": 1,
+       "z": 859
+      },
+      {
+       "prop": "armour",
+       "x": 570,
+       "y": 930,
+       "at": "say:horse, and",
+       "z": 960
+      }
+     ],
+     "actors": [
+      {
+       "kind": "caesar",
+       "x": 1090,
+       "y": 860,
+       "h": 400,
+       "face": -1,
+       "pose": "sit",
+       "expr": "stern",
+       "keys": [
+        {
+         "at": "say:rides in",
+         "expr": "shock",
+         "look": [
+          0.9,
+          -0.3
+         ]
+        },
+        {
+         "at": "say:around Caesar",
+         "face": 1
+        },
+        {
+         "at": "say:jumps down",
+         "face": -1,
+         "expr": "stern"
+        },
+        {
+         "at": "say:But Plutarch",
+         "expr": "smirk"
+        }
+       ]
+      },
+      {
+       "kind": "verc_gold",
+       "x": 260,
+       "y": 930,
+       "h": 350,
+       "face": 1,
+       "pose": "hold",
+       "expr": "proud",
+       "horse": {
+        "deco": true,
+        "empty_at": "say:jumps down"
+       },
+       "keys": [
+        {
+         "at": "say:tells it",
+         "x": 760,
+         "dur": 2
+        },
+        {
+         "at": "say:finest armour",
+         "x": 1350,
+         "y": 945,
+         "dur": 1.9,
+         "gait": "run"
+        },
+        {
+         "at": "say:finest armour+1.95",
+         "x": 1330,
+         "y": 770,
+         "dur": 0.3
+        },
+        {
+         "at": "say:finest armour+2.3",
+         "x": 560,
+         "y": 760,
+         "dur": 2.0,
+         "gait": "run"
+        },
+        {
+         "at": "say:finest armour+4.4",
+         "x": 610,
+         "y": 770,
+         "dur": 0.5
+        }
+       ]
+      },
+      {
+       "kind": "verc_gold",
+       "x": 820,
+       "y": 880,
+       "h": 400,
+       "face": 1,
+       "pose": "akimbo",
+       "expr": "proud",
+       "at": "say:jumps down",
+       "until": "say:horse, and-0.3",
+       "weapon": null,
+       "id": "foot",
+       "keys": [
+        {
+         "at": "say:jumps down+0.4",
+         "pose": "stand"
+        }
+       ]
+      },
+      {
+       "kind": "verc_plain",
+       "x": 820,
+       "y": 880,
+       "h": 400,
+       "face": 1,
+       "pose": "down",
+       "expr": "calm",
+       "at": "say:horse, and",
+       "enter": "none",
+       "keys": [
+        {
+         "at": "say:sits silently",
+         "pose": "sit_ground",
+         "d": 0.8
+        },
+        {
+         "at": "say:But Plutarch",
+         "look": [
+          -0.9,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "right_lit": "+0.3",
+    "labels": [
+     {
+      "text": "CAESAR'S VERSION",
+      "x": 480,
+      "y": 130,
+      "size": 50,
+      "bar": "crimson"
+     },
+     {
+      "text": "PLUTARCH'S VERSION",
+      "x": 1440,
+      "y": 130,
+      "size": 50,
+      "bar": "accent",
+      "at": "say:very differently"
+     }
+    ]
+   }
+  ]
+ },
+ "p044": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "rome",
+    "light": "overcast",
+    "crowds": [
+     {
+      "kinds": [
+       "villager_m",
+       "villager_f",
+       "villager_old",
+       "villager_f2"
+      ],
+      "x": [
+       -20,
+       620
+      ],
+      "y": [
+       790,
+       790
+      ],
+      "h": [
+       300,
+       300
+      ],
+      "rows": 1,
+      "cols": 5,
+      "cycle": "still",
+      "face": 1,
+      "seed": 4
+     },
+     {
+      "kinds": [
+       "villager_f",
+       "villager_m",
+       "villager_f2",
+       "villager_old"
+      ],
+      "x": [
+       1290,
+       1940
+      ],
+      "y": [
+       790,
+       790
+      ],
+      "h": [
+       300,
+       300
+      ],
+      "rows": 1,
+      "cols": 5,
+      "cycle": "still",
+      "face": -1,
+      "seed": 6
+     }
+    ],
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 1130,
+      "y": 712,
+      "h": 190,
+      "face": -1,
+      "pose": "akimbo",
+      "expr": "blank"
+     },
+     {
+      "kind": "legionary",
+      "x": 40,
+      "y": 900,
+      "h": 410,
+      "face": 1,
+      "pose": "guard",
+      "expr": "stern",
+      "keys": [
+       {
+        "at": "+0.0",
+        "x": 560,
+        "dur": 9.5
+       }
+      ]
+     },
+     {
+      "kind": "verc_plain",
+      "x": 240,
+      "y": 905,
+      "h": 430,
+      "face": 1,
+      "pose": "down",
+      "expr": "stern",
+      "keys": [
+       {
+        "at": "+0.0",
+        "x": 760,
+        "dur": 9.5
+       }
+      ]
+     },
+     {
+      "kind": "legionary2",
+      "x": 440,
+      "y": 900,
+      "h": 410,
+      "face": 1,
+      "pose": "guard",
+      "expr": "stern",
+      "keys": [
+       {
+        "at": "+0.0",
+        "x": 960,
+        "dur": 9.5
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "46 BC",
+      "x": 960,
+      "y": 225,
+      "size": 64,
+      "bar": "accent",
+      "at": "say:victory parade",
+      "until": "say:Caesar says he"
+     }
+    ],
+    "cam": [
+     [
+      960,
+      560,
+      1.0
+     ],
+     [
+      960,
+      540,
+      1.05
+     ]
+    ]
+   },
+   {
+    "type": "closeup",
+    "who": "verc_plain",
+    "bg": "rome",
+    "light": "overcast",
+    "expr": "stern",
+    "look": "front",
+    "keys": [
+     {
+      "at": "say:prisoners among",
+      "look": "left"
+     },
+     {
+      "at": "say:as plunder",
+      "look": "front",
+      "expr": "blank"
+     }
+    ],
+    "at": "say:Caesar says he"
+   },
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "romans": true,
+    "town": {
+     "mood": "idle"
+    },
+    "west": {
+     "mood": "angry"
+    },
+    "enter": "slide",
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 172,
+     "face": 1,
+     "pose": "stand",
+     "expr": "worried",
+     "a": 180,
+     "keys": [
+      {
+       "at": "say:look different",
+       "expr": "calm",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "at": "say:So does"
+   }
+  ]
+ },
+ "p045": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "romans": true,
+    "town": {
+     "mood": "idle"
+    },
+    "west": {
+     "mood": "angry"
+    },
+    "glow": [
+     {
+      "part": "town",
+      "at": "say:There's the",
+      "until": "say:a wall"
+     },
+     {
+      "part": "inner",
+      "at": "say:a wall",
+      "until": "say:There are"
+     },
+     {
+      "part": "strip",
+      "at": "say:the Romans",
+      "until": "say:another wall"
+     },
+     {
+      "part": "outer",
+      "at": "say:another wall",
+      "until": "say:the other"
+     },
+     {
+      "part": "west",
+      "at": "say:the other",
+      "until": "say:It still"
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 176,
+     "face": 1,
+     "pose": "stand",
+     "expr": "calm",
+     "a": 180,
+     "keys": [
+      {
+       "at": "say:It still",
+       "pose": "up",
+       "look": [
+        0,
+        -0.3
+       ],
+       "expr": "worried"
+      },
+      {
+       "at": "say:few hours",
+       "expr": "stern",
+       "pose": "akimbo",
+       "look": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "weak": {
+     "at": "say:for a few",
+     "until": "say:he was+0.9"
+    },
+    "labels": [
+     {
+      "text": "TRAPPED GAULS",
+      "x": 1210,
+      "y": 728,
+      "size": 38,
+      "bar": "blue",
+      "at": "say:the town"
+     },
+     {
+      "text": "ROMANS",
+      "x": 1640,
+      "y": 205,
+      "size": 38,
+      "bar": "crimson",
+      "at": "say:the Romans"
+     },
+     {
+      "text": "RELIEF ARMY",
+      "x": 262,
+      "y": 420,
+      "size": 42,
+      "bar": "green",
+      "at": "say:army waiting"
+     }
+    ]
+   }
+  ]
+ },
+ "p046": {
+  "shots": [
+   {
+    "type": "map",
+    "inner": true,
+    "outer": true,
+    "town": {
+     "mood": "idle"
+    },
+    "glow": [
+     {
+      "part": "strip",
+      "at": "say:being in"
+     }
+    ],
+    "weak": {
+     "at": "+0.2",
+     "until": "say:that was breaking"
+    },
+    "flash": [
+     {
+      "a": 252,
+      "at": "say:few men",
+      "until": "say:that was breaking",
+      "r": 56
+     }
+    ],
+    "tokens": [
+     {
+      "a": 15,
+      "s": 0.42,
+      "keys": [
+       {
+        "at": "say:so help",
+        "a": -62,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 50,
+      "s": 0.42,
+      "keys": [
+       {
+        "at": "say:so help",
+        "a": -44,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 122,
+      "s": 0.42,
+      "keys": [
+       {
+        "at": "say:so help",
+        "a": 188,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 158,
+      "s": 0.42,
+      "keys": [
+       {
+        "at": "say:so help",
+        "a": 204,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 194,
+      "s": 0.42,
+      "keys": [
+       {
+        "at": "say:so help",
+        "a": 220,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 230,
+      "s": 0.42,
+      "keys": [
+       {
+        "at": "say:so help",
+        "a": 236,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 266,
+      "s": 0.42,
+      "keys": []
+     },
+     {
+      "a": 302,
+      "s": 0.42,
+      "keys": [
+       {
+        "at": "say:so help",
+        "a": 284,
+        "dur": 1.3
+       }
+      ]
+     },
+     {
+      "a": 338,
+      "s": 0.42,
+      "keys": [
+       {
+        "at": "say:so help",
+        "a": 301,
+        "dur": 1.3
+       }
+      ]
+     }
+    ],
+    "caesar": {
+     "kind": "caesar",
+     "x": 0,
+     "y": 0,
+     "h": 172,
+     "face": 1,
+     "pose": "akimbo",
+     "expr": "proud",
+     "a": 170,
+     "keys": [
+      {
+       "at": "say:built the",
+       "pose": "command"
+      },
+      {
+       "at": "say:so help",
+       "a": 262,
+       "dur": 2.0,
+       "gait": "run"
+      },
+      {
+       "at": "say:that was breaking",
+       "pose": "akimbo",
+       "expr": "proud",
+       "face": -1
+      }
+     ]
+    },
+    "figures": [
+     {
+      "kind": "labienus",
+      "x": 950,
+      "y": 330,
+      "h": 160,
+      "face": 1,
+      "pose": "guard",
+      "expr": "fierce",
+      "keys": [
+       {
+        "at": "say:that was breaking",
+        "pose": "raise",
+        "expr": "happy"
+       }
+      ]
+     }
+    ],
+    "cam": {
+     "keys": [
+      {
+       "v": [
+        960,
+        540,
+        1.0
+       ]
+      },
+      {
+       "at": "say:so help",
+       "v": [
+        960,
+        540,
+        1.0
+       ]
+      },
+      {
+       "at": "say:one place",
+       "v": [
+        1030,
+        400,
+        1.3
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "p047": {
+  "shots": [
+   {
+    "type": "stage",
+    "set": "tent",
+    "light": "dusk",
+    "actors": [
+     {
+      "kind": "caesar",
+      "x": 760,
+      "y": 900,
+      "h": 480,
+      "face": 1,
+      "pose": "write",
+      "expr": "calm",
+      "item": "pen",
+      "wind": 0,
+      "flutter": 0,
+      "keys": [
+       {
+        "at": "say:And the man",
+        "pose": "sit",
+        "expr": "calm",
+        "look": [
+         0,
+         0
+        ]
+       },
+       {
+        "at": "say:who won",
+        "expr": "smirk"
+       },
+       {
+        "at": "say:If you'd",
+        "expr": "happy"
+       },
+       {
+        "at": "say:apart with",
+        "pose": "write",
+        "expr": "smirk",
+        "look": [
+         0.5,
+         0.7
+        ]
+       }
+      ]
+     }
+    ],
+    "props": [
+     {
+      "prop": "chair",
+      "x": 760,
+      "y": 900,
+      "s": 1.2,
+      "z": 899
+     },
+     {
+      "prop": "table",
+      "x": 1060,
+      "y": 920,
+      "w": 480,
+      "h": 185,
+      "z": 920
+     },
+     {
+      "prop": "paper",
+      "x": 985,
+      "y": 712,
+      "z": 921
+     },
+     {
+      "prop": "lamp",
+      "x": 1210,
+      "y": 713,
+      "z": 922
+     }
+    ],
+    "labels": [
+     {
+      "kind": "stamp",
+      "x": 1330,
+      "y": 270,
+      "at": "say:next one+0.2",
+      "size": 132,
+      "rot": -7
+     }
+    ],
+    "cam": [
+     [
+      960,
+      620,
+      1.18
+     ],
+     [
+      930,
+      640,
+      1.34
+     ]
+    ]
+   }
+  ]
+ }
+}
