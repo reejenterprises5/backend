@@ -46,3 +46,8 @@ Go, with one angle: a cartoon stickman channel answering one "why did this side 
 
 ## Test
 5 long videos + 15-20 Shorts. Continue if any long video passes 50K views or the median passes 5K within 30 days; otherwise change the angle.
+
+## Owner decisions (2027-01-01)
+- Pilot started: `episodes/hb01-siege-of-alesia`. Outline approved, title "How Did Caesar Win While Surrounded?".
+- Visual style approved: full-colour cartoon stickman drawn by `pipeline/battle_art.py`; reference images in `episodes/hb01-siege-of-alesia/style-samples/`. This channel only; the first channel keeps its off-white style.
+- Thumbnail text must not say "surrounded twice": the relief army came from one side.

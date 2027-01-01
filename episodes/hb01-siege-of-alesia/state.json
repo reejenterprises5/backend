@@ -4,11 +4,11 @@
   "topic": "siege of alesia",
   "target_minutes": 12.0,
   "created": "2027-01-01T14:52:32+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
-    "idea": "running",
-    "script": "pending",
+    "idea": "done",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2027-01-01T16:01:08+00:00",
+      "note": "Owner approved outline, title 1"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -27,7 +30,23 @@
     {
       "t": "2027-01-01T14:52:32+00:00",
       "msg": "step idea -> running"
+    },
+    {
+      "t": "2027-01-01T16:01:08+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2027-01-01T16:01:08+00:00",
+      "msg": "step idea -> done"
+    },
+    {
+      "t": "2027-01-01T16:01:08+00:00",
+      "msg": "step script -> running"
+    },
+    {
+      "t": "2027-01-01T16:01:08+00:00",
+      "msg": "Owner approved the colour battle style (style-samples/). Thumbnail wording to change from SURROUNDED TWICE"
     }
   ],
-  "updated": "2027-01-01T14:52:32+00:00"
+  "updated": "2027-01-01T16:01:08+00:00"
 }
