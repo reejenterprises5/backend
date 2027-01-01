@@ -15,6 +15,7 @@ HEAVY JOB: run through pipeline/heavy.sh so only one heavy job uses the CPU.
 import argparse
 import json
 import os
+import re
 import sys
 import time
 
@@ -33,11 +34,31 @@ class KokoroEngine:
         self.voice = a.voice or cfg["voice"]
         self.speed = a.speed or cfg["speed"]
         self.lang = cfg.get("lang", "en-us")
+        self.names = {}  # {"Labienus": "IPA"} from EP/pronunciation.json
         self.settings = {"engine": "kokoro", "voice": self.voice, "speed": self.speed, "lang": self.lang}
+
+    def phonemes(self, text):
+        """Phonemes for text with the episode's pronunciation.json applied, or None if no listed name occurs."""
+        names = {n: ipa for n, ipa in self.names.items() if re.search(rf"\b{re.escape(n)}\b", text)}
+        if not names:
+            return None
+        tok = self.k.tokenizer
+        ph = tok.phonemize(text, self.lang)
+        plain = str.maketrans("", "", "ˈˌ")
+        for n, ipa in names.items():
+            # the engine moves stress marks in context, so match the name ignoring them
+            pat = "[ˈˌ]*" + "[ˈˌ]*".join(re.escape(c) for c in tok.phonemize(n, self.lang).translate(plain))
+            ph, hits = re.subn(pat, ipa, ph)
+            want = len(re.findall(rf"\b{re.escape(n)}\b", text))
+            if hits != want:
+                sys.exit(f"pronunciation.json: replaced {n} {hits}x, expected {want}x in: {ph}")
+        return ph
 
     def say(self, text, out):
         import soundfile as sf
-        samples, sr = self.k.create(text, voice=self.voice, speed=self.speed, lang=self.lang)
+        ph = self.phonemes(text)
+        samples, sr = self.k.create(ph or text, voice=self.voice, speed=self.speed, lang=self.lang,
+                                    is_phonemes=ph is not None)
         sf.write(str(out), samples, sr, subtype="PCM_16")
 
 
@@ -90,6 +111,9 @@ def main():
         print("nothing to do"); return
 
     engine = (KokoroEngine if engine_name == "kokoro" else ChatterboxEngine)(cfg[engine_name], a)
+    names_path = ep / "pronunciation.json"
+    if names_path.exists() and engine_name == "kokoro":
+        engine.names = json.loads(names_path.read_text())
     meta_path = ep / "work" / "voice" / "settings.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     t0 = time.time()

@@ -4,13 +4,13 @@
   "topic": "siege of alesia",
   "target_minutes": 12.0,
   "created": "2027-01-01T14:52:32+00:00",
-  "step": "script",
+  "step": "voice_check",
   "steps": {
-    "setup": "pending",
+    "setup": "done",
     "idea": "done",
-    "script": "running",
-    "voiceover": "pending",
-    "voice_check": "pending",
+    "script": "done",
+    "voiceover": "done",
+    "voice_check": "running",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -22,7 +22,10 @@
       "at": "2027-01-01T16:01:08+00:00",
       "note": "Owner approved outline, title 1"
     },
-    "script": null,
+    "script": {
+      "at": "2027-01-01T17:17:40+00:00",
+      "note": "Owner approved script and motion test"
+    },
     "voice_preview": null,
     "final_watch": null
   },
@@ -74,7 +77,43 @@
     {
       "t": "2027-01-01T16:10:45+00:00",
       "msg": "Script fact-checked; waiting for owner approval"
+    },
+    {
+      "t": "2027-01-01T17:17:40+00:00",
+      "msg": "owner approved script"
+    },
+    {
+      "t": "2027-01-01T17:17:40+00:00",
+      "msg": "step script -> done"
+    },
+    {
+      "t": "2027-01-01T17:17:40+00:00",
+      "msg": "step setup -> done"
+    },
+    {
+      "t": "2027-01-01T17:18:07+00:00",
+      "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2027-01-01T17:22:01+00:00",
+      "msg": "generate_voice: 47 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2027-01-01T17:22:16+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2027-01-01T17:22:16+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2027-01-01T17:25:19+00:00",
+      "msg": "check_voice: 2 lines need regenerating"
+    },
+    {
+      "t": "2027-01-01T17:25:33+00:00",
+      "msg": "Voice QA: all 47 lines match; only proper names misspelled by Whisper (p005, p042 accepted). Preview = p001, p005, p018, p040. Waiting for owner."
     }
   ],
-  "updated": "2027-01-01T16:10:45+00:00"
+  "updated": "2027-01-01T17:25:33+00:00"
 }
