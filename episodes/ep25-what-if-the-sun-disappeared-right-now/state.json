@@ -4,11 +4,11 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2027-01-01T09:49:54+00:00",
-  "step": "idea",
+  "step": "script",
   "steps": {
     "setup": "pending",
     "idea": "done",
-    "script": "pending",
+    "script": "running",
     "voiceover": "pending",
     "voice_check": "pending",
     "visuals": "pending",
@@ -18,7 +18,10 @@
     "cleaned": "pending"
   },
   "approvals": {
-    "outline": null,
+    "outline": {
+      "at": "2027-01-01T14:34:34+00:00",
+      "note": "Owner: Yes"
+    },
     "script": null,
     "voice_preview": null,
     "final_watch": null
@@ -31,7 +34,19 @@
     {
       "t": "2027-01-01T09:55:01+00:00",
       "msg": "step idea -> done"
+    },
+    {
+      "t": "2027-01-01T14:34:34+00:00",
+      "msg": "owner approved outline"
+    },
+    {
+      "t": "2027-01-01T14:34:34+00:00",
+      "msg": "step script -> running"
+    },
+    {
+      "t": "2027-01-01T14:36:37+00:00",
+      "msg": "prep_script: 9 paragraphs, 0 warnings"
     }
   ],
-  "updated": "2027-01-01T09:55:01+00:00"
+  "updated": "2027-01-01T14:36:37+00:00"
 }

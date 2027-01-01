@@ -1,0 +1,81 @@
+{
+  "title": "What If the Sun Disappeared Right Now?",
+  "paragraphs": [
+    {
+      "id": "p001",
+      "chapter": "What if the Sun disappeared right now?",
+      "text": "You've felt sunshine your whole life, but have you ever wondered what happens if the Sun disappears? You might think it goes dark at once, but the reality is completely different.",
+      "tts_text": "You've felt sunshine your whole life, but have you ever wondered what happens if the Sun disappears? You might think it goes dark at once, but the reality is completely different.",
+      "visual": "The hill view under a bright blue sky. The Sun is the real NASA photo, toned pale yellow and cut to a round disc; credit pill \"NASA\" (anim none). Beat 1 (frame one, no fade-in): the kid sunbathes with closed eyes and a big smile while broad pale-yellow rays sway slowly over him; one single ray, from the Sun to the grass beside his feet, is orange. Beat 2: at word:wondered, he opens his eyes and a white thought cloud (centre (320, 760), about 380 wide and 260 high) pops above his head, with a small pale Sun on light blue inside. Beat 3: at word:disappears, the small Sun pops like a bubble and the inside of the cloud fades to dark blue. The real Sun and all rays keep shining, unchanged. Beat 4: at word:dark, a white sign \"DARK AT ONCE?\" pops (x 540, y 300). Beat 5: at word:completely, a small black `cross` with a white rim lands on the sign's lower right corner, moved off the text with `cross_off`, so that all three words stay readable, \"AT ONCE\" above all. The kid looks from the cloud to the real Sun.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p002",
+      "chapter": "What if the Sun disappeared right now?",
+      "text": "It can't really happen, but imagine. One last sunbeam is racing toward you.",
+      "tts_text": "It can't really happen, but imagine. One last sunbeam is racing toward you.",
+      "visual": "Gone from the first frame: the hill, the kid, the Sun photo and its credit pill, all rays, the cloud, the sign and the cross. New: the space view, a drawn dark-blue sky with small pale stars that never move, and the pale panel from y 1365 down. The real Earth photo, cut to a disc, is at (640, 1130); credit pill \"NASA\" (anim none). Tag \"NOT TO SCALE\" at the lower left (x 200, y 1310, anim none). Beat 1 (frame one): a drawn pale-yellow Sun, radius 90, shines at (300, 590), with a soft pale band of light from it to Earth; Earth is already growing slowly, from radius 90 to 190 over the whole line. Beat 2: at word:imagine, headline \"IMAGINE\" pops (y 260), and the Sun shrinks away in about 0.4 s, leaving a dashed white outline. Beat 3: at word:One, the orange streak, about 150 px long, leaves the outline and races down the line toward Earth. Ahead of it the band stays pale yellow; behind its tail there is only dark sky. At the end of the line its tip is near (475, 868), still clearly short of Earth: it does not arrive here.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p003",
+      "chapter": "What if the Sun disappeared right now?",
+      "text": "It takes about eight minutes, so you're still standing in sunshine.",
+      "tts_text": "It takes about eight minutes, so you're still standing in sunshine.",
+      "visual": "Gone from the first frame: the space view, the Earth photo and its credit pill, the dashed outline, the streak, \"IMAGINE\" and \"NOT TO SCALE\". New: the hill view, bright blue sky, the drawn pale-yellow Sun in its usual place with pale rays, and a faint white half Moon high on the left (240, 600), its lit side toward the Sun. Beat 1 (frame one): a round white clock (x 540, y 300), label \"LAST SUNLIGHT\", is already running fast from 0:00; it reaches about 7:50 at the end of this line. The kid holds a teal drink with a straw. Beat 2: at word:minutes, he slides on dark sunglasses. Beat 3: at word:still, he sips, relaxed, and the level in the glass drops a little. Beat 4: at word:standing, the orange tip appears at the Sun's lower left edge and slides down the line toward the grass beside his feet, between the pale rays; it has not landed when the line ends. The Sun shines the whole time.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p004",
+      "chapter": "What if the Sun disappeared right now?",
+      "text": "Then darkness. But Jupiter shines on for over an hour.",
+      "tts_text": "Then darkness. But Jupiter shines on for over an hour.",
+      "visual": "No cut in the picture: same hill, kid, clock, Sun, half Moon and streak as in the last frame of line 3. Beat 1 (frame one): the streak slides its last bit. At word:darkness its tail lands on the grass and the clock shows 8:20. At that same moment the Sun and all pale rays go out, the sky fades once to dark blue with small pale stars, and the orange glow spreads in the grass under the kid's feet. No dashed outline here: the place of the Sun is just sky. The pale panel stays light. Beat 2: the kid pushes up his sunglasses and stares upward, wide-eyed. The clock fades out. Beat 3: 1.3 s after word:darkness, the half Moon fades out too, in about 0.2 s. Beat 4: one steady, bright, cream-white dot, clearly larger than the stars, has been at (560, 520) since the dark came; at word:Jupiter it swells gently once and `tag` \"JUPITER\" pops under it (x 560, y 600). It shines to the end. Beat 5: at word:hour, the kid points up at it.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p005",
+      "chapter": "What if the Sun disappeared right now?",
+      "text": "Gravity is late too. For those eight minutes, Earth circles an empty spot.",
+      "tts_text": "Gravity is late too. For those eight minutes, Earth circles an empty spot.",
+      "visual": "Gone from the first frame: the hill, the big kid, his drink and sunglasses, the glow, Jupiter and its tag. New: the orbit view on the drawn dark-blue sky with still stars, the pale panel, a thin faint white orbit circle, and tag \"NOT TO SCALE\" (x 200, y 1310, anim none). Beat 1 (frame one): headline \"REWIND\" with a small double arrow pointing left shows at y 260 and fades out by word:late. Earth, a small blue, green and white cartoon with the tiny kid on top, is already moving at the lower left and keeps circling the dashed outline at a steady pace. A straight white pull line joins Earth to the empty middle and turns with it. Beat 2: at word:late, headline \"GRAVITY IS LATE TOO\" (two lines) pops. Beat 3: at word:those, the orange streak, about 100 px long, sets out from the outline straight to the right, toward the point (860, 850) where Earth will be. Beat 4: at word:empty, the dashed outline pulses gently once. The tiny kid looks at the empty spot, puzzled. At the end Earth is at the lower right, still on its circle, still joined to the middle.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p006",
+      "chapter": "What if the Sun disappeared right now?",
+      "text": "Then the pull stops. Earth sails off, almost straight.",
+      "tts_text": "Then the pull stops. Earth sails off, almost straight.",
+      "visual": "No cut in the picture: same orbit view, same tag, and Earth, pull line and streak carry on from exactly where line 5 left them. Only the headline is gone from the first frame. Beat 1 (frame one): Earth curves the last bit toward the right (860, 850) while the front of the streak runs into it. Beat 2: at word:stops, the tail of the streak reaches Earth and disappears into it, and at that exact moment the white pull line vanishes. Beat 3: from there Earth leaves the circle and goes straight up at the same speed, drawing a straight dotted white path behind it; the faint orbit circle stays, so the gap between the two grows. It ends near (860, 480), fully inside the frame and still moving. Beat 4: at word:sails, the tiny kid grabs his beanie with both hands, wide-eyed. Nothing else is drawn in the upper right.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p007",
+      "chapter": "What if the Sun disappeared right now?",
+      "text": "Stored heat fades. Within weeks, most land would likely freeze.",
+      "tts_text": "Stored heat fades. Within weeks, most land would likely freeze.",
+      "visual": "Gone from the first frame: the orbit view, small Earth, dotted path and \"NOT TO SCALE\". New: the dark hill of line 4 with its dark-blue starry sky, without Sun, Moon or Jupiter. The kid is back in his place, sunglasses gone, the teal drink standing in the grass beside him (x 520, y 1325). The orange glow is at full strength under his feet. Beat 1 (frame one): the glow is already shrinking slowly toward the middle and keeps fading; it is completely gone at word:freeze. Beat 2: at word:weeks, headline \"WEEKS LATER\" pops, a teal blanket drops around the kid's shoulders, and he starts to shiver with small white breath puffs. Beat 3: from word:most, white frost creeps over the grass from both edges of the frame toward him and closes at word:freeze. It stays above y 1365. Beat 4: at word:freeze, the drink turns to solid pale ice with a small bounce.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p008",
+      "chapter": "What if the Sun disappeared right now?",
+      "text": "So if the Sun vanished when this video started, you still wouldn't know.",
+      "tts_text": "So if the Sun vanished when this video started, you still wouldn't know.",
+      "visual": "Gone from the first frame: the dark sky, the stars, the frost, the frozen drink, the blanket, the breath puffs and \"WEEKS LATER\". New: the bright hill view, blue sky, the drawn pale-yellow Sun in its usual place with slowly swaying pale rays; the kid as in line 1. Beat 1 (frame one): two white clock signs side by side, both there from the start (anim none). Left (x 300, y 300): \"THIS VIDEO\", ticking. Its time is the real time since the first frame of the video, lead-in included: set it from the final timing after the voice is approved, never as a fixed 0:44, and let it tick exactly when the video's own seconds change. Right (x 740, y 300): \"LAST SUNLIGHT 8:20\", standing still; under the digits, a short orange streak on a thin grey track toward a small blue dot, only about a tenth of the way along. Beat 2: at word:video, the left sign bounces gently and the kid looks at it. Beat 3: at word:started, he looks at the right sign. Beat 4: at word:still, he looks up at the Sun, which shines as always. Beat 5: at word:know, he turns to the viewer with wide eyes and shrugs.",
+      "pause_after": 0.35
+    },
+    {
+      "id": "p009",
+      "chapter": "What if the Sun disappeared right now?",
+      "text": "If that surprised you, like, comment, and subscribe for more.",
+      "tts_text": "If that surprised you, like, comment, and subscribe for more.",
+      "visual": "Gone from the first frame: both clock signs, the small streak and the drawn Sun. Same bright hill, sky and pale rays; the pale-toned Sun photo is back in exactly the same place and size, with credit pill \"NASA\" (anim none). No orange ray here. Beat 1 (frame one): the kid checks the Sun with a hand over his eyes, then grins at the viewer at word:surprised and waves to the last frame; the rays sway slowly. Beat 2: three stacked pill `button`s (centre x 540; y 260, 410 and 560, all above the Sun) pop in one by one on the spoken words: LIKE (white) at word:like, COMMENT (white) at word:comment, SUBSCRIBE (orange) at word:subscribe.",
+      "pause_after": 1.5
+    }
+  ],
+  "word_count": 120,
+  "estimated_minutes": 0.9,
+  "estimated_seconds": 51.6,
+  "estimate_wpm": 154
+}
