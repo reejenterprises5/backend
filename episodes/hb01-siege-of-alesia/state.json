@@ -4,14 +4,14 @@
   "topic": "siege of alesia",
   "target_minutes": 12.0,
   "created": "2027-01-01T14:52:32+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "done",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
-    "voice_check": "running",
-    "visuals": "pending",
+    "voice_check": "done",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -26,7 +26,10 @@
       "at": "2027-01-01T17:17:40+00:00",
       "note": "Owner approved script and motion test"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2027-01-01T17:55:59+00:00",
+      "note": "Owner approved voice; opening need not use the 'whole life' wording for this one, p001 reworded and re-recorded"
+    },
     "final_watch": null
   },
   "log": [
@@ -113,7 +116,35 @@
     {
       "t": "2027-01-01T17:25:33+00:00",
       "msg": "Voice QA: all 47 lines match; only proper names misspelled by Whisper (p005, p042 accepted). Preview = p001, p005, p018, p040. Waiting for owner."
+    },
+    {
+      "t": "2027-01-01T17:55:59+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2027-01-01T17:55:59+00:00",
+      "msg": "prep_script: 47 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2027-01-01T17:56:12+00:00",
+      "msg": "generate_voice: 1 lines, {'engine': 'kokoro', 'voice': 'af_heart', 'speed': 0.85, 'lang': 'en-us'}"
+    },
+    {
+      "t": "2027-01-01T17:56:17+00:00",
+      "msg": "check_voice: 0 lines need regenerating"
+    },
+    {
+      "t": "2027-01-01T17:56:17+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2027-01-01T17:56:20+00:00",
+      "msg": "timing built: 709.7s"
+    },
+    {
+      "t": "2027-01-01T17:56:20+00:00",
+      "msg": "step visuals -> running"
     }
   ],
-  "updated": "2027-01-01T17:25:33+00:00"
+  "updated": "2027-01-01T17:56:20+00:00"
 }

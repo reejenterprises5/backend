@@ -4,8 +4,8 @@
     {
       "id": "p001",
       "chapter": "Caught in the middle",
-      "text": "You've known Caesar's name your whole life, but have you ever wondered how he won while surrounded? Most people think a surrounded army is doomed, but the reality is completely different.",
-      "tts_text": "You've known Caesar's name your whole life, but have you ever wondered how he won while surrounded? Most people think a surrounded army is doomed, but the reality is completely different.",
+      "text": "Everybody knows the name Julius Caesar, but have you ever wondered how he won a battle while he was surrounded? Most people think a surrounded army is doomed, but the reality is completely different.",
+      "tts_text": "Everybody knows the name Julius Caesar, but have you ever wondered how he won a battle while he was surrounded? Most people think a surrounded army is doomed, but the reality is completely different.",
       "visual": "Dusk close-up of Caesar, eyes darting left and right, a sweat drop on his forehead. Crowds of Gallic warriors close in from both sides of the frame. On \"completely different\" his worried face turns into a small smirk.",
       "pause_after": 0.35
     },
@@ -378,6 +378,6 @@
       "pause_after": 1.5
     }
   ],
-  "word_count": 1898,
+  "word_count": 1901,
   "estimated_minutes": 12.7
 }

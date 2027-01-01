@@ -6,7 +6,7 @@
 <!-- [SHORT n] in a Visual note marks paragraphs to lift for Short n of the outline. -->
 
 ## Caught in the middle
-You've known Caesar's name your whole life, but have you ever wondered how he won while surrounded? Most people think a surrounded army is doomed, but the reality is completely different.
+Everybody knows the name Julius Caesar, but have you ever wondered how he won a battle while he was surrounded? Most people think a surrounded army is doomed, but the reality is completely different.
 Visual: Dusk close-up of Caesar, eyes darting left and right, a sweat drop on his forehead. Crowds of Gallic warriors close in from both sides of the frame. On "completely different" his worried face turns into a small smirk.
 
 It's fifty-two BC, in what is now eastern France. Julius Caesar has an enemy army trapped inside his ring of walls. Then a second enemy army turns up outside it. That leaves Caesar and his soldiers in the strip of ground between the two.
