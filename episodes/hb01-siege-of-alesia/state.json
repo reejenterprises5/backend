@@ -1,0 +1,33 @@
+{
+  "episode": 1,
+  "channel": "history-battles",
+  "topic": "siege of alesia",
+  "target_minutes": 12.0,
+  "created": "2027-01-01T14:52:32+00:00",
+  "step": "idea",
+  "steps": {
+    "setup": "pending",
+    "idea": "running",
+    "script": "pending",
+    "voiceover": "pending",
+    "voice_check": "pending",
+    "visuals": "pending",
+    "assembly": "pending",
+    "final_check": "pending",
+    "delivered": "pending",
+    "cleaned": "pending"
+  },
+  "approvals": {
+    "outline": null,
+    "script": null,
+    "voice_preview": null,
+    "final_watch": null
+  },
+  "log": [
+    {
+      "t": "2027-01-01T14:52:32+00:00",
+      "msg": "step idea -> running"
+    }
+  ],
+  "updated": "2027-01-01T14:52:32+00:00"
+}
