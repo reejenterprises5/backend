@@ -58,6 +58,8 @@ def _split(ws, max_chars):
             cost -= .35
         elif ws[i].lower() in ("and", "but", "or", "that", "which", "while", "who", "because", "with", "by", "in", "to"):
             cost -= .1
+        if ws[i - 1].lower() in ("a", "an", "the", "if", "and", "but", "or", "that", "of", "to", "in", "by", "with", "his", "their", "was", "were", "is"):
+            cost += .3          # do not leave a small word hanging at the end of a line
         if best is None or cost < best[0]:
             best = (cost, i)
     return _split(ws[:best[1]], max_chars) + _split(ws[best[1]:], max_chars)
@@ -166,7 +168,7 @@ def main():
                  "BorderStyle=1,Outline=2,Shadow=0,MarginV=22,Alignment=2")
         srt_esc = str(srt).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
         run(["ffmpeg", "-y", "-v", "error", "-i", clean, "-vf", f"subtitles='{srt_esc}':force_style='{style}'",
-             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-threads", "4", "-c:a", "copy",
+             "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-threads", "4", "-c:a", "copy",
              "-movflags", "+faststart", final / "episode.mp4"])
 
     # 6. chapters
