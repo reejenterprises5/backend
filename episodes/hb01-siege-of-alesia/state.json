@@ -11,9 +11,9 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
-    "assembly": "pending",
-    "final_check": "pending",
+    "visuals": "done",
+    "assembly": "done",
+    "final_check": "done",
     "delivered": "pending",
     "cleaned": "pending"
   },
@@ -164,7 +164,27 @@
     {
       "t": "2027-01-01T18:49:42+00:00",
       "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2027-01-01T19:05:25+00:00",
+      "msg": "assembled final deliverables"
+    },
+    {
+      "t": "2027-01-01T19:12:55+00:00",
+      "msg": "step visuals -> done"
+    },
+    {
+      "t": "2027-01-01T19:12:55+00:00",
+      "msg": "step assembly -> done"
+    },
+    {
+      "t": "2027-01-01T19:12:56+00:00",
+      "msg": "step final_check -> done"
+    },
+    {
+      "t": "2027-01-01T19:12:56+00:00",
+      "msg": "Full video assembled and checked; waiting for owner's final watch"
     }
   ],
-  "updated": "2027-01-01T18:49:42+00:00"
+  "updated": "2027-01-01T19:12:56+00:00"
 }
