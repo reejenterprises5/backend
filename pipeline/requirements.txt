@@ -8,3 +8,5 @@ kokoro-onnx
 faster-whisper
 # Optional cloned-voice engine (not used by default)
 # chatterbox-tts
+pycairo
+fonttools
