@@ -82,7 +82,7 @@ from PIL import Image, ImageDraw
 
 import battle_art as A
 import battle_scenes as S
-from common import VIDEO, episode_dir, ffprobe_duration, load_json, load_script, save_json, voice_path
+from common import VIDEO, norm_word as _norm, word_clock, episode_dir, ffprobe_duration, load_json, load_script, save_json, voice_path
 
 W, H, FPS = VIDEO["width"], VIDEO["height"], VIDEO["fps"]
 SUB_BOX = (420, 880, 1500, 1010)          # where assemble.py burns subtitles
@@ -93,20 +93,6 @@ SLIDE = .7
 
 
 # ------------------------------------------------------------------ timing
-def _norm(w):
-    return re.sub(r"[^a-z0-9]", "", w.lower())
-
-
-@lru_cache(maxsize=None)
-def word_clock(text):
-    """Share of the speech at which each word starts (longer words and punctuation pauses take longer)."""
-    pos, t = [], 0.0
-    for w in text.split():
-        pos.append(t)
-        e = w.rstrip('"”')[-1:]
-        t += len(_norm(w)) + (4.2 if e in ".?!:" else .9 if e in ",;" else 0)      # fitted to 47 recorded paragraphs
-    t -= 4.2
-    return [p / t for p in pos] + [1.0]
 
 
 def resolve_time(v, seg, para, shot_start=0.0):
@@ -352,7 +338,7 @@ def main():
             continue
         if pid not in scenes:
             missing.append(pid); continue
-        jobs.append((pid, build_shots(scenes[pid], segs[pid], p), round(segs[pid]["duration"] * FPS), p))
+        jobs.append((pid, build_shots(scenes[pid], segs[pid], p), round(segs[pid]["end"] * FPS) - round(segs[pid]["start"] * FPS), p))      # cumulative rounding: no drift against the voice
     if a.still:
         im = frame_image(jobs[0][1], float(a.still[1])); out = a.out or "still.png"; im.save(out); print(out)
         return

@@ -14,10 +14,12 @@ Every episode lives in episodes/<slug>/ with this layout:
 from __future__ import annotations
 
 import json
+import re
 import os
 import subprocess
 import sys
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -164,3 +166,20 @@ def find_voice_sample() -> Path | None:
         if hits:
             return hits[0]
     return None
+
+
+# --- word timing (used by the battle renderer and the subtitles)
+def norm_word(w):
+    return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+@lru_cache(maxsize=None)
+def word_clock(text):
+    """Share of the speech at which each word starts (longer words and punctuation pauses take longer)."""
+    pos, t = [], 0.0
+    for w in text.split():
+        pos.append(t)
+        e = w.rstrip('"”')[-1:]
+        t += len(norm_word(w)) + (4.2 if e in ".?!:" else .9 if e in ",;" else 0)      # fitted to 47 recorded paragraphs
+    t -= 4.2
+    return [p / t for p in pos] + [1.0]

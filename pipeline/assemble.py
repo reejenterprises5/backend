@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, srt_ts, voice_path
+from common import episode_dir, fmt_ts, load_json, load_script, log_event, run, srt_ts, voice_path, word_clock
 
 SR = 48000
 
@@ -46,26 +46,74 @@ def build_narration(ep, timing, out: Path):
     raw.unlink()
 
 
-def cues_for(text: str, start: float, dur: float, max_chars=84):
-    words = text.split()
-    chunks, cur = [], []
+def _split(ws, max_chars):
+    """Split a too-long sentence near its middle, at a comma if possible, never leaving a tiny tail."""
+    text = " ".join(ws)
+    if len(text) <= max_chars or len(ws) < 6:
+        return [ws]
+    best = None
+    for i in range(3, len(ws) - 2):
+        cost = abs(len(" ".join(ws[:i])) - len(text) / 2) / len(text)
+        if ws[i - 1][-1] in ",;:":
+            cost -= .35
+        elif ws[i].lower() in ("and", "but", "or", "that", "which", "while", "who", "because", "with", "by", "in", "to"):
+            cost -= .1
+        if best is None or cost < best[0]:
+            best = (cost, i)
+    return _split(ws[:best[1]], max_chars) + _split(ws[best[1]:], max_chars)
+
+
+def voice_pauses(path, floor=.012, shortest=.12):
+    """[(start, end)] of the quiet gaps inside one voice line, in seconds."""
+    pcm = read_pcm(path).astype(np.float32) / 32768
+    hop = SR // 100
+    rms = np.sqrt((pcm[: len(pcm) // hop * hop].reshape(-1, hop) ** 2).mean(1))
+    res, a = [], None
+    for i, quiet in enumerate(np.append(rms < floor, False)):
+        if quiet and a is None:
+            a = i
+        elif not quiet and a is not None:
+            if a > 0 and i < len(rms) and (i - a) / 100 >= shortest:
+                res.append((a / 100, i / 100))
+            a = None
+    return res
+
+
+def cues_for(text, start, dur, pauses=(), max_chars=84):
+    """One subtitle per sentence (long ones split), changing in the narrator's own pauses."""
+    words, clock = text.split(), word_clock(text)
+    sents, cur = [], []
     for w in words:
-        if cur and (len(" ".join(cur + [w])) > max_chars or re.search(r"[.?!]$", cur[-1]) and len(" ".join(cur)) > 30):
-            chunks.append(cur); cur = []
         cur.append(w)
+        if re.search(r'[.?!]["\u201d]?$', w):
+            sents.append(cur); cur = []
     if cur:
-        chunks.append(cur)
-    total = sum(len(c) for c in chunks) or 1
-    t = start
-    for c in chunks:
-        d = dur * len(c) / total
+        sents.append(cur)
+    # a very short sentence shares the screen with its neighbour instead of flashing by
+    joined = []
+    for s in sents:
+        if joined and min(len(" ".join(s)), len(" ".join(joined[-1]))) < 22 and len(" ".join(joined[-1] + s)) <= max_chars:
+            joined[-1] = joined[-1] + s
+        else:
+            joined.append(s)
+    chunks = [c for s in joined for c in _split(s, max_chars)]
+    edges, k, last = [0.0], 0, 0.0
+    for c in chunks[:-1]:
+        k += len(c)
+        t = clock[k] * dur
+        full = c[-1][-1] in '.?!"\u201d'
+        near = [(abs(b - t) - (.5 * (b - a) if full else 0), b - .05) for a, b in pauses if abs(b - t) < (.9 if full else .45) and b - .05 > last + .5]
+        if near:
+            t = min(near)[1]
+        edges.append(t); last = t
+    edges.append(dur)
+    for c, a, b in zip(chunks, edges, edges[1:]):
         line = " ".join(c)
         if len(line) > 42:  # break into two balanced lines
             mid = len(line) // 2
             cut = min((i for i, ch in enumerate(line) if ch == " "), key=lambda i: abs(i - mid))
             line = line[:cut] + "\n" + line[cut + 1:]
-        yield t, t + d, line
-        t += d
+        yield start + a, start + b, line
 
 
 def main():
@@ -100,7 +148,8 @@ def main():
     by_id = {p["id"]: p for p in script["paragraphs"]}
     n, lines = 1, []
     for seg in timing["segments"]:
-        for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"]):
+        for s, e, txt in cues_for(by_id[seg["id"]]["text"], seg["speech_start"], seg["speech"],
+                                  voice_pauses(voice_path(ep, seg["id"]))):
             lines += [str(n), f"{srt_ts(s)} --> {srt_ts(e)}", txt, ""]
             n += 1
     srt = final / "captions.srt"
