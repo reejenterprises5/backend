@@ -65,7 +65,11 @@
     {
       "t": "2027-01-01T16:01:51+00:00",
       "msg": "step voiceover -> running"
+    },
+    {
+      "t": "2027-01-01T17:17:48+00:00",
+      "msg": "ElevenLabs flow FWAi20OdJ4PlFyayHp03 (one node per line; check it after a restart, never regenerate; busy = re-run same node)"
     }
   ],
-  "updated": "2027-01-01T16:01:51+00:00"
+  "updated": "2027-01-01T17:17:48+00:00"
 }
