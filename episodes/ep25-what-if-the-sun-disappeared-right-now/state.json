@@ -69,7 +69,19 @@
     {
       "t": "2027-01-01T17:17:48+00:00",
       "msg": "ElevenLabs flow FWAi20OdJ4PlFyayHp03 (one node per line; check it after a restart, never regenerate; busy = re-run same node)"
+    },
+    {
+      "t": "2027-01-01T17:18:02+00:00",
+      "msg": "WAIT: p001 done; p002 ElevenLabs busy (not charged), re-run same node after wait"
+    },
+    {
+      "t": "2027-01-01T17:33:17+00:00",
+      "msg": "WAIT: p002 done; p003 ElevenLabs busy (not charged), re-run same node after wait"
+    },
+    {
+      "t": "2027-01-02T02:16:46+00:00",
+      "msg": "p001-p005 made, one take each; about 8 h gap before p005 from a worker restart"
     }
   ],
-  "updated": "2027-01-01T17:17:48+00:00"
+  "updated": "2027-01-02T02:16:46+00:00"
 }
