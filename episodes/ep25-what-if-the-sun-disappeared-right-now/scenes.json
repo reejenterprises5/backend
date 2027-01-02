@@ -1,0 +1,73 @@
+{
+"p001": {"elements": [
+  {"type": "hillsky", "at": -0.5, "sun": "episodes/ep25-what-if-the-sun-disappeared-right-now/work/assets/sun_sdo.jpg|0.49979|0.50042|0.45417"},
+  {"type": "grass", "at": -0.5},
+  {"type": "lastbeam", "at": -0.5, "ray": true},
+  {"type": "credit", "at": -0.5, "text": "NASA", "anim": "none", "x": 920, "y": 60},
+  {"type": "sunkid", "at": -0.5, "looks": [[-9, {"shut": true, "mood": "grin"}], [3.28, {"mood": "wow", "to": [320, 760]}], [5.06, {"mood": "wow", "wide": true, "to": [320, 760]}], [9.9, {"mood": "smile", "to": [760, 820]}]], "blinks": [4.3, 7.3, 10.8]},
+  {"type": "suncloud", "x": 320, "y": 760, "at": "word:wondered", "dur": 0.35, "pop": 4.98, "trail": [[296, 968, 11], [306, 926, 17]]},
+  {"type": "crossout", "text": "DARK AT ONCE?", "x": 540, "y": 300, "w": 640, "h": 150, "at": "word:dark", "dur": 0.35, "cross": 9.4, "size": 104, "width": 22, "cross_off": [346, 92]}
+]},
+"p002": {"elements": [
+  {"type": "space", "at": -0.5, "dark": 1, "n": 46, "seed": 2216},
+  {"type": "sunray", "at": -0.5, "x": 300, "y": 590, "r": 90, "to": [640, 1130], "look": "drawn|episodes/ep25-what-if-the-sun-disappeared-right-now/work/assets/sun_sdo.jpg|0.49979|0.50042|0.45417", "gone": 1.86, "beam": [3.02, 6.35, 122, 328]},
+  {"type": "floor", "at": -0.5},
+  {"type": "disc", "at": -0.5, "kind": "photo", "photo": "episodes/ep25-what-if-the-sun-disappeared-right-now/work/assets/earth_epic.jpg|0.50729|0.50703|0.39687", "x": 640, "y": 1130, "r": [[-1, 90], [0, 90], [6.35, 190], [7.35, 190]]},
+  {"type": "tag", "at": -0.5, "text": "NOT TO SCALE", "x": 200, "y": 1310, "size": 34, "anim": "none"},
+  {"type": "credit", "at": -0.5, "text": "NASA", "anim": "none", "x": 920, "y": 60},
+  {"type": "headline", "at": "word:imagine", "text": "IMAGINE", "y": 260, "size": 130, "dur": 0.35}
+]},
+"p003": {"elements": [
+  {"type": "hillsky", "at": -0.5, "sun": "drawn|episodes/ep25-what-if-the-sun-disappeared-right-now/work/assets/sun_sdo.jpg|0.49979|0.50042|0.45417", "moon": true},
+  {"type": "grass", "at": -0.5},
+  {"type": "lastbeam", "at": -0.5, "tail": [[2.44, 50.0], [2.7163, 104.4], [2.9925, 163.6], [3.2687, 227.6], [3.545, 296.4], [3.8213, 370.1], [4.0975, 448.6], [4.3737, 531.9], [4.65, 620.0]]},
+  {"type": "sunclock", "at": -0.5, "x": 540, "y": 300, "label": "LAST SUNLIGHT", "count": [[0, 0], [4.27, 470], [4.65, 500]], "stop": 500},
+  {"type": "sunkid", "at": -0.5, "looks": [[-9, {"mood": "smile"}]], "shades": [1.2, 99], "drink": [[2.5, 0.84], [3.3, 0.56]], "sip": [2.22, 3.7], "blinks": [0.5]}
+]},
+"p004": {"elements": [
+  {"type": "hillsky", "at": -0.5, "sun": "drawn|episodes/ep25-what-if-the-sun-disappeared-right-now/work/assets/sun_sdo.jpg|0.49979|0.50042|0.45417", "moon": true, "dark": 0.38, "moon_out": 1.68, "jupiter": true, "swell": 2.2},
+  {"type": "grass", "at": -0.5, "dark": 0.38, "glow": [[0.38, 0.15, 0], [0.46, 0.3, 1], [0.98, 1, 1]], "glow_from": true},
+  {"type": "lastbeam", "at": -0.5, "tail": [[-1.83, 50.0], [-1.5537, 104.4], [-1.2775, 163.6], [-1.0012, 227.6], [-0.725, 296.4], [-0.4487, 370.1], [-0.1725, 448.6], [0.1037, 531.9], [0.38, 620.0]]},
+  {"type": "sunclock", "at": -0.5, "x": 540, "y": 300, "label": "LAST SUNLIGHT", "count": [[-4.27, 0], [0.0, 470], [0.3800000000000008, 500]], "stop": 500, "alpha": [[1.0, 1], [1.4, 0]], "until": 1.42},
+  {"type": "sunkid", "at": -0.5, "looks": [[-9, {"mood": "smile"}], [0.6, {"pose": "push", "mood": "wow", "wide": true, "to": [560, 520]}], [1.15, {"mood": "wow", "wide": true, "to": [560, 520]}], [4.06, {"pose": "drink_up", "mood": "wow", "wide": true, "to": [560, 520]}]], "shades": [-9, 0.7], "drink": 0.56, "shadow": [[0.38, 0.35], [0.6799999999999999, 0.12]], "blinks": [2.7]},
+  {"type": "tag", "at": "word:Jupiter", "text": "JUPITER", "x": 560, "y": 600, "size": 44, "dur": 0.3}
+]},
+"p005": {"elements": [
+  {"type": "space", "at": -0.5, "dark": 1, "n": 46, "seed": 2216},
+  {"type": "floor", "at": -0.5},
+  {"type": "tag", "at": -0.5, "text": "NOT TO SCALE,\nMOTION EXAGGERATED", "x": 250, "y": 1292, "size": 30, "anim": "none", "r": 26},
+  {"type": "letgo", "at": -0.5, "stop": 6.47, "beam": 0, "pulse": 4.32, "looks": [[-9, {"mood": "calm"}], [4.32, {"mood": "worried"}]], "blinks": [1.6, 3.6]},
+  {"type": "headline", "at": -0.5, "text": "REWIND", "x": 610, "y": 260, "size": 130, "anim": "fade", "dur": 0.001, "out": 0.2, "until": 0.7},
+  {"type": "rewindmark", "at": -0.5, "x": 232, "y": 260, "size": 100, "anim": "fade", "dur": 0.001, "out": 0.2, "until": 0.7},
+  {"type": "headline", "at": "word:late", "text": "GRAVITY IS\nLATE TOO", "y": 292, "size": 112, "dur": 0.35}
+]},
+"p006": {"elements": [
+  {"type": "space", "at": -0.5, "dark": 1, "n": 46, "seed": 2216},
+  {"type": "floor", "at": -0.5},
+  {"type": "tag", "at": -0.5, "text": "NOT TO SCALE,\nMOTION EXAGGERATED", "x": 250, "y": 1292, "size": 30, "anim": "none", "r": 26},
+  {"type": "letgo", "at": -0.5, "stop": 0.68, "beam": -5.79, "to_end": 4.67, "looks": [[-9, {"mood": "worried"}], [2.04, {"pose": "grab", "mood": "wow", "wide": true, "to": [860, -400]}]], "blinks": [1.2, 3.4]}
+]},
+"p007": {"elements": [
+  {"type": "hillsky", "at": -0.5, "dark": -9},
+  {"type": "grass", "at": -0.5, "dark": -9, "glow": [[-0.5, 1, 1], [0, 1, 1], [3.0, 0.6, 0.62], [4.38, 0.12, 0]], "frost": [3.12, 4.38]},
+  {"type": "icedrink", "at": -0.5, "x": 520, "y": 1325, "level": 0.56, "freeze": 4.38},
+  {"type": "sunkid", "at": -0.5, "looks": [[-9, {"mood": "calm", "to": [330, 1330]}], [2.3, {"mood": "worried"}], [3.12, {"mood": "worried", "to": [900, 1320]}], [4.38, {"mood": "wow", "wide": true, "to": [520, 1290]}]], "blinks": [1.3, 3.7], "shadow": 0.12, "blanket": 2.3, "shiver": 2.7},
+  {"type": "headline", "at": "word:weeks", "text": "WEEKS LATER", "y": 260, "size": 120, "dur": 0.35, "sync": false}
+]},
+"p008": {"elements": [
+  {"type": "hillsky", "at": -0.5, "sun": "drawn|episodes/ep25-what-if-the-sun-disappeared-right-now/work/assets/sun_sdo.jpg|0.49979|0.50042|0.45417"},
+  {"type": "grass", "at": -0.5},
+  {"type": "sunclock", "at": -0.5, "kind": "sign", "x": 300, "y": 300, "label": "THIS VIDEO", "clock": true, "v0": 43.56667, "bump": 1.94},
+  {"type": "sunclock", "at": -0.5, "kind": "sign", "x": 740, "y": 300, "label": "LAST SUNLIGHT", "text_time": "8:20", "track": true},
+  {"type": "sunkid", "at": -0.5, "looks": [[-9, {"shut": true, "mood": "grin"}], [1.94, {"mood": "smile", "to": [300, 300]}], [2.3, {"mood": "smile", "to": [740, 300]}], [3.26, {"mood": "smile", "to": [760, 820]}], [3.94, {"pose": "shrug", "mood": "wow", "wide": true}]]}
+]},
+"p009": {"elements": [
+  {"type": "hillsky", "at": -0.5, "sun": "episodes/ep25-what-if-the-sun-disappeared-right-now/work/assets/sun_sdo.jpg|0.49979|0.50042|0.45417"},
+  {"type": "grass", "at": -0.5},
+  {"type": "credit", "at": -0.5, "text": "NASA", "anim": "none", "x": 920, "y": 60},
+  {"type": "sunkid", "at": -0.5, "looks": [[-9, {"pose": "visor", "mood": "calm", "to": [760, 820]}], [0.3, {"pose": "wave", "mood": "grin"}]], "blinks": [1.3, 3.9]},
+  {"type": "button", "at": "word:like", "kind": "like", "x": 540, "y": 260, "dur": 0.35},
+  {"type": "button", "at": "word:comment", "kind": "comment", "x": 540, "y": 410, "dur": 0.35},
+  {"type": "button", "at": "word:subscribe", "kind": "subscribe", "x": 540, "y": 560, "dur": 0.35}
+]}
+}

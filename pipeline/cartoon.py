@@ -325,7 +325,7 @@ def draw_tag(pen, el, p, t):
         sy = y1 if ty > y1 else (y0 if ty < y0 else (y0 + y1) / 2)
         pen.oline([(sx, sy), (tx, ty)], "white", 4, 3)
         pen.ellipse(tx, ty, 8, 8, "white", 3)
-    pen.rrect(x0, y0, x1, y1, (y1 - y0) / 2, fill, 4)
+    pen.rrect(x0, y0, x1, y1, el.get("r", (y1 - y0) / 2), fill, 4)
     pen.text(el["text"], (x0 + x1) / 2, (y0 + y1) / 2, el.get("size", 40), txt)
 
 
@@ -5596,3 +5596,646 @@ for _n, (_f, _b) in {
     sm.DRAW[_n] = _direct(_f)
     if _b is None:
         BACKDROP.add(_n)
+
+
+# ---- Ep25 the-Sun-disappears props: the LAST SUNBEAM (orange, with a clear tail) seen from a grassy hill and from space. Speed rule as
+# before: skies, Sun, grass, frost, glow and Earth are painted once, then only moved, scaled, masked or faded; only the kid's eyes, lines
+# and clock hands are drawn per frame. (k) = number or keyframes [[s, v], ...] in speech seconds. Fixed places of the hill view:
+SUN25, SUN25_R, LAND25 = (760, 820), 150, (400, 1325)        # the Sun in the sky, and where the last beam meets the grass
+GRASS25, SKYBOT25 = 1290, 1300                               # top of the grass strip (it ends at HILL_Y); the sky is painted down to here
+ORB25 = (540, 850, 320, 55, 70)                              # empty middle x, y, orbit radius, Earth radius, radius of the dashed outline
+KID_POSES |= {"visor": ((-12, -6), (140, -130)), "grab": ((-150, 150), (150, -150)), "push": ((-30, 60), (120, -135)),
+              "drink_up": ((-30, 60), (152, 163))}
+for _i in range(9):                                          # the glass travels from the belly (0) to the mouth (8)
+    KID_POSES[f"drink{_i}"] = ((-30 - 0.75 * _i, 60 + 7.5 * _i), (12, 6))
+
+
+def _tint25(lum):
+    """Grey value -> pale yellow to white (the same ramp for the photo and for the drawn Sun)."""
+    stops = ((0, (58, 54, 44)), (70, (176, 160, 104)), (125, (252, 234, 160)), (170, (255, 240, 176)), (215, (255, 252, 232)), (255, (255, 254, 244)))
+    return [tuple(int(_lerp(a[1][c], b[1][c], (v - a[0]) / (b[0] - a[0]))) for a, b in zip(stops, stops[1:]) if a[0] <= v <= b[0])[0] for c in range(3) for v in lum]
+
+
+@lru_cache(maxsize=6)
+def _sun25(photo, r, ss):
+    """Sun sprite with a #222 edge. photo "path|cx|cy|r" (fractions of the width) = the real one, grey then tinted; without cut-out
+    ("drawn|" + the same) = a smooth cartoon disc with the photo's own average brightness at every distance from its middle."""
+    import numpy as np
+    drawn = photo.startswith("drawn|")
+    f, cx, cy, q = photo.removeprefix("drawn|").split("|")
+    g = Image.open(REPO / f).convert("L")
+    cx, cy, q = (float(v) * g.width for v in (cx, cy, q))
+    n = int(2 * r * ss)
+    g = g.crop((int(cx - q), int(cy - q), int(cx + q), int(cy + q))).resize((n, n), Image.LANCZOS)
+    if drawn:
+        a = np.asarray(g).astype(float)
+        yy, xx = np.mgrid[0:n, 0:n]
+        d = np.clip((np.hypot(xx - n / 2 + 0.5, yy - n / 2 + 0.5) / (n / 2) * 40).astype(int), 0, 41)
+        prof = np.array([np.median(a[d == i]) if (d == i).any() else 0 for i in range(42)])
+        fine = np.interp(np.hypot(xx - n / 2 + 0.5, yy - n / 2 + 0.5) / (n / 2) * 40 - 0.5, np.arange(38), prof[:38])
+        g = Image.fromarray(fine.astype("uint8"), "L")
+    rgb = Image.merge("RGB", (g, g, g)).point(_tint25(range(256)))
+    m = int(9 * ss)
+    out = Image.new("RGBA", (n + 2 * m, n + 2 * m), rgba(INK, 0))
+    big = Image.new("L", (2 * out.width, 2 * out.width), 0)
+    ImageDraw.Draw(big).ellipse([2, 2, big.width - 3, big.width - 3], fill=255)
+    out.paste(Image.new("RGBA", out.size, rgba(INK)), (0, 0), big.reduce(2))
+    big = Image.new("L", (2 * n, 2 * n), 0)
+    ImageDraw.Draw(big).ellipse([4, 4, 2 * n - 5, 2 * n - 5], fill=255)
+    out.paste(rgb, (m, m), big.reduce(2))
+    return out
+
+
+def _paste25(pen, im, cx, cy, alpha=1.0):
+    """Paste a ready sprite (already at pen.ss) centred on a frame point, faded by alpha."""
+    if alpha <= 0.004:
+        return
+    px, py = pen.P(cx, cy)
+    m = im.getchannel("A")
+    pen.img.paste(im, (int(round(px - im.width / 2)), int(round(py - im.height / 2))), m.point(lambda v: int(v * alpha)) if alpha < 1 else m)
+
+
+@lru_cache(maxsize=2)
+def _daysky25(_=0):
+    """(sky, the same sky where a sun ray lies, ray strength by distance), 1 px per frame px, y 0 to SKYBOT25."""
+    import numpy as np
+    column = Image.new("RGB", (1, 256))
+    for i in range(256):
+        column.putpixel((0, i), rgba(_mix("#3D9BEA", "#B4E2FB", (i / 255) ** 1.1))[:3])
+    sky = column.resize((sm.W, SKYBOT25), Image.BILINEAR)
+    yy, xx = np.mgrid[0:SKYBOT25, 0:sm.W]
+    d = np.hypot(xx - SUN25[0], yy - SUN25[1])
+    halo = np.clip(1 - (d - SUN25_R) / 90, 0, 1) ** 1.5 * 0.55
+    lit = Image.new("RGB", sky.size, "#FFF6BE")
+    sky = Image.composite(lit, sky, Image.fromarray((255 * halo).astype("uint8"), "L"))
+    fall = np.clip(0.80 - 0.50 * (d - 150) / 900, 0.22, 0.80)
+    return sky, lit, Image.fromarray((255 * fall).astype("uint8"), "L")
+
+
+@lru_cache(maxsize=4)
+def _nightsky25(ss):
+    im = Image.new("RGB", (sm.W * ss, SKYBOT25 * ss))
+    im.paste(_sky(16, sm.W * ss, sm.H * ss), (0, 0))
+    pen = Pen(im, 0, 0, ss)
+    r = _rnd(2501, 400)
+    for i in range(62):
+        x, y, q = 20 + 1040 * r[3 * i], 20 + 1240 * r[3 * i + 1], 1.7 + 2.3 * r[3 * i + 2] ** 2
+        if math.hypot(x - 560, y - 520) > 120 and math.hypot(x - 240, y - 600) > 75:
+            pen.ellipse(x, y, q, q, ("#FFFFFF", "#FFF1B8", "#CFE4FF")[i % 3])
+    return im
+
+
+@lru_cache(maxsize=2)
+def _halfmoon25(ss):
+    img, lp = sub_layer(110, 110, ss)
+    a = math.degrees(math.atan2(SUN25[1] - 600, SUN25[0] - 240))                # the lit half faces the Sun
+    lp.poly(ellipse_pts(0, 0, 44, 44, a - 90, a + 90, 50), "#FFFFFF")
+    for px, py, q in ((20, -14, 7), (12, 20, 9), (30, 10, 5)):
+        lp.ellipse(px, py, q, q, "#D5E3EE")
+    return img
+
+
+def draw_hillsky(pen, el, p, t, ts, tg):
+    """Sky of the hill view (backdrop; list `grass` after it). sun "path|cx|cy|r" = the real Sun photo toned pale yellow (add a
+    `credit`), "drawn|path|cx|cy|r" = the matching drawn Sun, none = no Sun; always at (760, 820), r 150, with slowly swaying pale
+    rays. dark = second the day turns to night once, in 0.3 s (-9 = night all along); moon = faint half Moon at (240, 600), goes out
+    in 0.2 s at second `moon_out`; jupiter = steady cream dot at (560, 520) in the dark, swells once at second `swell`."""
+    ss = pen.ss
+    u = min(1.0, max(0.0, (ts - el["dark"]) / 0.3)) if el.get("dark") is not None else 0.0
+    u = u * u * (3 - 2 * u)
+    if u < 1:
+        sky, lit, fall = _daysky25()
+        mask = Image.new("L", (sm.W, SKYBOT25), 0)
+        d = ImageDraw.Draw(mask)
+        sway = 3.2 * math.sin(tg * 2 * math.pi / 6.5)
+        for i in range(10):
+            mid, half = 143.5 + 36 * i + sway, 8.2 + 1.2 * math.sin(tg * 0.9 + 2.1 * i)     # degrees, 0 = right, downwards positive
+            a, b = math.radians(mid - half), math.radians(mid + half)
+            R = 1700
+            d.polygon([SUN25, (SUN25[0] + R * math.cos(a), SUN25[1] + R * math.sin(a)), (SUN25[0] + R * math.cos(b), SUN25[1] + R * math.sin(b))], fill=255)
+        mask = mask.reduce(2).resize(mask.size, Image.BILINEAR)
+        day = Image.composite(lit, sky, ImageChops.multiply(mask, fall))
+        if ss != 1:
+            day = day.resize((day.width * ss, day.height * ss), Image.NEAREST)
+        if el.get("sun"):
+            _paste25(Pen(day, 0, 0, ss), _sun25(el["sun"], SUN25_R, ss), *SUN25)
+        pen.img.paste(day if u <= 0 else Image.blend(day, _nightsky25(ss), u), (0, 0))
+    else:
+        pen.img.paste(_nightsky25(ss), (0, 0))
+    if el.get("moon"):
+        _paste25(pen, _halfmoon25(ss), 240, 600, 0.72 * (1 - min(1.0, max(0.0, (ts - el.get("moon_out", 99)) / 0.2))))
+    if el.get("jupiter") and u > 0:
+        k = (ts - el.get("swell", 99)) / 0.7
+        q = 12 * (1 + (0.6 * math.sin(math.pi * k) ** 2 if 0 < k < 1 else 0))
+        for w, a in ((2.4, 0.14), (1.65, 0.28)):
+            pen.ellipse(560, 520, q * w, q * w, "#FFF6DC", alpha=a * u)
+        pen.ellipse(560, 520, q, q, "#FFF6DC", alpha=u)
+
+
+@lru_cache(maxsize=6)
+def _grass25(kind, ss):
+    """Grass strip and the pale panel below it. kind day / night = the strip with its blades; frost = icy white layer over the strip."""
+    top = GRASS25 - 26
+    im = Image.new("RGBA", (sm.W * ss, (HILL_Y - top) * ss), (0, 0, 0, 0))
+    pen = Pen(im, 0, top, ss)
+    fill, dark, light = {"day": ("#86CF6C", "#4E9E4B", "#B4E59B"), "night": ("#2F6250", "#1E4539", "#4C8169"),
+                         "frost": ("#E6F2FB", "#A9C8E0", "#FFFFFF")}[kind]
+    r = _rnd(77, 400)
+    for i in range(46):                                      # blades along the top edge
+        x, h = 12 + 23.2 * i + 9 * r[i], 10 + 13 * r[50 + i]
+        q = [(x - 8, GRASS25 + 6), (x + 5 * (r[100 + i] - 0.5), GRASS25 - h), (x + 8, GRASS25 + 6)]
+        pen.poly(q, fill)
+        pen.line(q, INK, 4)
+    pen.d.rectangle(pen.box(-5, GRASS25 + 1, sm.W + 5, HILL_Y), fill=rgba(fill))
+    for i in range(70):
+        x, y = 1070 * r[150 + i], GRASS25 + 12 + 50 * r[230 + i]
+        c = light if i % 2 else dark
+        pen.line([(x - 6, y - 7), (x, y + 2), (x + 6, y - 9)], c, 3)
+        if kind == "frost" and i % 3 == 0:                   # little ice stars
+            for a in (0, 60, 120):
+                dx, dy = 9 * math.cos(math.radians(a)), 9 * math.sin(math.radians(a))
+                pen.line([(x - dx + 20, y - dy), (x + dx + 20, y + dy)], "#8FB8D8", 2.4)
+    return im
+
+
+@lru_cache(maxsize=2)
+def _glow25(ss):
+    """Orange patch in the ground, 300 x 50, soft edge."""
+    g = Image.radial_gradient("L").resize((300 * ss, 50 * ss), Image.BILINEAR)      # 0 in the middle, 181 at the edge of the ellipse
+    out = Image.new("RGBA", g.size, rgba("accent"))
+    out.putalpha(g.point(lambda v: int(255 * min(1.0, max(0.0, (181 - v) / 62)))))
+    return out
+
+
+def draw_grass(pen, el, p, t, ts, tg):
+    """Ground of the hill view (backdrop, after `hillsky`): green strip y 1290-1365, plain pale panel below it that never darkens.
+    dark = second as in `hillsky`. glow [[s, size, alpha], ...] = the orange patch (stored heat) under the kid's feet, 300 x 50 at
+    (330, 1330); glow_from = it opens from where the beam landed. frost [s0, s1] = frost creeps in from both frame edges and closes at the kid."""
+    ss, top = pen.ss, GRASS25 - 26
+    u = min(1.0, max(0.0, (ts - el["dark"]) / 0.3)) if el.get("dark") is not None else 0.0
+    pen.img.paste(_floor24(HILL_Y, ss), (0, HILL_Y * ss))
+    day, night = _grass25("day", ss), _grass25("night", ss)
+    im = day if u <= 0 else night if u >= 1 else Image.blend(day, night, u)
+    pen.img.paste(im, (0, top * ss), im)
+    if el.get("glow"):
+        z, a = (keyed([[k[0], k[i]] for k in el["glow"]], ts) for i in (1, 2))
+        if z > 0.03 and a > 0.01:
+            g = _glow25(ss)
+            g = g.resize((max(2, int(g.width * z)), max(2, int(g.height * (0.35 + 0.65 * z)))), Image.BILINEAR) if z != 1 else g
+            _paste25(pen, g, _lerp(LAND25[0], 330, min(1.0, z)) if el.get("glow_from") else 330, 1330, a)
+    if el.get("frost") and ts > el["frost"][0]:
+        s0, s1 = el["frost"]
+        q = min(1.0, (ts - s0) / (s1 - s0))
+        fr = _grass25("frost", ss)
+        m = Image.new("L", fr.size, 0)
+        d = ImageDraw.Draw(m)
+        r = _rnd(31, 20)
+        h = fr.height
+        for edge, goal in ((0, 340), (sm.W, 290)):           # two jagged fronts; they overlap a little when they meet
+            s = 1 if goal > edge else -1
+            x = _lerp(edge - 40 * s, goal, q)
+            pts = [((x + s * (26 if i % 2 else -14) * (0.6 + 0.6 * r[i])) * ss, h * i / 9) for i in range(10)]
+            d.polygon([(edge * ss - s * 99, 0)] + pts + [(edge * ss - s * 99, h)], fill=255)
+        pen.img.paste(fr, (0, top * ss), ImageChops.multiply(m, fr.getchannel("A")))
+    pen.d.rectangle(pen.box(-9, HILL_Y, sm.W + 9, HILL_Y + 9), fill=INK)
+
+
+def streak25(pen, a, b, tail, tip, width=24):
+    """The last sunbeam: round bright tip, body, and a tail that ends in a clear point. tail, tip = px from a towards b."""
+    L = math.dist(a, b)
+    ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    at = lambda d, s=0.0: (a[0] + ux * d - uy * s, a[1] + uy * d + ux * s)
+    n = tip - tail
+    if n < 3:
+        return
+    for w, c in ((width / 2 + 5, INK), (width / 2, "accent")):
+        k = min(w, n / 2)
+        edge = w - width / 2
+        t0 = tail - 1.6 * edge
+        cap = [at(tip - w + edge + k * math.sin(math.radians(q)), k * math.cos(math.radians(q))) for q in range(0, 181, 15)]
+        pen.poly([at(t0)] + [at(_lerp(t0, tip, 0.55), k)] + cap + [at(_lerp(t0, tip, 0.55), -k)], c)
+    if n > 50:
+        pen.line([at(tail + 0.55 * n, 0), at(tip - 0.45 * width, 0)], "#FFB27A", width * 0.22)
+
+
+def draw_lastbeam(pen, el, p, t, ts, tg):
+    """The orange last sunbeam on its fixed line from the Sun (edge = 150 px) to the grass at (400, 1325) (= 620 px). ray true = the whole
+    line, steady; else tail (k, linear) = px of its tail from the middle of the Sun, len 100. What is outside 150-620 px is hidden."""
+    if el.get("ray"):
+        q = [(SUN25[0] + (LAND25[0] - SUN25[0]) * f, SUN25[1] + (LAND25[1] - SUN25[1]) * f) for f in (0.262, 1.0)]
+        pen.ellipse(LAND25[0], LAND25[1] + 3, 46, 10, "accent")
+        pen.line(q, INK, 26)
+        pen.line(q, "accent", 16)
+        return
+    d = keyed(el["tail"], ts)
+    if d < 620:
+        streak25(pen, SUN25, LAND25, max(156, d), min(620, d + el.get("len", 100)))
+
+
+# -- the kid of the hill view
+@lru_cache(maxsize=32)
+def _glass25(h, level, iced, ss):
+    """Teal drink in a glass with a straw, h px tall without the straw; iced = frozen solid, pale."""
+    img, lp = sub_layer(1.5 * h, 2.2 * h, ss)
+    w0, w1, b, o = 0.24 * h, 0.33 * h, 0.5 * h, max(3, 0.055 * h)
+    at = lambda f: _lerp(w0, w1, f)
+    lp.line([(0.02 * h, 0.3 * h), (0.10 * h, -0.62 * h), (0.34 * h, -0.80 * h)], INK, 0.13 * h)
+    lp.line([(0.02 * h, 0.3 * h), (0.10 * h, -0.62 * h), (0.34 * h, -0.80 * h)], "#F4F8FB" if not iced else "#D6EAF7", 0.07 * h)
+    lp.poly([(-w1, -b), (w1, -b), (w0, b), (-w0, b)], "#E9F6FB", alpha=0.75)
+    top = b - h * level
+    fill = lp.overlay()
+    fill.poly([(-at(level), top), (at(level), top), (w0, b), (-w0, b)], "#BFE3F2" if iced else "teal")
+    if iced:
+        fill.poly([(-at(level), top), (-0.10 * h, top - 0.13 * h), (0.08 * h, top - 0.06 * h), (at(level), top)], "#DDF1FA")
+        for q in ([(-0.16 * h, -0.20 * h), (-0.02 * h, 0.02 * h), (-0.14 * h, 0.22 * h)], [(-0.02 * h, 0.02 * h), (0.17 * h, -0.10 * h)], [(0.02 * h, 0.36 * h), (0.14 * h, 0.16 * h)]):
+            fill.line(q, "#FFFFFF", 0.05 * h)
+    else:
+        fill.line([(-at(level) + o, top + 1), (at(level) - o, top + 1)], "#7FD0D8", 0.06 * h)
+    lp.merge(fill)
+    lp.line([(-w1, -b), (-w0, b), (w0, b), (w1, -b), (-w1, -b)], INK, o)
+    if iced:                                                 # a few icicles on the rim
+        for x in (-0.24, -0.06, 0.13):
+            lp.poly([(x * h - 0.06 * h, -b), (x * h + 0.06 * h, -b), (x * h, -b + 0.2 * h)], "#FFFFFF", 2)
+    else:
+        lp.line([(-0.19 * h, -0.34 * h), (-0.15 * h, 0.26 * h)], "#FFFFFF", 0.05 * h, alpha=0.8)
+    return img
+
+
+@lru_cache(maxsize=2)
+def _blanket25(u, ss):
+    img, lp = sub_layer(70 * u, 60 * u, ss)                  # centre = 45 units above his feet
+    Y = lambda v: (v + 45) * u
+    left = [(0, Y(-66)), (-15 * u, Y(-67)), (-24 * u, Y(-58)), (-30 * u, Y(-34)), (-29 * u, Y(-21)), (-20 * u, Y(-18)), (-10 * u, Y(-21)), (-4 * u, Y(-38))]
+    for s in (1, -1):
+        pts = [(s * x, y) for x, y in left]
+        lp.poly(pts, "teal")
+        lp.line(pts + pts[:2], INK, 2.2 * u)
+        lp.line([(s * -19 * u, Y(-55)), (s * -22 * u, Y(-30))], "#1F7C87", 1.8 * u)
+        lp.line([(s * -11 * u, Y(-56)), (s * -13 * u, Y(-27))], "#1F7C87", 1.8 * u)
+    lp.rrect(-15 * u, Y(-69), 15 * u, Y(-60), 4.5 * u, "#3FB3BF", 2.2 * u)
+    return img
+
+
+def draw_sunkid(pen, el, p, t, ts, tg):
+    """Beanie kid of the hill view: x 300, y 1325 (feet), h 300. looks [[s, {pose, mood (+ grin), to: [x, y] = where he looks, none = at
+    you, wide, shut: closed eyes, flip}], ...] = steps; blinks [s]. Extra poses: visor (hand over his eyes), grab (both hands on his
+    beanie), push. shades [on, up] = seconds the sunglasses slide on / are pushed up onto the beanie (-9 = already).
+    shadow (k) 0.35 = darkness of his shadow (less on the glow). drink: level (k) of the glass in his hand, sip [s0, s1] = at his mouth. blanket = second a teal one drops; shiver = second he starts
+    to shake, with small breath puffs."""
+    x, y, h = el.get("x", 300), el.get("y", 1325), el.get("h", 300)
+    u = h / 100
+    spec = dict(_step(el.get("looks") or [[-99, {}]], ts, {}))
+    to, shut, grin = spec.pop("to", None), spec.pop("shut", False), spec.get("mood") == "grin"
+    sip = 0
+    if el.get("drink") is not None:
+        s0, s1 = el.get("sip", (99, 100))
+        sip = int(round(8 * max(0.0, min(1.0, (ts - s0) / 0.3, (s1 - ts) / 0.3))))
+        if spec.get("pose", "stand") == "stand":
+            spec["pose"] = f"drink{sip}"
+    cold = el.get("shiver") is not None and ts > el["shiver"]
+    pen.ellipse(x, y + 3, 0.29 * h, 0.035 * h, "#16302A", alpha=keyed(el.get("shadow"), ts, 0.35))
+    if cold:
+        x += 2.6 * (math.sin(tg * 47) + 0.5 * math.sin(tg * 83))
+    kid24(pen, x, y, h, spec, to, ts, tg, [ts] if shut else el.get("blinks"))
+    if grin:
+        bx = pen.box(x - 6.4 * u, y - 76 * u, x + 6.4 * u, y - 65.5 * u)
+        pen.d.chord(bx, 0, 180, fill=rgba("#7A2430"), outline=rgba(INK), width=pen.w(1.2 * u))
+        pen.d.rectangle(pen.box(x - 4.9 * u, y - 70.3 * u, x + 4.9 * u, y - 68.6 * u), fill=rgba("white"))
+    if spec.get("pose") == "visor":                          # flat hand above his eyes
+        pen.oline([(x + 15 * u, y - 80 * u), (x + 2 * u, y - 83.5 * u)], "skin", 4.6 * u, 1.6 * u)
+    if el.get("shades"):
+        on, up = el["shades"]
+        if ts >= on - 0.3:
+            k, v = min(1.0, (ts - on + 0.3) / 0.3), ease(min(1.0, max(0.0, (ts - up) / 0.35)))
+            gy = y - (77.3 + 13.7 * v) * u
+            gx = x + 46 * (1 - k) ** 2 * u
+            for sx in (-6.2, 6.2):
+                pen.rrect(gx + (sx - 5.7) * u, gy - 4.6 * u, gx + (sx + 5.7) * u, gy + 4.6 * u, 3 * u, INK)
+                pen.line([(gx + (sx - 2.6) * u, gy - 2 * u), (gx + (sx - 0.2) * u, gy - 2 * u)], "white", 1.1 * u)
+            pen.line([(gx - 2 * u, gy - 2 * u), (gx + 2 * u, gy - 2 * u)], INK, 1.8 * u)
+    if el.get("drink") is not None:
+        _sh, _el, hand = kid_hand({"x": x, "y": y, "h": h, "pose": spec["pose"]}, "left")
+        _paste25(pen, _glass25(round(21 * u), round(keyed(el["drink"], ts) * 50) / 50, False, pen.ss), hand[0] + 3.5 * u, hand[1] - 1.5 * u)
+        pen.ellipse(hand[0] - 2.2 * u, hand[1], 4.2 * u, 4.2 * u, "skin", 1.8 * u)
+    if el.get("blanket") is not None and ts > el["blanket"]:
+        k = min(1.0, (ts - el["blanket"]) / 0.35)
+        _paste25(pen, _blanket25(u, pen.ss), x, y - 45 * u - 190 * (1 - k * k), min(1.0, 5 * k))
+    if cold:
+        for i in range(3):                                   # breath: three small clouds drift off to the right
+            q = ((tg / 1.5) + i / 3) % 1.0
+            a = 0.85 * min(1.0, 5 * q) * (1 - q) ** 0.7 * min(1.0, (ts - el["shiver"]) / 0.4)
+            pen.ellipse(x + (14 + 32 * q) * u, y - (71 + 9 * q) * u, (2.2 + 4.2 * q) * u, (1.9 + 3.3 * q) * u, "white", alpha=a)
+
+
+def draw_icedrink(pen, el, p, t, ts, tg):
+    """The teal drink standing in the grass: x, y (foot), h 84; freezes solid with a small bounce at second `freeze`."""
+    h, k = el.get("h", 84), ts - el.get("freeze", 99)
+    im = _glass25(h, el.get("level", 0.7), k >= 0, pen.ss)
+    z = 1 + 0.16 * math.sin(math.pi * k / 0.32) if 0 < k < 0.32 else 1.0
+    if z != 1:
+        im = im.resize((int(im.width * z), int(im.height * z)), Image.BILINEAR)
+    pen.ellipse(el["x"], el["y"] + 1, 0.42 * h, 0.08 * h, "#16302A", alpha=0.35)
+    _paste25(pen, im, el["x"], el["y"] - 0.5 * h * z)
+
+
+# -- thought cloud, clocks, rewind
+@lru_cache(maxsize=4)
+def _cloud25(kind, ss):
+    img, lp = sub_layer(400, 270, ss)
+    puffs_ = ((-120, 18, 62), (-82, -48, 62), (0, -66, 62), (84, -46, 64), (122, 22, 60), (64, 62, 58), (-10, 66, 58), (-76, 60, 58))
+    if kind == "white":
+        for g, c in ((0, INK), (-8, "white")):
+            for x, y, r in puffs_:
+                lp.ellipse(x, y, r + g, r + g, c)
+            lp.ellipse(0, 0, 130 + g, 84 + g, c)
+    else:                                                    # the inside, day or dark blue
+        c = "#8CCBF5" if kind == "day" else "#18245A"
+        for x, y, r in puffs_:
+            lp.ellipse(x * 0.93, y * 0.9, r - 25, r - 25, c)
+        lp.ellipse(0, 0, 128, 76, c)
+        if kind == "dark":
+            for x, y, q in ((-110, 10, 4), (-64, -52, 3), (70, -56, 4), (118, 20, 3), (52, 54, 3), (-60, 56, 4), (-8, -70, 3)):
+                lp.ellipse(x, y, q, q, "#FFF6D8")
+    return img
+
+
+def draw_suncloud(pen, el, p, t, ts, tg):
+    """Thought cloud (centre x, y, about 380 x 260) above the kid, pops in over `dur`: a small pale Sun on light blue inside. At second
+    `pop` the small Sun bursts like a bubble and the inside fades to dark blue. trail = [[x, y, r], ...] the small thought bubbles."""
+    x, y, k = el["x"], el["y"], ts - el.get("pop", 99)
+    for i, (bx, by, r) in enumerate(el.get("trail") or ()):
+        if p > 0.15 * i:
+            pen.ellipse(bx, by, r, r, "white", 7)
+    z = max(0.05, back(p))
+    al = min(1.0, 4 * p)
+
+    def put(im, a=1.0):
+        if z != 1:
+            im = im.resize((max(1, int(im.width * z)), max(1, int(im.height * z))), Image.BILINEAR)
+        _paste25(pen, im, x, y, a * al)
+
+    put(_cloud25("white", pen.ss))
+    u = min(1.0, max(0.0, (k - 0.1) / 0.5))
+    put(_cloud25("day", pen.ss))
+    if u > 0:
+        put(_cloud25("dark", pen.ss), ease(u))
+    if k < 0.1:
+        r = 46 * z * (1 + 0.28 * max(0.0, k) / 0.1)
+        for i in range(10):
+            a = math.pi * i / 5
+            pen.line([(x + 1.28 * r * math.cos(a), y + 1.28 * r * math.sin(a)), (x + 1.55 * r * math.cos(a), y + 1.55 * r * math.sin(a))], "#FFF6BE", 6)
+        pen.ellipse(x, y, r, r, "#FFF0B0", 6)
+    elif k < 0.42:                                           # the burst: short strokes fly outwards
+        q = (k - 0.1) / 0.32
+        for i in range(9):
+            a = 2 * math.pi * i / 9
+            r0, r1 = 46 + 34 * q, 62 + 40 * q
+            pen.line([(x + r0 * math.cos(a), y + r0 * math.sin(a)), (x + r1 * math.cos(a), y + r1 * math.sin(a))], "#FFF6BE", 8 * (1 - q) + 1)
+
+
+@lru_cache(maxsize=8)
+def _dial25(r, ss):
+    img, lp = sub_layer(2.3 * r, 2.3 * r, ss)
+    lp.ellipse(4, 7, r, r, "#000000", alpha=0.3)
+    lp.ellipse(0, 0, r, r, "white", max(5, 0.075 * r))
+    for i in range(12):
+        a = math.radians(30 * i)
+        lp.line([(0.76 * r * math.sin(a), -0.76 * r * math.cos(a)), (0.85 * r * math.sin(a), -0.85 * r * math.cos(a))], "#8C9AA9", max(3, 0.035 * r))
+    return img
+
+
+@lru_cache(maxsize=8)
+def _plate25(w, h, label, track, ss):
+    img, lp = sub_layer(w + 40, h + 40, ss)
+    lp.rrect(-w / 2 + 5, -h / 2 + 9, w / 2 + 5, h / 2 + 9, 28, "#000000", alpha=0.3)
+    lp.rrect(-w / 2, -h / 2, w / 2, h / 2, 28, "white", 9)
+    lp.text(label, 0, -h / 2 + 46, 42, "ink")
+    if track:                                                # the whole trip: about a tenth of it done
+        x0, x1, y = -w / 2 + 44, w / 2 - 50, h / 2 - 38
+        lp.line([(x0, y), (x1, y)], "#B4C0CC", 7)
+        lp.ellipse(x1, y, 14, 14, "blue", 4)
+        lp.ellipse(x0, y, 7, 7, "#B4C0CC")
+        streak25(lp, (x0, y), (x1, y), 0.0, 0.115 * (x1 - x0), 15)
+    return img
+
+
+def draw_sunclock(pen, el, p, t, ts, tg):
+    """White clock without orange. kind round (default): dial r 120 at x, y with m:ss in the middle, a hand that turns once in ten
+    minutes, and the label on a plate below; count (k, linear) = seconds shown, never over `stop`. kind sign: white sign w x h with
+    label, m:ss and a small dial; clock = true ticks with the REAL time of the finished video: v0 = time of this scene's first frame;
+    or text "8:20" standing still; track = small orange streak on its way to a blue dot; bump = second of a gentle bounce. alpha (k)."""
+    x, y, al = el["x"], el["y"], keyed(el.get("alpha", 1.0), ts, 1.0)
+    if al < 0.01:
+        return
+    v = t + el["v0"] + 1e-4 if el.get("clock") else min(keyed(el.get("count", 0), ts), el.get("stop", 1e9))
+    txt = el.get("text_time") or _clock_text(v)
+    if el.get("kind") == "sign":
+        w, h = el.get("w", 410), el.get("h", 250)
+        k = (ts - el.get("bump", 99)) / 0.45
+        z = 1 + 0.045 * math.sin(math.pi * k) if 0 < k < 1 else 1.0
+        im = _sign25(w, h, el["label"], bool(el.get("track")), txt, pen.ss)
+        if z != 1:
+            im = im.resize((int(im.width * z), int(im.height * z)), Image.BILINEAR)
+        _paste25(pen, im, x, y, al)
+        return
+    r = el.get("r", 120)
+    lay = _round25(r, el["label"], txt, round(v / 600 * 360), pen.ss)
+    _paste25(pen, lay, x, y + 30, al)
+
+
+@lru_cache(maxsize=4)
+def _sign25(w, h, label, track, txt, ss):
+    im = _plate25(w, h, label, track, ss).copy()
+    lp = Pen(im, -(w + 40) / 2, -(h + 40) / 2, ss)
+    cy = 10 if track else 32
+    sec = int(txt.split(":")[1])
+    tw, _ = text_size(txt, 96)
+    r = 40
+    x0 = -(tw + 2 * r + 24) / 2
+    lp.ellipse(x0 + r, cy, r, r, "white", 7)
+    for i in range(4):
+        dx, dy = _dir24(90 * i)
+        lp.line([(x0 + r + 0.66 * r * dx, cy + 0.66 * r * dy), (x0 + r + 0.74 * r * dx, cy + 0.74 * r * dy)], "#8C9AA9", 4)
+    dx, dy = _dir24(90 - 6 * sec)
+    lp.line([(x0 + r, cy), (x0 + r + 0.62 * r * dx, cy + 0.62 * r * dy)], INK, 6)
+    lp.ellipse(x0 + r, cy, 5, 5, INK)
+    lp.text(txt, x0 + 2 * r + 24 + tw / 2, cy, 96, "ink")
+    return im
+
+
+@lru_cache(maxsize=4)
+def _round25(r, label, txt, deg, ss):
+    """Dial, hand, digits and label plate on one layer (centre = 30 px below the dial's centre)."""
+    img, lp = sub_layer(440, 2 * r + 120, ss)
+    oy = -30
+    _paste_local = _dial25(r, ss)
+    lp.paste(_paste_local, -_paste_local.width / 2 / ss, oy - _paste_local.height / 2 / ss)
+    a = math.radians(deg)
+    if deg > 1:
+        lp.arc(0, oy, 0.90 * r, 0.90 * r, -90, -90 + deg, "#3B7DD8", 0.085 * r)
+    lp.ellipse(0.855 * r * math.sin(a), oy - 0.855 * r * math.cos(a), 0.09 * r, 0.09 * r, "#3B7DD8", 4)
+    lp.text(txt, 0, oy, 0.62 * r, "ink")
+    tw, _ = text_size(label, 38)
+    lp.rrect(-tw / 2 - 24, oy + r - 6, tw / 2 + 24, oy + r + 56, 31, "white", 6)
+    lp.text(label, 0, oy + r + 25, 38, "ink")
+    return img
+
+
+def sunclock_bbox(el):
+    if el.get("kind") == "sign":
+        w, h = el.get("w", 410) / 2 + 5, el.get("h", 250) / 2 + 5
+        return (el["x"] - w, el["y"] - h, el["x"] + w, el["y"] + h)
+    r = el.get("r", 120)
+    return (el["x"] - 200, el["y"] - r - 4, el["x"] + 200, el["y"] + r + 62)
+
+
+def draw_rewindmark(pen, el, p, t):
+    """Small white double arrow pointing left, x, y (centre), size 90."""
+    x, y, s = el["x"], el["y"], el.get("size", 90) / 2
+    for c, o in ((INK, 9), ("white", 0)):
+        for dx in (-0.55 * s, 0.55 * s):
+            q = [(x + dx - 0.5 * s, y), (x + dx + 0.45 * s, y - 0.72 * s), (x + dx + 0.45 * s, y + 0.72 * s)]
+            pen.line(q + q[:2], c, 2 * o + 3)
+            pen.poly(q, c)
+
+
+# -- space views
+def draw_sunray(pen, el, p, t, ts, tg):
+    """Space view: drawn Sun (x, y, r 90, look = "drawn|path|cx|cy|r") and a soft pale band of light to `to` [x, y]. At second `gone` the
+    Sun shrinks away in 0.4 s and leaves a dashed white outline. beam [s0, s1, tip0, tip1] = the orange streak (len 150) leaves the outline
+    at s0 with its tip tip0 px from the Sun's middle and runs to tip1 at s1, even speed; the band behind its tail is gone for good."""
+    x, y, r = el["x"], el["y"], el.get("r", 90)
+    bx, by = el["to"]
+    L = math.dist((x, y), (bx, by))
+    ux, uy = (bx - x) / L, (by - y) / L
+    tail = tip = None
+    if el.get("beam") and ts >= el["beam"][0]:
+        s0, s1, d0, d1 = el["beam"]
+        tip = d0 + (d1 - d0) * (ts - s0) / (s1 - s0)
+        tail = max(r + 8, tip - el.get("len", 150))
+    band = _band25(int(L), el.get("width", 104))
+    if ts > el.get("gone", 99):                              # its end is soft: nothing at the tail (or the outline), full at the tip
+        b0, b1 = (tail + 10, max(tip, tail + 60)) if tail is not None else (r - 20 * (1 - min(1.0, (ts - el["gone"]) / 0.4)), r + 4 + 50 * min(1.0, (ts - el["gone"]) / 0.4))
+        band = band.copy()
+        m = Image.new("L", (band.height, 1), 0)
+        for i in range(band.height):
+            m.putpixel((i, 0), int(255 * min(1.0, max(0.0, (i - b0) / (b1 - b0)))))
+        m = m.rotate(-90, expand=True).resize(band.size)
+        band.putalpha(ImageChops.multiply(band.getchannel("A"), m))
+    deg = math.degrees(math.atan2(ux, uy))                   # band runs downwards in its own picture
+    im = band.rotate(deg, resample=Image.BICUBIC, expand=True)
+    if pen.ss != 1:
+        im = im.resize((im.width * pen.ss, im.height * pen.ss), Image.BILINEAR)
+    _paste25(pen, im, x + ux * L / 2, y + uy * L / 2)
+    k = (ts - el.get("gone", 99)) / 0.4
+    if k > 0:
+        dashed25(pen, x, y, r, min(1.0, k))
+    if k < 1:
+        s = _sun25(el["look"], r, pen.ss)
+        if k > 0:
+            z = 1 - k ** 1.5
+            s = s.resize((max(2, int(s.width * z)), max(2, int(s.height * z))), Image.BILINEAR)
+        _paste25(pen, s, x, y)
+    if tail is not None:
+        streak25(pen, (x, y), (bx, by), tail, tip, 30)
+
+
+@lru_cache(maxsize=2)
+def _band25(L, w):
+    """Soft pale band, L long (downwards), w wide, 1 px per frame px."""
+    row = Image.new("L", (w, 1), 0)
+    for i in range(w):
+        row.putpixel((i, 0), int(225 * (math.sin(math.pi * (i + 0.5) / w)) ** 0.8))
+    im = Image.new("RGBA", (w, L), rgba("#FFF8CC"))
+    im.putalpha(row.resize((w, L)))
+    return im
+
+
+def dashed25(pen, x, y, r, alpha=1.0, n=14):
+    for i in range(n):
+        a = 360 * i / n
+        pen.d.arc(pen.box(x - r, y - r, x + r, y + r), a, a + 210 / n, fill=rgba("white", alpha), width=pen.w(7))
+
+
+@lru_cache(maxsize=2)
+def _earth25(ss):
+    """Small cartoon Earth, radius 55."""
+    R = ORB25[3]
+    img, lp = sub_layer(2.3 * R, 2.3 * R, ss)
+    lp.ellipse(0, 0, R, R, "#4AA3E8")
+    ov = lp.overlay()
+    for pts in ([(-46, -22), (-30, -42), (-8, -44), (4, -30), (-8, -16), (-16, 2), (-28, 6), (-40, -6)],
+                [(-14, 14), (4, 10), (14, 24), (4, 42), (-8, 46), (-14, 30)], [(20, -30), (42, -24), (52, -4), (40, 16), (28, 8), (24, -12)]):
+        ov.poly(_smooth_loop(pts), "#6CC76F")
+    for x, y, s in ((-20, 12, 1.0), (22, 30, 0.8), (14, -36, 0.8)):
+        for dx, q in ((-10, 5), (0, 7), (10, 5)):
+            ov.ellipse(x + dx * s, y, q * 1.5 * s, q * s, "#F4FAFF")
+    keep = Image.new("L", img.size, 0)
+    ImageDraw.Draw(keep).ellipse(lp.box(-R + 3, -R + 3, R - 3, R - 3), fill=255)
+    ov.img.putalpha(ImageChops.multiply(ov.img.getchannel("A"), keep))
+    lp.merge(ov)
+    lp.ellipse(0, 0, R, R, None, 6)
+    return img
+
+
+def earth_at(el, ts):
+    """Earth's middle: even speed on the circle (anticlockwise), exactly at the right end at second `stop`, then straight up."""
+    X, Y, D, _R, _O = ORB25
+    s = (ts - el["stop"]) * el.get("speed", 130)
+    if s >= 0:
+        return X + D, Y - s
+    return X + D * math.cos(s / D), Y - D * math.sin(s / D)
+
+
+def draw_letgo(pen, el, p, t, ts, tg):
+    """Seen from above: Earth (r 55, tiny kid h 110 on top) circles a dashed empty outline at (540, 850), orbit radius 320, joined to the
+    middle by a white pull line. stop = second (may lie after this scene) at which Earth is exactly at (860, 850): there the tail of the
+    orange streak reaches it, the line vanishes, and Earth goes straight up at the same speed, 130 px a second, leaving white dots.
+    beam = second the streak (len 100) leaves the outline; pulse = second of one gentle pulse of the outline; looks / blinks as in `watcher`.
+    Two scenes join without a jump when their `stop` is the same moment."""
+    X, Y, D, R, O = ORB25
+    ex, ey = earth_at(el, ts)
+    pen.d.ellipse(pen.box(X - D, Y - D, X + D, Y + D), outline=rgba("white", 0.38), width=pen.w(4))
+    q = (ts - el.get("pulse", 99)) / 0.7
+    dashed25(pen, X, Y, O * (1 + (0.16 * math.sin(math.pi * q) ** 2 if 0 < q < 1 else 0)))
+    if ts < el["stop"]:
+        pen.line([(X, Y), (ex, ey)], INK, 15)
+        pen.line([(X, Y), (ex, ey)], "white", 8)
+        pen.ellipse(X, Y, 10, 10, "white", 4)
+        L, s0 = el.get("len", 100), el["beam"]
+        v = (D - R - 10 - (O + 30 - L)) / (el["stop"] - s0)   # the streak is just coming out of the outline at s0; its tail ends at Earth's edge
+        tail = O + 30 - L + v * (ts - s0)
+        streak25(pen, (X, Y), (X + D, Y), max(O + 8, tail), min(D - 6, tail + L), 24)
+    else:
+        for i in range(1, 60):
+            if Y - 30 * i + 15 < ey:
+                break
+            pen.ellipse(X + D, Y - 30 * i + 15, 6, 6, "white")
+    _paste25(pen, _earth25(pen.ss), ex, ey)
+    spec = dict(_step(el.get("looks") or [[-99, {}]], ts, {}))
+    to = spec.pop("to", (X, Y))
+    kid24(pen, ex, ey - R + 5, 110, spec, to, ts, tg, el.get("blinks"))
+
+
+def letgo_bbox(el):
+    X, Y, D, R, _O = ORB25
+    if el.get("to_end") is None:
+        return (X - D - R, Y - 130, X + D + R, Y + D + R)
+    y = earth_at(el, el["to_end"])[1]
+    return (X - 78, y - R - 118, X + D + R, Y + 110)
+
+
+SPECS["rewindmark"] = dict(bbox=lambda el: tuple(el[k] + s * 0.62 * el.get("size", 90) for k, s in (("x", -1), ("y", -1), ("x", 1), ("y", 1))),
+                           draw=draw_rewindmark, anim="pop")
+sm.DRAW["rewindmark"] = draw_element
+for _n, (_f, _b) in {
+        "hillsky": (draw_hillsky, None), "grass": (draw_grass, None), "lastbeam": (draw_lastbeam, _full), "sunray": (draw_sunray, _full),
+        "sunkid": (draw_sunkid, lambda el: (el.get("x", 300) - 0.36 * el.get("h", 300), el.get("y", 1325) - 1.1 * el.get("h", 300), el.get("x", 300) + 0.36 * el.get("h", 300), el.get("y", 1325) + 15)),
+        "icedrink": (draw_icedrink, lambda el: (el["x"] - 0.5 * el.get("h", 84), el["y"] - 1.4 * el.get("h", 84), el["x"] + 0.5 * el.get("h", 84), el["y"] + 10)),
+        "suncloud": (draw_suncloud, lambda el: (el["x"] - 190, el["y"] - 132, el["x"] + 190, el["y"] + 132)),
+        "sunclock": (draw_sunclock, sunclock_bbox), "letgo": (draw_letgo, letgo_bbox)}.items():
+    SPECS[_n] = dict(bbox=_b or _frame_box, draw=_f, anim="none", uses_p=True, live=lambda el: True)
+    sm.DRAW[_n] = _direct(_f)
+    if _b is None:
+        BACKDROP.add(_n)
+TEXTY.add("sunclock")

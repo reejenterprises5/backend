@@ -1,0 +1,20 @@
+Episode 25 photo sources (both from www.nasa.gov, downloaded 2027-01-02)
+
+sun_sdo.jpg (lines 1, 9) - the Sun with sunspots, Solar Dynamics Observatory, August 2012, 2400 x 2400
+  Page: https://www.nasa.gov/image-detail/stsci-01hrcmdf63etnvd4h43ezq4gb2/
+  File: https://www.nasa.gov/wp-content/uploads/2024/04/stsci-01hrcmdf63etnvd4h43ezq4gb2.jpg
+  Credit on screen: NASA
+
+earth_epic.jpg (line 2) - sunlit side of Earth, DSCOVR EPIC, 6 July 2015, 1920 x 1920
+  Page: https://www.nasa.gov/image-detail/gsfc-20171208-archive-e000678large/
+  File: https://www.nasa.gov/wp-content/uploads/2024/05/gsfc-20171208-archive-e000678large.jpg
+  Credit on screen: NASA
+
+Both pages forwarded to https://www.nasa.gov/images/ on the download day. File addresses, captions and the credit ("NASA") were read
+from the site's own data for the same two pages (www.nasa.gov/wp-json/wp/v2/media?slug=...).
+
+Edits made for the video (in pipeline/cartoon.py; the files in work/assets/ are unchanged):
+- sun_sdo.jpg: turned grey, then tinted pale yellow to white (the original is strongly orange), cut to a round disc with a dark edge.
+  SAY IN THE VIDEO DESCRIPTION that the colours of the Sun photo were changed.
+- The drawn Sun (lines 2, 3, 4, 8) is a smooth disc with the same average brightness and the same tint as the photo, without sunspots.
+- earth_epic.jpg: cut to a round disc with a dark edge, made 4 % brighter, colours unchanged.

@@ -141,6 +141,16 @@ identical element that ends at the same moment, e.g. a kid that moves sideways).
 | tidelock | ep24. Close view: Earth's edge + kid at the left, Moon (640, 850) r 180 spins `fast` turns a second; stretch, arrows [on, off], brake, lock = seconds. Keep tags outside the circle the flag sweeps (280 px); slide the stars with `space` sy |
 | chairlap | ep24. Room from above, kid walks lap [s0, s1, -90, 270, soft] around a chair; door, window, clock, plant light up each quarter |
 | farphoto | ep24. DSCOVR EPIC far side photo (backdrop): path, zoom (k) about the Moon, ring [s0, s1]. Add a `credit` yourself |
+| hillsky | ep25. Sky of the grassy hill view (backdrop, list `grass` after it): sun "path\|cx\|cy\|r" = real Sun photo toned pale yellow (add a `credit` yourself), "drawn\|path\|cx\|cy\|r" = matching drawn Sun, none = no Sun; always (760, 820), r 150, with swaying pale rays. dark = second day turns to night once, 0.3 s (-9 = night); moon + moon_out, jupiter + swell |
+| grass | ep25. Green strip y 1290-1365 + the pale panel below (backdrop). dark as in `hillsky`; glow [[s, size, alpha], ...] = orange patch at (330, 1330), glow_from = opens from the landing point; frost [s0, s1] creeps in from both edges |
+| lastbeam | ep25. Orange last sunbeam on the fixed line Sun -> grass (400, 1325): ray true = whole steady line, else tail (k) = px from the Sun's middle (edge 150, landed 620), len 100. No layout box. Carry the same tail curve over a cut |
+| sunkid | ep25. Beanie kid at (300, 1325), h 300: looks [[s, {pose, mood (+ grin), to [x, y], wide, shut}], ...], blinks, shades [on, up], drink (k, level) + sip [s0, s1], blanket, shiver (with breath puffs), shadow. New poses visor, grab, push, drink_up |
+| suncloud / icedrink / rewindmark | ep25. Thought cloud with a small Sun that bursts at `pop`, trail bubbles / teal drink in the grass, freezes at `freeze` / small double arrow pointing left |
+| sunclock | ep25. White clock: round dial (label, count (k) seconds, stop, alpha (k)) or kind "sign" (label, text_time "8:20", track, bump). clock true + v0 = ticks with the real video time; v0 = (frames of all earlier scenes) / 30, recompute when the timing changes |
+| sunray | ep25. Space view: drawn Sun (look = a "drawn\|..." string) + pale light band to `to`; gone = second it shrinks to a dashed outline; beam [s0, s1, tip0, tip1] = the orange streak. No layout box |
+| letgo | ep25. Earth + tiny kid circle the empty middle (540, 850) anticlockwise, r 320, 130 px/s; stop = second Earth is exactly at (860, 850): pull line vanishes and it goes straight up. beam = second the orange streak starts, pulse, looks, blinks; to_end = scene length for the layout box. Same moment for `stop` in two scenes = no jump |
+
+`tag` (ep25): `r` = corner radius, for two-line tags.
 
 Kid extras (ep16): `hat: "none"` (+ `hair` colour), `scarf: false`, `shades: true`, `shiver` (true or px). Cross: `outline_color` (e.g. white rim on a black cross).
 Kid extras (ep14): `suit: true` (white spacesuit, glass helmet, backpack), `float: true` (bobs, no shadow; smooth across scenes),
