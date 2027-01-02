@@ -11,7 +11,7 @@
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "running",
+    "visuals": "done",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -124,7 +124,23 @@
     {
       "t": "2027-01-02T04:37:59+00:00",
       "msg": "step visuals -> running"
+    },
+    {
+      "t": "2027-01-02T04:48:59+00:00",
+      "msg": "prep_script: 9 paragraphs, 0 warnings"
+    },
+    {
+      "t": "2027-01-02T04:49:00+00:00",
+      "msg": "stills reviewed by manager: 9 scenes compared with script; p002 beam made twice as fast; render started"
+    },
+    {
+      "t": "2027-01-02T04:50:08+00:00",
+      "msg": "render_scenes: 9 scenes rendered"
+    },
+    {
+      "t": "2027-01-02T04:50:14+00:00",
+      "msg": "step visuals -> done"
     }
   ],
-  "updated": "2027-01-02T04:37:59+00:00"
+  "updated": "2027-01-02T04:50:14+00:00"
 }
