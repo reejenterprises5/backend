@@ -4,13 +4,13 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2027-01-01T09:49:54+00:00",
-  "step": "voiceover",
+  "step": "voice_check",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
-    "voiceover": "running",
-    "voice_check": "pending",
+    "voiceover": "done",
+    "voice_check": "done",
     "visuals": "pending",
     "assembly": "pending",
     "final_check": "pending",
@@ -81,7 +81,35 @@
     {
       "t": "2027-01-02T02:16:46+00:00",
       "msg": "p001-p005 made, one take each; about 8 h gap before p005 from a worker restart"
+    },
+    {
+      "t": "2027-01-02T03:17:32+00:00",
+      "msg": "WAIT: p006 done; p007 ElevenLabs busy (not charged), re-run same node after wait"
+    },
+    {
+      "t": "2027-01-02T03:46:59+00:00",
+      "msg": "WAIT: p007 done; p008 ElevenLabs busy (not charged), re-run same node after wait"
+    },
+    {
+      "t": "2027-01-02T04:35:13+00:00",
+      "msg": "step voiceover -> done"
+    },
+    {
+      "t": "2027-01-02T04:35:13+00:00",
+      "msg": "step voice_check -> running"
+    },
+    {
+      "t": "2027-01-02T04:35:37+00:00",
+      "msg": "check_voice: 0 lines need regenerating, 0 pause warnings"
+    },
+    {
+      "t": "2027-01-02T04:35:45+00:00",
+      "msg": "step voice_check -> done"
+    },
+    {
+      "t": "2027-01-02T04:35:45+00:00",
+      "msg": "voice: 9 lines, 1 take each, 706 credits, busy x4 (p002 p003 p007 p008), 0% word error; full-voice preview 54 s sent to owner"
     }
   ],
-  "updated": "2027-01-02T02:16:46+00:00"
+  "updated": "2027-01-02T04:35:45+00:00"
 }
