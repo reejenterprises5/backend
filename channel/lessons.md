@@ -265,6 +265,16 @@ None has been implemented in the pipeline or skills.
 12. Allow nasa.gov / arxiv.org / seti.org / psu.edu in the network allowlist for fact-checking against primary sources - currently checked against search results only. **Needs owner OK** (permission/config change, owned by the manager/owner, not pipeline-optimizer).
 13. Stall watchdog: if a subagent step shows no file or log activity for more than 10 min, the manager pings it or restarts it - 47-min idle stall during the format build. **Safe** (manager process note).
 
+## Episode 25 - What If the Sun Disappeared Right Now? (Short, 2027-01-02)
+- Result: 9 lines, 122 words, 54.0 s, -14.4 LUFS, 16/16 automatic checks. The owner approved outline, script, voice and final on the first try, with no change requests.
+- Voice: 706 ElevenLabs credits, one take per line, 0 % word error. "Busy" came 4 times and cost nothing. Waiting about 5 minutes and re-running the SAME node worked every time.
+- Stills check: the last sunbeam crept at about 60 px/s while the voice said "racing". A longer path fixed it (about 120 px/s). When a line has a speed word, work out px/s from the scene file, because a still cannot show speed.
+- Fact-check: "most land would freeze" had no solid source, so it became "much of the land would likely freeze". Change such lines before the script gate, not after.
+- Orbit motion was exaggerated, so the on-screen tag says "NOT TO SCALE, MOTION EXAGGERATED". "Not to scale" alone covers only size and distance.
+- Full render of 54 s took 68 s. The changed `pipeline/cartoon.py` was tested on older non-photo elements only; older photo elements were not tested.
+- The worker restarted several times. Checking git, state and the ElevenLabs flow first meant nothing was made twice.
+- After the final video the owner asked for the metadata in chat. Send title, description and tags together with the final video.
+
 ## Audience
 _(filled in from analytics)_
 
