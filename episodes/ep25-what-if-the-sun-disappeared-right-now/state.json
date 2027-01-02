@@ -4,14 +4,14 @@
   "target_minutes": 1.0,
   "format": "short_vertical",
   "created": "2027-01-01T09:49:54+00:00",
-  "step": "voice_check",
+  "step": "visuals",
   "steps": {
     "setup": "pending",
     "idea": "done",
     "script": "done",
     "voiceover": "done",
     "voice_check": "done",
-    "visuals": "pending",
+    "visuals": "running",
     "assembly": "pending",
     "final_check": "pending",
     "delivered": "pending",
@@ -26,7 +26,10 @@
       "at": "2027-01-01T16:01:51+00:00",
       "note": "Owner: Yes (script and about 706 ElevenLabs credits)"
     },
-    "voice_preview": null,
+    "voice_preview": {
+      "at": "2027-01-02T04:37:59+00:00",
+      "note": "Owner: Yes, I approve the voice (full voice heard)"
+    },
     "final_watch": null
   },
   "log": [
@@ -109,7 +112,19 @@
     {
       "t": "2027-01-02T04:35:45+00:00",
       "msg": "voice: 9 lines, 1 take each, 706 credits, busy x4 (p002 p003 p007 p008), 0% word error; full-voice preview 54 s sent to owner"
+    },
+    {
+      "t": "2027-01-02T04:37:59+00:00",
+      "msg": "owner approved voice_preview"
+    },
+    {
+      "t": "2027-01-02T04:37:59+00:00",
+      "msg": "timing built: 54.1s"
+    },
+    {
+      "t": "2027-01-02T04:37:59+00:00",
+      "msg": "step visuals -> running"
     }
   ],
-  "updated": "2027-01-02T04:35:45+00:00"
+  "updated": "2027-01-02T04:37:59+00:00"
 }
